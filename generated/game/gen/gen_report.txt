@@ -1,0 +1,217 @@
+as2c report
+classes written: 455
+parse errors: 0
+
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 194
+  AbstractShadowService
+  Accessibility
+  AsyncErrorEvent
+  AudioPlaybackMode
+  BevelFilter
+  BitmapDataChannel
+  BitmapFilter
+  BitmapFilterQuality
+  BitmapFilterType
+  BlendMode
+  BlurFilter
+  Border
+  CapsStyle
+  ColorMatrixFilter
+  ColorUtil
+  ContextMenu
+  ContextMenuBuiltInItems
+  ContextMenuEvent
+  ContextMenuItem
+  ConvolutionFilter
+  DefaultAPIConnector
+  DefaultMedalPopup
+  DefinitionError
+  DisplacementMapFilter
+  DropShadowFilter
+  EOFError
+  EdgeMetrics
+  ElementFormat
+  EvalError
+  ExtensionContext
+  ExternalInterface
+  FactoryInfo
+  FileFilter
+  FileMode
+  FileStream
+  FlexLoader
+  FlexShape
+  FlexVersion
+  FocusEvent
+  FontDescription
+  FontLookup
+  FontPosture
+  FontStyle
+  FontType
+  FontWeight
+  GlowFilter
+  GradientType
+  GraphicsUtil
+  HaloBorder
+  HaloFocusRect
+  HighScoreServiceShadow
+  IAPIBootstrap
+  IBorder
+  IButton
+  IChildList
+  IContainer
+  IFlexModuleFactory
+  IFocusManager
+  IFocusManagerComponent
+  IFocusManagerContainer
+  IHighScoreServices
+  IInvalidating
+  IKongregateServices
+  ILayoutManager
+  ILayoutManagerClient
+  IModuleInfo
+  IProgrammaticSkin
+  IRawChildrenContainer
+  IRectangularBorder
+  IResourceBundle
+  IResourceManager
+  IResourceModule
+  ISWFBridgeGroup
+  ISWFBridgeProvider
+  ISimpleStyleClient
+  IStatServices
+  IStyleClient
+  IStyleManager
+  IStyleManager2
+  IStyleModule
+  ISystemManager
+  IUIComponent
+  IUserServices
+  IntIter
+  InterpolationMethod
+  InvalidSWFError
+  JointStyle
+  KongregateAPI
+  KongregateEvent
+  KongregateServiceShadow
+  LineScaleMode
+  LivePreviewParent
+  LocalConnection
+  LocaleID
+  LocaleRegistry
+  LocaleSorter
+  MainTimeline
+  MemoryError
+  ModuleEvent
+  ModuleInfo
+  ModuleInfoProxy
+  ModuleManager
+  ModuleManagerGlobals
+  ModuleManagerImpl
+  Multitouch
+  MultitouchInputMode
+  NativeApplication
+  NativeProcess
+  NativeProcessExitEvent
+  NativeProcessStartupInfo
+  NetStatusEvent
+  NewgroundsAPIDefaultMedalIcon
+  NewgroundsAPI_Ad_Unit_8
+  ObjectEncoding
+  PixelSnapping
+  ProgrammaticSkin
+  QName
+  RectangularBorder
+  RectangularDropShadow
+  ResourceBundle
+  ResourceEvent
+  ResourceEventDispatcher
+  ResourceManager
+  ResourceManagerImpl
+  ResourceModuleInfo
+  ScriptTimeoutError
+  SecurityDomain
+  ShaderFilter
+  ShaderInput
+  ShaderJob
+  ShaderParameter
+  Singleton
+  SpreadMethod
+  StackOverflowError
+  StageDisplayState
+  StageOrientation
+  StageOrientationEvent
+  StageQuality
+  StatServiceShadow
+  StatusEvent
+  StringUtil
+  StyleEvent
+  StyleEventDispatcher
+  StyleManager
+  StyleManagerImpl
+  StyleModuleInfo
+  System
+  SystemIdleMode
+  SystemManagerGlobals
+  TestMedalButton_10
+  TextBlock
+  TextElement
+  TextFieldType
+  TextFormatAlign
+  TextLine
+  TouchEvent
+  TransformGestureEvent
+  UIComponentGlobals
+  URLRequestHeader
+  URLStream
+  UserServiceShadow
+  Utils3D
+  VerifyError
+  Video
+  XMLNode
+  _activeButtonStyleStyle
+  _activeTabStyleStyle
+  _alertButtonStyleStyle
+  _comboDropdownStyle
+  _dataGridStylesStyle
+  _dateFieldPopupStyle
+  _errorTipStyle
+  _globalStyle
+  _headerDateTextStyle
+  _headerDragProxyStyleStyle
+  _linkButtonStyleStyle
+  _opaquePanelStyle
+  _plainStyle
+  _popUpMenuStyle
+  _richTextEditorTextAreaStyleStyle
+  _swatchPanelTextFieldStyle
+  _textAreaHScrollBarStyleStyle
+  _textAreaVScrollBarStyleStyle
+  _todayStyleStyle
+  _weekDayStyleStyle
+  _windowStatusStyle
+  _windowStylesStyle
+  en_US$core_properties
+  en_US$skins_properties
+  en_US$styles_properties
+  pkgfn_clearTimeout
+  pkgfn_sendToURL
+  pkgfn_setTimeout
+  C:\Users\furka\Documents\GitHub\levelup\original_swf\scripts\mx\styles\CSSStyleDeclaration.as:169: unexpected 'public' in an expression (did not parse)
+
+class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 5
+  ApplicationDomain.as:25: return getDefinitionByName(name);
+  ApplicationDomain.as:31: return getDefinitionByName(name) != null;
+  NewgroundsFlxFactory.as:265: var _loc3_:Class = Class(getDefinitionByName(this.className));
+  Lib.as:35: _loc5_ = getDefinitionByName(_loc3_.join("."));
+  Lib.as:85: var _loc2_:* = getDefinitionByName(param1) as Class;
+
+classes that crashed the tool: 0
+
+names no source defines (ReferenceError #1065 when reached, as in Flash Player): 0
+
+untranslated places (AS2C_TODO): 0
+
+engine functions that are called but not declared in the engine headers: 0
+
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 254
+  A B C COLLECT D DELETE E F FORTITUDE GET HEAD HEALING IDLE INTERACT JUMP L LEARNING LOAD LOVE NewgroundsAPI_PublisherID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName OPTIONS POST PUT R RANGE RUN SLASH SLEEP T TOP_LEFT V Void X __constructs__ activate active ad_status ad_url alias alpha apply as_version bitmapData block bytesLoaded bytesTotal call camera can_read can_write cancel channel charCodeAt child clear click close cmdarg collected color command command_id connect connectMovie content copy cperiod csmp csp cspinc current_page cvolume damage deactivate dead debug deny_host description dispatchEvent enable enabled enterFrame error_code error_msg event exists extra f fade file fileName file_conditions file_url filename files fine finish fire float folder g getAlltimeScores getScores getThisMonthsScores getThisWeeksScores getThisYearsScores getTodaysScores getYesterdaysScores get_score group_by group_id group_name group_type hurt i icon id id3 idle indexOf init insert iterator join key_conditions keys kill kongregate_api_path length lineNumber loadCustomLink loadMySite loadNewgrounds logCustomEvent lookup_keys lookup_ratings looplen loopstart m main max medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals min mini_screens movie_name movie_url movie_version name newSaveFile note object open overwrite owner params peridx period play playBytes postScore preload press publisher_id push randomize rateSaveFile rating_conditions rating_id ratings remove render request_page_count request_portal_url response run rvolume sample saveFile save_file_path save_groups save_id score scores screen_text scroll secure seed sendSecureCommand services session_id setPropertyIsEnumerable shoot slash sleep slice slideperiod sort_conditions speed splice split start stats stop stun submit submitArray substr success tag text thumb thumbnail toJSON toLocaleUpperCase toLowerCase toUpperCase total_pages tracker_id tremolowave trigger type unload unloadAndStop unlockMedal untrigger update user user_email user_id user_name val value vibratowave visible volume votes w wait walk wave width writeBytes x xtrace y

@@ -1,0 +1,2 @@
+60 btn A down
+70 btn A up

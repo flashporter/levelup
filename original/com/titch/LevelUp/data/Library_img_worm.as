@@ -1,0 +1,15 @@
+package com.titch.LevelUp.data
+{
+   import mx.core.BitmapAsset;
+   
+   [Embed(source="/_assets/185_com.titch.LevelUp.data.Library_img_worm.png")]
+   public class Library_img_worm extends BitmapAsset
+   {
+      
+      public function Library_img_worm()
+      {
+         super();
+      }
+   }
+}
+

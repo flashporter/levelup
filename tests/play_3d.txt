@@ -1,0 +1,13 @@
+# the way to the scenes with a depth map (flashporter: tools/compare_pictures.py eyes)
+100 touch 160 120
+106 touch up
+200 btn START down
+205 btn START up
+300 touch 160 200
+305 touch up
+850 btn RIGHT down
+1000 btn RIGHT up
+1410 do call FlxG.state.event_queue.loadScript "Memory Restore"
+1710 do call? FlxG.state.event_queue.event_image "img_panel2"
+1910 do call? FlxG.state.event_queue.event_image "img_panel5"
+2110 do call? FlxG.state.event_queue.event_image "img_panel8"

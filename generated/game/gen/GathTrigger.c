@@ -1,0 +1,93 @@
+/* com/titch/GatherUpDemo/entities/GathTrigger.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT GathTrigger_gvt = {
+	.FlxCore_render = (void *)FlxSprite_render,
+	.FlxCore_update = (void *)FlxSprite_update,
+	.FlxCore_overlapsPoint = (void *)FlxSprite_overlapsPoint,
+	.FlxCore_kill = (void *)FlxCore_kill,
+	.FlxCore_getScreenXY = (void *)FlxSprite_getScreenXY,
+	.FlxCore_hitFloor = (void *)FlxSprite_hitFloor,
+	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
+	.FlxCore_hitWall = (void *)FlxSprite_hitWall,
+	.FlxCore_collide = (void *)FlxCore_collide,
+	.FlxSprite_hurt = (void *)FlxSprite_hurt,
+	.GathTrigger_trigger = (void *)GathTrigger_trigger,
+};
+const As3Class GathTrigger_class = {
+	"GathTrigger", &FlxSprite_class, NULL,
+	.gvt = &GathTrigger_gvt,
+};
+
+GathTrigger *GathTrigger_new(int32_t param1, int32_t param2, Number param3, const void *param4, int32_t param5, int32_t param6)
+{
+	GathTrigger *self = as3_alloc_obj(sizeof *self);
+	self->klass = &GathTrigger_class;
+	self->_flickerTimer = NAN;
+	self->x = NAN;
+	self->y = NAN;
+	self->angularAcceleration = NAN;
+	self->_alpha = NAN;
+	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
+	self->angularDrag = NAN;
+	self->angle = NAN;
+	self->thrust = NAN;
+	self->maxThrust = NAN;
+	self->maxAngular = NAN;
+	self->angularVelocity = NAN;
+	self->health = NAN;
+	self->_frameTimer = NAN;
+	self->ONCE = 0;
+	AS3_STORE_WB(const char *, self->m_scene_id, "");
+	self->m_event_id = 0;
+	self->MANY = 1;
+	GathTrigger_ctor(self, param1, param2, param3, param4, param5, param6);
+	return self;
+}
+
+void GathTrigger_ctor(GathTrigger *self, int32_t param1, int32_t param2, Number param3, const void *param4, int32_t param5, int32_t param6)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	const char *_loc7_ = NULL;
+	int _s1;
+	const char *_t2;
+	As3_traceOn ? as3_trace(Xml_attr(any_to_xml(dyn_callv_site(&_ds1, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "scene")) : (void)0;
+	SUPER(FlxSprite_ctor((FlxSprite *)self, param4, AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)param2 * 16)), false, false, AS3_UINT(param5), AS3_UINT(param6), 16711680));
+	AS3_STORE_WB(const char *, self->m_scene_id, Xml_attr(any_to_xml(dyn_callv_site(&_ds2, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "scene"));
+	_loc7_ = Xml_attr(any_to_xml(dyn_callv_site(&_ds3, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "type");
+	self->m_event_id = 0;
+	_t2 = _loc7_;
+	_s1 = as3_streq(_t2, "once") ? 0 : as3_streq(_t2, "many") ? 1 : -1;
+	switch (_s1) {
+	case 0:
+		self->m_type = self->ONCE;
+		break;
+	case 1:
+		self->m_type = self->MANY;
+		;
+	}
+	FlxG_log(self->m_scene_id);
+}
+
+void GathTrigger_trigger(GathTrigger *self)
+{
+	AS3_SELF(self);
+	if (!self->m_flag) {
+		GathEventManager_loadScript((GathEventManager *)(AS3_NN(GathGameState *, (AS3_AS((void *)FlxG_state, GathGameState)))->Event_Manager), self->m_scene_id, self->m_event_id);
+		self->m_flag = true;
+	}
+}
+
+void GathTrigger_reset(GathTrigger *self)
+{
+	AS3_SELF(self);
+	if (self->m_type == self->MANY) {
+		self->m_flag = false;
+	}
+}
+
+void GathTrigger_static_init(void)
+{
+}

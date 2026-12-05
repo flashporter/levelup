@@ -1,0 +1,58 @@
+# the menus and buttons of the lower screen, written by hand, from empty saves
+random 1
+330 touch 160 100
+336 touch up
+1060 btn RIGHT down
+1180 btn A down
+1205 btn A up
+1240 btn A down
+1265 btn A up
+1300 btn A down
+1325 btn A up
+1360 btn A down
+1385 btn A up
+1420 btn A down
+1445 btn A up
+1480 btn A down
+1505 btn A up
+1540 btn A down
+1565 btn A up
+1600 btn A down
+1625 btn A up
+1660 btn A down
+1685 btn A up
+1700 btn RIGHT up
+1750 touch 160 120
+1756 touch up
+1790 touch 160 120
+1796 touch up
+1830 touch 160 120
+1836 touch up
+1870 touch 160 120
+1876 touch up
+1910 touch 160 120
+1916 touch up
+1950 touch 160 120
+1956 touch up
+1990 touch 160 120
+1996 touch up
+2030 touch 160 120
+2036 touch up
+2070 touch 160 120
+2076 touch up
+2110 touch 160 120
+2116 touch up
+2200 touch 275 50
+2206 touch up
+2300 touch 275 40
+2306 touch up
+2400 touch 275 60
+2406 touch up
+2460 touch 170 70
+2466 touch up
+2520 touch 275 80
+2526 touch up
+2600 touch 275 200
+2606 touch up
+2660 touch 275 200
+2666 touch up

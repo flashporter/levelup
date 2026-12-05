@@ -1,0 +1,81 @@
+/* com/titch/GatherUpDemo/GathSplashState.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT GathSplashState_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.FlxState_update = (void *)GathSplashState_update,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+const As3Class GathSplashState_class = {
+	"GathSplashState", &FlxState_class, (void *(*)(void))GathSplashState_new,
+	.gvt = &GathSplashState_gvt,
+};
+
+GathSplashState *GathSplashState_new(void)
+{
+	if (!GathSplashState_inited)
+		GathSplashState_static_init();
+	GathSplashState *self = as3_alloc_obj(sizeof *self);
+	self->klass = &GathSplashState_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	AS3_STORE_WB(const char *, self->m_disclaimer_string, "This demo is from an in-production build and does not reflect the quality of the final product. You can backflip off cliffs though, which is pretty cool.");
+	self->m_next_timer = 8;
+	self->m_num = 0;
+	GathSplashState_ctor(self);
+	return self;
+}
+
+void GathSplashState_ctor(GathSplashState *self)
+{
+	SUPER(FlxState_ctor((FlxState *)self));
+	AS3_STORE_WB(FlxSprite *, self->m_bg, FlxSprite_new(NULL, 0, 0, false, false, 320, 240, 4278190080u));
+	AS3_STORE_WB(FlxText *, self->m_disclaimer, FlxText_new(60, 60, 200, 100, self->m_disclaimer_string, 4294967295u, NULL, 8, "center", 0));
+	V_FlxText_setText(self->m_disclaimer, self->m_disclaimer_string, true);
+	FlxState_add((FlxState *)self, (FlxCore *)self->m_bg);
+	FlxState_add((FlxState *)self, (FlxCore *)self->m_disclaimer);
+}
+
+void GathSplashState_update(GathSplashState *self)
+{
+	AS3_SELF(self);
+	if (FlxG_justPressed(FlxG_A) || FlxG_justPressed(FlxG_B)) {
+		self->m_next_timer -= 6;
+	}
+	self->m_next_timer -= FlxG_elapsed;
+	if (self->m_next_timer <= 0) {
+		FlxG_switchState(&GathGameState_class);
+	}
+	SUPER(FlxState_update((FlxState *)self));
+}
+
+bool GathSplashState_inited;
+void GathSplashState_static_init(void)
+{
+	if (GathSplashState_inited)
+		return;
+	GathSplashState_inited = true;
+	FlxState_static_init();
+}

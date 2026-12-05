@@ -1,0 +1,104 @@
+/* com/titch/LevelUp/backend/LevBossBG.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT LevBossBG_gvt = {
+	.FlxCore_render = (void *)FlxLayer_render,
+	.FlxCore_update = (void *)LevBossBG_update,
+	.FlxCore_overlapsPoint = (void *)FlxCore_overlapsPoint,
+	.FlxCore_kill = (void *)FlxCore_kill,
+	.FlxCore_getScreenXY = (void *)FlxCore_getScreenXY,
+	.FlxCore_hitFloor = (void *)FlxCore_hitFloor,
+	.FlxCore_hitCeiling = (void *)FlxCore_hitCeiling,
+	.FlxCore_hitWall = (void *)FlxCore_hitWall,
+	.FlxCore_collide = (void *)FlxCore_collide,
+};
+const As3Class LevBossBG_class = {
+	"LevBossBG", &FlxLayer_class, (void *(*)(void))LevBossBG_new,
+	.gvt = &LevBossBG_gvt,
+};
+
+LevBossBG *LevBossBG_new(void)
+{
+	LevBossBG *self = as3_alloc_obj(sizeof *self);
+	self->klass = &LevBossBG_class;
+	self->_flickerTimer = NAN;
+	self->x = NAN;
+	self->y = NAN;
+	self->m_timer = 0;
+	LevBossBG_ctor(self);
+	return self;
+}
+
+void LevBossBG_ctor(LevBossBG *self)
+{
+	AS3_STORE_WB(FlxArray *, self->m_objects, FlxArray_new());
+	AS3_STORE_WB(As3List *, self->m_colours, LIST(any_num(2236996), any_num(2241348), any_num(3346739), any_num(3355443)));
+	AS3_STORE_WB(As3List *, self->m_words, LIST(any_str("Rage"), any_str("Hate"), any_str("Fury"), any_str("Scorn"), any_str("Malice"), any_str("Loathing"), any_str("Fear"), any_str("Agony"), any_str("Terror"), any_str("Pain"), any_str("Cursed"), any_str("Misery"), any_str("Torment"), any_str("Suffering"), any_str("Darkness"), any_str("Shadows"), any_str("Evil"), any_str("Malevolent"), any_str("Venom"), any_str("Anathema")));
+	AS3_STORE_WB(As3List *, self->m_size, LIST(any_num(8), any_num(12), any_num(16), any_num(18), any_num(24), any_num(32)));
+	SUPER(FlxLayer_ctor((FlxLayer *)self));
+	self->visible = false;
+}
+
+void LevBossBG_update(LevBossBG *self)
+{
+	int32_t _loc1_ = 0;
+	FlxText *_loc2_ = NULL;
+	AS3_SELF(self);
+	_loc1_ = 0;
+	_loc2_ = NULL;
+	self->m_timer -= FlxG_elapsed;
+	if (self->m_timer < 0) {
+		_loc2_ = LevBossBG_generateWord((LevBossBG *)self);
+		if ((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_objects))->length) < (int64_t)50) {
+			FlxLayer_add((FlxLayer *)self, (FlxCore *)_loc2_);
+			FlxArray_add((FlxArray *)self->m_objects, any_obj(_loc2_));
+		}
+		self->m_timer = 0.1;
+	}
+	SUPER(FlxLayer_update((FlxLayer *)self));
+}
+
+void LevBossBG_scramble(LevBossBG *self)
+{
+	FlxText *_loc1_ = NULL;
+	uint32_t _i1;
+	As3List *_l1;
+	As3List *_t2;
+	int32_t _t3;
+	AS3_SELF(self);
+	_loc1_ = NULL;
+	for (_l1 = any_values(any_obj(self->m_objects)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (!list_has_item(_l1, _i1))
+			continue;
+		_loc1_ = ((FlxText *)List_getObj(_l1, _i1));
+		V_FlxText_setText(_loc1_, any_coerce_str((_t2 = self->m_words, _t3 = AS3_INT((Math_random() * 20)), List_get(_t2, _t3))), false);
+	}
+}
+
+FlxText *LevBossBG_generateWord(LevBossBG *self)
+{
+	FlxText *_loc1_ = NULL;
+	int32_t _loc2_ = 0;
+	int32_t _loc3_ = 0;
+	int32_t _loc4_ = 0;
+	int32_t _loc5_ = 0;
+	int32_t _loc6_ = 0;
+	Number _t1;
+	As3List *_t2;
+	int32_t _t3;
+	AS3_SELF(self);
+	_loc1_ = NULL;
+	_loc2_ = AS3_INT((Math_random() * 4));
+	_loc3_ = AS3_INT((_t1 = ((Number)_loc2_ * 5), (_t1 + AS3_INT((Math_random() * 5)))));
+	_loc4_ = AS3_INT(any_to_num((_t2 = self->m_size, _t3 = AS3_INT((Math_random() * 6)), List_get(_t2, _t3))));
+	_loc5_ = AS3_INT((Math_random() * 320));
+	_loc6_ = AS3_INT((Math_random() * 240));
+	_loc1_ = FlxText_new(_loc5_, _loc6_, 160, 46, any_coerce_str(List_get(self->m_words, _loc3_)), AS3_UINT(any_to_num(List_get(self->m_colours, _loc2_))), NULL, AS3_UINT(_loc4_), "left", 0);
+	(AS3_NN(FlxText *, _loc1_)->scrollFactor)->x = ((AS3_NN(FlxText *, _loc1_)->scrollFactor)->y = (Math_random() * 0.3));
+	return _loc1_;
+	return NULL;
+}
+
+void LevBossBG_static_init(void)
+{
+}

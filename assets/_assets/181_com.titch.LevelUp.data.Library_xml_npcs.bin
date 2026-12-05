@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<data>
+		<NPC>
+			<ID>Girl</ID>
+			<NAME>The Girl</NAME>
+			<OBJ>OBJ10</OBJ>
+			<FACE>face_girl</FACE>
+		</NPC>
+		<NPC>
+			<ID>Boy</ID>
+			<NAME>The Boy</NAME>
+			<OBJ>OBJ11</OBJ>
+			<FACE>face_boy</FACE>
+		</NPC>
+		<NPC>
+			<ID>Fleet</ID>
+			<NAME>Fleet Foot</NAME>
+			<OBJ>OBJ12</OBJ>
+			<FACE>face_round_1</FACE>
+		</NPC>
+		<NPC>
+			<ID>Joy</ID>
+			<NAME>Joy</NAME>
+			<OBJ>OBJ13</OBJ>
+			<FACE>face_round_2</FACE>
+		</NPC>
+		<NPC>
+			<ID>Mama</ID>
+			<NAME>Momma</NAME>
+			<OBJ>OBJ13</OBJ>
+			<FACE>face_round_mama</FACE>
+		</NPC>
+		<NPC>
+			<ID>Hulker</ID>
+			<NAME>Hulker</NAME>
+			<OBJ>OBJ14</OBJ>
+			<FACE>face_round_wrestler</FACE>
+		</NPC>
+		<NPC>
+			<ID>Nails</ID>
+			<NAME>Nails</NAME>
+			<OBJ>OBJ15</OBJ>
+			<FACE>face_round_punk</FACE>
+		</NPC>
+		<NPC>
+			<ID>Joe</ID>
+			<NAME>Joe</NAME>
+			<OBJ>OBJ18</OBJ>
+			<FACE>face_square</FACE>
+		</NPC>
+		<NPC>
+			<ID>Gordon</ID>
+			<NAME>John Freemans Brother</NAME>
+			<OBJ>OBJ19</OBJ>
+			<FACE>face_square_ghost</FACE>
+		</NPC>
+		<NPC>
+			<ID>Fingers</ID>
+			<NAME>Fingers McGee</NAME>
+			<OBJ>OBJ20</OBJ>
+			<FACE>face_square_striped</FACE>
+		</NPC>
+		<NPC>
+			<ID>Brains</ID>
+			<NAME>Brains</NAME>
+			<OBJ>OBJ21</OBJ>
+			<FACE>face_square_wide</FACE>
+		</NPC>
+		<NPC>
+			<ID>Junior</ID>
+			<NAME>Junior</NAME>
+			<OBJ>OBJ22</OBJ>
+			<FACE>face_square_baby</FACE>
+		</NPC>
+		<NPC>
+			<ID>Comp</ID>
+			<NAME>The Computer</NAME>
+			<OBJ>OBJ23</OBJ>
+			<FACE>face_comp</FACE>
+		</NPC>
+		<NPC>
+			<ID>Lever</ID>
+			<NAME>Lever</NAME>
+			<OBJ>OBJ23</OBJ>
+			<FACE>face_lever</FACE>
+		</NPC>
+		<NPC>
+			<ID>Lock</ID>
+			<NAME>Lock</NAME>
+			<OBJ>OBJ23</OBJ>
+			<FACE></FACE>
+		</NPC>
+	</data>

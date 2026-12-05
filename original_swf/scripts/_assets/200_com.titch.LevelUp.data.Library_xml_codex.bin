@@ -1,0 +1,289 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<data>
+  <!--EXP-->
+  <entry>
+    <name>Running</name>
+    <description>Use the [&lt;] and [&gt;] arrows to run about. Your ground speed increases as Running levels up</description>
+    <id>RUN</id>
+  </entry>
+  <entry>
+    <name>Jumping</name>
+    <description>Use the [X] key to pop up into the air. Hold down [X] to jump higher. Maximum height increases as Jumping levels up</description>
+    <id>JUMP</id>
+  </entry>
+  <entry>
+    <name>Healing</name>
+    <description>Recover HP by standing around doing NOTHING. That's right, you get experience for doing nothing. Faster recovery comes as Healing levels up</description>
+    <id>HEALING</id>
+  </entry>
+  <entry>
+    <name>Fortitude</name>
+    <description>Protects you from taking damage and reduces stun time. Fortitude level increases upon taking damage - what didn't kill you really does make you stronger</description>
+    <id>FORTITUDE</id>
+  </entry>
+  <entry>
+    <name>Collecting</name>
+    <description>Collecting gems levels this skill up. Higher levels of this skill drag gems from further away to you, in some bizarre gem-magnetic field.</description>
+    <id>COLLECT</id>
+  </entry>
+  <entry>
+    <name>Relationship</name>
+    <description>Yes. We're cynical enough to include Relationship as a skill. Higher levels increases your Max HP (they're hearts, see?)</description>
+    <id>RELATIONSHIP</id>
+  </entry>
+  <entry>
+    <name>Interaction</name>
+    <description>Press [DOWN] to interact with stuff. This too is a skill that can increase in level, although higher levels don't make it more effective.</description>
+    <id>INTERACT</id>
+  </entry>
+  <entry>
+    <name>Sleeping</name>
+    <description>I bet you never knew there was an art to good sleep. Well there is, and the more levels you have in it, the longer you can stay awake during the day</description>
+    <id>SLEEP</id>
+  </entry>
+  <entry>
+    <name>Idle</name>
+    <description>Increasing your level in idling unlocks new idle animations. Idle about and do nothing to level this one up</description>
+    <id>IDLE</id>
+  </entry>
+  <entry>
+    <name>Knowledge</name>
+    <description>The more you know, the greater your understanding. More knowledge levels means more EXP per action</description>
+    <id>LEARNING</id>
+  </entry>
+  <!--SKILLS-->
+  <entry>
+    <name>Air Recovery</name>
+    <description>Hit [X] to jump when taking damage to recover and avoid being stunned. Also can look pretty cool. You get JUMP EXP for this.</description>
+    <id>AIR</id>
+  </entry>
+  <entry>
+    <name>Double Jump</name>
+    <description>Hit [X] while jumping to jump again in the air, defying physics in the process. Double jump is more effective when done at the peak (or zenith if we're being technical) of the jump.</description>
+    <id>DOUBLE</id>
+  </entry>
+  <entry>
+    <name>Dash</name>
+    <description>Double tap [&lt;] or [&gt;] to rush forward in a burst of speed. You'll keep running until you hit something solid...</description>
+    <id>DASH</id>
+  </entry>
+  <entry>
+    <name>Regen</name>
+    <description>Constantly regenerate life, even while on the move. Why would you stand still to heal now you ask? Well now your healing works even faster if you stand still.</description>
+    <id>REGEN</id>
+  </entry>
+  <entry>
+    <name>Hardiness</name>
+    <description>Reduces stun time and increases the invulnerable period after taking damage.</description>
+    <id>HARDY</id>
+  </entry>
+  <entry>
+    <name>Radar</name>
+    <description>Points towards nearby gems. Glows brighter the closer you are to GIANT GEMS.</description>
+    <id>RADAR</id>
+  </entry>
+  <!--NPCS-->
+  <entry>
+    <name>The Girl</name>
+    <description>Its you! You are a girl who collects magical gems and owns the house in the middle of the world. You have memory problems which is why you write everything down in the CODEX</description>
+    <id>Girl</id>
+  </entry>
+  <entry>
+    <name>The Boy</name>
+    <description>One day this handsome, but quite needy boy crashed into the garden belonging to THE GIRL and hasn't been able to remember a thing since. Even how to jump. He seems to want magical gems, but can't remember for the life of him why.</description>
+    <id>Boy</id>
+  </entry>
+  <entry>
+    <name>Fleet</name>
+    <description>Subverted his race as a ROUNDITE by running a lot until he got all skinny. Ran all the way up to a high chamber and is now stuck. Silly Fleet.</description>
+    <id>Fleet</id>
+  </entry>
+  <entry>
+    <name>Joy</name>
+    <description>Twas brillig, and the slithy toves Did gyre and gimble in the wabe All mimsy were the borogoves And the mome raths outgrabe. Oh and something about a Bander..snatch?</description>
+    <id>Joy</id>
+  </entry>
+  <entry>
+    <name>Nails</name>
+    <description>Hardcore ROUNDITE with a Mohawk, although not hardcore enough to not still be considered cute. Other ROUNDITES called him Fauxhawk after his hairstyle and he never really got over it.</description>
+    <id>Nails</id>
+  </entry>
+  <entry>
+    <name>Hulker</name>
+    <description>A very strange ROUNDITE who likes to wrestle just about anything that moves and a few things that don't. Spends most of his time composing poetry, while working out</description>
+    <id>Hulker</id>
+  </entry>
+  <entry>
+    <name>Momma Roundite</name>
+    <description>A slightly delusional ROUNDITE who thinks you are her daughter. It could be worse, you guess.</description>
+    <id>Mama</id>
+  </entry>
+  <entry>
+    <name>Joe</name>
+    <description>An all together friendly SQUARIAN who likes to dispense interesting facts. Unfortunately, this is considered to be incredibly irritating by all his friends</description>
+    <id>Joe</id>
+  </entry>
+  <entry>
+    <name>Fingers</name>
+    <description>Used to be in the Mafia. Quite what the SQUARIAN Mafia did for profit in a tiny village of four is a mystery to this day.</description>
+    <id>Fingers</id>
+  </entry>
+  <entry>
+    <name>John</name>
+    <description>SQUARIAN Freeman died during the Zombie Ghost outbreak of '69. Now he haunts the church, working on his ghost routine.</description>
+    <id>Gordon</id>
+  </entry>
+  <entry>
+    <name>Brains</name>
+    <description>Widescreen SQUARIAN who seems to know far too much. Isn't limited by the concept of the fourth wall</description>
+    <id>Brains</id>
+  </entry>
+  <entry>
+    <name>Junior</name>
+    <description>Like most young SQUARIAN's, Baby Junior has trouble getting a steady signal and thus also has trouble speaking. This doesn't prevent him from wailing all the time.</description>
+    <id>Junior</id>
+  </entry>
+   <entry>
+    <name>Computer</name>
+    <description>An advanced COMPUTER designed to store and return memory data. It requires a certain number of basic levels in order to operate.</description>
+    <id>Comp</id>
+  </entry>
+  <entry>
+  <name>Mains Water Supply</name>
+    <description>Controls the PUMP SPOUTS around the level. Switching it with the [DOWN] key will activate them all again. Certainly does not talk, whatever YOU may think.</description>
+  <id>Lever</id>
+  </entry>
+  <!--ENEMIES-->
+  <entry>
+    <name>Oiler</name>
+    <description>A slimy creature that likes to walk backwards and forwards along the same stretch of ground. Will probably become and endangered species when they invent the combustion engine.</description>
+    <id>LevOiler</id>
+  </entry>
+  <entry>
+    <name>Spiker</name>
+    <description>An immobile enemy that spends it entire life in one spot. Evolved from plant life that got sick and tired of people walking all over it.</description>
+    <id>LevSpiker</id>
+  </entry>
+    <entry>
+    <name>Big ol Wasp</name>
+    <description>Nobody has told the BIG OL WASP that being giant isn't an evolutionary advantage. Even if they did, it would probably try to sting them to death anyway.</description>
+    <id>LevWasp</id>
+  </entry>
+  <entry>
+    <name>Frisbee Worm</name>
+    <description>One of natures most annoying wonders. Hoards frisbees underground and throws them at anyone walking by, because it is a merciless invertibrate.</description>
+    <id>LevWorm</id>
+  </entry>
+  <entry>
+    <name>Tyrant</name>
+    <description>A giant enemy that is there exclusively to be bigger and scarier than anything else. Compensating for something.</description>
+    <id>LevTyrant</id>
+  </entry>
+  <entry>
+    <name>Shadow</name>
+    <description>A dark figure that appears in your dreams and chases you around with a giant flaming sword. Stores it's power in dark gems which can only be exposed by getting the SHADOW to hit itself with it's own attacks.</description>
+    <id>LevBoss</id>
+  </entry>
+  <!--LOCATIONS-->
+  <entry>
+    <name>My House</name>
+    <description>The area in which my house is located. It feels like it has been engineered in some way to enforce a certain series of actions.</description>
+  <id>HOUSE</id>
+  </entry>
+  <entry>
+    <name>Overground</name>
+    <description>A wide open area above ground that connects the a lot of places in the world together.</description>
+    <id>OVERGROUND</id>
+  </entry>
+   <entry>
+    <name>Tunnels</name>
+    <description>Built by the ROUNDITES for easy access to their underground mines, but have been left mostly unused now that they have all moved underground.</description>
+    <id>TUNNEL</id>
+  </entry>
+  <entry>
+    <name>Mine</name>
+    <description>A big mine dug by the ROUNDITES that was eventually overrun by the hostile creatures that live in the area</description>
+    <id>MINE</id>
+  </entry>
+  <entry>
+    <name>Magma Cave</name>
+    <description>Every game has to have one, a giant cave full of lava that doesn't instantly kill you. The WATER PUMPING STATION is hidden around here.</description>
+    <id>MAGMA</id>
+  </entry>
+  <entry>
+    <name>Giant Tree</name>
+    <description>Home to the mysterious third faction of creatures, the HEXIES, who moved there to get away from the idiotic war between the ROUNDITES and the SQUARIANS.</description>
+    <id>TREE</id>
+  </entry>
+  <entry>
+    <name>The Tower</name>
+    <description>A giant tower built high into the sky. More than likely, it's not structurally secure, but being a listed building it can't be demolished.</description>
+    <id>TOWER</id>
+  </entry>
+  <entry>
+    <name>Sky Village</name>
+    <description>A small village built in the sky by the SQUARIANS to get as far away from the ROUNDITES as possible. A little excessive, but still totally cool.</description>
+    <id>SKY</id>
+  </entry>
+  <entry>
+    <name>Earth Village</name>
+    <description>A small village built underground by the ROUNDITES to get as far away from the SQUARIANS as possible. They have a steam bath powered by lava from the MAGMA TUNNELS</description>
+    <id>EARTH</id>
+  </entry>
+  <entry>
+    <name>Church</name>
+    <description>Floating in the sky for no apparently good reason, a big church, with the lonely grave for JOHN.</description>
+    <id>CHURCH</id>
+  </entry>
+  <entry>
+    <name>Sacred Grounds</name>
+    <description>This place seems to be connected to how much you have levelled up. It may be the key to escaping the nightmares you are suffering from.</description>
+    <id>SACRED</id>
+  </entry>
+  <!--STUFF-->
+  <entry>
+    <name>Magical Gems</name>
+    <description>McGuffin object with mysterious powers and incredible value considering they are lying around everywhere</description>
+    <id>LevGem</id>
+  </entry>
+    <entry>
+    <name>Dark Gems</name>
+    <description>The power of Shadow is contained in these gems. By collecting them you can drain her power.</description>
+    <id>DarkGem</id>
+  </entry>
+  <entry>
+    <name>Huge Gems</name>
+    <description>Giant versions of regular gems. They form over long periods of time. Huge Gems are not found:- Strapped to Rockets, In Underwater Planes, On Trains or On Forts with giant birds on.</description>
+    <id>LevGemGiant</id>
+  </entry>
+  <entry>
+    <name>Postboxes</name>
+    <description>After the last postal strike destroyed the public mail service, all postboxes were reconfigured to be checkpoints for your progress and teleporters. You can warp between postboxes you have found by hitting [DOWN].</description>
+    <id>LevPostbox</id>
+  </entry>
+  <entry>
+    <name>Lava</name>
+    <description>Deals a whole bunch of damage if you touch it. So don't. Really tough guys (and girls) just walk though this stuff like it doesn't even hurt.</description>
+    <id>LevLava</id>
+  </entry>
+  <entry>
+    <name>Water Pump</name>
+    <description>Switch these on using [DOWN] and get blasted high into the air by fountain of water, or at least you would if someone hadn't switched them off at the mains.</description>
+    <id>LevPump</id>
+  </entry>
+  <entry>
+    <name>Lock</name>
+    <description>Lock out systems for SACRED GROUNDS area. You need 100 gems to open it. Lord knows what a electronic door needs 100 gems for.</description>
+    <id>Lock</id>
+  </entry>
+   <entry>
+    <name>Codex</name>
+    <description>A big glossary and journal of the things you have found within the world. It is what you are reading now. Self-referential!</description>
+    <id>Codex</id>
+  </entry>
+  <entry>
+    <name>Net Awareness</name>
+    <description>Support your local independent game developer!</description>
+    <id>InternetAwareness</id>
+  </entry>
+</data>

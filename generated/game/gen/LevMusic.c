@@ -1,0 +1,144 @@
+/* com/titch/LevelUp/backend/LevMusic.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+typedef struct LevMusic_ctor_env LevMusic_ctor_env;
+struct LevMusic_ctor_env {
+	void *up;
+	LevMusic *self;
+};
+static Void *LevMusic_fn1(LevMusic_ctor_env *_penv, int32_t param1);
+static Any LevMusic_fn1_thunk(void *_penv, int argc, const Any *argv);
+
+static const GameVT LevMusic_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+const As3Class LevMusic_class = {
+	"LevMusic", &Sprite_class, (void *(*)(void))LevMusic_new,
+	.gvt = &LevMusic_gvt,
+};
+
+LevMusic *LevMusic_new(void)
+{
+	if (!LevMusic_inited)
+		LevMusic_static_init();
+	LevMusic *self = as3_alloc_obj(sizeof *self);
+	self->klass = &LevMusic_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	LevMusic_ctor(self);
+	return self;
+}
+
+void LevMusic_ctor(LevMusic *self)
+{
+	LevMusic_ctor_env *_env = as3_alloc_obj(sizeof *_env);
+	_env->up = NULL;
+	_env->self = self;
+	SUPER(Sprite_ctor((Sprite *)self));
+	AS3_STORE_WB(Boot *, self->haxebooter, Boot_new(MovieClip_new()));
+	AS3_STORE_WB(ModPlayer *, self->mp, ModPlayer_new());
+	AS3_STORE_WB_ANY(AS3_NN(ModPlayer *, self->mp)->onProgress, any_fn4(_env, (void *)LevMusic_fn1, LevMusic_fn1_thunk, 1));
+	V_EventDispatcher_addEventListener(self, Event_ADDED_TO_STAGE, any_fn(self, (void *)LevMusic_init), false, 0, false);
+}
+
+void LevMusic_stop(LevMusic *self)
+{
+	AS3_SELF(self);
+	ModPlayer_stop((ModPlayer *)self->mp);
+	FlxG_stopMusic();
+}
+
+Void *LevMusic_setProgress(LevMusic *self, int32_t param1)
+{
+	AS3_SELF(self);
+	return NULL;
+	return NULL;
+}
+
+void LevMusic_init(LevMusic *self, Event *param1)
+{
+	AS3_SELF(self);
+	V_EventDispatcher_addEventListener(DisplayObject_get_stage((DisplayObject *)self), KeyboardEvent_KEY_DOWN, any_fn(self, (void *)LevMusic_onKeyUp), false, 0, false);
+	V_EventDispatcher_removeEventListener(self, Event_ADDED_TO_STAGE, any_fn(self, (void *)LevMusic_init), false);
+}
+
+void LevMusic_play(LevMusic *self, const void *param1)
+{
+	AS3_SELF(self);
+	if (FlxG_getMute()) {
+		return;
+	}
+	if (self->mp != NULL) {
+		LevMusic_stop((LevMusic *)self);
+	}
+	if (param1 == NULL) {
+		param1 = self->m_old_song;
+	} else {
+		AS3_STORE_WB(const void *, self->m_old_song, param1);
+	}
+	ModPlayer_playBytes((ModPlayer *)self->mp, ((As3Bytes *)any_to_obj(as3_newv(param1, 0, NULL))));
+}
+
+void LevMusic_onKeyUp(LevMusic *self, KeyboardEvent *param1)
+{
+	const char *_loc2_ = NULL;
+	AS3_SELF(self);
+	_loc2_ = as3_fromCharCode((int32_t)(AS3_NN(KeyboardEvent *, param1)->charCode));
+	if ((((((as3_streq(_loc2_, "0") || as3_streq(_loc2_, ")")) || as3_streq(_loc2_, "-")) || as3_streq(_loc2_, "_")) || as3_streq(_loc2_, "+")) || as3_streq(_loc2_, "="))) {
+		if (!(FlxG_getMute())) {
+			LevMusic_stop((LevMusic *)self);
+		} else {
+			LevMusic_play((LevMusic *)self, NULL);
+		}
+	}
+}
+
+bool LevMusic_inited;
+void LevMusic_static_init(void)
+{
+	if (LevMusic_inited)
+		return;
+	LevMusic_inited = true;
+	Sprite_static_init();
+}
+
+static Void *LevMusic_fn1(LevMusic_ctor_env *_penv, int32_t param1)
+{
+	(void)_penv;
+	LevMusic *self = _penv->self;
+	(void)self;
+	LevMusic_setProgress((LevMusic *)self, param1);
+	return NULL;
+	return NULL;
+	return NULL;
+}
+
+static Any LevMusic_fn1_thunk(void *_penv, int argc, const Any *argv)
+{
+	(void)argc, (void)argv;
+	return any_obj(LevMusic_fn1(_penv, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+

@@ -1,0 +1,51 @@
+/* Void.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+bool Void___isenum = true;
+Any Void___constructs__;
+
+const As3Class Void_class = {
+	"Void", NULL, NULL,
+};
+
+Void *Void_new(const char *param1, int32_t param2, Any param3)
+{
+	if (!Void_inited)
+		Void_static_init();
+	Void *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Void_class;
+	self->__enum__ = true;
+	Void_ctor(self, param1, param2, param3);
+	return self;
+}
+
+void Void_ctor(Void *self, const char *param1, int32_t param2, Any param3)
+{
+	AS3_STORE_WB(const char *, self->tag, param1);
+	self->index_ = param2;
+	AS3_STORE_WB(As3List *, self->params, ((As3List *)any_to_obj(param3)));
+}
+
+const char *Void_toString(Void *self)
+{
+	AS3_SELF(self);
+	return ((Boot_inited ? (void)0 : Boot_static_init()), Boot_enum_to_string(any_obj(self)));
+	return NULL;
+}
+
+bool Void_inited;
+/* the statements written in the class body (outside any function) */
+static void Void_static_block(void)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	dyn_set_site(&_ds1, NULL, (dyn_set_site(&_ds2, NULL, as3_global(), "Void", any_class(&Void_class))), "__constructs__", any_obj(List_new()));
+}
+
+void Void_static_init(void)
+{
+	if (Void_inited)
+		return;
+	Void_inited = true;
+	Void_static_block();
+}

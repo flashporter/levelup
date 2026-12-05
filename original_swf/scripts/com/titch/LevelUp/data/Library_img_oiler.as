@@ -1,0 +1,15 @@
+package com.titch.LevelUp.data
+{
+   import mx.core.BitmapAsset;
+   
+   [Embed(source="/_assets/141_com.titch.LevelUp.data.Library_img_oiler.png")]
+   public class Library_img_oiler extends BitmapAsset
+   {
+      
+      public function Library_img_oiler()
+      {
+         super();
+      }
+   }
+}
+

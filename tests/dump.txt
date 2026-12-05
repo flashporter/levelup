@@ -1,0 +1,13 @@
+dump_every 60
+dump_from 240
+dump_to 900
+60 btn A down
+70 btn A up
+120 btn RIGHT down
+240 btn RIGHT up
+300 btn B down
+310 btn B up
+400 btn LEFT down
+500 btn LEFT up
+600 btn A down
+610 btn A up

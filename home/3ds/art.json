@@ -1,0 +1,19 @@
+{"frame": "#5a6ee0",
+ "icon": [
+  {"pic": "original/assets/_assets/2_Preloader_bg.png", "crop": [52, 153, 48, 48]}
+ ],
+ "banner": [
+  {"pic": "original/assets/_assets/2_Preloader_bg.png", "crop": [0, 104, 256, 128]},
+  {"fill": "#00aee0", "box": [0, 0, 256, 88]},
+  {"pic": "original/assets/_assets/2_Preloader_bg.png", "crop": [14, 160, 24, 32], "at": [20, 72]},
+  {"pic": "original/assets/_assets/2_Preloader_bg.png", "crop": [60, 158, 32, 34], "at": [72, 71]},
+  {"pic": "original/assets/_assets/2_Preloader_bg.png", "crop": [248, 162, 26, 32], "at": [182, 73]},
+  {"pic": "original/assets/_assets/2_Preloader_bg.png", "crop": [280, 162, 32, 26], "at": [226, 74]},
+  {"pic": "original/assets/_assets/2_Preloader_bg.png", "crop": [128, 160, 34, 16], "at": [128, 76]},
+  {"pic": "original/assets/_assets/161_com.titch.LevelUp.data.Library_img_title.png", "crop": [66, 8, 240, 47], "at": [128, 28]},
+  {"fill": "#00aee0", "box": [3, 34, 14, 22]},
+  {"fill": "#00aee0", "box": [16, 44, 13, 12]},
+  {"pic": "original/assets/_assets/161_com.titch.LevelUp.data.Library_img_title.png", "crop": [296, 38, 8, 17], "at": [13, 42.5], "flip": true},
+  {"pic": "original/assets/_assets/161_com.titch.LevelUp.data.Library_img_title.png", "crop": [284, 48, 12, 7], "at": [23, 47.5], "flip": true},
+  {"rects": [[18, 38, 6, 5, "#ffffff"], [19, 42, 8, 2, "#ffffff"], [17, 40, 1, 4, "#606eeb"]]}
+ ]}

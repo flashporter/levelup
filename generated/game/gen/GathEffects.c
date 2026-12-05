@@ -1,0 +1,82 @@
+/* com/titch/GatherUpDemo/effects/GathEffects.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT GathEffects_gvt = {
+	.FlxCore_render = (void *)FlxLayer_render,
+	.FlxCore_update = (void *)GathEffects_update,
+	.FlxCore_overlapsPoint = (void *)FlxCore_overlapsPoint,
+	.FlxCore_kill = (void *)FlxCore_kill,
+	.FlxCore_getScreenXY = (void *)FlxCore_getScreenXY,
+	.FlxCore_hitFloor = (void *)FlxCore_hitFloor,
+	.FlxCore_hitCeiling = (void *)FlxCore_hitCeiling,
+	.FlxCore_hitWall = (void *)FlxCore_hitWall,
+	.FlxCore_collide = (void *)FlxCore_collide,
+};
+const As3Class GathEffects_class = {
+	"GathEffects", &FlxLayer_class, (void *(*)(void))GathEffects_new,
+	.gvt = &GathEffects_gvt,
+};
+
+GathEffects *GathEffects_new(void)
+{
+	GathEffects *self = as3_alloc_obj(sizeof *self);
+	self->klass = &GathEffects_class;
+	self->_flickerTimer = NAN;
+	self->x = NAN;
+	self->y = NAN;
+	self->m_timer = NAN;
+	self->m_drop_amount = 3;
+	self->m_thunder_timer = 0;
+	self->DROP_TIME = 0.1;
+	GathEffects_ctor(self);
+	return self;
+}
+
+void GathEffects_ctor(GathEffects *self)
+{
+	SUPER(FlxLayer_ctor((FlxLayer *)self));
+	self->rain = false;
+	self->thunder = false;
+	AS3_STORE_WB(FlxArray *, self->m_drops, FlxArray_new());
+	self->m_thunder_timer = ((Math_random() * 3) + 2.5);
+}
+
+void GathEffects_update(GathEffects *self)
+{
+	int32_t _loc1_ = 0;
+	int32_t _t1;
+	AS3_SELF(self);
+	_loc1_ = 0;
+	if (self->rain) {
+		_loc1_ = 0;
+		while (_loc1_ <= self->m_drop_amount) {
+			AS3_STORE_WB(FlxSprite *, self->m_new_drop, (_t1 = AS3_INT((Math_random() * 320)), FlxSprite_new(NULL, _t1, (-10), false, false, 1, 7, 1433892829)));
+			(AS3_NN(FlxSprite *, self->m_new_drop)->maxVelocity)->y = 300;
+			(AS3_NN(FlxSprite *, self->m_new_drop)->velocity)->y = ((Math_random() * 30) + 270);
+			(AS3_NN(FlxSprite *, self->m_new_drop)->scrollFactor)->x = ((AS3_NN(FlxSprite *, self->m_new_drop)->scrollFactor)->y = 0);
+			List_unshift(AS3_NN(As3List *, ((As3List *)self->m_drops)), any_obj(self->m_new_drop));
+			FlxLayer_add((FlxLayer *)self, ((FlxCore *)List_getObj(((As3List *)self->m_drops), 0)));
+			if ((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_drops))->length) > (int64_t)200) {
+				V_FlxCore_kill(((FlxSprite *)any_cast(List_pop(AS3_NN(As3List *, ((As3List *)self->m_drops))), &FlxSprite_class)));
+			}
+			_loc1_++;
+		}
+	}
+	if (self->thunder) {
+		self->m_thunder_timer -= FlxG_elapsed;
+		if (self->m_thunder_timer < 0) {
+			if (AS3_INT((Math_random() * 2)) == 1) {
+				FlxG_play((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_snd_amb_thunder)), 1);
+			} else {
+				FlxG_play((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_snd_amb_thunder_2)), 1);
+			}
+			self->m_thunder_timer = ((Math_random() * 3) + 4.5);
+			FlxG_flash(4294967295u, 0.5, any_obj(NULL), true);
+		}
+	}
+	SUPER(FlxLayer_update((FlxLayer *)self));
+}
+
+void GathEffects_static_init(void)
+{
+}

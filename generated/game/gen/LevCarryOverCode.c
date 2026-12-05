@@ -1,0 +1,68 @@
+/* com/titch/LevelUp/backend/LevCarryOverCode.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT LevCarryOverCode_gvt = {
+	.DisplayObject_contentRect = (void *)TextField_contentRect,
+	.DisplayObject_contentBox = (void *)TextField_contentBox,
+	.DisplayObject_renderContent = (void *)TextField_renderContent,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_get_width = (void *)TextField_get_width,
+	.DisplayObject_set_width = (void *)TextField_set_width,
+	.DisplayObject_get_height = (void *)TextField_get_height,
+	.DisplayObject_set_height = (void *)TextField_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
+	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)TextField_pixelContent,
+	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+const As3Class LevCarryOverCode_class = {
+	"LevCarryOverCode", &TextField_class, NULL,
+	.gvt = &LevCarryOverCode_gvt,
+};
+
+LevCarryOverCode *LevCarryOverCode_new(const char *param1)
+{
+	if (!LevCarryOverCode_inited)
+		LevCarryOverCode_static_init();
+	LevCarryOverCode *self = as3_alloc_obj(sizeof *self);
+	self->klass = &LevCarryOverCode_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	TextField_fields((TextField *)self);
+	LevCarryOverCode_ctor(self, param1);
+	return self;
+}
+
+void LevCarryOverCode_ctor(LevCarryOverCode *self, const char *param1)
+{
+	SUPER(TextField_ctor((TextField *)self));
+	TextField_set_text((TextField *)self, param1);
+	TextField_set_textColor((TextField *)self, 16777215);
+	self->backgroundColor = 3355477;
+	self->background = true;
+	self->border = true;
+	self->borderColor = 16777215;
+	V_DisplayObject_set_width((TextField *)self, 280);
+	V_DisplayObject_set_height((TextField *)self, 17);
+	self->x = 20;
+	self->y = 120;
+}
+
+bool LevCarryOverCode_inited;
+void LevCarryOverCode_static_init(void)
+{
+	if (LevCarryOverCode_inited)
+		return;
+	LevCarryOverCode_inited = true;
+	TextField_static_init();
+}

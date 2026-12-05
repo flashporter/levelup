@@ -1,0 +1,175 @@
+/* com/titch/LevelUp/data/NGLogo.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const Number _table1[37] = {
+	26, 21, 20, 14, 9, 8, 2, 3, 4, 5, 11, 10, 17, 16, 15, 23,
+	22, 29, 28, 27, 35, 34, 33, 32, 31, 30, 24, 18, 12, 6, 0, 1,
+	7, 13, 19, 25, 31,
+};
+
+static const GameVT NGLogo_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+const As3Class NGLogo_class = {
+	"NGLogo", &MovieClip_class, (void *(*)(void))NGLogo_new,
+	.gvt = &NGLogo_gvt,
+};
+
+NGLogo *NGLogo_new(void)
+{
+	if (!NGLogo_inited)
+		NGLogo_static_init();
+	NGLogo *self = as3_alloc_obj(sizeof *self);
+	self->klass = &NGLogo_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	MovieClip_fields((MovieClip *)self);
+	self->m_blocks_left = 36;
+	self->m_delay = 0;
+	self->m_timer = 280;
+	NGLogo_ctor(self);
+	return self;
+}
+
+void NGLogo_ctor(NGLogo *self)
+{
+	bool _loc2_ = false;
+	int32_t _loc3_ = 0;
+	Sprite *_loc4_ = NULL;
+	int32_t _loc1_ = 0;
+	AS3_STORE_WB(const void *, self->logo, &NGLogo_logo_class);
+	AS3_STORE_WB(const void *, self->sound, &NGLogo_sound_class);
+	AS3_STORE_WB(Sound *, self->sound_channel, ((Sound *)any_to_obj(as3_newv(self->sound, 0, NULL))));
+	AS3_STORE_WB(As3List *, self->f_blocks, List_ofNums(_table1, 37));
+	_loc2_ = false;
+	_loc3_ = 0;
+	_loc4_ = NULL;
+	Sound_play((Sound *)self->sound_channel, 0, 0, NULL);
+	self->x = 64;
+	self->y = 24;
+	AS3_STORE_WB(Bitmap *, self->m_logo, AS3_AS(any_to_inst(as3_newv(self->logo, 0, NULL)), Bitmap));
+	AS3_NN(Bitmap *, self->m_logo)->x += 16;
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->m_logo);
+	SUPER(MovieClip_ctor((MovieClip *)self));
+	AS3_STORE_WB(As3List *, self->m_fading_blocks, List_new());
+	AS3_STORE_WB(As3List *, self->m_blocks, List_new());
+	_loc1_ = 0;
+	while (_loc1_ <= 35) {
+		_loc2_ = false;
+		_loc3_ = 0;
+		while (_loc3_ <= 4) {
+			if (any_eq(any_num(_loc1_), List_get(self->f_blocks, _loc3_))) {
+				_loc2_ = true;
+			}
+			_loc3_++;
+		}
+		_loc4_ = Sprite_new();
+		AS3_NN(Sprite *, _loc4_)->y = ((Number)(AS3_INT(((Number)_loc1_ / 6))) * 32);
+		AS3_NN(Sprite *, _loc4_)->x = (as3_mod(_loc1_, 6) * 32);
+		Graphics_lineStyle((Graphics *)(Sprite_get_graphics(_loc4_)), 0, 0, 0, false, "normal", NULL, NULL, 3);
+		if (_loc2_) {
+			Graphics_beginFill((Graphics *)(Sprite_get_graphics(_loc4_)), 16777215, 1);
+		} else {
+			Graphics_beginFill((Graphics *)(Sprite_get_graphics(_loc4_)), 0, 1);
+		}
+		Graphics_drawRect((Graphics *)(Sprite_get_graphics(_loc4_)), 0, 0, 32, 32);
+		Graphics_endFill((Graphics *)(Sprite_get_graphics(_loc4_)));
+		List_push(AS3_NN(As3List *, self->m_blocks), any_obj(_loc4_));
+		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)_loc4_);
+		_loc1_++;
+	}
+	V_EventDispatcher_addEventListener(self, Event_ADDED_TO_STAGE, any_fn(self, (void *)NGLogo_init), false, 0, false);
+}
+
+void NGLogo_update(NGLogo *self, Event *param1)
+{
+	int32_t _loc2_ = 0;
+	int32_t _loc3_ = 0;
+	Sprite *_loc4_ = NULL;
+	bool _loc5_ = false;
+	uint32_t _i1;
+	As3List *_l1;
+	uint32_t _i2;
+	As3List *_l2;
+	AS3_SELF(self);
+	_loc2_ = 0;
+	_loc3_ = 0;
+	_loc4_ = NULL;
+	_loc5_ = false;
+	--self->m_timer;
+	--self->m_delay;
+	if (self->m_timer <= 0) {
+		V_EventDispatcher_removeEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)NGLogo_update), false);
+		DisplayObjectContainer_removeChild((DisplayObjectContainer *)(DisplayObject_get_parent((DisplayObject *)self)), (DisplayObject *)self);
+		return;
+	}
+	for (_l1 = self->m_fading_blocks, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (!list_has_item(_l1, _i1))
+			continue;
+		_loc2_ = AS3_INT(any_to_num(List_get(_l1, _i1)));
+		_loc4_ = ((Sprite *)any_cast(List_get(self->m_blocks, _loc2_), &Sprite_class));
+		if (AS3_NN(Sprite *, _loc4_)->alpha > 0) {
+			AS3_NN(Sprite *, _loc4_)->alpha -= 0.05;
+		}
+	}
+	while ((self->m_blocks_left > 0) && (self->m_delay <= 0)) {
+		_loc5_ = false;
+		_loc3_ = AS3_INT(any_to_num(List_get(self->f_blocks, (int32_t)(AS3_NN(As3List *, self->m_fading_blocks)->length))));
+		for (_l2 = self->m_fading_blocks, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			if (!list_has_item(_l2, _i2))
+				continue;
+			_loc2_ = AS3_INT(any_to_num(List_get(_l2, _i2)));
+			if (_loc3_ == _loc2_) {
+				_loc5_ = true;
+			}
+		}
+		if (!_loc5_) {
+			List_push(AS3_NN(As3List *, self->m_fading_blocks), any_num(_loc3_));
+			--self->m_blocks_left;
+			if (self->m_blocks_left > 31) {
+				self->m_delay = 1;
+			} else {
+				self->m_delay = 3;
+			}
+		}
+	}
+}
+
+void NGLogo_init(NGLogo *self, Event *param1)
+{
+	AS3_SELF(self);
+	V_EventDispatcher_addEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)NGLogo_update), false, 0, false);
+}
+
+bool NGLogo_inited;
+void NGLogo_static_init(void)
+{
+	if (NGLogo_inited)
+		return;
+	NGLogo_inited = true;
+	MovieClip_static_init();
+}
+
