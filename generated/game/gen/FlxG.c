@@ -1,6 +1,11 @@
 /* com/adamatomic/flixel/FlxG.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 bool FlxG_kMouse;
 bool FlxG_kLeft;
 FlxKong *FlxG_kong;
@@ -164,9 +169,6 @@ Number FlxG_getAngle(Number param1, Number param2)
 
 BitmapData *FlxG_addBitmap(const void *param1, bool param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	BitmapData *_loc6_ = NULL;
 	Matrix *_loc7_ = NULL;
 	bool _loc3_ = false;
@@ -181,13 +183,13 @@ BitmapData *FlxG_addBitmap(const void *param1, bool param2)
 	_loc3_ = false;
 	_loc4_ = any_String(any_classref(param1));
 	if (any_eq(dyn_index_in(&FlxG_class, FlxG__cache, any_str(_loc4_)), ANY_UNDEF) || any_is_null(dyn_index_in(&FlxG_class, FlxG__cache, any_str(_loc4_)))) {
-		_t1 = FlxG__cache, _t2 = _loc4_, _t3 = dyn_get_site(&_ds1, &FlxG_class, as3_newv(param1, 0, NULL), "bitmapData"), dyn_index_set_in(&FlxG_class, _t1, any_str(_t2), _t3);
+		_t1 = FlxG__cache, _t2 = _loc4_, _t3 = dyn_get_site(&_dx1, &FlxG_class, as3_newv(param1, 0, NULL), "bitmapData"), dyn_index_set_in(&FlxG_class, _t1, any_str(_t2), _t3);
 		if (param2) {
 			_loc3_ = true;
 		}
 	}
 	_loc5_ = ((BitmapData *)any_to_obj(dyn_index_in(&FlxG_class, FlxG__cache, any_str(_loc4_))));
-	if ((!_loc3_ && param2) && (_t4 = _loc5_->width, any_eq(any_num(_t4), dyn_get_site(&_ds2, &FlxG_class, dyn_get_site(&_ds3, &FlxG_class, as3_newv(param1, 0, NULL), "bitmapData"), "width")))) {
+	if ((!_loc3_ && param2) && (_t4 = _loc5_->width, any_eq(any_num(_t4), dyn_get_site(&_dx3, &FlxG_class, dyn_get_site(&_dx2, &FlxG_class, as3_newv(param1, 0, NULL), "bitmapData"), "width")))) {
 		_loc3_ = true;
 	}
 	if (_loc3_) {
@@ -211,8 +213,7 @@ bool FlxG_pressed(uint32_t param1)
 
 void FlxG_play(const void *param1, Number param2)
 {
-	static As3DynSite _ds1;
-	dyn_callv_site(&_ds1, &FlxG_class, as3_newv(param1, 0, NULL), "play", 3, (Any[]){any_num(0), any_num(0), any_obj(SoundTransform_new((((param2 * FlxG__muted) * FlxG__volume) * FlxG__masterVolume), 0))});
+	dyn_callv_site(&_dx4, &FlxG_class, as3_newv(param1, 0, NULL), "play", 3, (Any[]){any_num(0), any_num(0), any_obj(SoundTransform_new((((param2 * FlxG__muted) * FlxG__volume) * FlxG__masterVolume), 0))});
 }
 
 Number FlxG_computeVelocity(Number param1, Number param2, Number param3, Number param4)

@@ -1,6 +1,9 @@
 /* com/titch/GatherUpDemo/GathGameState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 static const GameVT GathGameState_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -142,7 +145,7 @@ void GathGameState_decodeKey(GathGameState *self, const char *param1)
 	_loc2_ = LIST(any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL));
 	_loc4_ = param1;
 	_loc5_ = 0;
-	_loc4_ = RegExp_stringReplace(_loc4_, RegExp_new(any_str("-"), "g"), any_str(""));
+	_loc4_ = ((RegExp_inited ? (void)0 : RegExp_static_init()), RegExp_stringReplace(_loc4_, RegExp_new(any_str("-"), "g"), any_str("")));
 	FlxG_log(_loc4_);
 	_loc6_ = as3_str_split(AS3_NN(const char *, _loc4_), "", 0x7fffffff);
 	_loc7_ = LIST(List_get(_loc6_, 0), List_get(_loc6_, 1), List_get(_loc6_, 8), List_get(_loc6_, 9), List_get(_loc6_, 16), List_get(_loc6_, 17), List_get(_loc6_, 24), List_get(_loc6_, 25));
@@ -177,8 +180,6 @@ void GathGameState_decodeKey(GathGameState *self, const char *param1)
 
 void GathGameState_loadArea(GathGameState *self, int32_t param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	GathMap *_loc2_ = NULL;
 	const void *_loc3_ = NULL;
 	const void *_loc4_ = NULL;
@@ -201,8 +202,8 @@ void GathGameState_loadArea(GathGameState *self, int32_t param1)
 	AS3_STORE_WB(GathEventManager *, self->Event_Manager, GathEventManager_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_events_data)), any_obj(NULL)));
 	FlxState_add((FlxState *)self, (FlxCore *)self->Event_Manager);
 	_loc6_ = ((As3Bytes *)any_to_obj(as3_newv(_loc3_, 0, NULL)));
-	dyn_set_site(&_ds1, &GathGameState_class, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
-	dyn_set_site(&_ds2, &GathGameState_class, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(false));
+	dyn_set_site(&_dx1, &GathGameState_class, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
+	dyn_set_site(&_dx2, &GathGameState_class, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(false));
 	_loc7_ = Xml_parse(As3Bytes_readUTFBytes(_loc6_, AS3_NN(As3Bytes *, _loc6_)->length));
 	AS3_STORE_WB(As3List *, self->m_lst, Xml_child(_loc7_, "objects"));
 	AS3_STORE_WB(FlxLayer *, self->m_layer_par, FlxLayer_new());

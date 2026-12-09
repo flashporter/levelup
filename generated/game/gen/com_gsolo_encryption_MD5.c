@@ -435,7 +435,7 @@ const char *com_gsolo_encryption_MD5_rstr2any(const char *param1, const char *pa
 		_loc5_ = 0;
 		while (_loc5_ < AS3_NN(As3List *, _loc9_)->length) {
 			_loc7_ = any_to_num(any_add(any_num((((int32_t)((uint32_t)(AS3_INT(_loc7_)) << (16 & 31))))), List_get(_loc9_, AS3_INT(_loc5_))));
-			_loc6_ = floor(((Number)_loc7_ / _loc3_));
+			_loc6_ = as3_floor(((Number)_loc7_ / _loc3_));
 			_loc7_ -= (_loc6_ * _loc3_);
 			if (((int64_t)(AS3_NN(As3List *, _loc8_)->length) > (int64_t)0) || (_loc6_ > 0)) {
 				List_set(_loc8_, (int32_t)(AS3_NN(As3List *, _loc8_)->length), any_num(_loc6_));

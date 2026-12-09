@@ -1,6 +1,9 @@
 /* com/titch/LevelUp/gui/LevHUD.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 static const GameVT LevHUD_gvt = {
 	.FlxCore_render = (void *)FlxLayer_render,
 	.FlxCore_update = (void *)LevHUD_update,
@@ -187,7 +190,6 @@ LevHUDEvent *LevHUD_get_events(LevHUD *self)
 
 void LevHUD_updateMaxHP(LevHUD *self, int32_t param1)
 {
-	static As3DynSite _ds1;
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
@@ -195,7 +197,7 @@ void LevHUD_updateMaxHP(LevHUD *self, int32_t param1)
 	_loc3_ = AS3_INT(((Number)param1 / 4));
 	while (_loc3_ <= _loc2_) {
 		if (!any_is_null(List_get(((As3List *)self->m_hud_health), _loc3_))) {
-			dyn_set_site(&_ds1, &LevHUD_class, List_get(((As3List *)self->m_hud_health), _loc3_), "visible", any_bool(false));
+			dyn_set_site(&_dx1, &LevHUD_class, List_get(((As3List *)self->m_hud_health), _loc3_), "visible", any_bool(false));
 		}
 		_loc3_++;
 	}
@@ -263,7 +265,6 @@ void LevHUD_updatePercentage(LevHUD *self, Number param1)
 
 void LevHUD_update(LevHUD *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (as3_truthy(self->m_cutscene_text_timer)) {
 		if (AS3_NN(LevHUDText *, self->cs_txt1)->x < 40) {
@@ -276,7 +277,7 @@ void LevHUD_update(LevHUD *self)
 				V_FlxCore_kill(self->cs_txt1);
 				V_FlxCore_kill(self->cs_txt2);
 				V_FlxCore_kill(self->cs_bg);
-				dyn_callv_site(&_ds1, &LevHUD_class, self->m_callback, "apply", 0, NULL);
+				dyn_callv_site(&_dx2, &LevHUD_class, self->m_callback, "apply", 0, NULL);
 			}
 		}
 	}

@@ -1,6 +1,9 @@
 /* com/titch/GatherUpDemo/gui/GathHUD.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 static const GameVT GathHUD_gvt = {
 	.FlxCore_render = (void *)FlxLayer_render,
 	.FlxCore_update = (void *)GathHUD_update,
@@ -115,8 +118,6 @@ void GathHUD_updateLevel(GathHUD *self, int32_t param1)
 
 void GathHUD_update(GathHUD *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t _loc1_ = 0;
 	const char *_loc2_ = NULL;
 	int32_t _loc3_ = 0;
@@ -148,7 +149,7 @@ void GathHUD_update(GathHUD *self)
 				V_FlxCore_kill(self->cs_txt1);
 				V_FlxCore_kill(self->cs_txt2);
 				V_FlxCore_kill(self->cs_bg);
-				dyn_callv_site(&_ds1, &GathHUD_class, self->m_callback, "apply", 0, NULL);
+				dyn_callv_site(&_dx1, &GathHUD_class, self->m_callback, "apply", 0, NULL);
 			}
 		}
 	}
@@ -176,7 +177,7 @@ void GathHUD_update(GathHUD *self)
 			self->m_message_timer -= FlxG_elapsed;
 		}
 		if (self->m_message_timer <= 0) {
-			dyn_callv_site(&_ds2, &GathHUD_class, List_get(((As3List *)self->m_message_objects), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_message_objects))->length) - 1))), "kill", 0, NULL);
+			dyn_callv_site(&_dx2, &GathHUD_class, List_get(((As3List *)self->m_message_objects), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_message_objects))->length) - 1))), "kill", 0, NULL);
 			FlxArray_removeAt((FlxArray *)self->m_message_objects, (uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_message_objects))->length) - 1)), true);
 			self->m_message_count = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_message_objects))->length) - 1));
 			self->m_message_timer = self->TIME_MESSAGE;

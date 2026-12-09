@@ -1,6 +1,50 @@
 /* ModPlayer.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+
 typedef struct ModPlayer_playBytes_env ModPlayer_playBytes_env;
 struct ModPlayer_playBytes_env {
 	void *up;
@@ -24,7 +68,7 @@ static void ModPlayer_fn3(ModPlayer_play_env *_penv, Any param1);
 static Any ModPlayer_fn3_thunk(void *_penv, int argc, const Any *argv);
 static void ModPlayer_fn4(ModPlayer_play_env *_penv, Any param1);
 static Any ModPlayer_fn4_thunk(void *_penv, int argc, const Any *argv);
-static const Number _table2[1344] = {
+static const Number _table3[1344] = {
 	3628, 3424, 3232, 3048, 2880, 2712, 2560, 2416, 2280, 2152, 2032, 1920, 1814, 1712, 1616, 1524,
 	1440, 1356, 1280, 1208, 1140, 1076, 1016, 960, 907, 856, 808, 762, 720, 678, 640, 604,
 	570, 538, 508, 480, 453, 428, 404, 381, 360, 339, 320, 302, 285, 269, 254, 240,
@@ -110,7 +154,7 @@ static const Number _table2[1344] = {
 	161, 152, 144, 136, 128, 121, 114, 108, 102, 96, 90, 85, 80, 76, 72, 68,
 	64, 60, 57, 54, 51, 48, 45, 42, 40, 38, 36, 34, 32, 30, 28, 27,
 };
-static const Number _table3[64] = {
+static const Number _table4[64] = {
 	0, 24, 49, 74, 97, 120, 141, 161, 180, 197, 212, 224, 235, 244, 250, 253,
 	255, 253, 250, 244, 235, 224, 212, 197, 180, 161, 141, 120, 97, 74, 49, 24,
 	0, (-24), (-49), (-74), (-97), (-120), (-141), (-161), (-180), (-197), (-212), (-224), (-235), (-244), (-250), (-253),
@@ -294,35 +338,6 @@ void ModPlayer_play(ModPlayer *self, const char *volatile param1)
 
 void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
 	int32_t _loc2_ = 0;
 	int32_t _loc8_ = 0;
 	Any _loc9_ = ANY_UNDEF;
@@ -390,7 +405,7 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 	_loc23_ = 0;
 	_loc24_ = 0;
 	_loc4_ = 64;
-	_loc5_ = List_ofNums(_table2, 1344);
+	_loc5_ = List_ofNums(_table3, 1344);
 	AS3_STORE_WB(As3List *, self->periods, _loc5_);
 	ModPlayer_xtrace((ModPlayer *)self, "Parsing mod data...");
 	self->chancount = 4;
@@ -438,11 +453,11 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 			_loc10_ -= 16;
 		}
 		_t2 = self->smp, _t3 = _loc8_, _t4 = Sample_new(), List_set(_t2, _t3, any_obj(_t4));
-		dyn_set_site(&_ds1, NULL, List_get(self->smp, _loc8_), "length", _loc9_);
-		dyn_set_site(&_ds2, NULL, List_get(self->smp, _loc8_), "fine", any_num(_loc10_));
-		dyn_set_site(&_ds3, NULL, List_get(self->smp, _loc8_), "volume", any_num(_loc11_));
-		dyn_set_site(&_ds4, NULL, List_get(self->smp, _loc8_), "loopstart", any_num(_loc12_));
-		dyn_set_site(&_ds5, NULL, List_get(self->smp, _loc8_), "looplen", any_num(_loc13_));
+		dyn_set_site(&_dx5, NULL, List_get(self->smp, _loc8_), "length", _loc9_);
+		dyn_set_site(&_dx6, NULL, List_get(self->smp, _loc8_), "fine", any_num(_loc10_));
+		dyn_set_site(&_dx7, NULL, List_get(self->smp, _loc8_), "volume", any_num(_loc11_));
+		dyn_set_site(&_dx8, NULL, List_get(self->smp, _loc8_), "loopstart", any_num(_loc12_));
+		dyn_set_site(&_dx9, NULL, List_get(self->smp, _loc8_), "looplen", any_num(_loc13_));
 	}
 	self->songlength = (int32_t)(As3Bytes_readUnsignedByte(param1));
 	if (self->songlength < 1) {
@@ -475,17 +490,17 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 	while (_loc7_ < _loc3_) {
 		_loc8_ = _loc7_++;
 		_t9 = self->pat, _t10 = _loc8_, _t11 = Pattern_new(), List_set(_t9, _t10, any_obj(_t11));
-		dyn_set_site(&_ds6, NULL, List_get(self->pat, _loc8_), "channel", any_obj(List_new()));
+		dyn_set_site(&_dx10, NULL, List_get(self->pat, _loc8_), "channel", any_obj(List_new()));
 		_loc9_ = any_num(0);
 		_loc10_ = self->chancount;
 		while (any_to_num(_loc9_) < _loc10_) {
 			_loc11_ = AS3_INT((_t12 = any_to_num(_loc9_), _loc9_ = any_add(_loc9_, any_num(1)), _t12));
-			_t13 = dyn_get_site(&_ds7, NULL, List_get(self->pat, _loc8_), "channel"), _t14 = _loc11_, _t15 = Channel_new(), dyn_index_set_in(NULL, _t13, any_num(_t14), any_obj(_t15));
-			dyn_set_site(&_ds8, NULL, dyn_index_in(NULL, dyn_get_site(&_ds9, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc11_)), "note", any_obj(List_new()));
+			_t13 = dyn_get_site(&_dx11, NULL, List_get(self->pat, _loc8_), "channel"), _t14 = _loc11_, _t15 = Channel_new(), dyn_index_set_in(NULL, _t13, any_num(_t14), any_obj(_t15));
+			dyn_set_site(&_dx13, NULL, dyn_index_in(NULL, dyn_get_site(&_dx12, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc11_)), "note", any_obj(List_new()));
 			_loc12_ = 0;
 			while (_loc12_ < _loc4_) {
 				_loc13_ = _loc12_++;
-				_t16 = dyn_get_site(&_ds10, NULL, dyn_index_in(NULL, dyn_get_site(&_ds11, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc11_)), "note"), _t17 = _loc13_, _t18 = Note_new(), dyn_index_set_in(NULL, _t16, any_num(_t17), any_obj(_t18));
+				_t16 = dyn_get_site(&_dx15, NULL, dyn_index_in(NULL, dyn_get_site(&_dx14, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc11_)), "note"), _t17 = _loc13_, _t18 = Note_new(), dyn_index_set_in(NULL, _t16, any_num(_t17), any_obj(_t18));
 			}
 		}
 		_loc9_ = any_num(0);
@@ -514,11 +529,11 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 						}
 					}
 				}
-				dyn_set_site(&_ds12, NULL, dyn_index_in(NULL, dyn_get_site(&_ds13, NULL, dyn_index_in(NULL, dyn_get_site(&_ds14, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "sample", ((_loc18_ == 0) ? any_obj(NULL) : List_get(self->smp, (int32_t)(uint32_t)(((int64_t)_loc18_ - 1)))));
-				dyn_set_site(&_ds15, NULL, dyn_index_in(NULL, dyn_get_site(&_ds16, NULL, dyn_index_in(NULL, dyn_get_site(&_ds17, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "period", any_num(_loc19_));
-				dyn_set_site(&_ds18, NULL, dyn_index_in(NULL, dyn_get_site(&_ds19, NULL, dyn_index_in(NULL, dyn_get_site(&_ds20, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "peridx", any_num(_loc21_));
-				dyn_set_site(&_ds21, NULL, dyn_index_in(NULL, dyn_get_site(&_ds22, NULL, dyn_index_in(NULL, dyn_get_site(&_ds23, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "command", any_num((AS3_SAR(_loc20_, 8) & 0x0F)));
-				dyn_set_site(&_ds24, NULL, dyn_index_in(NULL, dyn_get_site(&_ds25, NULL, dyn_index_in(NULL, dyn_get_site(&_ds26, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "cmdarg", any_num((_loc20_ & 0xFF)));
+				dyn_set_site(&_dx18, NULL, dyn_index_in(NULL, dyn_get_site(&_dx17, NULL, dyn_index_in(NULL, dyn_get_site(&_dx16, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "sample", ((_loc18_ == 0) ? any_obj(NULL) : List_get(self->smp, (int32_t)(uint32_t)(((int64_t)_loc18_ - 1)))));
+				dyn_set_site(&_dx21, NULL, dyn_index_in(NULL, dyn_get_site(&_dx20, NULL, dyn_index_in(NULL, dyn_get_site(&_dx19, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "period", any_num(_loc19_));
+				dyn_set_site(&_dx24, NULL, dyn_index_in(NULL, dyn_get_site(&_dx23, NULL, dyn_index_in(NULL, dyn_get_site(&_dx22, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "peridx", any_num(_loc21_));
+				dyn_set_site(&_dx27, NULL, dyn_index_in(NULL, dyn_get_site(&_dx26, NULL, dyn_index_in(NULL, dyn_get_site(&_dx25, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "command", any_num((AS3_SAR(_loc20_, 8) & 0x0F)));
+				dyn_set_site(&_dx30, NULL, dyn_index_in(NULL, dyn_get_site(&_dx29, NULL, dyn_index_in(NULL, dyn_get_site(&_dx28, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "cmdarg", any_num((_loc20_ & 0xFF)));
 			}
 		}
 	}
@@ -526,13 +541,13 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 	while (_loc7_ < _loc2_) {
 		_loc8_ = _loc7_++;
 		_loc9_ = any_num(0);
-		dyn_set_site(&_ds27, NULL, List_get(self->smp, _loc8_), "wave", any_obj(List_new()));
+		dyn_set_site(&_dx31, NULL, List_get(self->smp, _loc8_), "wave", any_obj(List_new()));
 		_loc10_ = 0;
-		_loc11_ = AS3_INT(any_to_num(dyn_get_site(&_ds28, NULL, List_get(self->smp, _loc8_), "length")));
+		_loc11_ = AS3_INT(any_to_num(dyn_get_site(&_dx32, NULL, List_get(self->smp, _loc8_), "length")));
 		while (_loc10_ < _loc11_) {
 			_loc12_ = _loc10_++;
 			_loc9_ = any_num(As3Bytes_readByte(param1));
-			_t22 = dyn_get_site(&_ds29, NULL, List_get(self->smp, _loc8_), "wave"), _t23 = _loc12_, _t24 = AS3_INT(((Number)(any_to_num(_loc9_) * 64) / 100)), dyn_index_set_in(NULL, _t22, any_num(_t23), any_num(_t24));
+			_t22 = dyn_get_site(&_dx33, NULL, List_get(self->smp, _loc8_), "wave"), _t23 = _loc12_, _t24 = AS3_INT(((Number)(any_to_num(_loc9_) * 64) / 100)), dyn_index_set_in(NULL, _t22, any_num(_t23), any_num(_t24));
 		}
 	}
 	ModPlayer_xtrace((ModPlayer *)self, "Done parsing module data");
@@ -553,15 +568,6 @@ void ModPlayer_notsupport(ModPlayer *self, int32_t param1, int32_t param2, int32
 
 void ModPlayer_genWaveform(ModPlayer *self, Any param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
 	int32_t _loc3_ = 0;
 	int32_t _loc4_ = 0;
 	int32_t _loc2_ = 0;
@@ -583,7 +589,7 @@ void ModPlayer_genWaveform(ModPlayer *self, Any param1)
 	self->checkrow = true;
 	self->checktick = true;
 	self->delaypattern = 0;
-	AS3_STORE_WB(As3List *, self->sinewave, List_ofNums(_table3, 64));
+	AS3_STORE_WB(As3List *, self->sinewave, List_ofNums(_table4, 64));
 	AS3_STORE_WB(As3List *, self->notsupflag, List_new());
 	_loc2_ = 0;
 	while (_loc2_ < 256) {
@@ -595,15 +601,15 @@ void ModPlayer_genWaveform(ModPlayer *self, Any param1)
 	while (_loc2_ < _loc3_) {
 		_loc4_ = _loc2_++;
 		_t1 = self->states, _t2 = _loc4_, _t3 = ChanState_new(), List_set(_t1, _t2, any_obj(_t3));
-		dyn_set_site(&_ds1, NULL, List_get(self->states, _loc4_), "csmp", any_obj(NULL));
-		dyn_set_site(&_ds2, NULL, List_get(self->states, _loc4_), "cperiod", any_num(0));
-		dyn_set_site(&_ds3, NULL, List_get(self->states, _loc4_), "cvolume", any_num(64));
-		dyn_set_site(&_ds4, NULL, List_get(self->states, _loc4_), "rvolume", any_num(64));
-		dyn_set_site(&_ds5, NULL, List_get(self->states, _loc4_), "csp", any_num(0));
-		dyn_set_site(&_ds6, NULL, List_get(self->states, _loc4_), "cspinc", any_num(0));
-		dyn_set_site(&_ds7, NULL, List_get(self->states, _loc4_), "slideperiod", any_bool(false));
-		dyn_set_site(&_ds8, NULL, List_get(self->states, _loc4_), "vibratowave", any_num(0));
-		dyn_set_site(&_ds9, NULL, List_get(self->states, _loc4_), "tremolowave", any_num(0));
+		dyn_set_site(&_dx34, NULL, List_get(self->states, _loc4_), "csmp", any_obj(NULL));
+		dyn_set_site(&_dx35, NULL, List_get(self->states, _loc4_), "cperiod", any_num(0));
+		dyn_set_site(&_dx36, NULL, List_get(self->states, _loc4_), "cvolume", any_num(64));
+		dyn_set_site(&_dx37, NULL, List_get(self->states, _loc4_), "rvolume", any_num(64));
+		dyn_set_site(&_dx38, NULL, List_get(self->states, _loc4_), "csp", any_num(0));
+		dyn_set_site(&_dx39, NULL, List_get(self->states, _loc4_), "cspinc", any_num(0));
+		dyn_set_site(&_dx40, NULL, List_get(self->states, _loc4_), "slideperiod", any_bool(false));
+		dyn_set_site(&_dx41, NULL, List_get(self->states, _loc4_), "vibratowave", any_num(0));
+		dyn_set_site(&_dx42, NULL, List_get(self->states, _loc4_), "tremolowave", any_num(0));
 	}
 	ModPlayer_xtrace((ModPlayer *)self, "Generating waveform from module data");
 	AS3_STORE_WB(As3Bytes *, self->wave, As3Bytes_new());
@@ -616,7 +622,6 @@ void ModPlayer_genWaveform(ModPlayer *self, Any param1)
 
 bool ModPlayer_calcSegment(ModPlayer *self)
 {
-	static As3DynSite _ds1;
 	ChanState *_loc3_ = NULL;
 	bool _loc4_ = false;
 	Number _loc5_ = NAN;
@@ -683,7 +688,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 			_loc8_ = _loc6_++;
 			_loc3_ = ((ChanState *)List_getObj(self->states, _loc8_));
 			if (self->checkrow) {
-				_loc9_ = ((Note *)any_to_obj(dyn_index_in(NULL, dyn_get_site(&_ds1, NULL, List_get(AS3_NN(Pattern *, self->cpattern)->channel, _loc8_), "note"), any_num(self->crow))));
+				_loc9_ = ((Note *)any_to_obj(dyn_index_in(NULL, dyn_get_site(&_dx43, NULL, List_get(AS3_NN(Pattern *, self->cpattern)->channel, _loc8_), "note"), any_num(self->crow))));
 				AS3_NN(ChanState *, _loc3_)->arpeggio = false;
 				AS3_NN(ChanState *, _loc3_)->delaynote = false;
 				AS3_NN(ChanState *, _loc3_)->retriggersample = false;
@@ -1164,8 +1169,8 @@ static void ModPlayer_fn3(ModPlayer_play_env *_penv, Any param1)
 	as3_dstack_push(any_obj(_penv->self_));
 	_loc2_ = AS3_NN(URLLoader *, _penv->loader)->data;
 	if (Std_is(_loc2_, any_class(&ByteArray_class))) {
-		dyn_callv_in(NULL, as3_dstack_pop(), "playBytes", 1, (Any[]){_loc2_});
-		dyn_set_in(NULL, AS3_NN(URLLoader *, _penv->loader)->data, "length", any_num(0));
+		dyn_callv_site(&_dx1, NULL, as3_dstack_pop(), "playBytes", 1, (Any[]){_loc2_});
+		dyn_set_site(&_dx2, NULL, AS3_NN(URLLoader *, _penv->loader)->data, "length", any_num(0));
 		return;
 	}
 	Boot_lastError = Error_new("", 0);
@@ -1185,7 +1190,7 @@ static void ModPlayer_fn4(ModPlayer_play_env *_penv, Any param1)
 	ModPlayer *self = _penv->self;
 	(void)self;
 	if (!any_is_null(AS3_NN(ModPlayer *, _penv->self_)->onProgress)) {
-		any_callv(AS3_NN(ModPlayer *, _penv->self_)->onProgress, 1, (Any[]){any_num(AS3_INT(((Number)(9 * any_to_num(dyn_get_in(NULL, param1, "bytesLoaded"))) / (any_to_num(dyn_get_in(NULL, param1, "bytesTotal"))))))});
+		any_callv(AS3_NN(ModPlayer *, _penv->self_)->onProgress, 1, (Any[]){any_num(AS3_INT(((Number)(9 * any_to_num(dyn_get_site(&_dx3, NULL, param1, "bytesLoaded"))) / (any_to_num(dyn_get_site(&_dx4, NULL, param1, "bytesTotal"))))))});
 	}
 }
 

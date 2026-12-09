@@ -1,6 +1,14 @@
 /* com/titch/LevelUp/LevGameState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+
 LevMusic *LevGameState_m_music;
 SharedObject *LevGameState_m_saved;
 SavData *LevGameState_m_save_data;
@@ -265,10 +273,6 @@ void LevGameState_raceStart(LevGameState *self)
 
 void LevGameState_saveGame(LevGameState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	int32_t _loc1_ = 0;
 	Number _loc2_ = NAN;
 	As3List *_t1;
@@ -306,8 +310,8 @@ void LevGameState_saveGame(LevGameState *self)
 	AS3_STORE_WB(As3List *, AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_d, List_newLength(_loc1_));
 	_loc2_ = _loc1_;
 	while (_loc2_ >= 0) {
-		List_set(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_c, AS3_INT(_loc2_), dyn_get_site(&_ds1, &LevGameState_class, List_get(((As3List *)self->m_gems), AS3_INT(_loc2_)), "collected"));
-		List_set(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_d, AS3_INT(_loc2_), dyn_get_site(&_ds2, &LevGameState_class, List_get(((As3List *)self->m_gems), AS3_INT(_loc2_)), "dead"));
+		List_set(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_c, AS3_INT(_loc2_), dyn_get_site(&_dx1, &LevGameState_class, List_get(((As3List *)self->m_gems), AS3_INT(_loc2_)), "collected"));
+		List_set(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_d, AS3_INT(_loc2_), dyn_get_site(&_dx2, &LevGameState_class, List_get(((As3List *)self->m_gems), AS3_INT(_loc2_)), "dead"));
 		_loc2_--;
 	}
 	_loc1_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_npcs))->length) - 1));
@@ -331,8 +335,8 @@ void LevGameState_saveGame(LevGameState *self)
 	AS3_STORE_WB(As3List *, AS3_NN(SavData *, LevGameState_m_save_data)->hints, List_slice(AS3_NN(As3List *, LevHUD_get_hint_status(AS3_NN(LevPlayer *, LevGameState_get_player(self))->hud)), 0, 16777215));
 	AS3_NN(SavData *, LevGameState_m_save_data)->player_x = AS3_INT(AS3_NN(LevPlayer *, LevGameState_get_player(self))->x);
 	AS3_NN(SavData *, LevGameState_m_save_data)->player_y = AS3_INT(AS3_NN(LevPlayer *, LevGameState_get_player(self))->y);
-	dyn_set_site(&_ds3, &LevGameState_class, AS3_NN(SharedObject *, LevGameState_m_saved)->data, "main", any_obj(NULL));
-	dyn_set_site(&_ds4, &LevGameState_class, AS3_NN(SharedObject *, LevGameState_m_saved)->data, "main", any_obj(LevGameState_m_save_data));
+	dyn_set_site(&_dx3, &LevGameState_class, AS3_NN(SharedObject *, LevGameState_m_saved)->data, "main", any_obj(NULL));
+	dyn_set_site(&_dx4, &LevGameState_class, AS3_NN(SharedObject *, LevGameState_m_saved)->data, "main", any_obj(LevGameState_m_save_data));
 	SharedObject_close((SharedObject *)LevGameState_m_saved);
 	LevGameState_m_save_data = NULL;
 }
@@ -864,8 +868,6 @@ void LevGameState_spawnFireballs(LevGameState *self, Number param1, Number param
 
 void LevGameState_spawnNPCS(LevGameState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	Any _loc2_ = ANY_UNDEF;
 	As3Xml *_loc3_ = NULL;
 	FlxSprite *_loc4_ = NULL;
@@ -901,13 +903,13 @@ void LevGameState_spawnNPCS(LevGameState *self)
 		LevEventManager_registerEntity(((LevEntity *)any_cast(_loc2_, &LevEntity_class)));
 		FlxLayer_add((FlxLayer *)self->m_layer_bg, ((FlxCore *)any_to_obj(_loc2_)));
 		if (as3_is(any_to_inst(_loc2_), &LevComp_class)) {
-			for (_l2 = any_values(dyn_get_site(&_ds1, &LevGameState_class, _loc2_, "mini_screens")), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			for (_l2 = any_values(dyn_get_site(&_dx5, &LevGameState_class, _loc2_, "mini_screens")), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 				if (!list_has_item(_l2, _i2))
 					continue;
 				_loc4_ = ((FlxSprite *)List_getObj(_l2, _i2));
 				FlxLayer_add((FlxLayer *)self->m_layer_bg, (FlxCore *)_loc4_);
 			}
-			FlxLayer_add((FlxLayer *)self->m_layer_bg, ((FlxCore *)any_to_obj(dyn_get_site(&_ds2, &LevGameState_class, _loc2_, "screen_text"))));
+			FlxLayer_add((FlxLayer *)self->m_layer_bg, ((FlxCore *)any_to_obj(dyn_get_site(&_dx6, &LevGameState_class, _loc2_, "screen_text"))));
 		}
 	}
 }
@@ -1305,7 +1307,6 @@ void LevGameState_deactivatePumps(LevGameState *self)
 
 void LevGameState_loadGame(LevGameState *self)
 {
-	static As3DynSite _ds1;
 	Number _loc1_ = NAN;
 	int32_t _loc2_ = 0;
 	As3Xml *_loc3_ = NULL;
@@ -1317,7 +1318,7 @@ void LevGameState_loadGame(LevGameState *self)
 	FlxG_flash(4278190080u, 2, any_obj(NULL), true);
 	LevGameState_m_saved = NULL;
 	LevGameState_m_saved = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpData", NULL, false));
-	LevGameState_m_save_data = ((SavData *)any_to_obj(dyn_get_site(&_ds1, &LevGameState_class, AS3_NN(SharedObject *, LevGameState_m_saved)->data, "main")));
+	LevGameState_m_save_data = ((SavData *)any_to_obj(dyn_get_site(&_dx7, &LevGameState_class, AS3_NN(SharedObject *, LevGameState_m_saved)->data, "main")));
 	if (!as3_streq(AS3_NN(SavData *, LevGameState_m_save_data)->version, LevGameState_m_version)) {
 		FlxG_log(AS3_CAT("V", AS3_NN(SavData *, LevGameState_m_save_data)->version, " save is not compatible with V", as3_String(LevGameState_m_version)));
 		return;

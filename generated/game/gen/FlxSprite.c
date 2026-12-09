@@ -1,6 +1,8 @@
 /* com/adamatomic/flixel/FlxSprite.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 bool FlxSprite_LEFT = false;
 bool FlxSprite_RIGHT = true;
 
@@ -101,8 +103,8 @@ void FlxSprite_getScreenXY(FlxSprite *self, Point *param1)
 	Number _t1;
 	Number _t2;
 	AS3_SELF(self);
-	param1->x = (_t1 = floor((self->x - self->offset->x)), (_t1 + floor((FlxG_scroll->x * self->scrollFactor->x))));
-	param1->y = (_t2 = floor((self->y - self->offset->y)), (_t2 + floor((FlxG_scroll->y * self->scrollFactor->y))));
+	param1->x = (_t1 = as3_floor((self->x - self->offset->x)), (_t1 + as3_floor((FlxG_scroll->x * self->scrollFactor->x))));
+	param1->y = (_t2 = as3_floor((self->y - self->offset->y)), (_t2 + as3_floor((FlxG_scroll->y * self->scrollFactor->y))));
 }
 
 void FlxSprite_hurt(FlxSprite *self, Number param1)
@@ -142,7 +144,7 @@ void FlxSprite_randomFrame(FlxSprite *self)
 	Number _t2;
 	Rectangle _t3;
 	AS3_SELF(self);
-	_t1 = (const BitmapData *)self->pixels, _t3 = (*(_t2 = (floor((Math_random() * (((Number)self->pixels->width / self->_bw)))) * self->_bw), Rectangle_alloc(_t2, 0, (Number)(self->_bw), (Number)(self->_bh)))), BitmapData_copyPixels((BitmapData *)self->_pixels, _t1, _t3, (*self->_pZero), false);
+	_t1 = (const BitmapData *)self->pixels, _t3 = (*(_t2 = (as3_floor((Math_random() * (((Number)self->pixels->width / self->_bw)))) * self->_bw), Rectangle_alloc(_t2, 0, (Number)(self->_bw), (Number)(self->_bh)))), BitmapData_copyPixels((BitmapData *)self->_pixels, _t1, _t3, (*self->_pZero), false);
 }
 
 void FlxSprite_calcFrame(FlxSprite *self)
@@ -180,7 +182,6 @@ bool FlxSprite_hitCeiling(FlxSprite *self)
 
 void FlxSprite_play(FlxSprite *self, const char *param1, bool param2)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc3_ = 0;
 	AS3_SELF(self);
 	if ((!param2 && (self->_curAnim != NULL)) && as3_streq(param1, AS3_NN(FlxAnim *, self->_curAnim)->name)) {
@@ -190,7 +191,7 @@ void FlxSprite_play(FlxSprite *self, const char *param1, bool param2)
 	self->_frameTimer = 0;
 	_loc3_ = 0;
 	while (_loc3_ < AS3_NN(As3List *, ((As3List *)self->_animations))->length) {
-		if (as3_streq(any_to_str(dyn_get_site(&_ds1, &FlxSprite_class, List_get(((As3List *)self->_animations), (int32_t)(_loc3_)), "name")), param1)) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx1, &FlxSprite_class, List_get(((As3List *)self->_animations), (int32_t)(_loc3_)), "name")), param1)) {
 			self->finished = false;
 			AS3_STORE_WB(FlxAnim *, self->_curAnim, ((FlxAnim *)List_getObj(((As3List *)self->_animations), (int32_t)(_loc3_))));
 			FlxSprite_calcFrame((FlxSprite *)self);
@@ -319,8 +320,8 @@ bool FlxSprite_overlapsPoint(FlxSprite *self, Number param1, Number param2, bool
 	_loc4_ = self->x;
 	_loc5_ = self->y;
 	if ((self->scrollFactor->x != 1) || (self->scrollFactor->y != 1)) {
-		_loc4_ -= floor((FlxG_scroll->x * self->scrollFactor->x));
-		_loc5_ -= floor((FlxG_scroll->y * self->scrollFactor->y));
+		_loc4_ -= as3_floor((FlxG_scroll->x * self->scrollFactor->x));
+		_loc5_ -= as3_floor((FlxG_scroll->y * self->scrollFactor->y));
 	}
 	if (param3) {
 		return (_t1 = (*Point_alloc(0, 0)), BitmapData_hitTest((BitmapData *)self->_pixels, _t1, 255, (*Point_alloc((param1 - _loc4_), (param2 - _loc5_)))));

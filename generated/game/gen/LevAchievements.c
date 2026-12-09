@@ -1,6 +1,21 @@
 /* com/titch/LevelUp/backend/LevAchievements.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+
 static const GameVT LevAchievements_gvt = {
 	.FlxCore_render = (void *)FlxSprite_render,
 	.FlxCore_update = (void *)FlxSprite_update,
@@ -119,11 +134,6 @@ void LevAchievements_load(LevAchievements *self, As3List *param1)
 
 void LevAchievements_restoreMedals(LevAchievements *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	As3List *_loc2_ = NULL;
 	Number _loc3_ = NAN;
 	NewgroundsAPIMedal *_loc4_ = NULL;
@@ -136,13 +146,13 @@ void LevAchievements_restoreMedals(LevAchievements *self)
 	_loc4_ = NULL;
 	self->restore = true;
 	AS3_STORE_WB(SharedObject *, self->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
-	AS3_STORE_WB(As3List *, self->portal_data, ((As3List *)any_to_obj(dyn_callv_site(&_ds1, &LevAchievements_class, dyn_get_site(&_ds2, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats"), "slice", 0, NULL))));
+	AS3_STORE_WB(As3List *, self->portal_data, ((As3List *)any_to_obj(dyn_callv_site(&_dx2, &LevAchievements_class, dyn_get_site(&_dx1, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats"), "slice", 0, NULL))));
 	if (self->portal_data == NULL) {
 		return;
 	}
 	SharedObject_close((SharedObject *)self->portal_save);
 	_loc1_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->portal_data)->length) - 1));
-	if (dyn_bool_site(&_ds3, &LevAchievements_class, AS3_NN(FlxKong *, FlxG_kong)->kongregate, "stats")) {
+	if (dyn_bool_site(&_dx3, &LevAchievements_class, AS3_NN(FlxKong *, FlxG_kong)->kongregate, "stats")) {
 		_loc2_ = List_new();
 		_loc3_ = _loc1_;
 		while (_loc3_ >= 0) {
@@ -153,7 +163,7 @@ void LevAchievements_restoreMedals(LevAchievements *self)
 			}
 			_loc3_--;
 		}
-		dyn_callv_site(&_ds4, &LevAchievements_class, dyn_get_site(&_ds5, &LevAchievements_class, AS3_NN(FlxKong *, FlxG_kong)->kongregate, "stats"), "submitArray", 1, (Any[]){any_obj(_loc2_)});
+		dyn_callv_site(&_dx5, &LevAchievements_class, dyn_get_site(&_dx4, &LevAchievements_class, AS3_NN(FlxKong *, FlxG_kong)->kongregate, "stats"), "submitArray", 1, (Any[]){any_obj(_loc2_)});
 	}
 	if (((NewgroundsAPI_inited ? (void)0 : NewgroundsAPI_static_init()), NewgroundsAPI_isNewgrounds()) && false) {
 		_loc3_ = _loc1_;
@@ -246,9 +256,6 @@ bool LevAchievements_get_stat_everything_done(LevAchievements *self)
 
 void LevAchievements_logPortalAchive(LevAchievements *self, const char *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int32_t _loc2_ = 0;
 	const char *_t1;
 	const char *_t2;
@@ -260,11 +267,11 @@ void LevAchievements_logPortalAchive(LevAchievements *self, const char *param1)
 	}
 	if ((FlxG_kong != NULL) && !(any_to_bool(List_get(self->portal_data, _loc2_)))) {
 		List_set(self->portal_data, _loc2_, any_bool(true));
-		dyn_callv_site(&_ds1, &LevAchievements_class, dyn_get_site(&_ds2, &LevAchievements_class, AS3_NN(FlxKong *, FlxG_kong)->kongregate, "stats"), "submit", 2, (Any[]){List_get(self->m_portal_titles, _loc2_), any_num(1)});
+		dyn_callv_site(&_dx7, &LevAchievements_class, dyn_get_site(&_dx6, &LevAchievements_class, AS3_NN(FlxKong *, FlxG_kong)->kongregate, "stats"), "submit", 2, (Any[]){List_get(self->m_portal_titles, _loc2_), any_num(1)});
 		_t1 = any_String(List_get(self->m_portal_strings, _loc2_)), _t2 = any_String(List_get(self->m_portal_titles, _loc2_)), LevAchievements_addMedalPopup((LevAchievements *)self, _t1, _t2, any_String(List_get(self->m_portal_descriptions, _loc2_)));
 	}
 	AS3_STORE_WB(SharedObject *, self->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
-	dyn_set_site(&_ds3, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats", any_obj(List_slice(AS3_NN(As3List *, self->portal_data), 0, 16777215)));
+	dyn_set_site(&_dx8, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats", any_obj(List_slice(AS3_NN(As3List *, self->portal_data), 0, 16777215)));
 	SharedObject_flush((SharedObject *)self->portal_save, 0);
 }
 
@@ -295,7 +302,6 @@ void LevAchievements_set_stat_best_gems(LevAchievements *self, int32_t param1)
 
 const char *LevAchievements_generateKey(LevAchievements *self)
 {
-	static As3DynSite _ds1;
 	Number _loc6_ = NAN;
 	int32_t _loc12_ = 0;
 	const char *_loc13_ = NULL;
@@ -378,7 +384,7 @@ const char *LevAchievements_generateKey(LevAchievements *self)
 		_loc6_++;
 	}
 	_loc3_ = List_join(AS3_NN(As3List *, _loc8_), "");
-	_loc3_ = any_coerce_str(dyn_callv_site(&_ds1, &LevAchievements_class, any_str(_loc3_), "toLocaleUpperCase", 0, NULL));
+	_loc3_ = any_coerce_str(dyn_callv_site(&_dx9, &LevAchievements_class, any_str(_loc3_), "toLocaleUpperCase", 0, NULL));
 	_loc11_ = (int32_t)(uint32_t)(((int64_t)(as3_strlen(AS3_NN(const char *, _loc3_))) - 1));
 	_loc6_ = (int32_t)(uint32_t)(((int64_t)_loc11_ - 1));
 	while (_loc6_ >= 1) {
@@ -405,11 +411,9 @@ void LevAchievements_set_stat_chain_hits(LevAchievements *self, int32_t param1)
 
 void LevAchievements_logBossTime(LevAchievements *self, int32_t param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	FlxG_log(as3_num_str(param1));
-	dyn_callv_site(&_ds1, &LevAchievements_class, dyn_get_site(&_ds2, &LevAchievements_class, AS3_NN(FlxKong *, FlxG_kong)->kongregate, "stats"), "submit", 2, (Any[]){any_str("Boss Speedrun"), any_num(param1)});
+	dyn_callv_site(&_dx11, &LevAchievements_class, dyn_get_site(&_dx10, &LevAchievements_class, AS3_NN(FlxKong *, FlxG_kong)->kongregate, "stats"), "submit", 2, (Any[]){any_str("Boss Speedrun"), any_num(param1)});
 }
 
 void LevAchievements_set_stat_everything_done(LevAchievements *self, bool param1)
@@ -486,12 +490,10 @@ void LevAchievements_set_stat_air_time(LevAchievements *self, Number param1)
 
 void LevAchievements_initSO(LevAchievements *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	AS3_STORE_WB(SharedObject *, self->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
-	if (any_is_null(dyn_get_site(&_ds1, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats"))) {
-		dyn_set_site(&_ds2, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats", any_obj(List_slice(AS3_NN(As3List *, self->portal_data), 0, 16777215)));
+	if (any_is_null(dyn_get_site(&_dx12, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats"))) {
+		dyn_set_site(&_dx13, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats", any_obj(List_slice(AS3_NN(As3List *, self->portal_data), 0, 16777215)));
 	}
 	SharedObject_flush((SharedObject *)self->portal_save, 0);
 	V_EventDispatcher_addEventListener(FlxG_state, Event_ADDED_TO_STAGE, any_fn(self, (void *)LevAchievements_init), false, 0, false);
@@ -499,7 +501,6 @@ void LevAchievements_initSO(LevAchievements *self)
 
 void LevAchievements_onMedalUnlocked(LevAchievements *self, NewgroundsAPIEvent *param1)
 {
-	static As3DynSite _ds1;
 	int32_t _loc2_ = 0;
 	const char *_loc3_ = NULL;
 	uint32_t _i1;
@@ -513,7 +514,7 @@ void LevAchievements_onMedalUnlocked(LevAchievements *self, NewgroundsAPIEvent *
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));
-		if (as3_streq(_loc3_, any_to_str(dyn_get_site(&_ds1, &LevAchievements_class, NewgroundsAPIEvent_get_data(param1), "name")))) {
+		if (as3_streq(_loc3_, any_to_str(dyn_get_site(&_dx14, &LevAchievements_class, NewgroundsAPIEvent_get_data(param1), "name")))) {
 			_loc2_ = List_indexOf(AS3_NN(As3List *, self->m_portal_titles), any_str(_loc3_));
 		}
 	}

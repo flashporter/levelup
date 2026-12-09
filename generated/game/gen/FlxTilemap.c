@@ -103,8 +103,8 @@ void FlxTilemap_collide(FlxTilemap *self, FlxSprite *param1)
 	uint32_t _loc7_ = 0;
 	AS3_SELF(self);
 	_loc6_ = 0;
-	_loc2_ = AS3_UINT(floor(((Number)((AS3_NN(FlxSprite *, param1)->x - self->x)) / self->_tileSize)));
-	_loc3_ = AS3_UINT(floor(((Number)((AS3_NN(FlxSprite *, param1)->y - self->y)) / self->_tileSize)));
+	_loc2_ = AS3_UINT(as3_floor(((Number)((AS3_NN(FlxSprite *, param1)->x - self->x)) / self->_tileSize)));
+	_loc3_ = AS3_UINT(as3_floor(((Number)((AS3_NN(FlxSprite *, param1)->y - self->y)) / self->_tileSize)));
 	_loc4_ = AS3_UINT((ceil(((Number)(AS3_NN(FlxSprite *, param1)->width) / self->_tileSize)) + 1));
 	_loc5_ = AS3_UINT((ceil(((Number)(AS3_NN(FlxSprite *, param1)->height) / self->_tileSize)) + 1));
 	_loc7_ = 0;
@@ -141,8 +141,8 @@ void FlxTilemap_render(FlxTilemap *self)
 	_loc6_ = 0;
 	SUPER(FlxCore_render((FlxCore *)self));
 	V_FlxCore_getScreenXY(self, self->_p);
-	_loc1_ = AS3_INT(floor(((Number)(-self->_p->x) / self->_tileSize)));
-	_loc2_ = AS3_INT(floor(((Number)(-self->_p->y) / self->_tileSize)));
+	_loc1_ = AS3_INT(as3_floor(((Number)(-self->_p->x) / self->_tileSize)));
+	_loc2_ = AS3_INT(as3_floor(((Number)(-self->_p->y) / self->_tileSize)));
 	if (_loc1_ < 0) {
 		_loc1_ = 0;
 	}

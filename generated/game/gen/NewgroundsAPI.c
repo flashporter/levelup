@@ -1,6 +1,153 @@
 /* com/newgrounds/NewgroundsAPI.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+static As3DynSite _dx51; /* a dynamic access's site */
+static As3DynSite _dx52; /* a dynamic access's site */
+static As3DynSite _dx53; /* a dynamic access's site */
+static As3DynSite _dx54; /* a dynamic access's site */
+static As3DynSite _dx55; /* a dynamic access's site */
+static As3DynSite _dx56; /* a dynamic access's site */
+static As3DynSite _dx57; /* a dynamic access's site */
+static As3DynSite _dx58; /* a dynamic access's site */
+static As3DynSite _dx59; /* a dynamic access's site */
+static As3DynSite _dx60; /* a dynamic access's site */
+static As3DynSite _dx61; /* a dynamic access's site */
+static As3DynSite _dx62; /* a dynamic access's site */
+static As3DynSite _dx63; /* a dynamic access's site */
+static As3DynSite _dx64; /* a dynamic access's site */
+static As3DynSite _dx65; /* a dynamic access's site */
+static As3DynSite _dx66; /* a dynamic access's site */
+static As3DynSite _dx67; /* a dynamic access's site */
+static As3DynSite _dx68; /* a dynamic access's site */
+static As3DynSite _dx69; /* a dynamic access's site */
+static As3DynSite _dx70; /* a dynamic access's site */
+static As3DynSite _dx71; /* a dynamic access's site */
+static As3DynSite _dx72; /* a dynamic access's site */
+static As3DynSite _dx73; /* a dynamic access's site */
+static As3DynSite _dx74; /* a dynamic access's site */
+static As3DynSite _dx75; /* a dynamic access's site */
+static As3DynSite _dx76; /* a dynamic access's site */
+static As3DynSite _dx77; /* a dynamic access's site */
+static As3DynSite _dx78; /* a dynamic access's site */
+static As3DynSite _dx79; /* a dynamic access's site */
+static As3DynSite _dx80; /* a dynamic access's site */
+static As3DynSite _dx81; /* a dynamic access's site */
+static As3DynSite _dx82; /* a dynamic access's site */
+static As3DynSite _dx83; /* a dynamic access's site */
+static As3DynSite _dx84; /* a dynamic access's site */
+static As3DynSite _dx85; /* a dynamic access's site */
+static As3DynSite _dx86; /* a dynamic access's site */
+static As3DynSite _dx87; /* a dynamic access's site */
+static As3DynSite _dx88; /* a dynamic access's site */
+static As3DynSite _dx89; /* a dynamic access's site */
+static As3DynSite _dx90; /* a dynamic access's site */
+static As3DynSite _dx91; /* a dynamic access's site */
+static As3DynSite _dx92; /* a dynamic access's site */
+static As3DynSite _dx93; /* a dynamic access's site */
+static As3DynSite _dx94; /* a dynamic access's site */
+static As3DynSite _dx95; /* a dynamic access's site */
+static As3DynSite _dx96; /* a dynamic access's site */
+static As3DynSite _dx97; /* a dynamic access's site */
+static As3DynSite _dx98; /* a dynamic access's site */
+static As3DynSite _dx99; /* a dynamic access's site */
+static As3DynSite _dx100; /* a dynamic access's site */
+static As3DynSite _dx101; /* a dynamic access's site */
+static As3DynSite _dx102; /* a dynamic access's site */
+static As3DynSite _dx103; /* a dynamic access's site */
+static As3DynSite _dx104; /* a dynamic access's site */
+static As3DynSite _dx105; /* a dynamic access's site */
+static As3DynSite _dx106; /* a dynamic access's site */
+static As3DynSite _dx107; /* a dynamic access's site */
+static As3DynSite _dx108; /* a dynamic access's site */
+static As3DynSite _dx109; /* a dynamic access's site */
+static As3DynSite _dx110; /* a dynamic access's site */
+static As3DynSite _dx111; /* a dynamic access's site */
+static As3DynSite _dx112; /* a dynamic access's site */
+static As3DynSite _dx113; /* a dynamic access's site */
+static As3DynSite _dx114; /* a dynamic access's site */
+static As3DynSite _dx115; /* a dynamic access's site */
+static As3DynSite _dx116; /* a dynamic access's site */
+static As3DynSite _dx117; /* a dynamic access's site */
+static As3DynSite _dx118; /* a dynamic access's site */
+static As3DynSite _dx119; /* a dynamic access's site */
+static As3DynSite _dx120; /* a dynamic access's site */
+static As3DynSite _dx121; /* a dynamic access's site */
+static As3DynSite _dx122; /* a dynamic access's site */
+static As3DynSite _dx123; /* a dynamic access's site */
+static As3DynSite _dx124; /* a dynamic access's site */
+static As3DynSite _dx125; /* a dynamic access's site */
+static As3DynSite _dx126; /* a dynamic access's site */
+static As3DynSite _dx127; /* a dynamic access's site */
+static As3DynSite _dx128; /* a dynamic access's site */
+static As3DynSite _dx129; /* a dynamic access's site */
+static As3DynSite _dx130; /* a dynamic access's site */
+static As3DynSite _dx131; /* a dynamic access's site */
+static As3DynSite _dx132; /* a dynamic access's site */
+static As3DynSite _dx133; /* a dynamic access's site */
+static As3DynSite _dx134; /* a dynamic access's site */
+static As3DynSite _dx135; /* a dynamic access's site */
+static As3DynSite _dx136; /* a dynamic access's site */
+static As3DynSite _dx137; /* a dynamic access's site */
+static As3DynSite _dx138; /* a dynamic access's site */
+static As3DynSite _dx139; /* a dynamic access's site */
+static As3DynSite _dx140; /* a dynamic access's site */
+static As3DynSite _dx141; /* a dynamic access's site */
+static As3DynSite _dx142; /* a dynamic access's site */
+static As3DynSite _dx143; /* a dynamic access's site */
+static As3DynSite _dx144; /* a dynamic access's site */
+static As3DynSite _dx145; /* a dynamic access's site */
+static As3DynSite _dx146; /* a dynamic access's site */
+
 bool NewgroundsAPI_connected;
 Number NewgroundsAPI_user_id = NAN;
 const char *NewgroundsAPI_user_email;
@@ -71,8 +218,6 @@ bool NewgroundsAPI_get_preload(void)
 
 void NewgroundsAPI_unlockMedal(NewgroundsAPIMedal *param1, bool param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	Any _loc3_ = ANY_NULL;
 	Any _loc4_ = ANY_NULL;
 	Any _t1;
@@ -91,9 +236,9 @@ void NewgroundsAPI_unlockMedal(NewgroundsAPIMedal *param1, bool param2)
 			return;
 		}
 		_loc3_ = any_obj(Dict_new());
-		dyn_set_site(&_ds1, &NewgroundsAPI_class, _loc3_, "medal_id", any_num(NewgroundsAPIMedal_get_id(param1)));
+		dyn_set_site(&_dx1, &NewgroundsAPI_class, _loc3_, "medal_id", any_num(NewgroundsAPIMedal_get_id(param1)));
 		if (param2) {
-			dyn_set_site(&_ds2, &NewgroundsAPI_class, _loc3_, "get_score", any_bool(param2));
+			dyn_set_site(&_dx2, &NewgroundsAPI_class, _loc3_, "get_score", any_bool(param2));
 		}
 		NewgroundsAPI_sendSecureCommand("unlockMedal", _loc3_, any_obj(NULL), any_obj(NULL), any_obj(NULL));
 	} else {
@@ -163,7 +308,6 @@ const char *NewgroundsAPI_uncompressHex(const char *param1)
 
 bool NewgroundsAPI_isFlashVersion(uint32_t param1, uint32_t param2, uint32_t param3, uint32_t param4)
 {
-	static As3DynSite _ds1;
 	As3List *_loc6_ = NULL;
 	As3List *_loc7_ = NULL;
 	uint32_t _loc8_ = 0;
@@ -178,7 +322,7 @@ bool NewgroundsAPI_isFlashVersion(uint32_t param1, uint32_t param2, uint32_t par
 	for (int32_t _a = 4; _argv != NULL && _a < _argc; _a++) {
 		List_push(arguments, _argv[_a]);
 	}
-	_loc6_ = ((As3List *)any_to_obj(dyn_callv_site(&_ds1, &NewgroundsAPI_class, List_get(as3_str_split(AS3_NN(const char *, Capabilities_version), " ", 0x7fffffff), 1), "split", 1, (Any[]){any_str(",")})));
+	_loc6_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx3, &NewgroundsAPI_class, List_get(as3_str_split(AS3_NN(const char *, Capabilities_version), " ", 0x7fffffff), 1), "split", 1, (Any[]){any_str(",")})));
 	_loc7_ = arguments;
 	_loc8_ = 0;
 	while (_loc8_ < AS3_NN(As3List *, _loc7_)->length) {
@@ -277,14 +421,6 @@ void NewgroundsAPI_callListener(const char *param1, bool param2, Any param3)
 
 void NewgroundsAPI_sendSecureCommand(const char *param1, Any param2, Any param3, Any param4, Any param5)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	const char *_loc6_ = NULL;
 	uint32_t _loc7_ = 0;
 	const char *_loc8_ = NULL;
@@ -308,23 +444,23 @@ void NewgroundsAPI_sendSecureCommand(const char *param1, Any param2, Any param3,
 	_loc6_ = "";
 	_loc7_ = 0;
 	while ((int64_t)_loc7_ < (int64_t)16) {
-		_loc6_ = AS3_CAT(_loc6_, as3_str_charAt(AS3_NN(const char *, NewgroundsAPI_compression_radix), floor((Math_random() * as3_strlen(AS3_NN(const char *, NewgroundsAPI_compression_radix))))));
+		_loc6_ = AS3_CAT(_loc6_, as3_str_charAt(AS3_NN(const char *, NewgroundsAPI_compression_radix), as3_floor((Math_random() * as3_strlen(AS3_NN(const char *, NewgroundsAPI_compression_radix))))));
 		_loc7_++;
 	}
 	if (NewgroundsAPI_debug && !(as3_str_truthy(NewgroundsAPI_session_id))) {
-		dyn_set_site(&_ds1, &NewgroundsAPI_class, param2, "session_id", any_str(""));
+		dyn_set_site(&_dx4, &NewgroundsAPI_class, param2, "session_id", any_str(""));
 	} else {
-		dyn_set_site(&_ds2, &NewgroundsAPI_class, param2, "session_id", any_str(NewgroundsAPI_session_id));
+		dyn_set_site(&_dx5, &NewgroundsAPI_class, param2, "session_id", any_str(NewgroundsAPI_session_id));
 	}
-	dyn_set_site(&_ds3, &NewgroundsAPI_class, param2, "as_version", any_num(3));
-	dyn_set_site(&_ds4, &NewgroundsAPI_class, param2, "user_email", any_str(NewgroundsAPI_user_email));
-	dyn_set_site(&_ds5, &NewgroundsAPI_class, param2, "publisher_id", any_num(NewgroundsAPI_publisher_id));
-	dyn_set_site(&_ds6, &NewgroundsAPI_class, param2, "seed", any_str(_loc6_));
-	dyn_set_site(&_ds7, &NewgroundsAPI_class, param2, "command_id", any_str(NewgroundsAPI_getCommandID(param1)));
+	dyn_set_site(&_dx6, &NewgroundsAPI_class, param2, "as_version", any_num(3));
+	dyn_set_site(&_dx7, &NewgroundsAPI_class, param2, "user_email", any_str(NewgroundsAPI_user_email));
+	dyn_set_site(&_dx8, &NewgroundsAPI_class, param2, "publisher_id", any_num(NewgroundsAPI_publisher_id));
+	dyn_set_site(&_dx9, &NewgroundsAPI_class, param2, "seed", any_str(_loc6_));
+	dyn_set_site(&_dx10, &NewgroundsAPI_class, param2, "command_id", any_str(NewgroundsAPI_getCommandID(param1)));
 	_loc8_ = MD5_hash(_loc6_);
 	_loc9_ = (_t2 = com_adobe_serialization_json_JSON_encode(param2), ((RC4_inited ? (void)0 : RC4_static_init()), RC4_encrypt(_t2, NewgroundsAPI_encryption_key)));
 	_loc10_ = AS3_CAT(_loc8_, _loc9_);
-	dyn_set_site(&_ds8, &NewgroundsAPI_class, param3, "secure", any_str(NewgroundsAPI_compressHex(_loc10_)));
+	dyn_set_site(&_dx11, &NewgroundsAPI_class, param3, "secure", any_str(NewgroundsAPI_compressHex(_loc10_)));
 	NewgroundsAPI_sendCommand("securePacket", param3, false, param4, param5);
 }
 
@@ -342,11 +478,6 @@ void NewgroundsAPI_getThisMonthsScores(const char *param1, Any param2)
 
 void NewgroundsAPI_getScores(const char *param1, const char *param2, Any param3, const char *param4)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	const char *_loc5_ = NULL;
 	const char *_t1;
 	_loc5_ = NULL;
@@ -357,16 +488,16 @@ void NewgroundsAPI_getScores(const char *param1, const char *param2, Any param3,
 		_t1 = NewgroundsAPIEvent_SCORES_LOADED, NewgroundsAPI_callListener(_t1, false, any_obj(NewgroundsAPIError_new(any_str("SITE_ID_REQUIRED"), AS3_CAT("Host '", NewgroundsAPI_getHost(), "' does not have high scores enabled"))));
 		return;
 	}
-	dyn_set_site(&_ds1, &NewgroundsAPI_class, param3, "publisher_id", any_num(NewgroundsAPI_publisher_id));
-	dyn_set_site(&_ds2, &NewgroundsAPI_class, param3, "period", any_str(param2));
-	dyn_set_site(&_ds3, &NewgroundsAPI_class, param3, "score", any_str(param1));
-	if (dyn_bool_site(&_ds4, &NewgroundsAPI_class, param3, "user_id")) {
+	dyn_set_site(&_dx12, &NewgroundsAPI_class, param3, "publisher_id", any_num(NewgroundsAPI_publisher_id));
+	dyn_set_site(&_dx13, &NewgroundsAPI_class, param3, "period", any_str(param2));
+	dyn_set_site(&_dx14, &NewgroundsAPI_class, param3, "score", any_str(param1));
+	if (dyn_bool_site(&_dx15, &NewgroundsAPI_class, param3, "user_id")) {
 		_loc5_ = param2;
 	} else {
 		_loc5_ = AS3_CAT(param2, "-u");
 	}
 	if (any_eq(dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_score_page_counts, any_str(_loc5_)), ANY_UNDEF)) {
-		dyn_set_site(&_ds5, &NewgroundsAPI_class, param3, "request_page_count", any_bool(true));
+		dyn_set_site(&_dx16, &NewgroundsAPI_class, param3, "request_page_count", any_bool(true));
 	}
 	NewgroundsAPI_sendCommand("getScores", param3, false, any_obj(NULL), any_obj(NULL));
 }
@@ -400,7 +531,6 @@ void NewgroundsAPI_dispatchEvent(Event *param1)
 
 NewgroundsAPISaveGroup *NewgroundsAPI_getSaveGroupById(uint32_t param1)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc2_ = 0;
 	if (!(NewgroundsAPI__saveGroups != NULL) || ((int64_t)(AS3_NN(As3List *, NewgroundsAPI__saveGroups)->length) < (int64_t)1)) {
 		NewgroundsAPI_sendWarning("No save groups found", NULL);
@@ -408,7 +538,7 @@ NewgroundsAPISaveGroup *NewgroundsAPI_getSaveGroupById(uint32_t param1)
 	}
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, NewgroundsAPI__saveGroups)->length) {
-		if (any_eq(dyn_get_site(&_ds1, &NewgroundsAPI_class, List_get(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), "id"), any_num(param1))) {
+		if (any_eq(dyn_get_site(&_dx17, &NewgroundsAPI_class, List_get(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), "id"), any_num(param1))) {
 			return ((NewgroundsAPISaveGroup *)List_getObj(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)));
 		}
 		_loc2_++;
@@ -440,7 +570,6 @@ void NewgroundsAPI_addEventListener(const char *param1, Any param2, bool param3,
 
 Any NewgroundsAPI_getPeriodAliases(void)
 {
-	static As3DynSite _ds1;
 	const char *_loc2_ = NULL;
 	Any _loc1_ = ANY_NULL;
 	uint32_t _i1;
@@ -449,7 +578,7 @@ Any NewgroundsAPI_getPeriodAliases(void)
 	_loc1_ = any_obj(Dict_new());
 	for (_l1 = any_keys(NewgroundsAPI_period_aliases), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
-		dyn_index_set_in(&NewgroundsAPI_class, _loc1_, dyn_get_site(&_ds1, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_period_aliases, any_str(_loc2_)), "alias"), any_str(_loc2_));
+		dyn_index_set_in(&NewgroundsAPI_class, _loc1_, dyn_get_site(&_dx18, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_period_aliases, any_str(_loc2_)), "alias"), any_str(_loc2_));
 	}
 	return _loc1_;
 	return ANY_NULL;
@@ -519,8 +648,7 @@ void NewgroundsAPI_connectMovie(DisplayObject *param1, const char *param2, const
 
 void NewgroundsAPI_sendError(Any param1, NewgroundsAPIError *param2)
 {
-	static As3DynSite _ds1;
-	As3_traceOn ? as3_trace(AS3_CAT("[NewgroundsAPI ERROR] :: ", NewgroundsAPI_getCommandName(any_coerce_str(dyn_get_site(&_ds1, &NewgroundsAPI_class, param1, "command_id"))), "() - ", AS3_NN(NewgroundsAPIError *, param2)->name, ":\n\t\t\t\t", AS3_NN(NewgroundsAPIError *, param2)->message)) : (void)0;
+	As3_traceOn ? as3_trace(AS3_CAT("[NewgroundsAPI ERROR] :: ", NewgroundsAPI_getCommandName(any_coerce_str(dyn_get_site(&_dx19, &NewgroundsAPI_class, param1, "command_id"))), "() - ", AS3_NN(NewgroundsAPIError *, param2)->name, ":\n\t\t\t\t", AS3_NN(NewgroundsAPIError *, param2)->message)) : (void)0;
 }
 
 void NewgroundsAPI_sendMessage(const char *param1, bool param2)
@@ -545,7 +673,6 @@ NewgroundsAPISaveFile *NewgroundsAPI_newSaveFile(const char *param1)
 
 uint32_t NewgroundsAPI_get_bytesLoaded(void)
 {
-	static As3DynSite _ds1;
 	Any _loc2_ = ANY_UNDEF;
 	uint32_t _loc1_ = 0;
 	uint32_t _i1;
@@ -557,7 +684,7 @@ uint32_t NewgroundsAPI_get_bytesLoaded(void)
 			if (!list_has_item(_l1, _i1))
 				continue;
 			_loc2_ = List_get(_l1, _i1);
-			_loc1_ = AS3_UINT(any_to_num(any_add(any_num(_loc1_), dyn_get_site(&_ds1, &NewgroundsAPI_class, _loc2_, "bytesLoaded"))));
+			_loc1_ = AS3_UINT(any_to_num(any_add(any_num(_loc1_), dyn_get_site(&_dx20, &NewgroundsAPI_class, _loc2_, "bytesLoaded"))));
 		}
 	}
 	return _loc1_;
@@ -630,15 +757,6 @@ bool NewgroundsAPI_hasPublisher(void)
 
 void NewgroundsAPI_initialize(DisplayObject *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
 	Any _loc2_ = ANY_NULL;
 	_loc2_ = any_obj(NULL);
 	if (NewgroundsAPI__initialized) {
@@ -653,17 +771,17 @@ void NewgroundsAPI_initialize(DisplayObject *param1)
 	}
 	NewgroundsAPI_debug = !(NewgroundsAPI_isPublishedHost());
 	if (!NewgroundsAPI_debug && any_to_bool(_loc2_)) {
-		if (dyn_bool_site(&_ds1, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_UserName")) {
-			NewgroundsAPI_user_name = any_coerce_str(dyn_get_site(&_ds2, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_UserName"));
+		if (dyn_bool_site(&_dx21, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_UserName")) {
+			NewgroundsAPI_user_name = any_coerce_str(dyn_get_site(&_dx22, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_UserName"));
 		}
-		if (dyn_bool_site(&_ds3, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_UserID")) {
-			NewgroundsAPI_user_id = any_to_num(dyn_get_site(&_ds4, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_UserID"));
+		if (dyn_bool_site(&_dx23, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_UserID")) {
+			NewgroundsAPI_user_id = any_to_num(dyn_get_site(&_dx24, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_UserID"));
 		}
-		if (dyn_bool_site(&_ds5, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_PublisherID")) {
-			NewgroundsAPI_publisher_id = AS3_UINT(any_to_num(dyn_get_site(&_ds6, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_PublisherID")));
+		if (dyn_bool_site(&_dx25, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_PublisherID")) {
+			NewgroundsAPI_publisher_id = AS3_UINT(any_to_num(dyn_get_site(&_dx26, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_PublisherID")));
 		}
-		if (dyn_bool_site(&_ds7, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_SessionID")) {
-			NewgroundsAPI_session_id = any_coerce_str(dyn_get_site(&_ds8, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_SessionID"));
+		if (dyn_bool_site(&_dx27, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_SessionID")) {
+			NewgroundsAPI_session_id = any_coerce_str(dyn_get_site(&_dx28, &NewgroundsAPI_class, _loc2_, "NewgroundsAPI_SessionID"));
 		}
 	} else {
 		NewgroundsAPI_publisher_id = 1;
@@ -672,7 +790,7 @@ void NewgroundsAPI_initialize(DisplayObject *param1)
 		NewgroundsAPI_user_name = "API-Debugger";
 	}
 	if ((as3_str_indexOf(AS3_NN(const char *, NewgroundsAPI_host), "http://", 0) > (-1)) || (as3_str_indexOf(AS3_NN(const char *, NewgroundsAPI_host), "https://", 0) > (-1))) {
-		NewgroundsAPI_host = any_coerce_str(dyn_callv_site(&_ds9, &NewgroundsAPI_class, List_get(as3_str_split(AS3_NN(const char *, NewgroundsAPI_host), "/", 0x7fffffff), 2), "toLowerCase", 0, NULL));
+		NewgroundsAPI_host = any_coerce_str(dyn_callv_site(&_dx29, &NewgroundsAPI_class, List_get(as3_str_split(AS3_NN(const char *, NewgroundsAPI_host), "/", 0x7fffffff), 2), "toLowerCase", 0, NULL));
 	} else {
 		NewgroundsAPI_host = "localhost";
 	}
@@ -691,7 +809,6 @@ void NewgroundsAPI_getTodaysScores(const char *param1, Any param2)
 
 uint32_t NewgroundsAPI_get_bytesTotal(void)
 {
-	static As3DynSite _ds1;
 	Any _loc2_ = ANY_UNDEF;
 	uint32_t _loc1_ = 0;
 	uint32_t _i1;
@@ -705,7 +822,7 @@ uint32_t NewgroundsAPI_get_bytesTotal(void)
 			if (!list_has_item(_l1, _i1))
 				continue;
 			_loc2_ = List_get(_l1, _i1);
-			_t3 = (_t2 = _loc1_, (_t2 + Math_max(any_to_num(dyn_get_site(&_ds1, &NewgroundsAPI_class, _loc2_, "bytesTotal")), 1))), _loc1_ = AS3_UINT(_t3), _t3;
+			_t3 = (_t2 = _loc1_, (_t2 + Math_max(any_to_num(dyn_get_site(&_dx30, &NewgroundsAPI_class, _loc2_, "bytesTotal")), 1))), _loc1_ = AS3_UINT(_t3), _t3;
 		}
 	}
 	return _loc1_;
@@ -790,16 +907,12 @@ void NewgroundsAPI_loadNewgrounds(void)
 
 void NewgroundsAPI_saveFile(NewgroundsAPISaveFile *param1, bool param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Any _loc3_ = ANY_NULL;
 	As3Bytes *_loc4_ = NULL;
 	Any _loc5_ = ANY_NULL;
 	_loc3_ = NewgroundsAPISaveFile_toObject((NewgroundsAPISaveFile *)param1);
-	dyn_set_site(&_ds1, &NewgroundsAPI_class, _loc3_, "user_name", any_str(NewgroundsAPI_user_name));
-	dyn_set_site(&_ds2, &NewgroundsAPI_class, _loc3_, "overwrite", any_num((param2 ? 1 : 0)));
+	dyn_set_site(&_dx31, &NewgroundsAPI_class, _loc3_, "user_name", any_str(NewgroundsAPI_user_name));
+	dyn_set_site(&_dx32, &NewgroundsAPI_class, _loc3_, "overwrite", any_num((param2 ? 1 : 0)));
 	_loc4_ = As3Bytes_new();
 	if (as3_is(any_to_inst(NewgroundsAPISaveFile_get_contents(param1)), &ByteArray_class)) {
 		As3Bytes_writeByte(_loc4_, 0);
@@ -810,9 +923,9 @@ void NewgroundsAPI_saveFile(NewgroundsAPISaveFile *param1, bool param2)
 	}
 	As3Bytes_compress(_loc4_, NULL);
 	_loc5_ = any_obj(Dict_new());
-	dyn_set_site(&_ds3, &NewgroundsAPI_class, _loc5_, "file", any_obj(_loc4_));
+	dyn_set_site(&_dx33, &NewgroundsAPI_class, _loc5_, "file", any_obj(_loc4_));
 	if (NewgroundsAPISaveFile_get_thumbnail(param1) != NULL) {
-		dyn_set_site(&_ds4, &NewgroundsAPI_class, _loc5_, "thumbnail", any_obj(PNGEncoder_encode(NewgroundsAPISaveFile_get_thumbnail(param1))));
+		dyn_set_site(&_dx34, &NewgroundsAPI_class, _loc5_, "thumbnail", any_obj(PNGEncoder_encode(NewgroundsAPISaveFile_get_thumbnail(param1))));
 	}
 	NewgroundsAPI_sendSecureCommand("saveFile", _loc3_, any_obj(NULL), _loc5_, any_obj(param1));
 }
@@ -899,10 +1012,6 @@ void NewgroundsAPI_postScore(const char *param1, Number param2, bool param3)
 
 void NewgroundsAPI_onCommandComplete(Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Any _loc4_ = ANY_NULL;
 	NewgroundsAPIError *_loc5_ = NULL;
 	NewgroundsURLLoader *_loc2_ = NULL;
@@ -924,11 +1033,11 @@ void NewgroundsAPI_onCommandComplete(Event *param1)
 	} else {
 		_loc4_ = any_obj(Dict_of(1, "success", any_bool(false)));
 	}
-	if (!(dyn_bool_site(&_ds1, &NewgroundsAPI_class, _loc4_, "success"))) {
-		_loc5_ = NewgroundsAPIError_new(dyn_get_site(&_ds2, &NewgroundsAPI_class, _loc4_, "error_code"), any_coerce_str(dyn_get_site(&_ds3, &NewgroundsAPI_class, _loc4_, "error_msg")));
+	if (!(dyn_bool_site(&_dx35, &NewgroundsAPI_class, _loc4_, "success"))) {
+		_loc5_ = NewgroundsAPIError_new(dyn_get_site(&_dx36, &NewgroundsAPI_class, _loc4_, "error_code"), any_coerce_str(dyn_get_site(&_dx37, &NewgroundsAPI_class, _loc4_, "error_msg")));
 		NewgroundsAPI_sendError(_loc4_, _loc5_);
 	} else {
-		dyn_set_site(&_ds4, &NewgroundsAPI_class, _loc4_, "owner", AS3_NN(NewgroundsURLLoader *, _loc2_)->owner);
+		dyn_set_site(&_dx38, &NewgroundsAPI_class, _loc4_, "owner", AS3_NN(NewgroundsURLLoader *, _loc2_)->owner);
 		NewgroundsAPI_doEvent(_loc4_);
 	}
 }
@@ -964,7 +1073,6 @@ void NewgroundsAPI_populateMedals(As3List *param1)
 
 const char *NewgroundsAPI_getPeriodAlias(const char *param1)
 {
-	static As3DynSite _ds1;
 	const char *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
@@ -972,7 +1080,7 @@ const char *NewgroundsAPI_getPeriodAlias(const char *param1)
 	for (_l1 = any_keys(NewgroundsAPI_period_aliases), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		if (as3_streq(_loc2_, param1)) {
-			return any_coerce_str(dyn_get_site(&_ds1, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_period_aliases, any_str(_loc2_)), "alias"));
+			return any_coerce_str(dyn_get_site(&_dx39, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_period_aliases, any_str(_loc2_)), "alias"));
 		}
 	}
 	return NULL;
@@ -981,8 +1089,6 @@ const char *NewgroundsAPI_getPeriodAlias(const char *param1)
 
 void NewgroundsAPI_loadMedals(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	Any _loc1_ = ANY_NULL;
 	if (NewgroundsAPI__medals != NULL) {
 		NewgroundsAPI_dispatchEvent((Event *)NewgroundsAPIEvent_new(NewgroundsAPIEvent_MEDALS_LOADED, true, any_obj(NewgroundsAPI_get_medals())));
@@ -990,8 +1096,8 @@ void NewgroundsAPI_loadMedals(void)
 	}
 	_loc1_ = any_obj(Dict_new());
 	if (NewgroundsAPI_hasUserSession()) {
-		dyn_set_site(&_ds1, &NewgroundsAPI_class, _loc1_, "publisher_id", any_num(NewgroundsAPI_publisher_id));
-		dyn_set_site(&_ds2, &NewgroundsAPI_class, _loc1_, "user_id", any_num(NewgroundsAPI_user_id));
+		dyn_set_site(&_dx40, &NewgroundsAPI_class, _loc1_, "publisher_id", any_num(NewgroundsAPI_publisher_id));
+		dyn_set_site(&_dx41, &NewgroundsAPI_class, _loc1_, "user_id", any_num(NewgroundsAPI_user_id));
 	}
 	NewgroundsAPI_sendCommand("getMedals", _loc1_, false, any_obj(NULL), any_obj(NULL));
 }
@@ -1039,109 +1145,6 @@ void NewgroundsAPI_saveLocal(const char *volatile param1, Any volatile param2, u
 
 void NewgroundsAPI_doEvent(Any param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
-	static As3DynSite _ds34;
-	static As3DynSite _ds35;
-	static As3DynSite _ds36;
-	static As3DynSite _ds37;
-	static As3DynSite _ds38;
-	static As3DynSite _ds39;
-	static As3DynSite _ds40;
-	static As3DynSite _ds41;
-	static As3DynSite _ds42;
-	static As3DynSite _ds43;
-	static As3DynSite _ds44;
-	static As3DynSite _ds45;
-	static As3DynSite _ds46;
-	static As3DynSite _ds47;
-	static As3DynSite _ds48;
-	static As3DynSite _ds49;
-	static As3DynSite _ds50;
-	static As3DynSite _ds51;
-	static As3DynSite _ds52;
-	static As3DynSite _ds53;
-	static As3DynSite _ds54;
-	static As3DynSite _ds55;
-	static As3DynSite _ds56;
-	static As3DynSite _ds57;
-	static As3DynSite _ds58;
-	static As3DynSite _ds59;
-	static As3DynSite _ds60;
-	static As3DynSite _ds61;
-	static As3DynSite _ds62;
-	static As3DynSite _ds63;
-	static As3DynSite _ds64;
-	static As3DynSite _ds65;
-	static As3DynSite _ds66;
-	static As3DynSite _ds67;
-	static As3DynSite _ds68;
-	static As3DynSite _ds69;
-	static As3DynSite _ds70;
-	static As3DynSite _ds71;
-	static As3DynSite _ds72;
-	static As3DynSite _ds73;
-	static As3DynSite _ds74;
-	static As3DynSite _ds75;
-	static As3DynSite _ds76;
-	static As3DynSite _ds77;
-	static As3DynSite _ds78;
-	static As3DynSite _ds79;
-	static As3DynSite _ds80;
-	static As3DynSite _ds81;
-	static As3DynSite _ds82;
-	static As3DynSite _ds83;
-	static As3DynSite _ds84;
-	static As3DynSite _ds85;
-	static As3DynSite _ds86;
-	static As3DynSite _ds87;
-	static As3DynSite _ds88;
-	static As3DynSite _ds89;
-	static As3DynSite _ds90;
-	static As3DynSite _ds91;
-	static As3DynSite _ds92;
-	static As3DynSite _ds93;
-	static As3DynSite _ds94;
-	static As3DynSite _ds95;
-	static As3DynSite _ds96;
-	static As3DynSite _ds97;
-	static As3DynSite _ds98;
-	static As3DynSite _ds99;
-	static As3DynSite _ds100;
-	static As3DynSite _ds101;
-	static As3DynSite _ds102;
-	static As3DynSite _ds103;
 	const char *_loc2_ = NULL;
 	Any _loc3_ = ANY_NULL;
 	const char *_loc4_ = NULL;
@@ -1179,55 +1182,55 @@ void NewgroundsAPI_doEvent(Any param1)
 	_loc12_ = any_obj(NULL);
 	_loc13_ = NULL;
 	_loc14_ = 0;
-	_t2 = NewgroundsAPI_getCommandName(any_coerce_str(dyn_get_site(&_ds1, &NewgroundsAPI_class, param1, "command_id")));
+	_t2 = NewgroundsAPI_getCommandName(any_coerce_str(dyn_get_site(&_dx42, &NewgroundsAPI_class, param1, "command_id")));
 	_s1 = as3_streq(_t2, "connectMovie") ? 0 : as3_streq(_t2, "preloadSettings") ? 1 : as3_streq(_t2, "logCustomEvent") ? 2 : as3_streq(_t2, "postScore") ? 3 : as3_streq(_t2, "getScores") ? 4 : as3_streq(_t2, "unlockMedal") ? 5 : as3_streq(_t2, "getMedals") ? 6 : as3_streq(_t2, "lookupSaveFiles") ? 7 : as3_streq(_t2, "rateSaveFile") ? 8 : as3_streq(_t2, "saveFile") ? 9 : as3_streq(_t2, "checkFilePrivs") ? 10 : -1;
 	switch (_s1) {
 	case 0:
 		Timer_stop((Timer *)NewgroundsAPI_timeoutTimer);
 		NewgroundsAPI_sendMessage("You have successfully connected to the Newgrounds API Gateway", false);
-		NewgroundsAPI_sendMessage(AS3_CAT("Movie identified as \"", any_to_str(dyn_get_site(&_ds2, &NewgroundsAPI_class, param1, "movie_name")), "\""), false);
-		NewgroundsAPI_callListener(NewgroundsAPIEvent_MOVIE_CONNECTED, dyn_bool_site(&_ds3, &NewgroundsAPI_class, param1, "success"), any_obj(Dict_of(1, "movie_name", dyn_get_site(&_ds4, &NewgroundsAPI_class, param1, "movie_name"))));
+		NewgroundsAPI_sendMessage(AS3_CAT("Movie identified as \"", any_to_str(dyn_get_site(&_dx43, &NewgroundsAPI_class, param1, "movie_name")), "\""), false);
+		NewgroundsAPI_callListener(NewgroundsAPIEvent_MOVIE_CONNECTED, dyn_bool_site(&_dx44, &NewgroundsAPI_class, param1, "success"), any_obj(Dict_of(1, "movie_name", dyn_get_site(&_dx45, &NewgroundsAPI_class, param1, "movie_name"))));
 		_loc5_ = false;
-		if (any_strict_eq(dyn_get_site(&_ds5, &NewgroundsAPI_class, param1, "ad_status"), any_num((-1)))) {
+		if (any_strict_eq(dyn_get_site(&_dx46, &NewgroundsAPI_class, param1, "ad_status"), any_num((-1)))) {
 			_loc2_ = "This movie was not approved to run Flash Ads.";
 			NewgroundsAPI_sendWarning(_loc2_, NULL);
 			NewgroundsAPI_sendWarning(AS3_CAT("visit ", NewgroundsAPI_AD_TERMS_URL, " to view our approval guidelines"), NULL);
-			if (!(dyn_bool_site(&_ds6, &NewgroundsAPI_class, param1, "ad_url"))) {
+			if (!(dyn_bool_site(&_dx47, &NewgroundsAPI_class, param1, "ad_url"))) {
 				_t3 = NewgroundsAPIEvent_ADS_APPROVED, NewgroundsAPI_callListener(_t3, false, any_obj(NewgroundsAPIError_new(any_str("FLASH_ADS_NOT_APPROVED"), _loc2_)));
 			} else {
 				_loc5_ = true;
 			}
-		} else if (any_strict_eq(dyn_get_site(&_ds7, &NewgroundsAPI_class, param1, "ad_status"), any_num(0))) {
+		} else if (any_strict_eq(dyn_get_site(&_dx48, &NewgroundsAPI_class, param1, "ad_status"), any_num(0))) {
 			_loc2_ = "Flash Ads are currently awaiting approval.";
 			NewgroundsAPI_sendNotice(_loc2_, NULL);
-			if (!(dyn_bool_site(&_ds8, &NewgroundsAPI_class, param1, "ad_url"))) {
+			if (!(dyn_bool_site(&_dx49, &NewgroundsAPI_class, param1, "ad_url"))) {
 				_t4 = NewgroundsAPIEvent_ADS_APPROVED, NewgroundsAPI_callListener(_t4, false, any_obj(NewgroundsAPIError_new(any_str("FLASH_ADS_NOT_APPROVED"), _loc2_)));
 			} else {
 				_loc5_ = true;
 			}
 		}
-		if (dyn_bool_site(&_ds9, &NewgroundsAPI_class, param1, "ad_url")) {
-			NewgroundsAPI_ad_url = pkgfn_unescape_call(any_coerce_str(dyn_get_site(&_ds10, &NewgroundsAPI_class, param1, "ad_url")));
+		if (dyn_bool_site(&_dx50, &NewgroundsAPI_class, param1, "ad_url")) {
+			NewgroundsAPI_ad_url = pkgfn_unescape_call(any_coerce_str(dyn_get_site(&_dx51, &NewgroundsAPI_class, param1, "ad_url")));
 			if (!_loc5_) {
 				NewgroundsAPI_sendMessage("This movie has been approved to run Flash Ads!", false);
 			}
 			NewgroundsAPI_callListener(NewgroundsAPIEvent_ADS_APPROVED, true, ANY_UNDEF);
 		}
-		if (dyn_bool_site(&_ds11, &NewgroundsAPI_class, param1, "deny_host")) {
+		if (dyn_bool_site(&_dx52, &NewgroundsAPI_class, param1, "deny_host")) {
 			_loc2_ = AS3_CAT(NewgroundsAPI_getHost(), " does not have permission to run this movie!");
 			NewgroundsAPI_sendWarning(_loc2_, NULL);
 			NewgroundsAPI_sendWarning(AS3_CAT("\tUpdate your API configuration to unblock ", NewgroundsAPI_getHost()), NULL);
-			_t5 = NewgroundsAPIEvent_HOST_BLOCKED, NewgroundsAPI_callListener(_t5, true, (_t6 = any_str(pkgfn_unescape_call(any_coerce_str(dyn_get_site(&_ds12, &NewgroundsAPI_class, param1, "movie_url")))), any_obj(Dict_of(2, "movie_url", _t6, "redirect_url", any_str(NewgroundsAPI_getOfficialVersionURL())))));
+			_t5 = NewgroundsAPIEvent_HOST_BLOCKED, NewgroundsAPI_callListener(_t5, true, (_t6 = any_str(pkgfn_unescape_call(any_coerce_str(dyn_get_site(&_dx53, &NewgroundsAPI_class, param1, "movie_url")))), any_obj(Dict_of(2, "movie_url", _t6, "redirect_url", any_str(NewgroundsAPI_getOfficialVersionURL())))));
 		}
-		if (dyn_bool_site(&_ds13, &NewgroundsAPI_class, param1, "movie_version")) {
+		if (dyn_bool_site(&_dx54, &NewgroundsAPI_class, param1, "movie_version")) {
 			NewgroundsAPI_sendWarning("According to your API Configuration, this version is out of date.", NULL);
 			if (as3_str_truthy(NewgroundsAPI_version)) {
 				NewgroundsAPI_sendWarning(AS3_CAT("\tThe this movie is version ", NewgroundsAPI_version), NULL);
 			}
-			NewgroundsAPI_sendWarning(AS3_CAT("\tThe most current version is ", any_to_str(dyn_get_site(&_ds14, &NewgroundsAPI_class, param1, "movie_version"))), NULL);
-			_t7 = NewgroundsAPIEvent_NEW_VERSION_AVAILABLE, NewgroundsAPI_callListener(_t7, true, (_t8 = dyn_get_site(&_ds15, &NewgroundsAPI_class, param1, "movie_version"), _t9 = any_str(pkgfn_unescape_call(any_coerce_str(dyn_get_site(&_ds16, &NewgroundsAPI_class, param1, "movie_url")))), any_obj(Dict_of(3, "movie_version", _t8, "movie_url", _t9, "redirect_url", any_str(NewgroundsAPI_getOfficialVersionURL())))));
+			NewgroundsAPI_sendWarning(AS3_CAT("\tThe most current version is ", any_to_str(dyn_get_site(&_dx55, &NewgroundsAPI_class, param1, "movie_version"))), NULL);
+			_t7 = NewgroundsAPIEvent_NEW_VERSION_AVAILABLE, NewgroundsAPI_callListener(_t7, true, (_t8 = dyn_get_site(&_dx56, &NewgroundsAPI_class, param1, "movie_version"), _t9 = any_str(pkgfn_unescape_call(any_coerce_str(dyn_get_site(&_dx57, &NewgroundsAPI_class, param1, "movie_url")))), any_obj(Dict_of(3, "movie_version", _t8, "movie_url", _t9, "redirect_url", any_str(NewgroundsAPI_getOfficialVersionURL())))));
 		}
-		if (dyn_bool_site(&_ds17, &NewgroundsAPI_class, param1, "request_portal_url")) {
+		if (dyn_bool_site(&_dx58, &NewgroundsAPI_class, param1, "request_portal_url")) {
 			NewgroundsAPI_sendCommand("setPortalID", any_obj(Dict_of(1, "portal_url", any_str(NewgroundsAPI_host))), false, any_obj(NULL), any_obj(NULL));
 		}
 		if (NewgroundsAPI_get_preload()) {
@@ -1235,8 +1238,8 @@ void NewgroundsAPI_doEvent(Any param1)
 		}
 		break;
 	case 1:
-		if (dyn_bool_site(&_ds18, &NewgroundsAPI_class, param1, "medals")) {
-			NewgroundsAPI_populateMedals(((As3List *)any_to_obj(dyn_get_site(&_ds19, &NewgroundsAPI_class, param1, "medals"))));
+		if (dyn_bool_site(&_dx59, &NewgroundsAPI_class, param1, "medals")) {
+			NewgroundsAPI_populateMedals(((As3List *)any_to_obj(dyn_get_site(&_dx60, &NewgroundsAPI_class, param1, "medals"))));
 			if (!(NewgroundsAPI_hasUserSession()) && !(NewgroundsAPI_get_debugMode())) {
 				NewgroundsAPI_echo("Checking for SharedObject Medals...");
 				_loc8_ = NewgroundsAPI_loadLocal("medals_unlocked");
@@ -1252,104 +1255,104 @@ void NewgroundsAPI_doEvent(Any param1)
 				}
 			}
 		}
-		if (dyn_bool_site(&_ds20, &NewgroundsAPI_class, param1, "save_groups")) {
-			NewgroundsAPI_populateSaveGroups(((As3List *)any_to_obj(dyn_get_site(&_ds21, &NewgroundsAPI_class, param1, "save_groups"))));
+		if (dyn_bool_site(&_dx61, &NewgroundsAPI_class, param1, "save_groups")) {
+			NewgroundsAPI_populateSaveGroups(((As3List *)any_to_obj(dyn_get_site(&_dx62, &NewgroundsAPI_class, param1, "save_groups"))));
 		}
-		if (dyn_bool_site(&_ds22, &NewgroundsAPI_class, param1, "save_file_path")) {
-			NewgroundsAPI__saveFilePath = AS3_CAT(any_to_str(dyn_get_site(&_ds23, &NewgroundsAPI_class, param1, "save_file_path")), "/");
+		if (dyn_bool_site(&_dx63, &NewgroundsAPI_class, param1, "save_file_path")) {
+			NewgroundsAPI__saveFilePath = AS3_CAT(any_to_str(dyn_get_site(&_dx64, &NewgroundsAPI_class, param1, "save_file_path")), "/");
 		}
 		NewgroundsAPI_callListener(NewgroundsAPIEvent_METADATA_LOADED, true, ANY_UNDEF);
 		break;
 	case 2:
-		if (dyn_bool_site(&_ds24, &NewgroundsAPI_class, param1, "success")) {
-			NewgroundsAPI_sendMessage(AS3_CAT("Event '", any_to_str(dyn_get_site(&_ds25, &NewgroundsAPI_class, param1, "event")), "' was logged."), false);
+		if (dyn_bool_site(&_dx65, &NewgroundsAPI_class, param1, "success")) {
+			NewgroundsAPI_sendMessage(AS3_CAT("Event '", any_to_str(dyn_get_site(&_dx66, &NewgroundsAPI_class, param1, "event")), "' was logged."), false);
 		}
-		NewgroundsAPI_callListener(NewgroundsAPIEvent_EVENT_LOGGED, dyn_bool_site(&_ds26, &NewgroundsAPI_class, param1, "success"), any_obj(Dict_of(1, "event", dyn_get_site(&_ds27, &NewgroundsAPI_class, param1, "event"))));
+		NewgroundsAPI_callListener(NewgroundsAPIEvent_EVENT_LOGGED, dyn_bool_site(&_dx67, &NewgroundsAPI_class, param1, "success"), any_obj(Dict_of(1, "event", dyn_get_site(&_dx68, &NewgroundsAPI_class, param1, "event"))));
 		break;
 	case 3:
-		if (dyn_bool_site(&_ds28, &NewgroundsAPI_class, param1, "success")) {
+		if (dyn_bool_site(&_dx69, &NewgroundsAPI_class, param1, "success")) {
 			_loc4_ = "User";
 			if (as3_str_truthy(NewgroundsAPI_user_email)) {
 				_loc4_ = NewgroundsAPI_user_email;
 			} else if (as3_str_truthy(NewgroundsAPI_user_name)) {
 				_loc4_ = NewgroundsAPI_user_name;
 			}
-			NewgroundsAPI_sendMessage(AS3_CAT(_loc4_, " posted ", any_to_str(dyn_get_site(&_ds29, &NewgroundsAPI_class, param1, "value")), " to '", any_to_str(dyn_get_site(&_ds30, &NewgroundsAPI_class, param1, "score")), "'"), false);
-			_loc3_ = any_obj(Dict_of(3, "score", dyn_get_site(&_ds31, &NewgroundsAPI_class, param1, "score"), "value", dyn_get_site(&_ds32, &NewgroundsAPI_class, param1, "value"), "username", any_str(_loc4_)));
+			NewgroundsAPI_sendMessage(AS3_CAT(_loc4_, " posted ", any_to_str(dyn_get_site(&_dx70, &NewgroundsAPI_class, param1, "value")), " to '", any_to_str(dyn_get_site(&_dx71, &NewgroundsAPI_class, param1, "score")), "'"), false);
+			_loc3_ = any_obj(Dict_of(3, "score", dyn_get_site(&_dx72, &NewgroundsAPI_class, param1, "score"), "value", dyn_get_site(&_dx73, &NewgroundsAPI_class, param1, "value"), "username", any_str(_loc4_)));
 		}
-		NewgroundsAPI_callListener(NewgroundsAPIEvent_SCORE_POSTED, dyn_bool_site(&_ds33, &NewgroundsAPI_class, param1, "success"), _loc3_);
+		NewgroundsAPI_callListener(NewgroundsAPIEvent_SCORE_POSTED, dyn_bool_site(&_dx74, &NewgroundsAPI_class, param1, "success"), _loc3_);
 		break;
 	case 4:
-		if (dyn_bool_site(&_ds34, &NewgroundsAPI_class, param1, "user_id")) {
-			_loc6_ = any_coerce_str(dyn_get_site(&_ds35, &NewgroundsAPI_class, param1, "period"));
+		if (dyn_bool_site(&_dx75, &NewgroundsAPI_class, param1, "user_id")) {
+			_loc6_ = any_coerce_str(dyn_get_site(&_dx76, &NewgroundsAPI_class, param1, "period"));
 		} else {
-			_loc6_ = AS3_CAT(any_to_str(dyn_get_site(&_ds36, &NewgroundsAPI_class, param1, "period")), "-u");
+			_loc6_ = AS3_CAT(any_to_str(dyn_get_site(&_dx77, &NewgroundsAPI_class, param1, "period")), "-u");
 		}
-		if (dyn_bool_site(&_ds37, &NewgroundsAPI_class, param1, "total_pages")) {
-			dyn_index_set_in(&NewgroundsAPI_class, NewgroundsAPI_score_page_counts, any_str(_loc6_), dyn_get_site(&_ds38, &NewgroundsAPI_class, param1, "total_pages"));
+		if (dyn_bool_site(&_dx78, &NewgroundsAPI_class, param1, "total_pages")) {
+			dyn_index_set_in(&NewgroundsAPI_class, NewgroundsAPI_score_page_counts, any_str(_loc6_), dyn_get_site(&_dx79, &NewgroundsAPI_class, param1, "total_pages"));
 		}
-		dyn_set_site(&_ds39, &NewgroundsAPI_class, _loc3_, "user_id", dyn_get_site(&_ds40, &NewgroundsAPI_class, param1, "user_id"));
-		dyn_set_site(&_ds41, &NewgroundsAPI_class, _loc3_, "current_page", dyn_get_site(&_ds42, &NewgroundsAPI_class, param1, "current_page"));
-		dyn_set_site(&_ds43, &NewgroundsAPI_class, _loc3_, "total_pages", dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_score_page_counts, any_str(_loc6_)));
-		dyn_set_site(&_ds44, &NewgroundsAPI_class, _loc3_, "scores", dyn_get_site(&_ds45, &NewgroundsAPI_class, param1, "scores"));
-		dyn_set_site(&_ds46, &NewgroundsAPI_class, _loc3_, "period", any_str(NewgroundsAPI_getPeriodName(any_coerce_str(dyn_get_site(&_ds47, &NewgroundsAPI_class, param1, "period")))));
-		NewgroundsAPI_callListener(NewgroundsAPIEvent_SCORES_LOADED, dyn_bool_site(&_ds48, &NewgroundsAPI_class, param1, "success"), _loc3_);
+		dyn_set_site(&_dx81, &NewgroundsAPI_class, _loc3_, "user_id", dyn_get_site(&_dx80, &NewgroundsAPI_class, param1, "user_id"));
+		dyn_set_site(&_dx83, &NewgroundsAPI_class, _loc3_, "current_page", dyn_get_site(&_dx82, &NewgroundsAPI_class, param1, "current_page"));
+		dyn_set_site(&_dx84, &NewgroundsAPI_class, _loc3_, "total_pages", dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_score_page_counts, any_str(_loc6_)));
+		dyn_set_site(&_dx86, &NewgroundsAPI_class, _loc3_, "scores", dyn_get_site(&_dx85, &NewgroundsAPI_class, param1, "scores"));
+		dyn_set_site(&_dx88, &NewgroundsAPI_class, _loc3_, "period", any_str(NewgroundsAPI_getPeriodName(any_coerce_str(dyn_get_site(&_dx87, &NewgroundsAPI_class, param1, "period")))));
+		NewgroundsAPI_callListener(NewgroundsAPIEvent_SCORES_LOADED, dyn_bool_site(&_dx89, &NewgroundsAPI_class, param1, "success"), _loc3_);
 		break;
 	case 5:
 		if (NewgroundsAPI__medals != NULL) {
-			_loc10_ = NewgroundsAPI_getMedalByName(any_coerce_str(dyn_get_site(&_ds49, &NewgroundsAPI_class, param1, "medal_name")));
+			_loc10_ = NewgroundsAPI_getMedalByName(any_coerce_str(dyn_get_site(&_dx90, &NewgroundsAPI_class, param1, "medal_name")));
 			NewgroundsAPIMedal_set_unlocked(_loc10_, true);
 		}
-		NewgroundsAPI_callListener(NewgroundsAPIEvent_MEDAL_UNLOCKED, dyn_bool_site(&_ds50, &NewgroundsAPI_class, param1, "success"), any_obj(_loc10_));
+		NewgroundsAPI_callListener(NewgroundsAPIEvent_MEDAL_UNLOCKED, dyn_bool_site(&_dx91, &NewgroundsAPI_class, param1, "success"), any_obj(_loc10_));
 		break;
 	case 6:
-		NewgroundsAPI_populateMedals(((As3List *)any_to_obj(dyn_get_site(&_ds51, &NewgroundsAPI_class, param1, "medals"))));
-		NewgroundsAPI_callListener(NewgroundsAPIEvent_MEDALS_LOADED, dyn_bool_site(&_ds52, &NewgroundsAPI_class, param1, "success"), _loc3_);
+		NewgroundsAPI_populateMedals(((As3List *)any_to_obj(dyn_get_site(&_dx92, &NewgroundsAPI_class, param1, "medals"))));
+		NewgroundsAPI_callListener(NewgroundsAPIEvent_MEDALS_LOADED, dyn_bool_site(&_dx93, &NewgroundsAPI_class, param1, "success"), _loc3_);
 		break;
 	case 7:
 		_loc7_ = List_new();
 		_loc11_ = 0;
-		while (_loc11_ < any_to_num(dyn_get_site(&_ds53, &NewgroundsAPI_class, dyn_get_site(&_ds54, &NewgroundsAPI_class, param1, "files"), "length"))) {
-			_loc12_ = dyn_index_in(&NewgroundsAPI_class, dyn_get_site(&_ds55, &NewgroundsAPI_class, param1, "files"), any_num(_loc11_));
-			_loc13_ = NewgroundsAPISaveFile_new(NewgroundsAPI_getSaveGroupById(AS3_UINT(any_to_num(dyn_get_site(&_ds56, &NewgroundsAPI_class, param1, "group_id")))));
-			NewgroundsAPISaveFile_set_name(_loc13_, any_coerce_str(dyn_get_site(&_ds57, &NewgroundsAPI_class, _loc12_, "filename")));
-			NewgroundsAPISaveFile_set_id(_loc13_, AS3_UINT(any_to_num(dyn_get_site(&_ds58, &NewgroundsAPI_class, _loc12_, "save_id"))));
-			NewgroundsAPISaveFile_set_description(_loc13_, any_coerce_str(dyn_get_site(&_ds59, &NewgroundsAPI_class, _loc12_, "description")));
-			NewgroundsAPISaveFile_set_thumbnailUrl(_loc13_, any_coerce_str(dyn_get_site(&_ds60, &NewgroundsAPI_class, _loc12_, "thumb")));
-			NewgroundsAPISaveFile_set_fileUrl(_loc13_, AS3_CAT(as3_str_add_any(NewgroundsAPI__saveFilePath, dyn_get_site(&_ds61, &NewgroundsAPI_class, _loc12_, "file"))));
-			if (dyn_bool_site(&_ds62, &NewgroundsAPI_class, _loc12_, "keys") && dyn_bool_site(&_ds63, &NewgroundsAPI_class, dyn_get_site(&_ds64, &NewgroundsAPI_class, _loc12_, "keys"), "length")) {
+		while (_loc11_ < any_to_num(dyn_get_site(&_dx95, &NewgroundsAPI_class, dyn_get_site(&_dx94, &NewgroundsAPI_class, param1, "files"), "length"))) {
+			_loc12_ = dyn_index_in(&NewgroundsAPI_class, dyn_get_site(&_dx96, &NewgroundsAPI_class, param1, "files"), any_num(_loc11_));
+			_loc13_ = NewgroundsAPISaveFile_new(NewgroundsAPI_getSaveGroupById(AS3_UINT(any_to_num(dyn_get_site(&_dx97, &NewgroundsAPI_class, param1, "group_id")))));
+			NewgroundsAPISaveFile_set_name(_loc13_, any_coerce_str(dyn_get_site(&_dx98, &NewgroundsAPI_class, _loc12_, "filename")));
+			NewgroundsAPISaveFile_set_id(_loc13_, AS3_UINT(any_to_num(dyn_get_site(&_dx99, &NewgroundsAPI_class, _loc12_, "save_id"))));
+			NewgroundsAPISaveFile_set_description(_loc13_, any_coerce_str(dyn_get_site(&_dx100, &NewgroundsAPI_class, _loc12_, "description")));
+			NewgroundsAPISaveFile_set_thumbnailUrl(_loc13_, any_coerce_str(dyn_get_site(&_dx101, &NewgroundsAPI_class, _loc12_, "thumb")));
+			NewgroundsAPISaveFile_set_fileUrl(_loc13_, AS3_CAT(as3_str_add_any(NewgroundsAPI__saveFilePath, dyn_get_site(&_dx102, &NewgroundsAPI_class, _loc12_, "file"))));
+			if (dyn_bool_site(&_dx103, &NewgroundsAPI_class, _loc12_, "keys") && dyn_bool_site(&_dx105, &NewgroundsAPI_class, dyn_get_site(&_dx104, &NewgroundsAPI_class, _loc12_, "keys"), "length")) {
 				_loc14_ = 0;
-				while (_loc14_ < any_to_num(dyn_get_site(&_ds65, &NewgroundsAPI_class, dyn_get_site(&_ds66, &NewgroundsAPI_class, _loc12_, "keys"), "length"))) {
-					NewgroundsAPISaveFile_setKey((NewgroundsAPISaveFile *)_loc13_, dyn_get_site(&_ds67, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, dyn_get_site(&_ds68, &NewgroundsAPI_class, _loc12_, "keys"), any_num(_loc14_)), "id"), dyn_get_site(&_ds69, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, dyn_get_site(&_ds70, &NewgroundsAPI_class, _loc12_, "keys"), any_num(_loc14_)), "value"));
+				while (_loc14_ < any_to_num(dyn_get_site(&_dx107, &NewgroundsAPI_class, dyn_get_site(&_dx106, &NewgroundsAPI_class, _loc12_, "keys"), "length"))) {
+					NewgroundsAPISaveFile_setKey((NewgroundsAPISaveFile *)_loc13_, dyn_get_site(&_dx109, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, dyn_get_site(&_dx108, &NewgroundsAPI_class, _loc12_, "keys"), any_num(_loc14_)), "id"), dyn_get_site(&_dx111, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, dyn_get_site(&_dx110, &NewgroundsAPI_class, _loc12_, "keys"), any_num(_loc14_)), "value"));
 					_loc14_++;
 				}
 			}
-			if (dyn_bool_site(&_ds71, &NewgroundsAPI_class, _loc12_, "ratings") && dyn_bool_site(&_ds72, &NewgroundsAPI_class, dyn_get_site(&_ds73, &NewgroundsAPI_class, _loc12_, "ratings"), "length")) {
+			if (dyn_bool_site(&_dx112, &NewgroundsAPI_class, _loc12_, "ratings") && dyn_bool_site(&_dx114, &NewgroundsAPI_class, dyn_get_site(&_dx113, &NewgroundsAPI_class, _loc12_, "ratings"), "length")) {
 				_loc14_ = 0;
-				while (_loc14_ < any_to_num(dyn_get_site(&_ds74, &NewgroundsAPI_class, dyn_get_site(&_ds75, &NewgroundsAPI_class, _loc12_, "ratings"), "length"))) {
-					NewgroundsAPISaveFile_setRating((NewgroundsAPISaveFile *)_loc13_, dyn_get_site(&_ds76, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, dyn_get_site(&_ds77, &NewgroundsAPI_class, _loc12_, "ratings"), any_num(_loc14_)), "id"), any_to_num(dyn_get_site(&_ds78, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, dyn_get_site(&_ds79, &NewgroundsAPI_class, _loc12_, "ratings"), any_num(_loc14_)), "votes")), any_to_num(dyn_get_site(&_ds80, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, dyn_get_site(&_ds81, &NewgroundsAPI_class, _loc12_, "ratings"), any_num(_loc14_)), "score")));
+				while (_loc14_ < any_to_num(dyn_get_site(&_dx116, &NewgroundsAPI_class, dyn_get_site(&_dx115, &NewgroundsAPI_class, _loc12_, "ratings"), "length"))) {
+					NewgroundsAPISaveFile_setRating((NewgroundsAPISaveFile *)_loc13_, dyn_get_site(&_dx118, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, dyn_get_site(&_dx117, &NewgroundsAPI_class, _loc12_, "ratings"), any_num(_loc14_)), "id"), any_to_num(dyn_get_site(&_dx120, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, dyn_get_site(&_dx119, &NewgroundsAPI_class, _loc12_, "ratings"), any_num(_loc14_)), "votes")), any_to_num(dyn_get_site(&_dx122, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, dyn_get_site(&_dx121, &NewgroundsAPI_class, _loc12_, "ratings"), any_num(_loc14_)), "score")));
 					_loc14_++;
 				}
 			}
 			List_push(AS3_NN(As3List *, _loc7_), any_obj(_loc13_));
 			_loc11_++;
 		}
-		dyn_callv_site(&_ds82, &NewgroundsAPI_class, dyn_get_site(&_ds83, &NewgroundsAPI_class, param1, "owner"), "dispatchEvent", 1, (Any[]){any_obj(NewgroundsAPIEvent_new(NewgroundsAPIEvent_QUERY_COMPLETE, dyn_bool_site(&_ds84, &NewgroundsAPI_class, param1, "success"), any_obj(_loc7_)))});
+		dyn_callv_site(&_dx124, &NewgroundsAPI_class, dyn_get_site(&_dx123, &NewgroundsAPI_class, param1, "owner"), "dispatchEvent", 1, (Any[]){any_obj(NewgroundsAPIEvent_new(NewgroundsAPIEvent_QUERY_COMPLETE, dyn_bool_site(&_dx125, &NewgroundsAPI_class, param1, "success"), any_obj(_loc7_)))});
 		break;
 	case 8:
-		_loc13_ = ((NewgroundsAPISaveFile *)any_to_obj(dyn_get_site(&_ds85, &NewgroundsAPI_class, param1, "owner")));
-		if (dyn_bool_site(&_ds86, &NewgroundsAPI_class, param1, "success")) {
-			NewgroundsAPISaveFile_setRating((NewgroundsAPISaveFile *)_loc13_, dyn_get_site(&_ds87, &NewgroundsAPI_class, param1, "rating_id"), any_to_num(dyn_get_site(&_ds88, &NewgroundsAPI_class, param1, "votes")), any_to_num(dyn_get_site(&_ds89, &NewgroundsAPI_class, param1, "score")));
+		_loc13_ = ((NewgroundsAPISaveFile *)any_to_obj(dyn_get_site(&_dx126, &NewgroundsAPI_class, param1, "owner")));
+		if (dyn_bool_site(&_dx127, &NewgroundsAPI_class, param1, "success")) {
+			NewgroundsAPISaveFile_setRating((NewgroundsAPISaveFile *)_loc13_, dyn_get_site(&_dx128, &NewgroundsAPI_class, param1, "rating_id"), any_to_num(dyn_get_site(&_dx129, &NewgroundsAPI_class, param1, "votes")), any_to_num(dyn_get_site(&_dx130, &NewgroundsAPI_class, param1, "score")));
 		}
-		EventDispatcher_dispatchEvent((EventDispatcher *)_loc13_, (Event *)NewgroundsAPIEvent_new(NewgroundsAPIEvent_VOTE_COMPLETE, dyn_bool_site(&_ds90, &NewgroundsAPI_class, param1, "success"), param1));
+		EventDispatcher_dispatchEvent((EventDispatcher *)_loc13_, (Event *)NewgroundsAPIEvent_new(NewgroundsAPIEvent_VOTE_COMPLETE, dyn_bool_site(&_dx131, &NewgroundsAPI_class, param1, "success"), param1));
 		break;
 	case 9:
-		_loc3_ = any_obj(Dict_of(5, "save_id", dyn_get_site(&_ds91, &NewgroundsAPI_class, param1, "save_id"), "filename", dyn_get_site(&_ds92, &NewgroundsAPI_class, param1, "filename"), "file_url", dyn_get_site(&_ds93, &NewgroundsAPI_class, param1, "file_url"), "thumbnail", dyn_get_site(&_ds94, &NewgroundsAPI_class, param1, "thumbnail"), "icon", dyn_get_site(&_ds95, &NewgroundsAPI_class, param1, "icon")));
-		dyn_callv_site(&_ds96, &NewgroundsAPI_class, dyn_get_site(&_ds97, &NewgroundsAPI_class, param1, "owner"), "dispatchEvent", 1, (Any[]){any_obj(NewgroundsAPIEvent_new(NewgroundsAPIEvent_FILE_SAVED, dyn_bool_site(&_ds98, &NewgroundsAPI_class, param1, "success"), _loc3_))});
+		_loc3_ = any_obj(Dict_of(5, "save_id", dyn_get_site(&_dx132, &NewgroundsAPI_class, param1, "save_id"), "filename", dyn_get_site(&_dx133, &NewgroundsAPI_class, param1, "filename"), "file_url", dyn_get_site(&_dx134, &NewgroundsAPI_class, param1, "file_url"), "thumbnail", dyn_get_site(&_dx135, &NewgroundsAPI_class, param1, "thumbnail"), "icon", dyn_get_site(&_dx136, &NewgroundsAPI_class, param1, "icon")));
+		dyn_callv_site(&_dx138, &NewgroundsAPI_class, dyn_get_site(&_dx137, &NewgroundsAPI_class, param1, "owner"), "dispatchEvent", 1, (Any[]){any_obj(NewgroundsAPIEvent_new(NewgroundsAPIEvent_FILE_SAVED, dyn_bool_site(&_dx139, &NewgroundsAPI_class, param1, "success"), _loc3_))});
 		break;
 	case 10:
-		_loc3_ = any_obj(Dict_of(4, "filename", dyn_get_site(&_ds99, &NewgroundsAPI_class, param1, "filename"), "folder", dyn_get_site(&_ds100, &NewgroundsAPI_class, param1, "folder"), "can_read", dyn_get_site(&_ds101, &NewgroundsAPI_class, param1, "can_read"), "can_write", dyn_get_site(&_ds102, &NewgroundsAPI_class, param1, "can_write")));
-		NewgroundsAPI_callListener(NewgroundsAPIEvent_FILE_PRIVS_LOADED, dyn_bool_site(&_ds103, &NewgroundsAPI_class, param1, "success"), _loc3_);
+		_loc3_ = any_obj(Dict_of(4, "filename", dyn_get_site(&_dx140, &NewgroundsAPI_class, param1, "filename"), "folder", dyn_get_site(&_dx141, &NewgroundsAPI_class, param1, "folder"), "can_read", dyn_get_site(&_dx142, &NewgroundsAPI_class, param1, "can_read"), "can_write", dyn_get_site(&_dx143, &NewgroundsAPI_class, param1, "can_write")));
+		NewgroundsAPI_callListener(NewgroundsAPIEvent_FILE_PRIVS_LOADED, dyn_bool_site(&_dx144, &NewgroundsAPI_class, param1, "success"), _loc3_);
 		;
 	}
 }
@@ -1362,7 +1365,6 @@ bool NewgroundsAPI_hasEventListener(const char *param1)
 
 NewgroundsAPISaveGroup *NewgroundsAPI_getSaveGroupByName(const char *param1)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc2_ = 0;
 	if (!(NewgroundsAPI__saveGroups != NULL) || ((int64_t)(AS3_NN(As3List *, NewgroundsAPI__saveGroups)->length) < (int64_t)1)) {
 		NewgroundsAPI_sendWarning("No save groups found", NULL);
@@ -1370,7 +1372,7 @@ NewgroundsAPISaveGroup *NewgroundsAPI_getSaveGroupByName(const char *param1)
 	}
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, NewgroundsAPI__saveGroups)->length) {
-		if (as3_streq(any_to_str(dyn_get_site(&_ds1, &NewgroundsAPI_class, List_get(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), "name")), param1)) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx145, &NewgroundsAPI_class, List_get(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), "name")), param1)) {
 			return ((NewgroundsAPISaveGroup *)List_getObj(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)));
 		}
 		_loc2_++;
@@ -1398,7 +1400,6 @@ void NewgroundsAPI_getAlltimeScores(const char *param1, Any param2)
 
 const char *NewgroundsAPI_getPeriodName(const char *param1)
 {
-	static As3DynSite _ds1;
 	const char *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
@@ -1406,7 +1407,7 @@ const char *NewgroundsAPI_getPeriodName(const char *param1)
 	for (_l1 = any_keys(NewgroundsAPI_period_aliases), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		if (as3_streq(_loc2_, param1)) {
-			return any_coerce_str(dyn_get_site(&_ds1, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_period_aliases, any_str(_loc2_)), "name"));
+			return any_coerce_str(dyn_get_site(&_dx146, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_period_aliases, any_str(_loc2_)), "name"));
 		}
 	}
 	return NULL;

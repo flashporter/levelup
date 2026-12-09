@@ -1,6 +1,8 @@
 /* com/titch/GatherUpDemo/gui/GathFaces.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 static const GameVT GathFaces_gvt = {
 	.FlxCore_render = (void *)FlxSprite_render,
 	.FlxCore_update = (void *)FlxSprite_update,
@@ -51,12 +53,11 @@ void GathFaces_ctor(GathFaces *self)
 
 bool GathFaces_setFace(GathFaces *self, const char *param1)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc2_ = 0;
 	AS3_SELF(self);
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, ((As3List *)self->_animations))->length) {
-		if (as3_streq(any_to_str(dyn_get_site(&_ds1, NULL, List_get(((As3List *)self->_animations), (int32_t)(_loc2_)), "name")), param1)) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx1, NULL, List_get(((As3List *)self->_animations), (int32_t)(_loc2_)), "name")), param1)) {
 			FlxSprite_play((FlxSprite *)self, param1, false);
 			return true;
 		}

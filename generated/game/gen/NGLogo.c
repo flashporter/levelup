@@ -1,7 +1,7 @@
 /* com/titch/LevelUp/data/NGLogo.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const Number _table1[37] = {
+static const Number _table2[37] = {
 	26, 21, 20, 14, 9, 8, 2, 3, 4, 5, 11, 10, 17, 16, 15, 23,
 	22, 29, 28, 27, 35, 34, 33, 32, 31, 30, 24, 18, 12, 6, 0, 1,
 	7, 13, 19, 25, 31,
@@ -63,7 +63,7 @@ void NGLogo_ctor(NGLogo *self)
 	AS3_STORE_WB(const void *, self->logo, &NGLogo_logo_class);
 	AS3_STORE_WB(const void *, self->sound, &NGLogo_sound_class);
 	AS3_STORE_WB(Sound *, self->sound_channel, ((Sound *)any_to_obj(as3_newv(self->sound, 0, NULL))));
-	AS3_STORE_WB(As3List *, self->f_blocks, List_ofNums(_table1, 37));
+	AS3_STORE_WB(As3List *, self->f_blocks, List_ofNums(_table2, 37));
 	_loc2_ = false;
 	_loc3_ = 0;
 	_loc4_ = NULL;

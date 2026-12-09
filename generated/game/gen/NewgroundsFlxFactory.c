@@ -1,6 +1,8 @@
 /* com/newgrounds/flx/NewgroundsFlxFactory.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 static const GameVT NewgroundsFlxFactory_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -185,7 +187,6 @@ void NewgroundsFlxFactory_onAdsApproved(NewgroundsFlxFactory *self, NewgroundsAP
 
 void NewgroundsFlxFactory_onEnterFrame(NewgroundsFlxFactory *self, Event *param1)
 {
-	static As3DynSite _ds1;
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
 	Bitmap *_loc4_ = NULL;
@@ -227,7 +228,7 @@ void NewgroundsFlxFactory_onEnterFrame(NewgroundsFlxFactory *self, Event *param1
 		_loc5_ = AS3_UINT((((Number)(AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)))->bytesLoaded) / (AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)))->bytesTotal)) * 10));
 		_loc3_ = 0;
 		while (((int64_t)_loc3_ < (int64_t)_loc5_) && ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, self->bits)->length))) {
-			dyn_set_site(&_ds1, &NewgroundsFlxFactory_class, List_get(self->bits, _loc3_), "visible", any_bool(true));
+			dyn_set_site(&_dx1, &NewgroundsFlxFactory_class, List_get(self->bits, _loc3_), "visible", any_bool(true));
 			_loc3_++;
 		}
 	}

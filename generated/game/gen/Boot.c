@@ -1,6 +1,40 @@
 /* flash/Boot.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+
 typedef struct Boot_init_env Boot_init_env;
 struct Boot_init_env {
 	void *up;
@@ -88,36 +122,18 @@ Boot *Boot_new(MovieClip *param1)
 
 void Boot_init(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	Boot_init_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
-	dyn_set_site(&_ds1, NULL, any_class(as3_builtin_class("Math")), "NaN", any_num(NAN));
-	dyn_set_site(&_ds2, NULL, any_class(as3_builtin_class("Math")), "NEGATIVE_INFINITY", any_num((-INFINITY)));
-	dyn_set_site(&_ds3, NULL, any_class(as3_builtin_class("Math")), "POSITIVE_INFINITY", any_num(INFINITY));
-	dyn_set_site(&_ds4, NULL, any_class(as3_builtin_class("Math")), "isFinite", any_fn4(_env, (void *)Boot_fn1, Boot_fn1_thunk, 1));
-	dyn_set_site(&_ds5, NULL, any_class(as3_builtin_class("Math")), "isNaN", any_fn4(_env, (void *)Boot_fn2, Boot_fn2_thunk, 1));
+	dyn_set_site(&_dx1, NULL, any_class(as3_builtin_class("Math")), "NaN", any_num(NAN));
+	dyn_set_site(&_dx2, NULL, any_class(as3_builtin_class("Math")), "NEGATIVE_INFINITY", any_num((-INFINITY)));
+	dyn_set_site(&_dx3, NULL, any_class(as3_builtin_class("Math")), "POSITIVE_INFINITY", any_num(INFINITY));
+	dyn_set_site(&_dx4, NULL, any_class(as3_builtin_class("Math")), "isFinite", any_fn4(_env, (void *)Boot_fn1, Boot_fn1_thunk, 1));
+	dyn_set_site(&_dx5, NULL, any_class(as3_builtin_class("Math")), "isNaN", any_fn4(_env, (void *)Boot_fn2, Boot_fn2_thunk, 1));
 	NULL;
 }
 
 void Boot_ctor(Boot *self, MovieClip *volatile param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
 	Any volatile _loc3_ = ANY_UNDEF;
 	MovieClip *volatile _loc4_ = NULL;
 	Boot_ctor_env *_env = as3_alloc_obj(sizeof *_env);
@@ -129,17 +145,17 @@ void Boot_ctor(Boot *self, MovieClip *volatile param1)
 		return;
 	}
 	SUPER(MovieClip_ctor((MovieClip *)self));
-	_loc3_ = dyn_get_site(&_ds1, NULL, any_class(&Array_class), "prototype");
-	dyn_set_site(&_ds2, NULL, _loc3_, "copy", any_fn4(_env, (void *)Boot_fn3, Boot_fn3_thunk, 0));
-	dyn_set_site(&_ds3, NULL, _loc3_, "insert", any_fn4(_env, (void *)Boot_fn4, Boot_fn4_thunk, 2));
-	dyn_set_site(&_ds4, NULL, _loc3_, "remove", any_fn4(_env, (void *)Boot_fn5, Boot_fn5_thunk, 1));
-	dyn_set_site(&_ds5, NULL, _loc3_, "iterator", any_fn4(_env, (void *)Boot_fn6, Boot_fn6_thunk, 0));
-	dyn_callv_site(&_ds6, NULL, _loc3_, "setPropertyIsEnumerable", 2, (Any[]){any_str("copy"), any_bool(false)});
-	dyn_callv_site(&_ds7, NULL, _loc3_, "setPropertyIsEnumerable", 2, (Any[]){any_str("insert"), any_bool(false)});
-	dyn_callv_site(&_ds8, NULL, _loc3_, "setPropertyIsEnumerable", 2, (Any[]){any_str("remove"), any_bool(false)});
-	dyn_callv_site(&_ds9, NULL, _loc3_, "setPropertyIsEnumerable", 2, (Any[]){any_str("iterator"), any_bool(false)});
-	AS3_STORE_WB_ANY(_env->cca, dyn_get_site(&_ds10, NULL, dyn_get_site(&_ds11, NULL, any_class(as3_builtin_class("String")), "prototype"), "charCodeAt"));
-	dyn_set_site(&_ds12, NULL, dyn_get_site(&_ds13, NULL, any_class(as3_builtin_class("String")), "prototype"), "charCodeAt", any_fn4(_env, (void *)Boot_fn9, Boot_fn9_thunk, 1));
+	_loc3_ = dyn_get_site(&_dx6, NULL, any_class(&Array_class), "prototype");
+	dyn_set_site(&_dx8, NULL, _loc3_, "copy", any_fn4(_env, (void *)Boot_fn3, Boot_fn3_thunk, 0));
+	dyn_set_site(&_dx10, NULL, _loc3_, "insert", any_fn4(_env, (void *)Boot_fn4, Boot_fn4_thunk, 2));
+	dyn_set_site(&_dx13, NULL, _loc3_, "remove", any_fn4(_env, (void *)Boot_fn5, Boot_fn5_thunk, 1));
+	dyn_set_site(&_dx14, NULL, _loc3_, "iterator", any_fn4(_env, (void *)Boot_fn6, Boot_fn6_thunk, 0));
+	dyn_callv_site(&_dx15, NULL, _loc3_, "setPropertyIsEnumerable", 2, (Any[]){any_str("copy"), any_bool(false)});
+	dyn_callv_site(&_dx16, NULL, _loc3_, "setPropertyIsEnumerable", 2, (Any[]){any_str("insert"), any_bool(false)});
+	dyn_callv_site(&_dx17, NULL, _loc3_, "setPropertyIsEnumerable", 2, (Any[]){any_str("remove"), any_bool(false)});
+	dyn_callv_site(&_dx18, NULL, _loc3_, "setPropertyIsEnumerable", 2, (Any[]){any_str("iterator"), any_bool(false)});
+	AS3_STORE_WB_ANY(_env->cca, dyn_get_site(&_dx20, NULL, dyn_get_site(&_dx19, NULL, any_class(as3_builtin_class("String")), "prototype"), "charCodeAt"));
+	dyn_set_site(&_dx23, NULL, dyn_get_site(&_dx22, NULL, any_class(as3_builtin_class("String")), "prototype"), "charCodeAt", any_fn4(_env, (void *)Boot_fn9, Boot_fn9_thunk, 1));
 	Boot_lines = List_new();
 	_loc4_ = ((param1 == NULL) ? (MovieClip *)self : param1);
 	Lib_current = _loc4_;
@@ -172,15 +188,10 @@ void Boot_ctor(Boot *self, MovieClip *volatile param1)
 
 const char *Boot_enum_to_string(Any param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	if (any_is_null(dyn_get_site(&_ds1, NULL, param1, "params"))) {
-		return any_coerce_str(dyn_get_site(&_ds2, NULL, param1, "tag"));
+	if (any_is_null(dyn_get_site(&_dx24, NULL, param1, "params"))) {
+		return any_coerce_str(dyn_get_site(&_dx25, NULL, param1, "tag"));
 	}
-	return AS3_CAT(any_to_str(dyn_get_site(&_ds3, NULL, param1, "tag")), "(", any_to_str(dyn_callv_site(&_ds4, NULL, dyn_get_site(&_ds5, NULL, param1, "params"), "join", 1, (Any[]){any_str(",")})), ")");
+	return AS3_CAT(any_to_str(dyn_get_site(&_dx26, NULL, param1, "tag")), "(", any_to_str(dyn_callv_site(&_dx28, NULL, dyn_get_site(&_dx27, NULL, param1, "params"), "join", 1, (Any[]){any_str(",")})), ")");
 	return NULL;
 }
 
@@ -253,13 +264,11 @@ TextField *Boot_getTrace(void)
 
 void Boot___trace(Any param1, Any param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	TextField *_loc3_ = NULL;
 	const char *_loc4_ = NULL;
 	Stage *_loc5_ = NULL;
 	_loc3_ = Boot_getTrace();
-	_loc4_ = (any_is_null(param2) ? "(null)" : AS3_CAT(any_to_str(dyn_get_site(&_ds1, NULL, param2, "fileName")), ":", as3_num_str(AS3_INT(any_to_num(dyn_get_site(&_ds2, NULL, param2, "lineNumber"))))));
+	_loc4_ = (any_is_null(param2) ? "(null)" : AS3_CAT(any_to_str(dyn_get_site(&_dx29, NULL, param2, "fileName")), ":", as3_num_str(AS3_INT(any_to_num(dyn_get_site(&_dx30, NULL, param2, "lineNumber"))))));
 	Boot_lines = List_concat(AS3_NN(As3List *, Boot_lines), any_obj(as3_str_split(AS3_NN(const char *, (AS3_CAT(_loc4_, ": ", Boot___string_rec(param1, "")))), "\n", 0x7fffffff)));
 	TextField_set_text(_loc3_, List_join(AS3_NN(As3List *, Boot_lines), "\n"));
 	_loc5_ = DisplayObject_get_stage((DisplayObject *)Lib_current);
@@ -274,9 +283,6 @@ void Boot___trace(Any param1, Any param2)
 
 const char *Boot___string_rec(Any param1, const char *param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Any _loc4_ = ANY_UNDEF;
 	Any _loc5_ = ANY_UNDEF;
 	Any _loc6_ = ANY_UNDEF;
@@ -310,13 +316,13 @@ const char *Boot___string_rec(Any param1, const char *param2)
 		_loc8_ = param1;
 		for (_l1 = any_keys(_loc8_), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			_loc7_ = List_get(_l1, _i1);
-			dyn_callv_site(&_ds1, NULL, _loc6_, "push", 1, (Any[]){_loc7_});
+			dyn_callv_site(&_dx31, NULL, _loc6_, "push", 1, (Any[]){_loc7_});
 		}
 		_loc5_ = _loc6_;
 		_loc9_ = any_str("{");
 		_loc10_ = true;
 		_loc7_ = any_num(0);
-		_loc11_ = AS3_INT(any_to_num(dyn_get_site(&_ds2, NULL, _loc5_, "length")));
+		_loc11_ = AS3_INT(any_to_num(dyn_get_site(&_dx32, NULL, _loc5_, "length")));
 		while (any_to_num(_loc7_) < _loc11_) {
 			_loc12_ = AS3_INT((_t2 = any_to_num(_loc7_), _loc7_ = any_add(_loc7_, any_num(1)), _t2));
 			_loc13_ = dyn_index_in(NULL, _loc5_, any_num(_loc12_));
@@ -337,7 +343,7 @@ const char *Boot___string_rec(Any param1, const char *param2)
 		_loc10_ = true;
 		_loc5_ = param1;
 		_loc7_ = any_num(0);
-		_loc11_ = AS3_INT(any_to_num(dyn_get_site(&_ds3, NULL, _loc5_, "length")));
+		_loc11_ = AS3_INT(any_to_num(dyn_get_site(&_dx33, NULL, _loc5_, "length")));
 		while (any_to_num(_loc7_) < _loc11_) {
 			_loc12_ = AS3_INT((_t3 = any_to_num(_loc7_), _loc7_ = any_add(_loc7_, any_num(1)), _t3));
 			if (_loc10_) {
@@ -405,7 +411,7 @@ static Any Boot_fn3(Boot_ctor_env *_penv, Any _this)
 	(void)_penv;
 	Boot *self = _penv->self;
 	(void)self;
-	return dyn_callv_in(NULL, _this, "slice", 0, NULL);
+	return dyn_callv_site(&_dx7, NULL, _this, "slice", 0, NULL);
 	return ANY_UNDEF;
 	return ANY_UNDEF;
 }
@@ -422,7 +428,7 @@ static void Boot_fn4(Boot_ctor_env *_penv, Any _this, Any param1, Any param2)
 	(void)_penv;
 	Boot *self = _penv->self;
 	(void)self;
-	dyn_callv_in(NULL, _this, "splice", 3, (Any[]){param1, any_num(0), param2});
+	dyn_callv_site(&_dx9, NULL, _this, "splice", 3, (Any[]){param1, any_num(0), param2});
 }
 
 static Any Boot_fn4_thunk(void *_penv, int argc, const Any *argv)
@@ -439,11 +445,11 @@ static bool Boot_fn5(Boot_ctor_env *_penv, Any _this, Any param1)
 	int32_t _loc2_ = 0;
 	Boot *self = _penv->self;
 	(void)self;
-	_loc2_ = AS3_INT(any_to_num(dyn_callv_in(NULL, _this, "indexOf", 1, (Any[]){param1})));
+	_loc2_ = AS3_INT(any_to_num(dyn_callv_site(&_dx11, NULL, _this, "indexOf", 1, (Any[]){param1})));
 	if (_loc2_ == (-1)) {
 		return false;
 	}
-	dyn_callv_in(NULL, _this, "splice", 2, (Any[]){any_num(_loc2_), any_num(1)});
+	dyn_callv_site(&_dx12, NULL, _this, "splice", 2, (Any[]){any_num(_loc2_), any_num(1)});
 	return true;
 	return false;
 	return false;
@@ -523,7 +529,7 @@ static Any Boot_fn9(Boot_ctor_env *_penv, Any _this, Any param1)
 	Any _loc2_ = ANY_UNDEF;
 	Boot *self = _penv->self;
 	(void)self;
-	_loc2_ = dyn_callv_in(NULL, _penv->cca, "call", 2, (Any[]){_this, param1});
+	_loc2_ = dyn_callv_site(&_dx21, NULL, _penv->cca, "call", 2, (Any[]){_this, param1});
 	if (isnan(any_to_num(_loc2_))) {
 		return any_obj(NULL);
 	}

@@ -1,6 +1,13 @@
 /* com/adamatomic/flixel/FlxLayer.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 static const GameVT FlxLayer_gvt = {
 	.FlxCore_render = (void *)FlxLayer_render,
 	.FlxCore_update = (void *)FlxLayer_update,
@@ -43,16 +50,13 @@ FlxCore *FlxLayer_add(FlxLayer *self, FlxCore *param1)
 
 void FlxLayer_render(FlxLayer *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	uint32_t _loc1_ = 0;
 	AS3_SELF(self);
 	SUPER(FlxCore_render((FlxCore *)self));
 	_loc1_ = 0;
 	while (_loc1_ < AS3_NN(As3List *, ((As3List *)self->_children))->length) {
-		if ((!any_is_null(List_get(((As3List *)self->_children), (int32_t)(_loc1_))) && dyn_bool_site(&_ds1, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "exists")) && dyn_bool_site(&_ds2, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "visible")) {
-			dyn_callv_site(&_ds3, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "render", 0, NULL);
+		if ((!any_is_null(List_get(((As3List *)self->_children), (int32_t)(_loc1_))) && dyn_bool_site(&_dx1, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "exists")) && dyn_bool_site(&_dx2, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "visible")) {
+			dyn_callv_site(&_dx3, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "render", 0, NULL);
 		}
 		_loc1_++;
 	}
@@ -60,16 +64,13 @@ void FlxLayer_render(FlxLayer *self)
 
 void FlxLayer_update(FlxLayer *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	uint32_t _loc1_ = 0;
 	AS3_SELF(self);
 	SUPER(FlxCore_update((FlxCore *)self));
 	_loc1_ = 0;
 	while (_loc1_ < AS3_NN(As3List *, ((As3List *)self->_children))->length) {
-		if ((!any_is_null(List_get(((As3List *)self->_children), (int32_t)(_loc1_))) && dyn_bool_site(&_ds1, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "exists")) && dyn_bool_site(&_ds2, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "active")) {
-			dyn_callv_site(&_ds3, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "update", 0, NULL);
+		if ((!any_is_null(List_get(((As3List *)self->_children), (int32_t)(_loc1_))) && dyn_bool_site(&_dx4, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "exists")) && dyn_bool_site(&_dx5, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "active")) {
+			dyn_callv_site(&_dx6, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "update", 0, NULL);
 		}
 		_loc1_++;
 	}

@@ -66,8 +66,16 @@ bool ApplicationDomain_hasDefinition(ApplicationDomain *self, const char *volati
 
 As3List *ApplicationDomain_getQualifiedDefinitionNames(ApplicationDomain *self)
 {
+	As3List *out = NULL;
+	As3List *names = NULL;
+	int32_t i = 0;
 	AS3_SELF(self);
-	return Vector_make(List_new(), false);
+	out = Vector_make(List_new(), false);
+	names = NativeClasses_names();
+	for (i = 0; (names != NULL) && ((int64_t)i < (int64_t)(AS3_NN(As3List *, names)->length)); i++) {
+		List_push(AS3_NN(As3List *, out), any_str(any_coerce_str(List_get(names, i))));
+	}
+	return out;
 	return NULL;
 }
 

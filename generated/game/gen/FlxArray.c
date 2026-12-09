@@ -1,6 +1,8 @@
 /* com/adamatomic/flixel/FlxArray.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const As3Class FlxArray_class = {
 	"FlxArray", &Array_class, (void *(*)(void))FlxArray_new,
 };
@@ -22,7 +24,7 @@ Any FlxArray_getRandom(As3List *param1)
 {
 	As3List *_t1;
 	Number _t2;
-	return (_t1 = param1, _t2 = floor((Math_random() * AS3_NN(As3List *, param1)->length)), List_get(_t1, AS3_INT(_t2)));
+	return (_t1 = param1, _t2 = as3_floor((Math_random() * AS3_NN(As3List *, param1)->length)), List_get(_t1, AS3_INT(_t2)));
 	return ANY_NULL;
 }
 
@@ -78,10 +80,9 @@ void FlxArray_removeAt(FlxArray *self, uint32_t param1, bool param2)
 
 void FlxArray_killAt(FlxArray *self, uint32_t param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (as3_is(any_to_inst(List_get(((As3List *)self), (int32_t)(param1))), &FlxCore_class)) {
-		dyn_callv_site(&_ds1, NULL, List_get(((As3List *)self), (int32_t)(param1)), "kill", 0, NULL);
+		dyn_callv_site(&_dx1, NULL, List_get(((As3List *)self), (int32_t)(param1)), "kill", 0, NULL);
 	}
 }
 

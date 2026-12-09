@@ -1,6 +1,17 @@
 /* com/titch/LevelUp/data/Library.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+
 const void *Library_img_char_;
 const void *Library_img_gem_;
 const void *Library_img_giant_gem_;
@@ -156,60 +167,50 @@ void Library_ctor(Library *self)
 
 As3Xml *Library_get_event_data(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	As3Bytes *_loc1_ = NULL;
 	_loc1_ = ((As3Bytes *)any_to_obj(as3_newv(Library_xml_events_, 0, NULL)));
-	dyn_set_site(&_ds1, NULL, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
-	dyn_set_site(&_ds2, NULL, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
+	dyn_set_site(&_dx1, NULL, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
+	dyn_set_site(&_dx2, NULL, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
 	return Xml_parse(As3Bytes_readUTFBytes(_loc1_, AS3_NN(As3Bytes *, _loc1_)->length));
 	return NULL;
 }
 
 As3Xml *Library_get_npc_data(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	As3Bytes *_loc1_ = NULL;
 	_loc1_ = ((As3Bytes *)any_to_obj(as3_newv(Library_xml_npcs_, 0, NULL)));
-	dyn_set_site(&_ds1, NULL, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
-	dyn_set_site(&_ds2, NULL, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
+	dyn_set_site(&_dx3, NULL, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
+	dyn_set_site(&_dx4, NULL, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
 	return Xml_parse(As3Bytes_readUTFBytes(_loc1_, AS3_NN(As3Bytes *, _loc1_)->length));
 	return NULL;
 }
 
 As3Xml *Library_get_boss_data(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	As3Bytes *_loc1_ = NULL;
 	_loc1_ = ((As3Bytes *)any_to_obj(as3_newv(Library_xml_boss_, 0, NULL)));
-	dyn_set_site(&_ds1, NULL, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
-	dyn_set_site(&_ds2, NULL, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
+	dyn_set_site(&_dx5, NULL, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
+	dyn_set_site(&_dx6, NULL, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
 	return Xml_parse(As3Bytes_readUTFBytes(_loc1_, AS3_NN(As3Bytes *, _loc1_)->length));
 	return NULL;
 }
 
 As3Xml *Library_get_level_data(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	As3Bytes *_loc1_ = NULL;
 	_loc1_ = ((As3Bytes *)any_to_obj(as3_newv(Library_xml_data_, 0, NULL)));
-	dyn_set_site(&_ds1, NULL, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
-	dyn_set_site(&_ds2, NULL, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
+	dyn_set_site(&_dx7, NULL, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
+	dyn_set_site(&_dx8, NULL, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
 	return Xml_parse(As3Bytes_readUTFBytes(_loc1_, AS3_NN(As3Bytes *, _loc1_)->length));
 	return NULL;
 }
 
 As3Xml *Library_get_codex_data(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	As3Bytes *_loc1_ = NULL;
 	_loc1_ = ((As3Bytes *)any_to_obj(as3_newv(Library_xml_codex_, 0, NULL)));
-	dyn_set_site(&_ds1, NULL, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
-	dyn_set_site(&_ds2, NULL, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
+	dyn_set_site(&_dx9, NULL, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
+	dyn_set_site(&_dx10, NULL, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
 	return Xml_parse(As3Bytes_readUTFBytes(_loc1_, AS3_NN(As3Bytes *, _loc1_)->length));
 	return NULL;
 }

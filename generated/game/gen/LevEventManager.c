@@ -1,6 +1,9 @@
 /* com/titch/LevelUp/backend/LevEventManager.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 LevPlayer *LevEventManager_PC;
 Any LevEventManager_entity_index = {.tag = ANY_T_NULL};
 Any LevEventManager_variable_index = {.tag = ANY_T_NULL};
@@ -136,7 +139,6 @@ void LevEventManager_event_save(LevEventManager *self)
 
 void LevEventManager_run(LevEventManager *self)
 {
-	static As3DynSite _ds1;
 	As3Xml *_loc5_ = NULL;
 	As3Xml *_loc6_ = NULL;
 	As3Xml *_loc1_ = NULL;
@@ -195,7 +197,7 @@ void LevEventManager_run(LevEventManager *self)
 	}
 	_loc2_ = AS3_CAT("event_", _loc2_);
 	if (!any_is_null(dyn_index_in(&LevEventManager_class, _loc4_, any_str(_loc2_)))) {
-		dyn_callv_site(&_ds1, &LevEventManager_class, dyn_index_in(&LevEventManager_class, _loc4_, any_str(_loc2_)), "apply", 2, (Any[]){_loc4_, any_obj(_loc3_)});
+		dyn_callv_site(&_dx1, &LevEventManager_class, dyn_index_in(&LevEventManager_class, _loc4_, any_str(_loc2_)), "apply", 2, (Any[]){_loc4_, any_obj(_loc3_)});
 	}
 }
 
@@ -473,9 +475,8 @@ void LevEventManager_event_end_game(LevEventManager *self)
 
 void LevEventManager_event_function(LevEventManager *self, const char *param1, const char *param2)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	dyn_callv_site(&_ds1, &LevEventManager_class, dyn_index_in(&LevEventManager_class, dyn_index_in(&LevEventManager_class, LevEventManager_entity_index, any_str(param1)), any_str(param2)), "apply", 0, NULL);
+	dyn_callv_site(&_dx2, &LevEventManager_class, dyn_index_in(&LevEventManager_class, dyn_index_in(&LevEventManager_class, LevEventManager_entity_index, any_str(param1)), any_str(param2)), "apply", 0, NULL);
 	if (!as3_streq(param1, "Comp")) {
 		LevEventManager_run((LevEventManager *)self);
 	}

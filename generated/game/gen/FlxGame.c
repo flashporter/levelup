@@ -1,6 +1,11 @@
 /* com/adamatomic/flixel/FlxGame.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 static const GameVT FlxGame_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -188,8 +193,6 @@ void FlxGame_toggleConsole(FlxGame *self)
 
 void FlxGame_showSoundTray(FlxGame *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	AS3_SELF(self);
@@ -204,9 +207,9 @@ void FlxGame_showSoundTray(FlxGame *self)
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_soundTrayBars)->length) {
 		if (_loc2_ < _loc1_) {
-			dyn_set_site(&_ds1, &FlxGame_class, List_get(self->_soundTrayBars, (int32_t)(_loc2_)), "alpha", any_num(1));
+			dyn_set_site(&_dx1, &FlxGame_class, List_get(self->_soundTrayBars, (int32_t)(_loc2_)), "alpha", any_num(1));
 		} else {
-			dyn_set_site(&_ds2, &FlxGame_class, List_get(self->_soundTrayBars, (int32_t)(_loc2_)), "alpha", any_num(0.5));
+			dyn_set_site(&_dx2, &FlxGame_class, List_get(self->_soundTrayBars, (int32_t)(_loc2_)), "alpha", any_num(0.5));
 		}
 		_loc2_++;
 	}
@@ -282,8 +285,6 @@ void FlxGame_onKeyUp(FlxGame *self, KeyboardEvent *param1)
 
 void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc2_ = 0;
 	uint32_t _loc4_ = 0;
 	Bitmap *_loc5_ = NULL;
@@ -345,7 +346,7 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 					_loc4_ = AS3_UINT(any_to_num(any_add(any_num(_loc4_), List_get(self->_FPS, (int32_t)(_loc2_)))));
 					_loc2_++;
 				}
-				TextField_set_text(self->_consoleFPS, AS3_CAT(as3_num_str(floor(((Number)_loc4_ / (AS3_NN(As3List *, self->_FPS)->length)))), " fps"));
+				TextField_set_text(self->_consoleFPS, AS3_CAT(as3_num_str(as3_floor(((Number)_loc4_ / (AS3_NN(As3List *, self->_FPS)->length)))), " fps"));
 			}
 		}
 		if (self->_consoleY < self->_consoleYT) {
@@ -359,7 +360,7 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 			self->_consoleY = (((Number)self->_gy * self->_z) - ((Number)FlxG_height * self->_z));
 			AS3_NN(Sprite *, self->_console)->visible = false;
 		}
-		AS3_NN(Sprite *, self->_console)->y = floor(self->_consoleY);
+		AS3_NN(Sprite *, self->_console)->y = as3_floor(self->_consoleY);
 		if (!self->_paused) {
 			FlxG_updateKeys();
 			if (self->_cursor != NULL) {
@@ -442,13 +443,13 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 				AS3_NN(Bitmap *, self->_logoFade)->x = ((Number)self->_gx * self->_z);
 				AS3_NN(Bitmap *, self->_logoFade)->y = ((Number)self->_gy * self->_z);
 				if (self->_fSound != NULL) {
-					dyn_callv_site(&_ds1, &FlxGame_class, as3_newv(self->_fSound, 0, NULL), "play", 3, (Any[]){any_num(0), any_num(0), any_obj(SoundTransform_new(0.35, 0))});
+					dyn_callv_site(&_dx3, &FlxGame_class, as3_newv(self->_fSound, 0, NULL), "play", 3, (Any[]){any_num(0), any_num(0), any_obj(SoundTransform_new(0.35, 0))});
 				}
 			}
 			self->_logoTimer += self->_elapsed;
 			_loc2_ = 0;
 			while (_loc2_ < AS3_NN(As3List *, ((As3List *)self->_f))->length) {
-				dyn_callv_site(&_ds2, &FlxGame_class, List_get(((As3List *)self->_f), (int32_t)(_loc2_)), "update", 0, NULL);
+				dyn_callv_site(&_dx4, &FlxGame_class, List_get(((As3List *)self->_f), (int32_t)(_loc2_)), "update", 0, NULL);
 				_loc2_++;
 			}
 			if (AS3_NN(Bitmap *, self->_logoFade)->alpha > 0) {

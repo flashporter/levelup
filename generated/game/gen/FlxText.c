@@ -60,7 +60,7 @@ void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, 
 	AS3_STORE_WB(Matrix *, self->_mtx, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
 	Matrix_translate((Matrix *)self->_mtx, (-(Number)(AS3_SAR((int32_t)(self->width), 1))), (-(Number)(AS3_SAR((int32_t)(self->height), 1))));
 	Matrix_rotate((Matrix *)self->_mtx, ((Math_PI * 2) * (((Number)self->angle / 360))));
-	_t1 = (floor(self->x) + (AS3_SAR((int32_t)(self->width), 1))), Matrix_translate((Matrix *)self->_mtx, _t1, (floor(self->y) + (AS3_SAR((int32_t)(self->height), 1))));
+	_t1 = (as3_floor(self->x) + (AS3_SAR((int32_t)(self->width), 1))), Matrix_translate((Matrix *)self->_mtx, _t1, (as3_floor(self->y) + (AS3_SAR((int32_t)(self->height), 1))));
 }
 
 void FlxText_setColor(FlxText *self, uint32_t param1)
@@ -98,7 +98,7 @@ void FlxText_update(FlxText *self)
 	if (((self->_dirty || (self->_ox != _loc1_->x)) || (self->_oy != _loc1_->y)) || (self->_oa != self->angle)) {
 		self->_dirty = false;
 		_loc2_ = TextField_getLineMetrics((TextField *)self->_tf, 0);
-		_loc3_ = (_t1 = AS3_NN(TextLineMetrics *, _loc2_)->x, (_t1 - floor(AS3_NN(TextLineMetrics *, _loc2_)->x)));
+		_loc3_ = (_t1 = AS3_NN(TextLineMetrics *, _loc2_)->x, (_t1 - as3_floor(AS3_NN(TextLineMetrics *, _loc2_)->x)));
 		AS3_STORE_WB(Matrix *, self->_mtx, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
 		Matrix_translate((Matrix *)self->_mtx, (-(Number)(AS3_SAR((int32_t)(self->width), 1))), (-(Number)(AS3_SAR((int32_t)(self->height), 1))));
 		Matrix_rotate((Matrix *)self->_mtx, ((Math_PI * 2) * (((Number)self->angle / 360))));

@@ -1,6 +1,9 @@
 /* Void.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 bool Void___isenum = true;
 Any Void___constructs__;
 
@@ -37,9 +40,7 @@ bool Void_inited;
 /* the statements written in the class body (outside any function) */
 static void Void_static_block(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	dyn_set_site(&_ds1, NULL, (dyn_set_site(&_ds2, NULL, as3_global(), "Void", any_class(&Void_class))), "__constructs__", any_obj(List_new()));
+	dyn_set_site(&_dx2, NULL, (dyn_set_site(&_dx1, NULL, as3_global(), "Void", any_class(&Void_class))), "__constructs__", any_obj(List_new()));
 }
 
 void Void_static_init(void)

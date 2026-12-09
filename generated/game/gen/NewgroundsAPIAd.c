@@ -1,6 +1,8 @@
 /* com/newgrounds/NewgroundsAPIAd.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 URLRequest *NewgroundsAPIAd__currentAdUrl;
 const char *NewgroundsAPIAd_REMOVED_FROM_STAGE = "removedFromStage";
 Number NewgroundsAPIAd__adResetTime = 0;
@@ -161,7 +163,6 @@ void NewgroundsAPIAd_loadAd(NewgroundsAPIAd *self, const char *param1)
 
 void NewgroundsAPIAd_removeAd(NewgroundsAPIAd *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (self->_adURLLoader != NULL) {
 		{
@@ -206,7 +207,7 @@ void NewgroundsAPIAd_removeAd(NewgroundsAPIAd *self)
 			bool _try3_pass = false;
 			as3_try_enter(&_try3);
 			if (setjmp(_try3.jb) == 0) {
-				dyn_callv_site(&_ds1, &NewgroundsAPIAd_class, any_obj(self->_ad), "unloadAndStop", 1, (Any[]){any_bool(true)});
+				dyn_callv_site(&_dx1, &NewgroundsAPIAd_class, any_obj(self->_ad), "unloadAndStop", 1, (Any[]){any_bool(true)});
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try3.error), &Error_class)) {

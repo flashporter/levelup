@@ -54,7 +54,7 @@ Number Std_parseFloat(const char *param1)
 
 int32_t Std_random(int32_t param1)
 {
-	return AS3_INT(floor((Math_random() * param1)));
+	return AS3_INT(as3_floor((Math_random() * param1)));
 	return 0;
 }
 

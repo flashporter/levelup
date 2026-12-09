@@ -1,6 +1,10 @@
 /* com/titch/GatherUpDemo/entities/GathTrigger.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 static const GameVT GathTrigger_gvt = {
 	.FlxCore_render = (void *)FlxSprite_render,
 	.FlxCore_update = (void *)FlxSprite_update,
@@ -47,16 +51,13 @@ GathTrigger *GathTrigger_new(int32_t param1, int32_t param2, Number param3, cons
 
 void GathTrigger_ctor(GathTrigger *self, int32_t param1, int32_t param2, Number param3, const void *param4, int32_t param5, int32_t param6)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	const char *_loc7_ = NULL;
 	int _s1;
 	const char *_t2;
-	As3_traceOn ? as3_trace(Xml_attr(any_to_xml(dyn_callv_site(&_ds1, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "scene")) : (void)0;
+	As3_traceOn ? as3_trace(Xml_attr(any_to_xml(dyn_callv_site(&_dx1, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "scene")) : (void)0;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param4, AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)param2 * 16)), false, false, AS3_UINT(param5), AS3_UINT(param6), 16711680));
-	AS3_STORE_WB(const char *, self->m_scene_id, Xml_attr(any_to_xml(dyn_callv_site(&_ds2, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "scene"));
-	_loc7_ = Xml_attr(any_to_xml(dyn_callv_site(&_ds3, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "type");
+	AS3_STORE_WB(const char *, self->m_scene_id, Xml_attr(any_to_xml(dyn_callv_site(&_dx2, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "scene"));
+	_loc7_ = Xml_attr(any_to_xml(dyn_callv_site(&_dx3, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "type");
 	self->m_event_id = 0;
 	_t2 = _loc7_;
 	_s1 = as3_streq(_t2, "once") ? 0 : as3_streq(_t2, "many") ? 1 : -1;

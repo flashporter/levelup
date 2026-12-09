@@ -60,7 +60,7 @@ void FlxBlock_ctor(FlxBlock *self, int32_t param1, int32_t param2, uint32_t para
 	_loc11_ = 0;
 	while (_loc11_ < _loc9_) {
 		if ((Math_random() * (((int64_t)_loc10_ + param6))) > param6) {
-			List_push(AS3_NN(As3List *, ((As3List *)self->_rects)), any_rect((_t2 = (_t1 = self->_tileSize, (_t1 * floor((Math_random() * _loc10_)))), Rectangle_alloc(_t2, 0, (Number)(self->_tileSize), (Number)(self->_tileSize)))));
+			List_push(AS3_NN(As3List *, ((As3List *)self->_rects)), any_rect((_t2 = (_t1 = self->_tileSize, (_t1 * as3_floor((Math_random() * _loc10_)))), Rectangle_alloc(_t2, 0, (Number)(self->_tileSize), (Number)(self->_tileSize)))));
 		} else {
 			List_push(AS3_NN(As3List *, ((As3List *)self->_rects)), any_obj(NULL));
 		}

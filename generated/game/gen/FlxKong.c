@@ -1,6 +1,15 @@
 /* com/adamatomic/flixel/FlxKong.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+
 static const GameVT FlxKong_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -54,7 +63,6 @@ void FlxKong_ctor(FlxKong *self, Stage *param1)
 
 void FlxKong_init(FlxKong *self)
 {
-	static As3DynSite _ds1;
 	Any _loc1_ = ANY_NULL;
 	const char *_loc2_ = NULL;
 	URLRequest *_loc3_ = NULL;
@@ -62,7 +70,7 @@ void FlxKong_init(FlxKong *self)
 	Any _t1;
 	AS3_SELF(self);
 	_loc1_ = AS3_NN(LoaderInfo *, ((LoaderInfo *)(void *)DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)DisplayObject_get_stage((DisplayObject *)self)))))->parameters;
-	_loc2_ = any_coerce_str(((_t1 = dyn_get_site(&_ds1, &FlxKong_class, _loc1_, "kongregate_api_path")), any_to_bool(_t1) ? _t1 : any_str("http://www.kongregate.com/flash/API_AS3_Local.swf")));
+	_loc2_ = any_coerce_str(((_t1 = dyn_get_site(&_dx1, &FlxKong_class, _loc1_, "kongregate_api_path")), any_to_bool(_t1) ? _t1 : any_str("http://www.kongregate.com/flash/API_AS3_Local.swf")));
 	As3_traceOn ? as3_trace(AS3_CAT("API path: ", _loc2_)) : (void)0;
 	_loc3_ = URLRequest_new(_loc2_);
 	_loc4_ = Loader_new();
@@ -73,25 +81,18 @@ void FlxKong_init(FlxKong *self)
 
 void FlxKong_test(FlxKong *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	AS3_SELF(self);
-	FlxG_log(any_coerce_str(dyn_get_site(&_ds1, &FlxKong_class, self->kongregate, "services")));
-	FlxG_log(any_coerce_str(dyn_get_site(&_ds2, &FlxKong_class, self->kongregate, "user")));
-	FlxG_log(any_coerce_str(dyn_get_site(&_ds3, &FlxKong_class, self->kongregate, "scores")));
-	FlxG_log(any_coerce_str(dyn_get_site(&_ds4, &FlxKong_class, self->kongregate, "stats")));
+	FlxG_log(any_coerce_str(dyn_get_site(&_dx2, &FlxKong_class, self->kongregate, "services")));
+	FlxG_log(any_coerce_str(dyn_get_site(&_dx3, &FlxKong_class, self->kongregate, "user")));
+	FlxG_log(any_coerce_str(dyn_get_site(&_dx4, &FlxKong_class, self->kongregate, "scores")));
+	FlxG_log(any_coerce_str(dyn_get_site(&_dx5, &FlxKong_class, self->kongregate, "stats")));
 }
 
 void FlxKong_APILoaded(FlxKong *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
-	AS3_STORE_WB_ANY(self->kongregate, dyn_get_site(&_ds1, &FlxKong_class, AS3_NN(Event *, param1)->target, "content"));
-	dyn_callv_site(&_ds2, &FlxKong_class, dyn_get_site(&_ds3, &FlxKong_class, self->kongregate, "services"), "connect", 0, NULL);
+	AS3_STORE_WB_ANY(self->kongregate, dyn_get_site(&_dx6, &FlxKong_class, AS3_NN(Event *, param1)->target, "content"));
+	dyn_callv_site(&_dx8, &FlxKong_class, dyn_get_site(&_dx7, &FlxKong_class, self->kongregate, "services"), "connect", 0, NULL);
 }
 
 bool FlxKong_inited;

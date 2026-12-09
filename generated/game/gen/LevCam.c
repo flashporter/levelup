@@ -1,6 +1,19 @@
 /* com/titch/LevelUp/entities/LevCam.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+
 FlxCore *LevCam_m_old_track;
 
 static const GameVT LevCam_gvt = {
@@ -52,29 +65,19 @@ void LevCam_addNode(LevCam *self, LevCamNode *param1)
 
 void LevCam_nextNode(LevCam *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	AS3_SELF(self);
 	if ((int64_t)(AS3_NN(As3List *, self->m_nodes)->length) >= (int64_t)2) {
-		self->m_speed = any_to_num(dyn_get_site(&_ds1, &LevCam_class, List_get(self->m_nodes, 0), "speed"));
+		self->m_speed = any_to_num(dyn_get_site(&_dx1, &LevCam_class, List_get(self->m_nodes, 0), "speed"));
 		if (self->m_speed >= 100) {
-			self->x = any_to_num(dyn_get_site(&_ds2, &LevCam_class, List_get(self->m_nodes, 1), "x"));
-			self->y = any_to_num(dyn_get_site(&_ds3, &LevCam_class, List_get(self->m_nodes, 1), "y"));
+			self->x = any_to_num(dyn_get_site(&_dx2, &LevCam_class, List_get(self->m_nodes, 1), "x"));
+			self->y = any_to_num(dyn_get_site(&_dx3, &LevCam_class, List_get(self->m_nodes, 1), "y"));
 			FlxG_follow((FlxCore *)self, 1);
 		}
-		self->m_wait = any_to_num(dyn_get_site(&_ds4, &LevCam_class, List_get(self->m_nodes, 0), "wait"));
-		self->m_lerp_x = (((any_to_num(dyn_get_site(&_ds5, &LevCam_class, List_get(self->m_nodes, 0), "x")) - any_to_num(dyn_get_site(&_ds6, &LevCam_class, List_get(self->m_nodes, 1), "x")))) * ((self->m_speed * 0.01)));
-		self->m_lerp_y = (((any_to_num(dyn_get_site(&_ds7, &LevCam_class, List_get(self->m_nodes, 0), "y")) - any_to_num(dyn_get_site(&_ds8, &LevCam_class, List_get(self->m_nodes, 1), "y")))) * ((self->m_speed * 0.01)));
-		self->m_x_targ = any_to_num(dyn_get_site(&_ds9, &LevCam_class, List_get(self->m_nodes, 1), "x"));
-		self->m_y_targ = any_to_num(dyn_get_site(&_ds10, &LevCam_class, List_get(self->m_nodes, 1), "y"));
+		self->m_wait = any_to_num(dyn_get_site(&_dx4, &LevCam_class, List_get(self->m_nodes, 0), "wait"));
+		self->m_lerp_x = (((any_to_num(dyn_get_site(&_dx5, &LevCam_class, List_get(self->m_nodes, 0), "x")) - any_to_num(dyn_get_site(&_dx6, &LevCam_class, List_get(self->m_nodes, 1), "x")))) * ((self->m_speed * 0.01)));
+		self->m_lerp_y = (((any_to_num(dyn_get_site(&_dx7, &LevCam_class, List_get(self->m_nodes, 0), "y")) - any_to_num(dyn_get_site(&_dx8, &LevCam_class, List_get(self->m_nodes, 1), "y")))) * ((self->m_speed * 0.01)));
+		self->m_x_targ = any_to_num(dyn_get_site(&_dx9, &LevCam_class, List_get(self->m_nodes, 1), "x"));
+		self->m_y_targ = any_to_num(dyn_get_site(&_dx10, &LevCam_class, List_get(self->m_nodes, 1), "y"));
 		List_shift(AS3_NN(As3List *, self->m_nodes));
 		if ((int64_t)(AS3_NN(As3List *, self->m_nodes)->length) == (int64_t)1) {
 			List_shift(AS3_NN(As3List *, self->m_nodes));
@@ -130,16 +133,14 @@ void LevCam_kill(LevCam *self)
 
 void LevCam_start(LevCam *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	self->exists = true;
 	self->dead = false;
 	if ((int64_t)(AS3_NN(As3List *, self->m_nodes)->length) <= (int64_t)1) {
 		return;
 	}
-	self->x = any_to_num(dyn_get_site(&_ds1, &LevCam_class, List_get(self->m_nodes, 0), "x"));
-	self->y = any_to_num(dyn_get_site(&_ds2, &LevCam_class, List_get(self->m_nodes, 0), "y"));
+	self->x = any_to_num(dyn_get_site(&_dx11, &LevCam_class, List_get(self->m_nodes, 0), "x"));
+	self->y = any_to_num(dyn_get_site(&_dx12, &LevCam_class, List_get(self->m_nodes, 0), "y"));
 	FlxG_follow((FlxCore *)self, 1);
 	FlxG_followAdjust(1, 1);
 	LevPlayer_disableControl((LevPlayer *)(LevGameState_get_player(((LevGameState *)as3_cast((void *)FlxG_state, &LevGameState_class)))));

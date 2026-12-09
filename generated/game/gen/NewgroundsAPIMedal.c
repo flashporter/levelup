@@ -1,6 +1,13 @@
 /* com/newgrounds/NewgroundsAPIMedal.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 BitmapData *NewgroundsAPIMedal_DEFAULT_ICON;
 As3List *NewgroundsAPIMedal_DIFFICULT_NAMES;
 
@@ -71,13 +78,7 @@ void NewgroundsAPIMedal_ctor(NewgroundsAPIMedal *self, uint32_t volatile param1,
 
 NewgroundsAPIMedal *NewgroundsAPIMedal_createFromObject(Any param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	return NewgroundsAPIMedal_new(AS3_UINT(any_to_num(dyn_get_site(&_ds1, &NewgroundsAPIMedal_class, param1, "medal_id"))), any_coerce_str(dyn_get_site(&_ds2, &NewgroundsAPIMedal_class, param1, "medal_name")), AS3_UINT(any_to_num(dyn_get_site(&_ds3, &NewgroundsAPIMedal_class, param1, "medal_value"))), AS3_UINT(any_to_num(dyn_get_site(&_ds4, &NewgroundsAPIMedal_class, param1, "medal_difficulty"))), dyn_bool_site(&_ds5, &NewgroundsAPIMedal_class, param1, "medal_unlocked"), any_coerce_str(dyn_get_site(&_ds6, &NewgroundsAPIMedal_class, param1, "medal_icon")));
+	return NewgroundsAPIMedal_new(AS3_UINT(any_to_num(dyn_get_site(&_dx1, &NewgroundsAPIMedal_class, param1, "medal_id"))), any_coerce_str(dyn_get_site(&_dx2, &NewgroundsAPIMedal_class, param1, "medal_name")), AS3_UINT(any_to_num(dyn_get_site(&_dx3, &NewgroundsAPIMedal_class, param1, "medal_value"))), AS3_UINT(any_to_num(dyn_get_site(&_dx4, &NewgroundsAPIMedal_class, param1, "medal_difficulty"))), dyn_bool_site(&_dx5, &NewgroundsAPIMedal_class, param1, "medal_unlocked"), any_coerce_str(dyn_get_site(&_dx6, &NewgroundsAPIMedal_class, param1, "medal_icon")));
 	return NULL;
 }
 

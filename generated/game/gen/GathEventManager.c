@@ -1,6 +1,12 @@
 /* com/titch/GatherUpDemo/backend/GathEventManager.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+
 GathPlayer *GathEventManager_PC;
 Any GathEventManager_entity_index = {.tag = ANY_T_NULL};
 Any GathEventManager_variable_index = {.tag = ANY_T_NULL};
@@ -64,12 +70,10 @@ void GathEventManager_registerPC(GathPlayer *param1)
 
 As3Xml *GathEventManager_toXML(const void *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	As3Bytes *_loc2_ = NULL;
 	_loc2_ = ((As3Bytes *)any_to_obj(as3_newv(param1, 0, NULL)));
-	dyn_set_site(&_ds1, &GathEventManager_class, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
-	dyn_set_site(&_ds2, &GathEventManager_class, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
+	dyn_set_site(&_dx1, &GathEventManager_class, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
+	dyn_set_site(&_dx2, &GathEventManager_class, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
 	return Xml_parse(As3Bytes_readUTFBytes(_loc2_, AS3_NN(As3Bytes *, _loc2_)->length));
 	return NULL;
 }
@@ -124,7 +128,6 @@ void GathEventManager_event_save(GathEventManager *self)
 
 void GathEventManager_run(GathEventManager *self)
 {
-	static As3DynSite _ds1;
 	As3Xml *_loc5_ = NULL;
 	As3Xml *_loc6_ = NULL;
 	As3Xml *_loc1_ = NULL;
@@ -188,7 +191,7 @@ void GathEventManager_run(GathEventManager *self)
 	}
 	_loc2_ = AS3_CAT("event_", _loc2_);
 	if (!any_is_null(dyn_index_in(&GathEventManager_class, _loc4_, any_str(_loc2_)))) {
-		dyn_callv_site(&_ds1, &GathEventManager_class, dyn_index_in(&GathEventManager_class, _loc4_, any_str(_loc2_)), "apply", 2, (Any[]){_loc4_, any_obj(_loc3_)});
+		dyn_callv_site(&_dx3, &GathEventManager_class, dyn_index_in(&GathEventManager_class, _loc4_, any_str(_loc2_)), "apply", 2, (Any[]){_loc4_, any_obj(_loc3_)});
 	}
 }
 
@@ -446,13 +449,11 @@ void GathEventManager_loadScript(GathEventManager *self, const char *param1, int
 
 void GathEventManager_event_function(GathEventManager *self, As3List *rest)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if ((int64_t)(AS3_NN(As3List *, rest)->length) == (int64_t)2) {
-		dyn_callv_site(&_ds1, &GathEventManager_class, dyn_index_in(&GathEventManager_class, dyn_index_in(&GathEventManager_class, GathEventManager_entity_index, List_get(rest, 0)), List_get(rest, 1)), "apply", 0, NULL);
+		dyn_callv_site(&_dx4, &GathEventManager_class, dyn_index_in(&GathEventManager_class, dyn_index_in(&GathEventManager_class, GathEventManager_entity_index, List_get(rest, 0)), List_get(rest, 1)), "apply", 0, NULL);
 	} else if ((int64_t)(AS3_NN(As3List *, rest)->length) == (int64_t)1) {
-		dyn_callv_site(&_ds2, &GathEventManager_class, dyn_index_in(&GathEventManager_class, any_obj((AS3_AS((void *)FlxG_state, GathGameState))), List_get(rest, 0)), "apply", 0, NULL);
+		dyn_callv_site(&_dx5, &GathEventManager_class, dyn_index_in(&GathEventManager_class, any_obj((AS3_AS((void *)FlxG_state, GathGameState))), List_get(rest, 0)), "apply", 0, NULL);
 	} else {
 		FlxG_log("Evt Manager Error: event_function() too many arguements");
 	}

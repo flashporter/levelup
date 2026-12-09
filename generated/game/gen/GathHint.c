@@ -1,6 +1,8 @@
 /* com/titch/GatherUpDemo/entities/GathHint.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 static const GameVT GathHint_gvt = {
 	.FlxCore_render = (void *)FlxSprite_render,
 	.FlxCore_update = (void *)FlxSprite_update,
@@ -47,12 +49,11 @@ GathHint *GathHint_new(int32_t param1, int32_t param2, int32_t param3)
 
 void GathHint_ctor(GathHint *self, int32_t param1, int32_t param2, int32_t param3)
 {
-	static As3DynSite _ds1;
 	SUPER(GathTrigger_ctor((GathTrigger *)self, param1, (int32_t)(uint32_t)(((int64_t)param2 - 1)), param3, (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_sign)), 20, 28));
 	FlxSprite_set_alpha((FlxSprite *)self, 1);
 	self->offset->y = (-4);
 	self->offset->x = 6;
-	AS3_STORE_WB(const char *, self->m_hint_text, any_coerce_str(dyn_callv_site(&_ds1, &GathHint_class, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_HintList())), "child", 1, (Any[]){any_num(param3)})));
+	AS3_STORE_WB(const char *, self->m_hint_text, any_coerce_str(dyn_callv_site(&_dx1, &GathHint_class, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_HintList())), "child", 1, (Any[]){any_num(param3)})));
 	self->m_type = self->ONCE;
 }
 

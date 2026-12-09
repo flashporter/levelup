@@ -1,6 +1,18 @@
 /* com/newgrounds/NewgroundsAPISaveFile.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+
 static const GameVT NewgroundsAPISaveFile_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -81,11 +93,6 @@ const char *NewgroundsAPISaveFile_get_name(NewgroundsAPISaveFile *self)
 
 const char *NewgroundsAPISaveFile_toString(NewgroundsAPISaveFile *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	Any _loc2_ = ANY_NULL;
 	Any _loc3_ = ANY_NULL;
 	const char *_loc1_ = NULL;
@@ -102,13 +109,13 @@ const char *NewgroundsAPISaveFile_toString(NewgroundsAPISaveFile *self)
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc2_ = List_get(_l1, _i1);
-		_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT("  ", NewgroundsAPIKey_get_name(NewgroundsAPISaveGroup_getKeyById((NewgroundsAPISaveGroup *)self->_group, AS3_UINT(any_to_num(dyn_get_site(&_ds1, &NewgroundsAPISaveFile_class, _loc2_, "id"))))), ": ", any_to_str(dyn_get_site(&_ds2, &NewgroundsAPISaveFile_class, _loc2_, "val")), "\n"));
+		_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT("  ", NewgroundsAPIKey_get_name(NewgroundsAPISaveGroup_getKeyById((NewgroundsAPISaveGroup *)self->_group, AS3_UINT(any_to_num(dyn_get_site(&_dx1, &NewgroundsAPISaveFile_class, _loc2_, "id"))))), ": ", any_to_str(dyn_get_site(&_dx2, &NewgroundsAPISaveFile_class, _loc2_, "val")), "\n"));
 	}
 	for (_l2 = any_values(any_obj(self->_ratings)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
 		_loc3_ = List_get(_l2, _i2);
-		_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT("  ", NewgroundsAPIRating_get_name(NewgroundsAPISaveGroup_getRatingById((NewgroundsAPISaveGroup *)self->_group, AS3_UINT(any_to_num(dyn_get_site(&_ds3, &NewgroundsAPISaveFile_class, _loc3_, "id"))))), "\n    Score: ", any_to_str(dyn_get_site(&_ds4, &NewgroundsAPISaveFile_class, _loc3_, "score")), " Votes: ", any_to_str(dyn_get_site(&_ds5, &NewgroundsAPISaveFile_class, _loc3_, "votes")), "\n"));
+		_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT("  ", NewgroundsAPIRating_get_name(NewgroundsAPISaveGroup_getRatingById((NewgroundsAPISaveGroup *)self->_group, AS3_UINT(any_to_num(dyn_get_site(&_dx3, &NewgroundsAPISaveFile_class, _loc3_, "id"))))), "\n    Score: ", any_to_str(dyn_get_site(&_dx4, &NewgroundsAPISaveFile_class, _loc3_, "score")), " Votes: ", any_to_str(dyn_get_site(&_dx5, &NewgroundsAPISaveFile_class, _loc3_, "votes")), "\n"));
 	}
 	return _loc1_;
 	return NULL;
@@ -172,10 +179,6 @@ void NewgroundsAPISaveFile_setRating(NewgroundsAPISaveFile *self, Any param1, Nu
 
 Any NewgroundsAPISaveFile_toObject(NewgroundsAPISaveFile *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Any _loc2_ = ANY_NULL;
 	Any _loc1_ = ANY_NULL;
 	uint32_t _i1;
@@ -183,12 +186,12 @@ Any NewgroundsAPISaveFile_toObject(NewgroundsAPISaveFile *self)
 	AS3_SELF(self);
 	_loc2_ = any_obj(NULL);
 	_loc1_ = any_obj(Dict_of(4, "group", any_num(NewgroundsAPISaveFile_get_groupId(self)), "filename", any_str(NewgroundsAPISaveFile_get_name(self)), "description", any_str(NewgroundsAPISaveFile_get_description(self)), "shared", any_bool(true)));
-	dyn_set_site(&_ds1, &NewgroundsAPISaveFile_class, _loc1_, "keys", any_obj(List_new()));
+	dyn_set_site(&_dx6, &NewgroundsAPISaveFile_class, _loc1_, "keys", any_obj(List_new()));
 	for (_l1 = any_values(any_obj(self->_keys)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc2_ = List_get(_l1, _i1);
-		dyn_callv_site(&_ds2, &NewgroundsAPISaveFile_class, _loc1_, "push", 1, (Any[]){any_obj(Dict_of(2, "id", dyn_get_site(&_ds3, &NewgroundsAPISaveFile_class, _loc2_, "id"), "value", dyn_get_site(&_ds4, &NewgroundsAPISaveFile_class, _loc2_, "val")))});
+		dyn_callv_site(&_dx7, &NewgroundsAPISaveFile_class, _loc1_, "push", 1, (Any[]){any_obj(Dict_of(2, "id", dyn_get_site(&_dx8, &NewgroundsAPISaveFile_class, _loc2_, "id"), "value", dyn_get_site(&_dx9, &NewgroundsAPISaveFile_class, _loc2_, "val")))});
 	}
 	return _loc1_;
 	return ANY_NULL;
@@ -309,17 +312,15 @@ void NewgroundsAPISaveFile_set_contents(NewgroundsAPISaveFile *self, Any param1)
 
 void NewgroundsAPISaveFile_onContentsLoaded(NewgroundsAPISaveFile *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	As3Bytes *_loc2_ = NULL;
 	uint32_t _loc3_ = 0;
 	AS3_SELF(self);
-	_loc2_ = ((As3Bytes *)any_to_obj(dyn_get_site(&_ds1, &NewgroundsAPISaveFile_class, AS3_NN(Event *, param1)->target, "response")));
+	_loc2_ = ((As3Bytes *)any_to_obj(dyn_get_site(&_dx10, &NewgroundsAPISaveFile_class, AS3_NN(Event *, param1)->target, "response")));
 	As3Bytes_uncompress(_loc2_, NULL);
 	_loc3_ = As3Bytes_readUnsignedByte(_loc2_);
 	if ((int64_t)_loc3_ == (int64_t)0) {
 		AS3_STORE_WB_ANY(self->_contents, any_obj(As3Bytes_new()));
-		dyn_callv_site(&_ds2, &NewgroundsAPISaveFile_class, self->_contents, "writeBytes", 2, (Any[]){any_obj(_loc2_), any_num(1)});
+		dyn_callv_site(&_dx11, &NewgroundsAPISaveFile_class, self->_contents, "writeBytes", 2, (Any[]){any_obj(_loc2_), any_num(1)});
 	} else {
 		AS3_STORE_WB_ANY(self->_contents, As3Bytes_readObject(_loc2_));
 	}
