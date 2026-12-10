@@ -5,7 +5,7 @@
 
 NewgroundsFlxFactory *Lev_loading;
 
-/* as2c-base: 8b9d99d72d75 */
+/* as2c-base: 4966d5a8d21d */
 void NewgroundsFlxFactory_onEnterFrame(NewgroundsFlxFactory *self, Event *param1)
 {
 	Lev_loading = self;
