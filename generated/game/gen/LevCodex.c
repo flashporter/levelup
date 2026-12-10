@@ -33,8 +33,8 @@ LevCodex *LevCodex_new(LevHUD *param1)
 void LevCodex_ctor(LevCodex *self, LevHUD *param1)
 {
 	SUPER(FlxCore_ctor((FlxCore *)self));
-	AS3_STORE_WB(LevHUD *, self->m_hud, param1);
-	AS3_STORE_WB(As3List *, self->m_index, List_newLength(Xml_childCount(((Library_inited ? (void)0 : Library_static_init()), Library_get_codex_data()), "*")));
+	AS3_STORE_FIELD(LevHUD *, self, self->m_hud, param1);
+	AS3_STORE_FIELD(As3List *, self, self->m_index, List_newLength(Xml_childCount(((Library_inited ? (void)0 : Library_static_init()), Library_get_codex_data()), "*")));
 	self->m_length = (int32_t)(AS3_NN(As3List *, self->m_index)->length);
 }
 
@@ -95,7 +95,7 @@ const char *LevCodex_getText(LevCodex *self, int32_t param1)
 void LevCodex_load(LevCodex *self, As3List *param1, int32_t param2)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->m_index, param1);
+	AS3_STORE_FIELD(As3List *, self, self->m_index, param1);
 	self->m_collected = param2;
 	LevAchievements_set_stat_codex_items(AS3_NN(LevPlayer *, LevGameState_get_player(((LevGameState *)as3_cast((void *)FlxG_state, &LevGameState_class))))->m_achivements, self->m_collected);
 }

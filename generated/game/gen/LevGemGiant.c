@@ -40,7 +40,7 @@ LevGemGiant *LevGemGiant_new(int32_t param1, int32_t param2)
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(LevPlayer *, self->drag_targ, NULL);
+	AS3_STORE_FIELD(LevPlayer *, self, self->drag_targ, NULL);
 	self->m_value = 1;
 	LevGemGiant_ctor(self, param1, param2);
 	return self;
@@ -69,7 +69,7 @@ void LevGemGiant_load(LevGemGiant *self)
 	self->acceleration->x = (self->acceleration->y = 0);
 	self->x = self->m_start_x;
 	self->y = self->m_start_y;
-	AS3_STORE_WB(LevPlayer *, self->drag_targ, NULL);
+	AS3_STORE_FIELD(LevPlayer *, self, self->drag_targ, NULL);
 	self->exists = true;
 	self->visible = true;
 	if (self->dead) {

@@ -51,7 +51,7 @@ void LevRaceFinish_ctor(LevRaceFinish *self, int32_t param1, int32_t param2)
 	FlxSprite_addAnimation((FlxSprite *)self, "on_triggered", LIST(any_num(10), any_num(11), any_num(12)), 12, true);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)LevRaceFinish_anim_finished));
 	FlxSprite_play((FlxSprite *)self, "off", false);
-	AS3_STORE_WB(const char *, self->m_name, "finish");
+	AS3_STORE_FIELD(const char *, self, self->m_name, "finish");
 }
 
 void LevRaceFinish_anim_finished(LevRaceFinish *self, const char *param1, int32_t param2, int32_t param3)

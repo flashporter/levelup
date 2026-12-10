@@ -27,8 +27,8 @@ NewgroundsURLLoader *NewgroundsURLLoader_new(void)
 	NewgroundsURLLoader *self = as3_alloc_obj(sizeof *self);
 	self->klass = &NewgroundsURLLoader_class;
 	EventDispatcher_fields((EventDispatcher *)self);
-	AS3_STORE_WB(const char *, self->_method, "GET");
-	AS3_STORE_WB(const char *, self->_dataFormat, "text");
+	AS3_STORE_FIELD(const char *, self, self->_method, "GET");
+	AS3_STORE_FIELD(const char *, self, self->_dataFormat, "text");
 	self->_preventCache = false;
 	self->_openBrowser = false;
 	NewgroundsURLLoader_ctor(self);
@@ -38,8 +38,8 @@ NewgroundsURLLoader *NewgroundsURLLoader_new(void)
 void NewgroundsURLLoader_ctor(NewgroundsURLLoader *self)
 {
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(URLRequest *, self->_urlRequest, URLRequest_new(NULL));
-	AS3_STORE_WB(As3Dict *, self->_variables, Dict_new());
+	AS3_STORE_FIELD(URLRequest *, self, self->_urlRequest, URLRequest_new(NULL));
+	AS3_STORE_FIELD(As3Dict *, self, self->_variables, Dict_new());
 }
 
 Any NewgroundsURLLoader_get_response(NewgroundsURLLoader *self)
@@ -55,7 +55,7 @@ void NewgroundsURLLoader_set_method(NewgroundsURLLoader *self, const char *param
 	if (NewgroundsURLLoader_get_hasFiles(self) && as3_streq(param1, URLRequestMethod_GET)) {
 		as3_throw(any_obj(IllegalOperationError_new("GET cannot be used to upload files.", 0)));
 	}
-	AS3_STORE_WB(const char *, self->_method, param1);
+	AS3_STORE_FIELD(const char *, self, self->_method, param1);
 }
 
 void NewgroundsURLLoader_onIOError(NewgroundsURLLoader *self, IOErrorEvent *param1)
@@ -96,7 +96,7 @@ void NewgroundsURLLoader_addFile(NewgroundsURLLoader *self, const char *param1, 
 	AS3_SELF(self);
 	NewgroundsURLLoader_set_method((NewgroundsURLLoader *)self, URLRequestMethod_POST);
 	if (!(self->_files != NULL)) {
-		AS3_STORE_WB(As3Dict *, self->_files, Dict_new());
+		AS3_STORE_FIELD(As3Dict *, self, self->_files, Dict_new());
 	}
 	_t1 = self->_files, _t2 = param1, _t3 = com_newgrounds_File_new(param1, param2, param3, param4), Dict_set(_t1, any_str(_t2), any_obj(_t3));
 }
@@ -131,17 +131,17 @@ void NewgroundsURLLoader_onComplete(NewgroundsURLLoader *self, Event *param1)
 void NewgroundsURLLoader_dispose(NewgroundsURLLoader *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3Dict *, self->_files, NULL);
-	AS3_STORE_WB(As3Dict *, self->_variables, NULL);
+	AS3_STORE_FIELD(As3Dict *, self, self->_files, NULL);
+	AS3_STORE_FIELD(As3Dict *, self, self->_variables, NULL);
 	if (self->_urlLoader != NULL) {
 		V_EventDispatcher_removeEventListener(self->_urlLoader, Event_COMPLETE, any_fn(self, (void *)NewgroundsURLLoader_onComplete), false);
 		V_EventDispatcher_removeEventListener(self->_urlLoader, ProgressEvent_PROGRESS, any_fn(self, (void *)NewgroundsURLLoader_onProgress), false);
 		V_EventDispatcher_removeEventListener(self->_urlLoader, IOErrorEvent_IO_ERROR, any_fn(self, (void *)NewgroundsURLLoader_onIOError), false);
 		V_EventDispatcher_removeEventListener(self->_urlLoader, HTTPStatusEvent_HTTP_STATUS, any_fn(self, (void *)NewgroundsURLLoader_onHTTPStatus), false);
 		V_EventDispatcher_removeEventListener(self->_urlLoader, SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)NewgroundsURLLoader_onSecurityError), false);
-		AS3_STORE_WB(URLLoader *, self->_urlLoader, NULL);
+		AS3_STORE_FIELD(URLLoader *, self, self->_urlLoader, NULL);
 	}
-	AS3_STORE_WB(URLRequest *, self->_urlRequest, NULL);
+	AS3_STORE_FIELD(URLRequest *, self, self->_urlRequest, NULL);
 	Dict_set(NewgroundsURLLoader__loaders, any_obj(self), any_obj(NULL));
 }
 
@@ -228,7 +228,7 @@ As3Bytes *NewgroundsURLLoader_buildMultipartData(NewgroundsURLLoader *self, cons
 void NewgroundsURLLoader_clearVariables(NewgroundsURLLoader *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3Dict *, self->_variables, Dict_new());
+	AS3_STORE_FIELD(As3Dict *, self, self->_variables, Dict_new());
 }
 
 void NewgroundsURLLoader_onProgress(NewgroundsURLLoader *self, ProgressEvent *param1)
@@ -285,7 +285,7 @@ void NewgroundsURLLoader_load(NewgroundsURLLoader *self, const char *volatile pa
 	if (NewgroundsURLLoader_get_openBrowser(self)) {
 		pkgfn_navigateToURL_call(self->_urlRequest, "_blank");
 	} else {
-		AS3_STORE_WB(URLLoader *, self->_urlLoader, URLLoader_new(NULL));
+		AS3_STORE_FIELD(URLLoader *, self, self->_urlLoader, URLLoader_new(NULL));
 		AS3_STORE_WB(const char *, AS3_NN(URLLoader *, self->_urlLoader)->dataFormat, self->_dataFormat);
 		V_EventDispatcher_addEventListener(self->_urlLoader, Event_COMPLETE, any_fn(self, (void *)NewgroundsURLLoader_onComplete), false, 0, false);
 		V_EventDispatcher_addEventListener(self->_urlLoader, ProgressEvent_PROGRESS, any_fn(self, (void *)NewgroundsURLLoader_onProgress), false, 0, false);
@@ -318,13 +318,13 @@ void NewgroundsURLLoader_load(NewgroundsURLLoader *self, const char *volatile pa
 void NewgroundsURLLoader_set_responseFormat(NewgroundsURLLoader *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_dataFormat, param1);
+	AS3_STORE_FIELD(const char *, self, self->_dataFormat, param1);
 }
 
 void NewgroundsURLLoader_clearFiles(NewgroundsURLLoader *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3Dict *, self->_files, NULL);
+	AS3_STORE_FIELD(As3Dict *, self, self->_files, NULL);
 }
 
 void NewgroundsURLLoader_onHTTPStatus(NewgroundsURLLoader *self, HTTPStatusEvent *param1)

@@ -39,13 +39,13 @@ LevComp *LevComp_new(int32_t param1, int32_t param2)
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(const char *, self->m_scene_id, " Init");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, " Init");
 	self->m_event_id = 0;
 	self->m_idle = true;
 	self->m_per = 0;
 	self->m_display_per = 0;
 	self->m_anim = false;
-	AS3_STORE_WB(const char *, self->m_anim_dots, "");
+	AS3_STORE_FIELD(const char *, self, self->m_anim_dots, "");
 	self->m_screen_id = 0;
 	LevComp_ctor(self, param1, param2);
 	return self;
@@ -56,7 +56,7 @@ void LevComp_ctor(LevComp *self, int32_t param1, int32_t param2)
 	FlxSprite *_loc3_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
-	AS3_STORE_WB(As3List *, self->m_level_data, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->m_level_data, List_new());
 	_loc3_ = NULL;
 	SUPER(LevNPC_ctor((LevNPC *)self, "Comp", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_computer_)), (int32_t)(uint32_t)(((int64_t)param1 - 6)), (int32_t)(uint32_t)(((int64_t)param2 - 4)), 216, 133, 0, NULL, true));
 	self->x = (((Number)param1 * 16) - 26);
@@ -69,7 +69,7 @@ void LevComp_ctor(LevComp *self, int32_t param1, int32_t param2)
 	FlxSprite_addAnimation((FlxSprite *)self, "stop", LIST(any_num(0)), 0, true);
 	FlxSprite_play((FlxSprite *)self, "waiting", false);
 	self->m_idle = false;
-	AS3_STORE_WB(FlxArray *, self->m_mini_screens, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->m_mini_screens, FlxArray_new());
 	FlxArray_add((FlxArray *)self->m_mini_screens, any_obj(FlxSprite_new(NULL, AS3_INT(((self->x + 4) - 68)), AS3_INT(((self->y + 30) - 29)), false, false, 20, 4, 4294967295u)));
 	FlxArray_add((FlxArray *)self->m_mini_screens, any_obj(FlxSprite_new(NULL, AS3_INT(((self->x + 2) - 68)), AS3_INT(((self->y + 61) - 29)), false, false, 20, 4, 4294967295u)));
 	FlxArray_add((FlxArray *)self->m_mini_screens, any_obj(FlxSprite_new(NULL, AS3_INT(((self->x + 3) - 68)), AS3_INT(((self->y + 92) - 29)), false, false, 20, 4, 4294967295u)));
@@ -82,7 +82,7 @@ void LevComp_ctor(LevComp *self, int32_t param1, int32_t param2)
 		AS3_NN(FlxSprite *, _loc3_)->angle = (-6);
 		(AS3_NN(FlxSprite *, _loc3_)->scale)->x = 0;
 	}
-	AS3_STORE_WB(FlxText *, self->m_percentage, FlxText_new(((self->x + 53) - 68), ((self->y + 21) - 29), 124, 72, "000%", 3140747059u, NULL, 7, "left", (-4)));
+	AS3_STORE_FIELD(FlxText *, self, self->m_percentage, FlxText_new(((self->x + 53) - 68), ((self->y + 21) - 29), 124, 72, "000%", 3140747059u, NULL, 7, "left", (-4)));
 	V_FlxText_setText(self->m_percentage, "C:/> Memrest.exe", false);
 }
 
@@ -96,9 +96,9 @@ void LevComp_update(LevComp *self)
 	_loc2_ = 0;
 	if (self->m_anim) {
 		FlxSprite_play((FlxSprite *)self, "stop", false);
-		AS3_STORE_WB(const char *, self->m_anim_dots, AS3_CAT(self->m_anim_dots, "."));
+		AS3_STORE_FIELD(const char *, self, self->m_anim_dots, AS3_CAT(self->m_anim_dots, "."));
 		if (as3_strlen(AS3_NN(const char *, self->m_anim_dots)) >= 7) {
-			AS3_STORE_WB(const char *, self->m_anim_dots, "");
+			AS3_STORE_FIELD(const char *, self, self->m_anim_dots, "");
 		}
 		_loc2_ = AS3_INT(((Number)(any_to_num(List_get(self->m_level_data, self->m_screen_id))) / 5));
 		if (self->m_screen_id <= 4) {
@@ -131,7 +131,7 @@ void LevComp_preDialogEvent(LevComp *self)
 void LevComp_updateData(LevComp *self, As3List *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->m_level_data, param1);
+	AS3_STORE_FIELD(As3List *, self, self->m_level_data, param1);
 	self->m_per = (((any_to_num(any_add(any_add(any_add(any_add(List_get(self->m_level_data, 0), List_get(self->m_level_data, 1)), List_get(self->m_level_data, 2)), List_get(self->m_level_data, 3)), List_get(self->m_level_data, 4))) - 5)) * 5);
 }
 

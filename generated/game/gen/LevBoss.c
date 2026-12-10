@@ -70,7 +70,7 @@ LevBoss *LevBoss_new(LevPlayer *param1)
 
 void LevBoss_ctor(LevBoss *self, LevPlayer *param1)
 {
-	AS3_STORE_WB(As3List *, self->m_spell_queue, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->m_spell_queue, List_new());
 	SUPER(FlxSprite_ctor((FlxSprite *)self, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_boss_)), 160, 160, true, true, 48, 48, 0));
 	self->width = 28;
 	self->height = 32;
@@ -79,7 +79,7 @@ void LevBoss_ctor(LevBoss *self, LevPlayer *param1)
 	self->health = 36;
 	self->m_power = 11;
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)LevBoss_anim_finished));
-	AS3_STORE_WB(LevPlayer *, self->m_target, param1);
+	AS3_STORE_FIELD(LevPlayer *, self, self->m_target, param1);
 	self->maxVelocity->x = 200;
 	self->maxVelocity->y = 500;
 	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, true);
@@ -99,8 +99,8 @@ void LevBoss_ctor(LevBoss *self, LevPlayer *param1)
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	self->drag->x = 300;
 	self->acceleration->y = 450;
-	AS3_STORE_WB(As3List *, self->m_level, LIST(any_num(1), any_num(1), any_num(1), any_num(1)));
-	AS3_STORE_WB(As3List *, self->m_exp, LIST(any_num(0), any_num(0), any_num(0), any_num(0)));
+	AS3_STORE_FIELD(As3List *, self, self->m_level, LIST(any_num(1), any_num(1), any_num(1), any_num(1)));
+	AS3_STORE_FIELD(As3List *, self, self->m_exp, LIST(any_num(0), any_num(0), any_num(0), any_num(0)));
 	LevBoss_updateStats((LevBoss *)self);
 }
 
@@ -171,7 +171,7 @@ void LevBoss_hurt(LevBoss *self, Number param1)
 		FlxSprite_play((FlxSprite *)self, "damage", false);
 		self->m_canTakeDamage = false;
 		FlxG_flash(4278190080u, 0.7, any_obj(NULL), true);
-		AS3_STORE_WB(FlxEmitter *, self->_gibs, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 0, 0, NULL, (-1.3), (-120), 120, (-120), 120, 0, 0, 0, 50, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_spark_black_)), 50, true, NULL)), FlxEmitter));
+		AS3_STORE_FIELD(FlxEmitter *, self, self->_gibs, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 0, 0, NULL, (-1.3), (-120), 120, (-120), 120, 0, 0, 0, 50, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_spark_black_)), 50, true, NULL)), FlxEmitter));
 		FlxEmitter_reset((FlxEmitter *)self->_gibs);
 		AS3_NN(FlxEmitter *, self->_gibs)->x = (self->x + ((Number)self->width / 2));
 		AS3_NN(FlxEmitter *, self->_gibs)->y = (self->y + ((Number)self->height / 2));
@@ -476,9 +476,9 @@ void LevBoss_update(LevBoss *self)
 	}
 	if (self->m_cur_phase != self->m_next_phase) {
 		self->m_cur_phase = self->m_next_phase;
-		AS3_STORE_WB(Timer *, self->m_phase_timer, Timer_new(100, 50));
+		AS3_STORE_FIELD(Timer *, self, self->m_phase_timer, Timer_new(100, 50));
 		if (self->m_next_phase == self->PHASE_CHASE) {
-			AS3_STORE_WB(Timer *, self->m_phase_timer, Timer_new(300, 50));
+			AS3_STORE_FIELD(Timer *, self, self->m_phase_timer, Timer_new(300, 50));
 			Timer_start((Timer *)self->m_phase_timer);
 			V_EventDispatcher_addEventListener(self->m_phase_timer, TimerEvent_TIMER_COMPLETE, any_fn(self, (void *)LevBoss_nextPhase), false, 0, false);
 		}

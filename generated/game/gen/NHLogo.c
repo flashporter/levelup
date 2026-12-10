@@ -61,9 +61,9 @@ void NHLogo_ctor(NHLogo *self)
 	Rectangle _t2;
 	const BitmapData *_t3;
 	Rectangle _t4;
-	AS3_STORE_WB(BitmapData *, self->m_cover, BitmapData_new(192, 192, false, 0));
-	AS3_STORE_WB(const void *, self->nh_logo, &NHLogo_nh_logo_class);
-	AS3_STORE_WB(const void *, self->ng_logo, &NHLogo_ng_logo_class);
+	AS3_STORE_FIELD(BitmapData *, self, self->m_cover, BitmapData_new(192, 192, false, 0));
+	AS3_STORE_FIELD(const void *, self, self->nh_logo, &NHLogo_nh_logo_class);
+	AS3_STORE_FIELD(const void *, self, self->ng_logo, &NHLogo_ng_logo_class);
 	_loc4_ = NULL;
 	_loc5_ = NULL;
 	_loc6_ = NULL;
@@ -72,13 +72,13 @@ void NHLogo_ctor(NHLogo *self)
 	_loc1_ = AS3_AS(any_to_inst(as3_newv(self->ng_logo, 0, NULL)), Bitmap);
 	_loc2_ = Rectangle_alloc(0, 0, V_DisplayObject_get_width(_loc1_), V_DisplayObject_get_height(_loc1_));
 	_t1 = (const BitmapData *)AS3_NN(Bitmap *, _loc1_)->bitmapData, _t2 = (*_loc2_), BitmapData_copyPixels((BitmapData *)self->m_cover, _t1, _t2, (*Point_alloc(16, 0)), false);
-	AS3_STORE_WB(Bitmap *, self->m_logo, AS3_AS(any_to_inst(as3_newv(self->nh_logo, 0, NULL)), Bitmap));
+	AS3_STORE_FIELD(Bitmap *, self, self->m_logo, AS3_AS(any_to_inst(as3_newv(self->nh_logo, 0, NULL)), Bitmap));
 	AS3_NN(Bitmap *, self->m_logo)->x += 48;
 	AS3_NN(Bitmap *, self->m_logo)->y += 10;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->m_logo);
 	SUPER(MovieClip_ctor((MovieClip *)self));
-	AS3_STORE_WB(As3List *, self->m_fading_blocks, List_new());
-	AS3_STORE_WB(As3List *, self->m_blocks, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->m_fading_blocks, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->m_blocks, List_new());
 	_loc3_ = 35;
 	while (_loc3_ >= 0) {
 		_loc4_ = Rectangle_alloc(0, 0, 0, 0);

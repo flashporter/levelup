@@ -38,8 +38,8 @@ GathShot *GathShot_new(const void *param1, int32_t param2, int32_t param3, bool 
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(const char *, self->m_scene_id, " Init");
-	AS3_STORE_WB(const char *, self->m_id, "");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, " Init");
+	AS3_STORE_FIELD(const char *, self, self->m_id, "");
 	AS3_STORE_WB_ANY(self->m_finished_callback, ANY_NULL);
 	self->m_event_id = 0;
 	GathShot_ctor(self, param1, param2, param3, param4, param5, param6, param7);

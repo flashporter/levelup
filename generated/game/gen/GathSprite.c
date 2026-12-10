@@ -38,8 +38,8 @@ GathSprite *GathSprite_new(const void *param1, int32_t param2, int32_t param3, b
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(const char *, self->m_scene_id, " Init");
-	AS3_STORE_WB(const char *, self->m_id, "");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, " Init");
+	AS3_STORE_FIELD(const char *, self, self->m_id, "");
 	AS3_STORE_WB_ANY(self->m_finished_callback, ANY_NULL);
 	self->m_event_id = 0;
 	GathSprite_ctor(self, param1, param2, param3, param4, param5, param6, param7, param8);
@@ -48,7 +48,7 @@ GathSprite *GathSprite_new(const void *param1, int32_t param2, int32_t param3, b
 
 void GathSprite_ctor(GathSprite *self, const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7, const char *param8)
 {
-	AS3_STORE_WB(const char *, self->m_id, param8);
+	AS3_STORE_FIELD(const char *, self, self->m_id, param8);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, param3, param4, param5, param6, param7, 0));
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)VF_GathSprite_anim_callback(self)));
 }
@@ -128,13 +128,13 @@ int32_t GathSprite_get_x_center(GathSprite *self)
 void GathSprite_set_id(GathSprite *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->m_id, param1);
+	AS3_STORE_FIELD(const char *, self, self->m_id, param1);
 }
 
 void GathSprite_setEvent(GathSprite *self, const char *param1, int32_t param2)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->m_scene_id, param1);
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, param1);
 	self->m_event_id = param2;
 }
 

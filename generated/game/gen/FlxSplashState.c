@@ -48,7 +48,7 @@ FlxSplashState *FlxSplashState_new(void)
 void FlxSplashState_ctor(FlxSplashState *self)
 {
 	Any _t1;
-	AS3_STORE_WB(As3List *, self->m_splashes, (_t1 = any_obj(NGLogo_new()), LIST(_t1, any_obj(NHLogo_new()))));
+	AS3_STORE_FIELD(As3List *, self, self->m_splashes, (_t1 = any_obj(NGLogo_new()), LIST(_t1, any_obj(NHLogo_new()))));
 	SUPER(FlxState_ctor((FlxState *)self));
 	V_EventDispatcher_addEventListener(self, Event_ADDED_TO_STAGE, any_fn(self, (void *)FlxSplashState_init), false, 0, false);
 }
@@ -74,8 +74,8 @@ void FlxSplashState_checkRemove(FlxSplashState *self, Event *param1)
 void FlxSplashState_showNextSplash(FlxSplashState *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(MovieClip *, self->cur_splash, NULL);
-	AS3_STORE_WB(MovieClip *, self->cur_splash, ((MovieClip *)any_to_obj(List_shift(AS3_NN(As3List *, self->m_splashes)))));
+	AS3_STORE_FIELD(MovieClip *, self, self->cur_splash, NULL);
+	AS3_STORE_FIELD(MovieClip *, self, self->cur_splash, ((MovieClip *)any_to_obj(List_shift(AS3_NN(As3List *, self->m_splashes)))));
 	V_EventDispatcher_addEventListener(self->cur_splash, Event_REMOVED_FROM_STAGE, any_fn(self, (void *)FlxSplashState_checkRemove), false, 0, false);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->cur_splash);
 }

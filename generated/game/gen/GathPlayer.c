@@ -44,8 +44,8 @@ GathPlayer *GathPlayer_new(GathHUD *param1)
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(const char *, self->m_scene_id, " Init");
-	AS3_STORE_WB(const char *, self->m_id, "");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, " Init");
+	AS3_STORE_FIELD(const char *, self, self->m_id, "");
 	AS3_STORE_WB_ANY(self->m_finished_callback, ANY_NULL);
 	self->m_event_id = 0;
 	self->m_distance = NAN;
@@ -70,8 +70,8 @@ GathPlayer *GathPlayer_new(GathHUD *param1)
 
 void GathPlayer_ctor(GathPlayer *self, GathHUD *param1)
 {
-	AS3_STORE_WB(GathHUD *, self->hud, param1);
-	AS3_STORE_WB(const char *, self->m_id, "Hero");
+	AS3_STORE_FIELD(GathHUD *, self, self->hud, param1);
+	AS3_STORE_FIELD(const char *, self, self->m_id, "Hero");
 	SUPER(GathSprite_ctor((GathSprite *)self, (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_char_main)), 32, 32, true, true, 32, 32, ""));
 	self->width = 14;
 	self->height = 26;
@@ -93,8 +93,8 @@ void GathPlayer_ctor(GathPlayer *self, GathHUD *param1)
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	self->canJump = true;
 	self->m_state = GathPlayer_ST_NORMAL;
-	AS3_STORE_WB(Point *, self->grabPoint, Point_alloc(0, 0));
-	AS3_STORE_WB(GathPlayerGun *, self->m_gun, GathPlayerGun_new());
+	AS3_STORE_FIELD(Point *, self, self->grabPoint, Point_alloc(0, 0));
+	AS3_STORE_FIELD(GathPlayerGun *, self, self->m_gun, GathPlayerGun_new());
 	GathPlayer_switchState((GathPlayer *)self, GathPlayer_ST_COMBAT);
 	self->m_hp = self->m_max_hp;
 	self->m_max_karma = AS3_INT((((Number)self->m_level * self->m_level) * 10));
@@ -226,7 +226,7 @@ void GathPlayer_switchState(GathPlayer *self, int32_t param1)
 	self->m_state = param1;
 	if (self->m_targ != NULL) {
 		GathTargetInfo_hide((GathTargetInfo *)(GathEnemy_get_info(self->m_targ)));
-		AS3_STORE_WB(GathEnemy *, self->m_targ, NULL);
+		AS3_STORE_FIELD(GathEnemy *, self, self->m_targ, NULL);
 	}
 	_t2 = self->m_state;
 	_s1 = (_t2 == GathPlayer_ST_NORMAL) ? 0 : (_t2 == GathPlayer_ST_COMBAT) ? 1 : (_t2 == GathPlayer_ST_CLIMB) ? 2 : -1;
@@ -396,7 +396,7 @@ void GathPlayer_update(GathPlayer *self)
 			self->m_aim += (_loc1_ * 0.5);
 		}
 		if (self->m_targ == NULL) {
-			AS3_STORE_WB(GathEnemy *, self->m_targ, GathGameState_getTarget((GathGameState *)(AS3_AS((void *)FlxG_state, GathGameState))));
+			AS3_STORE_FIELD(GathEnemy *, self, self->m_targ, GathGameState_getTarget((GathGameState *)(AS3_AS((void *)FlxG_state, GathGameState))));
 			if (self->m_targ != NULL) {
 				GathTargetInfo_show((GathTargetInfo *)(GathEnemy_get_info(self->m_targ)));
 			}
@@ -404,7 +404,7 @@ void GathPlayer_update(GathPlayer *self)
 		} else {
 			if (AS3_NN(GathEnemy *, self->m_targ)->dead) {
 				V_FlxCore_kill(GathEnemy_get_info(self->m_targ));
-				AS3_STORE_WB(GathEnemy *, self->m_targ, NULL);
+				AS3_STORE_FIELD(GathEnemy *, self, self->m_targ, NULL);
 				break;
 			}
 			_loc2_ = (Number)(((int64_t)(GathSprite_get_x_center((GathSprite *)self)) - (GathSprite_get_x_center((GathSprite *)self->m_targ))));
@@ -413,7 +413,7 @@ void GathPlayer_update(GathPlayer *self)
 			if ((self->m_distance > self->m_max_dist) && (self->m_targ != NULL)) {
 				As3_traceOn ? as3_trace(AS3_CAT("lost_target ", as3_obj_str(self->m_targ))) : (void)0;
 				GathTargetInfo_hide((GathTargetInfo *)(GathEnemy_get_info(self->m_targ)));
-				AS3_STORE_WB(GathEnemy *, self->m_targ, NULL);
+				AS3_STORE_FIELD(GathEnemy *, self, self->m_targ, NULL);
 			}
 			if (self->m_targ != NULL) {
 				GathPlayer_calcHitChance((GathPlayer *)self);
@@ -609,7 +609,7 @@ bool GathPlayer_hitWall(GathPlayer *self)
 	AS3_SELF(self);
 	_loc1_ = AS3_INT((_t1 = self->x, (_t1 + (_t2 = self->width, ((Number)_t2 * (int32_t)(FlxSprite_get_facing((FlxSprite *)self)))))));
 	_loc2_ = AS3_INT(self->y);
-	AS3_STORE_WB(Point *, self->grabPoint, GathGameState_getClimbSpot((GathGameState *)((GathGameState *)as3_cast((void *)FlxG_state, &GathGameState_class)), _loc1_, _loc2_));
+	AS3_STORE_FIELD(Point *, self, self->grabPoint, GathGameState_getClimbSpot((GathGameState *)((GathGameState *)as3_cast((void *)FlxG_state, &GathGameState_class)), _loc1_, _loc2_));
 	if (self->grabPoint != NULL) {
 		if ((self->velocity->y > 30) || (self->velocity->y < (-30))) {
 			FlxG_play((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_snd_player_hit_surface)), 1);

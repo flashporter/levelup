@@ -250,7 +250,7 @@ TextField *Boot_getTrace(void)
 	if (Boot_tf == NULL) {
 		Boot_tf = TextField_new();
 		_loc2_ = TextField_getTextFormat((TextField *)Boot_tf, (-1), (-1));
-		AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc2_)->font, "_sans");
+		AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc2_), AS3_NN(TextFormat *, _loc2_)->font, "_sans");
 		TextField_set_defaultTextFormat(Boot_tf, _loc2_);
 		AS3_NN(TextField *, Boot_tf)->selectable = false;
 		V_DisplayObject_set_width(Boot_tf, ((DisplayObject_get_stage((DisplayObject *)_loc1_) == NULL) ? 800 : AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)_loc1_))->stageWidth));

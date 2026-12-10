@@ -38,8 +38,8 @@ GathNPC *GathNPC_new(const char *param1, int32_t param2, int32_t param3, int32_t
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(const char *, self->m_scene_id, " Init");
-	AS3_STORE_WB(const char *, self->m_id, "");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, " Init");
+	AS3_STORE_FIELD(const char *, self, self->m_id, "");
 	AS3_STORE_WB_ANY(self->m_finished_callback, ANY_NULL);
 	self->m_event_id = 0;
 	self->m_track = false;
@@ -56,7 +56,7 @@ void GathNPC_ctor(GathNPC *self, const char *param1, int32_t param2, int32_t par
 	}
 	self->offset->x = param7;
 	self->offset->y = param8;
-	AS3_STORE_WB(const char *, self->m_scene_id, AS3_CAT(self->m_id, " init"));
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, AS3_CAT(self->m_id, " init"));
 	GathEventManager_registerEntity((GathSprite *)self, param1);
 }
 

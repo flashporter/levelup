@@ -38,8 +38,8 @@ GathExpPickup *GathExpPickup_new(void)
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(const char *, self->m_scene_id, " Init");
-	AS3_STORE_WB(const char *, self->m_id, "");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, " Init");
+	AS3_STORE_FIELD(const char *, self, self->m_id, "");
 	AS3_STORE_WB_ANY(self->m_finished_callback, ANY_NULL);
 	self->m_event_id = 0;
 	GathExpPickup_ctor(self);

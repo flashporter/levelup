@@ -17,7 +17,7 @@ LoaderContext *LoaderContext_new(bool checkPolicyFile, ApplicationDomain *applic
 void LoaderContext_ctor(LoaderContext *self, bool checkPolicyFile, ApplicationDomain *applicationDomain, Any securityDomain)
 {
 	self->checkPolicyFile = checkPolicyFile;
-	AS3_STORE_WB(ApplicationDomain *, self->applicationDomain, applicationDomain);
+	AS3_STORE_FIELD(ApplicationDomain *, self, self->applicationDomain, applicationDomain);
 	AS3_STORE_WB_ANY(self->securityDomain, securityDomain);
 }
 
@@ -29,7 +29,7 @@ void LoaderContext_fields(LoaderContext *self)
 	self->allowLoadBytesCodeExecution = true;
 	self->parameters = ANY_NULL;
 	self->requestedContentParent = ANY_NULL;
-	AS3_STORE_WB(const char *, self->imageDecodingPolicy, "onDemand");
+	AS3_STORE_FIELD(const char *, self, self->imageDecodingPolicy, "onDemand");
 }
 
 void LoaderContext_static_init(void)

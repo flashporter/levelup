@@ -40,7 +40,7 @@ LevGemDark *LevGemDark_new(int32_t param1, int32_t param2)
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(LevPlayer *, self->drag_targ, NULL);
+	AS3_STORE_FIELD(LevPlayer *, self, self->drag_targ, NULL);
 	self->m_value = 1;
 	self->m_lifespan = 6;
 	LevGemDark_ctor(self, param1, param2);
@@ -80,7 +80,7 @@ void LevGemDark_kill(LevGemDark *self)
 	LevGemDark_remove((LevGemDark *)self);
 	FlxG_play((*((Library_inited ? (void)0 : Library_static_init()), &Library_snd_pickup_dark_)), 1);
 	self->collected = true;
-	AS3_STORE_WB(FlxEmitter *, self->_gibs, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 0, 0, NULL, (-0.7), (-120), 120, (-120), 120, 0, 0, 50, 70, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_spark_black_)), 30, true, NULL)), FlxEmitter));
+	AS3_STORE_FIELD(FlxEmitter *, self, self->_gibs, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 0, 0, NULL, (-0.7), (-120), 120, (-120), 120, 0, 0, 50, 70, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_spark_black_)), 30, true, NULL)), FlxEmitter));
 	FlxEmitter_reset((FlxEmitter *)self->_gibs);
 	AS3_NN(FlxEmitter *, self->_gibs)->x = (self->x + ((Number)self->width / 2));
 	AS3_NN(FlxEmitter *, self->_gibs)->y = (self->y + ((Number)self->height / 2));

@@ -56,8 +56,8 @@ GathPlayerGun *GathPlayerGun_new(void)
 
 void GathPlayerGun_ctor(GathPlayerGun *self)
 {
-	AS3_STORE_WB(As3List *, self->SF_DAMAGE, LIST(any_num(11), any_num(10), any_num(8), any_num(4), any_num(1)));
-	AS3_STORE_WB(As3List *, self->SF_DISTANCE, LIST(any_num(1.1), any_num(1.5), any_num(1.2), any_num(0.9), any_num(0.4)));
+	AS3_STORE_FIELD(As3List *, self, self->SF_DAMAGE, LIST(any_num(11), any_num(10), any_num(8), any_num(4), any_num(1)));
+	AS3_STORE_FIELD(As3List *, self, self->SF_DISTANCE, LIST(any_num(1.1), any_num(1.5), any_num(1.2), any_num(0.9), any_num(0.4)));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_char_main_gun)), 0, 0, true, true, 32, 32, 0));
 	FlxSprite_addAnimation((FlxSprite *)self, "Handgun_idle", LIST(any_num(0)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "Handgun_shoot", LIST(any_num(1), any_num(2), any_num(3), any_num(4), any_num(0)), 12, false);

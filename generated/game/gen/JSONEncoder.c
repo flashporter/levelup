@@ -16,7 +16,7 @@ JSONEncoder *JSONEncoder_new(Any param1)
 void JSONEncoder_ctor(JSONEncoder *self, Any param1)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(const char *, self->jsonString, JSONEncoder_convertToString((JSONEncoder *)self, param1));
+	AS3_STORE_FIELD(const char *, self, self->jsonString, JSONEncoder_convertToString((JSONEncoder *)self, param1));
 }
 
 const char *JSONEncoder_escapeString(JSONEncoder *self, const char *param1)

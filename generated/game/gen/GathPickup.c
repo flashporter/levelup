@@ -38,8 +38,8 @@ GathPickup *GathPickup_new(const void *param1, int32_t param2, int32_t param3, b
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(const char *, self->m_scene_id, " Init");
-	AS3_STORE_WB(const char *, self->m_id, "");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, " Init");
+	AS3_STORE_FIELD(const char *, self, self->m_id, "");
 	AS3_STORE_WB_ANY(self->m_finished_callback, ANY_NULL);
 	self->m_event_id = 0;
 	GathPickup_ctor(self, param1, param2, param3, param4, param5, param6, param7);
@@ -50,7 +50,7 @@ void GathPickup_ctor(GathPickup *self, const void *param1, int32_t param2, int32
 {
 	int32_t _loc8_ = 0;
 	SUPER(GathSprite_ctor((GathSprite *)self, param1, param2, param3, param4, param5, param6, param7, ""));
-	AS3_STORE_WB(FlxArray *, self->m_gibs, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->m_gibs, FlxArray_new());
 	_loc8_ = 0;
 	while (_loc8_ < 20) {
 		FlxArray_add((FlxArray *)self->m_gibs, any_obj(GathPickupMote_new()));

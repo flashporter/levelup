@@ -47,9 +47,9 @@ void FlxBlock_ctor(FlxBlock *self, int32_t param1, int32_t param2, uint32_t para
 	if (param5 == NULL) {
 		return;
 	}
-	AS3_STORE_WB(BitmapData *, self->_pixels, FlxG_addBitmap(param5, false));
-	AS3_STORE_WB(FlxArray *, self->_rects, FlxArray_new());
-	AS3_STORE_WB(Point *, self->_p, Point_alloc(0, 0));
+	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, FlxG_addBitmap(param5, false));
+	AS3_STORE_FIELD(FlxArray *, self, self->_rects, FlxArray_new());
+	AS3_STORE_FIELD(Point *, self, self->_p, Point_alloc(0, 0));
 	self->_tileSize = AS3_UINT(self->_pixels->height);
 	_loc7_ = AS3_UINT(ceil(((Number)self->width / self->_tileSize)));
 	_loc8_ = AS3_UINT(ceil(((Number)self->height / self->_tileSize)));

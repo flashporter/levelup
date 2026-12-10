@@ -49,7 +49,7 @@ void LevRadar_ctor(LevRadar *self, LevSprite *param1)
 	FlxSprite_set_alpha((FlxSprite *)self, 0.7);
 	self->drag->x = (self->drag->y = 50);
 	self->maxVelocity->x = (self->maxVelocity->y = 150);
-	AS3_STORE_WB(LevSprite *, self->m_start_object, param1);
+	AS3_STORE_FIELD(LevSprite *, self, self->m_start_object, param1);
 	FlxSprite_addAnimation((FlxSprite *)self, "targ", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 12, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(0), any_num(2)), 12, true);
 	FlxLayer_add((FlxLayer *)(AS3_NN(LevGameState *, ((LevGameState *)as3_cast((void *)FlxG_state, &LevGameState_class)))->m_layer_hud), (FlxCore *)self);
@@ -69,11 +69,11 @@ void LevRadar_setTarget(LevRadar *self, LevSprite *param1)
 		self->y = LevSprite_get_y_center(self->m_start_object);
 	}
 	if (param1 != NULL) {
-		AS3_STORE_WB(LevSprite *, self->m_target_object, param1);
-		AS3_STORE_WB(LevSprite *, self->m_cur_target, param1);
+		AS3_STORE_FIELD(LevSprite *, self, self->m_target_object, param1);
+		AS3_STORE_FIELD(LevSprite *, self, self->m_cur_target, param1);
 	} else {
-		AS3_STORE_WB(LevSprite *, self->m_target_object, self->m_start_object);
-		AS3_STORE_WB(LevSprite *, self->m_cur_target, self->m_start_object);
+		AS3_STORE_FIELD(LevSprite *, self, self->m_target_object, self->m_start_object);
+		AS3_STORE_FIELD(LevSprite *, self, self->m_cur_target, self->m_start_object);
 	}
 }
 
@@ -104,7 +104,7 @@ void LevRadar_update(LevRadar *self)
 			LevGameState_getRadarTarget((LevGameState *)((LevGameState *)as3_cast((void *)FlxG_state, &LevGameState_class)));
 		} else {
 			FlxSprite_play((FlxSprite *)self, "idle", true);
-			AS3_STORE_WB(LevSprite *, self->m_cur_target, self->m_start_object);
+			AS3_STORE_FIELD(LevSprite *, self, self->m_cur_target, self->m_start_object);
 		}
 	}
 	if (self->spawn_timer < 0) {

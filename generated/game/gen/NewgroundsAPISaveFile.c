@@ -41,10 +41,10 @@ NewgroundsAPISaveFile *NewgroundsAPISaveFile_new(NewgroundsAPISaveGroup *param1)
 void NewgroundsAPISaveFile_ctor(NewgroundsAPISaveFile *self, NewgroundsAPISaveGroup *param1)
 {
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(As3Dict *, self->_keys, Dict_new());
-	AS3_STORE_WB(As3Dict *, self->_ratings, Dict_new());
-	AS3_STORE_WB(NewgroundsAPISaveGroup *, self->_group, param1);
-	AS3_STORE_WB(const char *, self->_description, "");
+	AS3_STORE_FIELD(As3Dict *, self, self->_keys, Dict_new());
+	AS3_STORE_FIELD(As3Dict *, self, self->_ratings, Dict_new());
+	AS3_STORE_FIELD(NewgroundsAPISaveGroup *, self, self->_group, param1);
+	AS3_STORE_FIELD(const char *, self, self->_description, "");
 }
 
 const char *NewgroundsAPISaveFile_get_description(NewgroundsAPISaveFile *self)
@@ -74,7 +74,7 @@ void NewgroundsAPISaveFile_sendRating(NewgroundsAPISaveFile *self, const char *p
 void NewgroundsAPISaveFile_set_thumbnailUrl(NewgroundsAPISaveFile *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_thumbnailUrl, param1);
+	AS3_STORE_FIELD(const char *, self, self->_thumbnailUrl, param1);
 }
 
 uint32_t NewgroundsAPISaveFile_get_groupId(NewgroundsAPISaveFile *self)
@@ -130,7 +130,7 @@ void NewgroundsAPISaveFile_save(NewgroundsAPISaveFile *self)
 void NewgroundsAPISaveFile_set_name(NewgroundsAPISaveFile *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_filename, param1);
+	AS3_STORE_FIELD(const char *, self, self->_filename, param1);
 }
 
 uint32_t NewgroundsAPISaveFile_get_groupType(NewgroundsAPISaveFile *self)
@@ -289,7 +289,7 @@ void NewgroundsAPISaveFile_loadContents(NewgroundsAPISaveFile *self)
 void NewgroundsAPISaveFile_set_fileUrl(NewgroundsAPISaveFile *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_fileUrl, param1);
+	AS3_STORE_FIELD(const char *, self, self->_fileUrl, param1);
 }
 
 void NewgroundsAPISaveFile_set_id(NewgroundsAPISaveFile *self, uint32_t param1)
@@ -301,7 +301,7 @@ void NewgroundsAPISaveFile_set_id(NewgroundsAPISaveFile *self, uint32_t param1)
 void NewgroundsAPISaveFile_set_description(NewgroundsAPISaveFile *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_description, param1);
+	AS3_STORE_FIELD(const char *, self, self->_description, param1);
 }
 
 void NewgroundsAPISaveFile_set_contents(NewgroundsAPISaveFile *self, Any param1)

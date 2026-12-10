@@ -41,16 +41,16 @@ void NewgroundsAPIMedal_ctor(NewgroundsAPIMedal *self, uint32_t volatile param1,
 	difficulty = param4;
 	unlocked = param5;
 	iconUrl = param6;
-	AS3_STORE_WB(BitmapData *, self->_icon, NewgroundsAPIMedal_DEFAULT_ICON);
+	AS3_STORE_FIELD(BitmapData *, self, self->_icon, NewgroundsAPIMedal_DEFAULT_ICON);
 	/* super() */ (void)0;
 	self->_id = id;
-	AS3_STORE_WB(const char *, self->_name, name);
+	AS3_STORE_FIELD(const char *, self, self->_name, name);
 	self->_value = value;
 	self->_difficultyId = difficulty;
 	self->_unlocked = unlocked;
 	if (self->_iconUrl != NULL) {
-		AS3_STORE_WB(URLRequest *, self->_iconUrl, URLRequest_new(iconUrl));
-		AS3_STORE_WB(Loader *, self->_iconLoader, Loader_new());
+		AS3_STORE_FIELD(URLRequest *, self, self->_iconUrl, URLRequest_new(iconUrl));
+		AS3_STORE_FIELD(Loader *, self, self->_iconLoader, Loader_new());
 		V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_iconLoader), Event_INIT, any_fn(self, (void *)NewgroundsAPIMedal_onIconLoaderInit), false, 0, false);
 		V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_iconLoader), IOErrorEvent_IO_ERROR, any_fn(self, (void *)NewgroundsAPIMedal_onIconLoaderError), false, 0, false);
 		V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_iconLoader), SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)NewgroundsAPIMedal_onIconLoaderError), false, 0, false);
@@ -115,9 +115,9 @@ void NewgroundsAPIMedal_onIconLoaderComplete(NewgroundsAPIMedal *self, Event *pa
 	AS3_SELF(self);
 	As3_traceOn ? as3_trace(AS3_CAT("[NewgroundsAPI] :: Successfully loaded medal icon for ", NewgroundsAPIMedal_get_name(self), " (", any_to_str(List_pop(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, AS3_NN(URLRequest *, self->_iconUrl)->url), "/", 0x7fffffff)))), ")")) : (void)0;
 	_loc2_ = AS3_AS((void *)Loader_get_content(self->_iconLoader), Bitmap);
-	AS3_STORE_WB(BitmapData *, self->_icon, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+	AS3_STORE_FIELD(BitmapData *, self, self->_icon, AS3_NN(Bitmap *, _loc2_)->bitmapData);
 	Loader_unload((Loader *)self->_iconLoader);
-	AS3_STORE_WB(Loader *, self->_iconLoader, NULL);
+	AS3_STORE_FIELD(Loader *, self, self->_iconLoader, NULL);
 }
 
 uint32_t NewgroundsAPIMedal_get_bytesTotal(NewgroundsAPIMedal *self)
@@ -147,7 +147,7 @@ void NewgroundsAPIMedal_onIconLoaderError(NewgroundsAPIMedal *self, IOErrorEvent
 	AS3_SELF(self);
 	As3_traceOn ? as3_trace(AS3_CAT("[NewgroundsAPI WARNING] :: Failed to load medal icon for ", NewgroundsAPIMedal_get_name(self), " (", any_to_str(List_pop(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, AS3_NN(URLRequest *, self->_iconUrl)->url), "/", 0x7fffffff)))), ")")) : (void)0;
 	Loader_unload((Loader *)self->_iconLoader);
-	AS3_STORE_WB(Loader *, self->_iconLoader, NULL);
+	AS3_STORE_FIELD(Loader *, self, self->_iconLoader, NULL);
 }
 
 void NewgroundsAPIMedal_onIconLoaderInit(NewgroundsAPIMedal *self, Event *param1)

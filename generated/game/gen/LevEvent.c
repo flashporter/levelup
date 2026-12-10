@@ -32,7 +32,7 @@ LevEvent *LevEvent_new(As3List *param1)
 void LevEvent_ctor(LevEvent *self, As3List *param1)
 {
 	SUPER(FlxCore_ctor((FlxCore *)self));
-	AS3_STORE_WB(As3List *, self->m_script, param1);
+	AS3_STORE_FIELD(As3List *, self, self->m_script, param1);
 }
 
 As3Xml *LevEvent_get_current_line(LevEvent *self)

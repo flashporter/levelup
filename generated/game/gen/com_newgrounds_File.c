@@ -16,10 +16,10 @@ com_newgrounds_File *com_newgrounds_File_new(const char *param1, As3Bytes *param
 void com_newgrounds_File_ctor(com_newgrounds_File *self, const char *param1, As3Bytes *param2, const char *param3, const char *param4)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(const char *, self->fileName, param1);
-	AS3_STORE_WB(As3Bytes *, self->data, param2);
-	AS3_STORE_WB(const char *, self->dataField, param3);
-	AS3_STORE_WB(const char *, self->contentType, param4);
+	AS3_STORE_FIELD(const char *, self, self->fileName, param1);
+	AS3_STORE_FIELD(As3Bytes *, self, self->data, param2);
+	AS3_STORE_FIELD(const char *, self, self->dataField, param3);
+	AS3_STORE_FIELD(const char *, self, self->contentType, param4);
 }
 
 void com_newgrounds_File_static_init(void)

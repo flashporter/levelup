@@ -32,12 +32,12 @@ void GathTargetInfo_ctor(GathTargetInfo *self, GathEnemy *param1)
 {
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
-	AS3_STORE_WB(GathEnemy *, self->m_owner, param1);
+	AS3_STORE_FIELD(GathEnemy *, self, self->m_owner, param1);
 	_loc2_ = AS3_INT((AS3_NN(GathEnemy *, self->m_owner)->x + (AS3_NN(GathEnemy *, self->m_owner)->offset)->x));
 	_loc3_ = AS3_INT((AS3_NN(GathEnemy *, self->m_owner)->y - 24));
 	SUPER(FlxCore_ctor((FlxCore *)self));
-	AS3_STORE_WB(FlxSprite *, self->m_health_bar, FlxSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_health_sm)), _loc2_, _loc3_, true, false, 24, 8, 0));
-	AS3_STORE_WB(FlxText *, self->m_hit_chance, FlxText_new(_loc2_, (Number)(((int64_t)_loc3_ + 9)), 24, 14, "", AS3_UINT(68719476735.0), NULL, 6, "center", 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->m_health_bar, FlxSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_health_sm)), _loc2_, _loc3_, true, false, 24, 8, 0));
+	AS3_STORE_FIELD(FlxText *, self, self->m_hit_chance, FlxText_new(_loc2_, (Number)(((int64_t)_loc3_ + 9)), 24, 14, "", AS3_UINT(68719476735.0), NULL, 6, "center", 0));
 	FlxState_add((FlxState *)FlxG_state, (FlxCore *)self->m_health_bar);
 	FlxState_add((FlxState *)FlxG_state, (FlxCore *)self->m_hit_chance);
 	self->visible = false;

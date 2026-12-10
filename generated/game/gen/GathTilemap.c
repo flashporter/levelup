@@ -52,7 +52,7 @@ void GathTilemap_ctor(GathTilemap *self, const char *param1, const void *param2,
 	self->_ci = param4;
 	self->widthInTiles = 0;
 	self->heightInTiles = 0;
-	AS3_STORE_WB(FlxArray *, self->_data, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->_data, FlxArray_new());
 	_loc10_ = as3_str_split(AS3_NN(const char *, param1), "\n", 0x7fffffff);
 	self->heightInTiles = AS3_NN(As3List *, _loc10_)->length;
 	_loc11_ = 0;
@@ -76,11 +76,11 @@ void GathTilemap_ctor(GathTilemap *self, const char *param1, const void *param2,
 		}
 		_loc11_++;
 	}
-	AS3_STORE_WB(BitmapData *, self->_pixels, FlxG_addBitmap(param2, false));
+	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, FlxG_addBitmap(param2, false));
 	_loc9_ = AS3_INT(((Number)self->_pixels->width / param3));
 	_loc8_ = AS3_INT(((Number)self->_pixels->height / param3));
-	AS3_STORE_WB(FlxArray *, self->_rects, FlxArray_new());
-	AS3_STORE_WB(Point *, self->_p, Point_alloc(0, 0));
+	AS3_STORE_FIELD(FlxArray *, self, self->_rects, FlxArray_new());
+	AS3_STORE_FIELD(Point *, self, self->_p, Point_alloc(0, 0));
 	self->_tileSize = AS3_UINT(param3);
 	self->width = AS3_UINT(((Number)self->widthInTiles * self->_tileSize));
 	self->height = AS3_UINT(((Number)self->heightInTiles * self->_tileSize));
@@ -94,7 +94,7 @@ void GathTilemap_ctor(GathTilemap *self, const char *param1, const void *param2,
 		}
 		_loc13_++;
 	}
-	AS3_STORE_WB(FlxBlock *, self->_block, FlxBlock_new(0, 0, self->_tileSize, self->_tileSize, NULL, 0));
+	AS3_STORE_FIELD(FlxBlock *, self, self->_block, FlxBlock_new(0, 0, self->_tileSize, self->_tileSize, NULL, 0));
 	self->_screenRows = AS3_UINT((ceil(((Number)FlxG_height / self->_tileSize)) + 1));
 	if (self->_screenRows > self->heightInTiles) {
 		self->_screenRows = self->heightInTiles;

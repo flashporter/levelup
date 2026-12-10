@@ -38,12 +38,12 @@ LevHUDCodex *LevHUDCodex_new(void)
 void LevHUDCodex_ctor(LevHUDCodex *self)
 {
 	SUPER(LevHUDMenu_ctor((LevHUDMenu *)self, "CODEX"));
-	AS3_STORE_WB(LevHUDSprite *, self->m_list_bg, LevHUDSprite_new(NULL, self->X, self->Y, false, false, AS3_UINT(self->WIDTH), AS3_UINT(self->HEIGHT), 2281714551u));
-	AS3_STORE_WB(LevHUDSprite *, self->m_picture_bg, LevHUDSprite_new(NULL, 28, 24, false, false, 68, 68, 2281714551u));
-	AS3_STORE_WB(LevHUDSprite *, self->m_text_bg, LevHUDSprite_new(NULL, 1, 120, false, false, 128, 118, 2281714551u));
-	AS3_STORE_WB(LevHUDText *, self->m_text_string, LevHUDText_new(2, 121, 127, 118, "", 16777215, NULL, 8, NULL, 0, false));
-	AS3_STORE_WB(LevHUDText *, self->m_list_string, LevHUDText_new((Number)(((int64_t)self->X + 1)), (Number)(((int64_t)self->Y + 1)), (uint32_t)(((int64_t)self->WIDTH - 1)), (uint32_t)(((int64_t)self->HEIGHT - 1)), "", 16777215, NULL, 8, NULL, 0, false));
-	AS3_STORE_WB(LevHUDSprite *, self->m_picture, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_hud_codex_images_)), 30, 26, true, false, 64, 64, 0));
+	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_list_bg, LevHUDSprite_new(NULL, self->X, self->Y, false, false, AS3_UINT(self->WIDTH), AS3_UINT(self->HEIGHT), 2281714551u));
+	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_picture_bg, LevHUDSprite_new(NULL, 28, 24, false, false, 68, 68, 2281714551u));
+	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_text_bg, LevHUDSprite_new(NULL, 1, 120, false, false, 128, 118, 2281714551u));
+	AS3_STORE_FIELD(LevHUDText *, self, self->m_text_string, LevHUDText_new(2, 121, 127, 118, "", 16777215, NULL, 8, NULL, 0, false));
+	AS3_STORE_FIELD(LevHUDText *, self, self->m_list_string, LevHUDText_new((Number)(((int64_t)self->X + 1)), (Number)(((int64_t)self->Y + 1)), (uint32_t)(((int64_t)self->WIDTH - 1)), (uint32_t)(((int64_t)self->HEIGHT - 1)), "", 16777215, NULL, 8, NULL, 0, false));
+	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_picture, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_hud_codex_images_)), 30, 26, true, false, 64, 64, 0));
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_list_bg);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_picture_bg);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_picture);

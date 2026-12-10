@@ -44,10 +44,10 @@ void GathEventManager_ctor(GathEventManager *self, const void *param1, Any param
 {
 	SUPER(FlxCore_ctor((FlxCore *)self));
 	GathEventManager_entity_index = any_obj(Dict_new());
-	AS3_STORE_WB(As3List *, self->m_data_stack, List_new());
-	AS3_STORE_WB(As3List *, self->m_event_data, XmlList_child(Xml_child(GathEventManager_toXML(param1), "scenes"), "*"));
+	AS3_STORE_FIELD(As3List *, self, self->m_data_stack, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->m_event_data, XmlList_child(Xml_child(GathEventManager_toXML(param1), "scenes"), "*"));
 	AS3_STORE_WB_ANY(self->m_callback, param2);
-	AS3_STORE_WB(As3List *, self->NPC_LIST, XmlList_child(Xml_child(GathEventManager_toXML(param1), "npcs"), "*"));
+	AS3_STORE_FIELD(As3List *, self, self->NPC_LIST, XmlList_child(Xml_child(GathEventManager_toXML(param1), "npcs"), "*"));
 }
 
 void GathEventManager_registerEntity(GathSprite *param1, const char *param2)
@@ -340,7 +340,7 @@ void GathEventManager_event_end(GathEventManager *self)
 {
 	AS3_SELF(self);
 	if (!any_is_null(List_get(self->m_data_stack, 0))) {
-		AS3_STORE_WB(As3List *, self->m_data_stack, List_new());
+		AS3_STORE_FIELD(As3List *, self, self->m_data_stack, List_new());
 	}
 	FlxG_log("post event end");
 	if ((AS3_NN(GathHUD *, AS3_NN(GathPlayer *, GathEventManager_PC)->hud)->events != NULL) && AS3_NN(GathHUDEvent *, AS3_NN(GathHUD *, AS3_NN(GathPlayer *, GathEventManager_PC)->hud)->events)->visible) {
@@ -550,7 +550,7 @@ void GathEventManager_event_image(GathEventManager *self, const char *param1)
 		return;
 	}
 	_loc2_ = any_to_classref(dyn_index_in(&GathEventManager_class, any_class(&data_Library_class), any_str(param1)));
-	AS3_STORE_WB(FlxSprite *, self->image_object, FlxSprite_new(_loc2_, 0, 0, false, false, 0, 0, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->image_object, FlxSprite_new(_loc2_, 0, 0, false, false, 0, 0, 0));
 	(AS3_NN(FlxSprite *, self->image_object)->scrollFactor)->x = ((AS3_NN(FlxSprite *, self->image_object)->scrollFactor)->y = 0);
 	FlxLayer_add((FlxLayer *)(AS3_NN(GathPlayer *, GathEventManager_PC)->hud), (FlxCore *)self->image_object);
 	GathEventManager_run((GathEventManager *)self);
@@ -583,7 +583,7 @@ void GathEventManager_event_wait(GathEventManager *self, Number param1)
 void GathEventManager_event_start(GathEventManager *self, const char *param1, int32_t param2)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->m_data_stack, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->m_data_stack, List_new());
 	GathEventManager_loadScript((GathEventManager *)self, param1, param2);
 }
 

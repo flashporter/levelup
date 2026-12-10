@@ -42,7 +42,7 @@ void GathHUDText_ctor(GathHUDText *self, Number param1, Number param2, uint32_t 
 	self->scrollFactor->y = 0;
 	self->m_shadow = param11;
 	if (param11) {
-		AS3_STORE_WB(FlxText *, self->m_shadow_effect, (FlxText *)GathHUDText_new((param1 + 1), (param2 + 1), param3, param4, param5, 0, param7, param8, param9, param10, false));
+		AS3_STORE_FIELD(FlxText *, self, self->m_shadow_effect, (FlxText *)GathHUDText_new((param1 + 1), (param2 + 1), param3, param4, param5, 0, param7, param8, param9, param10, false));
 	}
 }
 

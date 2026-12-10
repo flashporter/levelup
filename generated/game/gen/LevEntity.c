@@ -39,7 +39,7 @@ LevEntity *LevEntity_new(const char *param1, const void *param2, int32_t param3,
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(const char *, self->m_scene_id, " Init");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, " Init");
 	self->m_event_id = 0;
 	LevEntity_ctor(self, param1, param2, param3, param4, param5, param6, param7, param8, param9);
 	return self;
@@ -47,7 +47,7 @@ LevEntity *LevEntity_new(const char *param1, const void *param2, int32_t param3,
 
 void LevEntity_ctor(LevEntity *self, const char *param1, const void *param2, int32_t param3, int32_t param4, bool param5, bool param6, uint32_t param7, uint32_t param8, uint32_t param9)
 {
-	AS3_STORE_WB(const char *, self->m_id, param1);
+	AS3_STORE_FIELD(const char *, self, self->m_id, param1);
 	SUPER(LevSprite_ctor((LevSprite *)self, param2, param3, param4, param5, param6, param7, param8, param9));
 }
 
@@ -83,7 +83,7 @@ void LevEntity_preDialogEvent(LevEntity *self)
 void LevEntity_setEvent(LevEntity *self, const char *param1, int32_t param2)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->m_scene_id, param1);
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, param1);
 	self->m_event_id = param2;
 }
 

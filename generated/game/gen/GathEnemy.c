@@ -39,8 +39,8 @@ GathEnemy *GathEnemy_new(const void *param1, int32_t param2, int32_t param3, boo
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(const char *, self->m_scene_id, " Init");
-	AS3_STORE_WB(const char *, self->m_id, "");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, " Init");
+	AS3_STORE_FIELD(const char *, self, self->m_id, "");
 	AS3_STORE_WB_ANY(self->m_finished_callback, ANY_NULL);
 	self->m_event_id = 0;
 	self->TINY = 0;
@@ -63,10 +63,10 @@ void GathEnemy_ctor(GathEnemy *self, const void *param1, int32_t param2, int32_t
 	SUPER(GathSprite_ctor((GathSprite *)self, param1, AS3_INT(((Number)param2 * 16)), AS3_INT(((Number)param3 * 16)), param4, param5, param6, param7, ""));
 	self->health = self->m_health_max;
 	self->SIZE = self->MEDIUM;
-	AS3_STORE_WB(FlxArray *, self->m_spoils, FlxArray_new());
-	AS3_STORE_WB(GathTargetInfo *, self->m_info, GathTargetInfo_new(self));
+	AS3_STORE_FIELD(FlxArray *, self, self->m_spoils, FlxArray_new());
+	AS3_STORE_FIELD(GathTargetInfo *, self, self->m_info, GathTargetInfo_new(self));
 	GathTargetInfo_hide((GathTargetInfo *)self->m_info);
-	AS3_STORE_WB(GathGameState *, self->level, AS3_AS((void *)FlxG_state, GathGameState));
+	AS3_STORE_FIELD(GathGameState *, self, self->level, AS3_AS((void *)FlxG_state, GathGameState));
 }
 
 void GathEnemy_checkHit(GathEnemy *self, Number param1)

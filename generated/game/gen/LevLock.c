@@ -39,7 +39,7 @@ LevLock *LevLock_new(int32_t param1, int32_t param2)
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(const char *, self->m_scene_id, " Init");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, " Init");
 	self->m_event_id = 0;
 	self->m_idle = true;
 	LevLock_ctor(self, param1, param2);

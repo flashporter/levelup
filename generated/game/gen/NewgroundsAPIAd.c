@@ -72,7 +72,7 @@ void NewgroundsAPIAd_ctor(NewgroundsAPIAd *self, const char *volatile param1)
 	Graphics_lineTo((Graphics *)(Shape_get_graphics(adRect)), 0, 250);
 	Graphics_lineTo((Graphics *)(Shape_get_graphics(adRect)), 0, 0);
 	Graphics_endFill((Graphics *)(Shape_get_graphics(adRect)));
-	AS3_STORE_WB(Shape *, self->NewgroundsAPIAd___mask, Shape_new());
+	AS3_STORE_FIELD(Shape *, self, self->NewgroundsAPIAd___mask, Shape_new());
 	Graphics_beginFill((Graphics *)(Shape_get_graphics(self->NewgroundsAPIAd___mask)), 0, 1);
 	Graphics_moveTo((Graphics *)(Shape_get_graphics(self->NewgroundsAPIAd___mask)), 0, 0);
 	Graphics_lineTo((Graphics *)(Shape_get_graphics(self->NewgroundsAPIAd___mask)), 300, 0);
@@ -82,7 +82,7 @@ void NewgroundsAPIAd_ctor(NewgroundsAPIAd *self, const char *volatile param1)
 	Graphics_endFill((Graphics *)(Shape_get_graphics(self->NewgroundsAPIAd___mask)));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)adRect);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->NewgroundsAPIAd___mask);
-	AS3_STORE_WB(URLLoader *, self->_adURLLoader, URLLoader_new(NULL));
+	AS3_STORE_FIELD(URLLoader *, self, self->_adURLLoader, URLLoader_new(NULL));
 	V_EventDispatcher_addEventListener(self->_adURLLoader, Event_COMPLETE, any_fn(self, (void *)NewgroundsAPIAd_adURLHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(self->_adURLLoader, IOErrorEvent_IO_ERROR, any_fn(self, (void *)NewgroundsAPIAd_adErrorHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(self->_adURLLoader, SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)NewgroundsAPIAd_adErrorHandler), false, 0, false);
@@ -153,7 +153,7 @@ void NewgroundsAPIAd_loadAd(NewgroundsAPIAd *self, const char *param1)
 	if (self->_ad != NULL) {
 		NewgroundsAPIAd_removeAd((NewgroundsAPIAd *)self);
 	}
-	AS3_STORE_WB(Loader *, self->_ad, Loader_new());
+	AS3_STORE_FIELD(Loader *, self, self->_ad, Loader_new());
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_ad);
 	DisplayObject_set_mask((DisplayObject *)self->_ad, (DisplayObject *)self->NewgroundsAPIAd___mask);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_ad), Event_COMPLETE, any_fn(self, (void *)NewgroundsAPIAd_adLoadedHandler), false, 0, false);
@@ -224,7 +224,7 @@ void NewgroundsAPIAd_removeAd(NewgroundsAPIAd *self)
 			DisplayObjectContainer_removeChild((DisplayObjectContainer *)(DisplayObject_get_parent((DisplayObject *)self->_ad)), (DisplayObject *)self->_ad);
 		}
 	}
-	AS3_STORE_WB(Loader *, self->_ad, NULL);
+	AS3_STORE_FIELD(Loader *, self, self->_ad, NULL);
 }
 
 void NewgroundsAPIAd_adURLHandler(NewgroundsAPIAd *self, Event *param1)

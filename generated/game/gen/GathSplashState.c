@@ -41,7 +41,7 @@ GathSplashState *GathSplashState_new(void)
 	InteractiveObject_fields((InteractiveObject *)self);
 	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
 	Sprite_fields((Sprite *)self);
-	AS3_STORE_WB(const char *, self->m_disclaimer_string, "This demo is from an in-production build and does not reflect the quality of the final product. You can backflip off cliffs though, which is pretty cool.");
+	AS3_STORE_FIELD(const char *, self, self->m_disclaimer_string, "This demo is from an in-production build and does not reflect the quality of the final product. You can backflip off cliffs though, which is pretty cool.");
 	self->m_next_timer = 8;
 	self->m_num = 0;
 	GathSplashState_ctor(self);
@@ -51,8 +51,8 @@ GathSplashState *GathSplashState_new(void)
 void GathSplashState_ctor(GathSplashState *self)
 {
 	SUPER(FlxState_ctor((FlxState *)self));
-	AS3_STORE_WB(FlxSprite *, self->m_bg, FlxSprite_new(NULL, 0, 0, false, false, 320, 240, 4278190080u));
-	AS3_STORE_WB(FlxText *, self->m_disclaimer, FlxText_new(60, 60, 200, 100, self->m_disclaimer_string, 4294967295u, NULL, 8, "center", 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->m_bg, FlxSprite_new(NULL, 0, 0, false, false, 320, 240, 4278190080u));
+	AS3_STORE_FIELD(FlxText *, self, self->m_disclaimer, FlxText_new(60, 60, 200, 100, self->m_disclaimer_string, 4294967295u, NULL, 8, "center", 0));
 	V_FlxText_setText(self->m_disclaimer, self->m_disclaimer_string, true);
 	FlxState_add((FlxState *)self, (FlxCore *)self->m_bg);
 	FlxState_add((FlxState *)self, (FlxCore *)self->m_disclaimer);

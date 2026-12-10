@@ -22,12 +22,12 @@ void BaseN_ctor(BaseN *self, const char *param1)
 	uint32_t _t3;
 	/* super() */ (void)0;
 	if (as3_str_truthy(param1)) {
-		AS3_STORE_WB(const char *, self->_hashIndex, param1);
+		AS3_STORE_FIELD(const char *, self, self->_hashIndex, param1);
 	} else {
-		AS3_STORE_WB(const char *, self->_hashIndex, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`~@#$%^&*()+|;/");
+		AS3_STORE_FIELD(const char *, self, self->_hashIndex, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`~@#$%^&*()+|;/");
 	}
 	self->_base = as3_strlen(AS3_NN(const char *, self->_hashIndex));
-	AS3_STORE_WB(As3Dict *, self->_hashVal, Dict_new());
+	AS3_STORE_FIELD(As3Dict *, self, self->_hashVal, Dict_new());
 	_loc2_ = 0;
 	while (_loc2_ < self->_base) {
 		_t1 = self->_hashVal, _t2 = as3_str_charAt(AS3_NN(const char *, self->_hashIndex), (Number)(_loc2_)), _t3 = _loc2_, Dict_set(_t1, any_str(_t2), any_num(_t3));

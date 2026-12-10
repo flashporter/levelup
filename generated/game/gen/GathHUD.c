@@ -44,21 +44,21 @@ GathHUD *GathHUD_new(void)
 
 void GathHUD_ctor(GathHUD *self)
 {
-	AS3_STORE_WB(As3List *, self->m_hint_strings, Vector_make(List_new(), false));
+	AS3_STORE_FIELD(As3List *, self, self->m_hint_strings, Vector_make(List_new(), false));
 	SUPER(FlxLayer_ctor((FlxLayer *)self));
-	AS3_STORE_WB(GathHUDSprite *, self->m_hp_bar, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_health_big)), self->X_HEALTH, self->Y_HEALTH, true, false, 50, 7, 0));
-	AS3_STORE_WB(GathHUDSprite *, self->m_karma_bg, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_karma_bar)), self->X_HEALTH, (int32_t)(uint32_t)(((int64_t)self->Y_HEALTH + 8)), true, false, 50, 7, 0));
-	AS3_STORE_WB(GathHUDSprite *, self->m_karma_bar, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_karma_mask)), (int32_t)(uint32_t)(((int64_t)self->X_HEALTH + 1)), (int32_t)(uint32_t)(((int64_t)self->Y_HEALTH + 9)), true, false, 48, 5, 0));
+	AS3_STORE_FIELD(GathHUDSprite *, self, self->m_hp_bar, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_health_big)), self->X_HEALTH, self->Y_HEALTH, true, false, 50, 7, 0));
+	AS3_STORE_FIELD(GathHUDSprite *, self, self->m_karma_bg, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_karma_bar)), self->X_HEALTH, (int32_t)(uint32_t)(((int64_t)self->Y_HEALTH + 8)), true, false, 50, 7, 0));
+	AS3_STORE_FIELD(GathHUDSprite *, self, self->m_karma_bar, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_karma_mask)), (int32_t)(uint32_t)(((int64_t)self->X_HEALTH + 1)), (int32_t)(uint32_t)(((int64_t)self->Y_HEALTH + 9)), true, false, 48, 5, 0));
 	FlxSprite_addAnimation((FlxSprite *)self->m_karma_bg, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6)), 12, true);
 	FlxSprite_play((FlxSprite *)self->m_karma_bg, "idle", false);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_hp_bar);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_karma_bg);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_karma_bar);
-	AS3_STORE_WB(GathHUDText *, self->m_level, GathHUDText_new((Number)(((int64_t)self->X_HEALTH + 51)), (Number)(((int64_t)self->Y_HEALTH + 4)), 32, 12, "Lv.", 4294967295u, NULL, 8, "left", 0, false));
+	AS3_STORE_FIELD(GathHUDText *, self, self->m_level, GathHUDText_new((Number)(((int64_t)self->X_HEALTH + 51)), (Number)(((int64_t)self->Y_HEALTH + 4)), 32, 12, "Lv.", 4294967295u, NULL, 8, "left", 0, false));
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_level);
-	AS3_STORE_WB(As3List *, self->m_message_queue, List_new());
-	AS3_STORE_WB(FlxArray *, self->m_message_objects, FlxArray_new());
-	AS3_STORE_WB(GathHUDEvent *, self->events, GathHUDEvent_new(AS3_NN(GathGameState *, (AS3_AS((void *)FlxG_state, GathGameState)))->Event_Manager));
+	AS3_STORE_FIELD(As3List *, self, self->m_message_queue, List_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->m_message_objects, FlxArray_new());
+	AS3_STORE_FIELD(GathHUDEvent *, self, self->events, GathHUDEvent_new(AS3_NN(GathGameState *, (AS3_AS((void *)FlxG_state, GathGameState)))->Event_Manager));
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->events);
 }
 
@@ -198,16 +198,16 @@ void GathHUD_update(GathHUD *self)
 void GathHUD_showTitle(GathHUD *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(GathHUDSprite *, self->m_gath_title, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_gath_title)), 7, 30, false, false, 306, 57, 0));
+	AS3_STORE_FIELD(GathHUDSprite *, self, self->m_gath_title, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_gath_title)), 7, 30, false, false, 306, 57, 0));
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_gath_title);
 }
 
 void GathHUD_cutsceneText(GathHUD *self, const char *param1, Any param2)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(GathHUDSprite *, self->cs_bg, GathHUDSprite_new(NULL, 0, 0, false, false, 320, 240, 4278190080u));
-	AS3_STORE_WB(GathHUDText *, self->cs_txt1, GathHUDText_new((-120), 120, 320, 12, param1, 3724541951u, NULL, 8, "left", 0, false));
-	AS3_STORE_WB(GathHUDText *, self->cs_txt2, GathHUDText_new(320, 122, 720, 80, param1, 1146443093, NULL, 32, "left", 0, false));
+	AS3_STORE_FIELD(GathHUDSprite *, self, self->cs_bg, GathHUDSprite_new(NULL, 0, 0, false, false, 320, 240, 4278190080u));
+	AS3_STORE_FIELD(GathHUDText *, self, self->cs_txt1, GathHUDText_new((-120), 120, 320, 12, param1, 3724541951u, NULL, 8, "left", 0, false));
+	AS3_STORE_FIELD(GathHUDText *, self, self->cs_txt2, GathHUDText_new(320, 122, 720, 80, param1, 1146443093, NULL, 32, "left", 0, false));
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->cs_txt2);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->cs_txt1);
 	AS3_STORE_WB_ANY(self->m_callback, param2);

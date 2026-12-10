@@ -24,9 +24,9 @@ Void *Void_new(const char *param1, int32_t param2, Any param3)
 
 void Void_ctor(Void *self, const char *param1, int32_t param2, Any param3)
 {
-	AS3_STORE_WB(const char *, self->tag, param1);
+	AS3_STORE_FIELD(const char *, self, self->tag, param1);
 	self->index_ = param2;
-	AS3_STORE_WB(As3List *, self->params, ((As3List *)any_to_obj(param3)));
+	AS3_STORE_FIELD(As3List *, self, self->params, ((As3List *)any_to_obj(param3)));
 }
 
 const char *Void_toString(Void *self)

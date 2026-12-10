@@ -43,7 +43,7 @@ LevGem *LevGem_new(const void *param1, int32_t param2, int32_t param3)
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(LevPlayer *, self->drag_targ, NULL);
+	AS3_STORE_FIELD(LevPlayer *, self, self->drag_targ, NULL);
 	self->m_value = 1;
 	LevGem_ctor(self, param1, param2, param3);
 	return self;
@@ -91,7 +91,7 @@ void LevGem_kill(LevGem *self)
 		}
 	}
 	FlxG_play((*((Library_inited ? (void)0 : Library_static_init()), &Library_snd_pickup_)), 1);
-	AS3_STORE_WB(FlxEmitter *, self->_gibs, ((FlxEmitter *)any_cast(List_get(((As3List *)LevGem_gibs_array), LevGem_cur_gib), &FlxEmitter_class)));
+	AS3_STORE_FIELD(FlxEmitter *, self, self->_gibs, ((FlxEmitter *)any_cast(List_get(((As3List *)LevGem_gibs_array), LevGem_cur_gib), &FlxEmitter_class)));
 	AS3_NN(FlxEmitter *, self->_gibs)->x = (self->x + ((Number)self->width / 2));
 	AS3_NN(FlxEmitter *, self->_gibs)->y = (self->y + ((Number)self->height / 2));
 	FlxEmitter_reset((FlxEmitter *)self->_gibs);
@@ -109,7 +109,7 @@ void LevGem_load(LevGem *self)
 	self->acceleration->x = (self->acceleration->y = 0);
 	self->x = self->m_start_x;
 	self->y = self->m_start_y;
-	AS3_STORE_WB(LevPlayer *, self->drag_targ, NULL);
+	AS3_STORE_FIELD(LevPlayer *, self, self->drag_targ, NULL);
 	self->exists = true;
 	self->visible = true;
 	if (self->collected && !self->dead) {
@@ -147,7 +147,7 @@ void LevGem_respawn(LevGem *self)
 	self->acceleration->x = (self->acceleration->y = 0);
 	self->x = self->m_start_x;
 	self->y = self->m_start_y;
-	AS3_STORE_WB(LevPlayer *, self->drag_targ, NULL);
+	AS3_STORE_FIELD(LevPlayer *, self, self->drag_targ, NULL);
 	self->exists = true;
 	self->dead = false;
 	self->visible = true;

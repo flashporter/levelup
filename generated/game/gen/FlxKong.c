@@ -56,7 +56,7 @@ FlxKong *FlxKong_new(Stage *param1)
 void FlxKong_ctor(FlxKong *self, Stage *param1)
 {
 	SUPER(Sprite_ctor((Sprite *)self));
-	AS3_STORE_WB(Stage *, self->_stageRef, param1);
+	AS3_STORE_FIELD(Stage *, self, self->_stageRef, param1);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_stageRef, (DisplayObject *)self);
 	FlxKong_init((FlxKong *)self);
 }

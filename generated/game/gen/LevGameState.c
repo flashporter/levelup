@@ -96,27 +96,27 @@ void LevGameState_ctor(LevGameState *self)
 	const char *_t2;
 	const char *_t3;
 	const char *_t4;
-	AS3_STORE_WB(FlxLayer *, self->m_layer_game, FlxLayer_new());
-	AS3_STORE_WB(FlxLayer *, self->m_layer_bg, FlxLayer_new());
-	AS3_STORE_WB(FlxLayer *, self->m_layer_chip, FlxLayer_new());
-	AS3_STORE_WB(FlxLayer *, self->m_layer_hud, FlxLayer_new());
-	AS3_STORE_WB(FlxLayer *, self->m_layer_effects, FlxLayer_new());
-	AS3_STORE_WB(LevEventManager *, self->m_event_manager, LevEventManager_new(XmlList_child(Xml_child(((Library_inited ? (void)0 : Library_static_init()), Library_get_event_data()), "scenes"), "*"), any_fn(self, (void *)LevGameState_post_event)));
+	AS3_STORE_FIELD(FlxLayer *, self, self->m_layer_game, FlxLayer_new());
+	AS3_STORE_FIELD(FlxLayer *, self, self->m_layer_bg, FlxLayer_new());
+	AS3_STORE_FIELD(FlxLayer *, self, self->m_layer_chip, FlxLayer_new());
+	AS3_STORE_FIELD(FlxLayer *, self, self->m_layer_hud, FlxLayer_new());
+	AS3_STORE_FIELD(FlxLayer *, self, self->m_layer_effects, FlxLayer_new());
+	AS3_STORE_FIELD(LevEventManager *, self, self->m_event_manager, LevEventManager_new(XmlList_child(Xml_child(((Library_inited ? (void)0 : Library_static_init()), Library_get_event_data()), "scenes"), "*"), any_fn(self, (void *)LevGameState_post_event)));
 	SUPER(FlxState_ctor((FlxState *)self));
-	AS3_STORE_WB(FlxArray *, self->m_gems, FlxArray_new());
-	AS3_STORE_WB(FlxArray *, self->m_npcs, FlxArray_new());
-	AS3_STORE_WB(FlxArray *, self->m_boulders, FlxArray_new());
-	AS3_STORE_WB(FlxArray *, self->m_boss_array, FlxArray_new());
-	AS3_STORE_WB(FlxArray *, self->m_checkpoints, FlxArray_new());
-	AS3_STORE_WB(FlxArray *, self->m_enemies, FlxArray_new());
-	AS3_STORE_WB(FlxArray *, self->m_pumps, FlxArray_new());
-	AS3_STORE_WB(FlxArray *, self->m_hints, FlxArray_new());
-	AS3_STORE_WB(LevBossBG *, self->bg_effects, LevBossBG_new());
-	AS3_STORE_WB(FlxArray *, self->m_race, FlxArray_new());
-	AS3_STORE_WB(FlxTilemap *, self->m_over_tilemap, (_t1 = any_String(any_obj(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_level_data()), "layer", 4))), FlxTilemap_new(_t1, (*((Library_inited ? (void)0 : Library_static_init()), &Library_chp_grass_)), 1, 1)));
-	AS3_STORE_WB(FlxTilemap *, self->m_bg1_tilemap, (_t2 = any_String(any_obj(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_level_data()), "layer", 1))), FlxTilemap_new(_t2, (*((Library_inited ? (void)0 : Library_static_init()), &Library_chp_grass_)), 1, 1)));
-	AS3_STORE_WB(FlxTilemap *, self->m_bg2_tilemap, (_t3 = any_String(any_obj(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_level_data()), "layer", 2))), FlxTilemap_new(_t3, (*((Library_inited ? (void)0 : Library_static_init()), &Library_chp_grass_)), 1, 1)));
-	AS3_STORE_WB(FlxTilemap *, self->m_par_tilemap, (_t4 = any_String(any_obj(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_level_data()), "layer", 0))), FlxTilemap_new(_t4, (*((Library_inited ? (void)0 : Library_static_init()), &Library_chp_grass_)), 1, 1)));
+	AS3_STORE_FIELD(FlxArray *, self, self->m_gems, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->m_npcs, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->m_boulders, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->m_boss_array, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->m_checkpoints, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->m_enemies, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->m_pumps, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->m_hints, FlxArray_new());
+	AS3_STORE_FIELD(LevBossBG *, self, self->bg_effects, LevBossBG_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->m_race, FlxArray_new());
+	AS3_STORE_FIELD(FlxTilemap *, self, self->m_over_tilemap, (_t1 = any_String(any_obj(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_level_data()), "layer", 4))), FlxTilemap_new(_t1, (*((Library_inited ? (void)0 : Library_static_init()), &Library_chp_grass_)), 1, 1)));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->m_bg1_tilemap, (_t2 = any_String(any_obj(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_level_data()), "layer", 1))), FlxTilemap_new(_t2, (*((Library_inited ? (void)0 : Library_static_init()), &Library_chp_grass_)), 1, 1)));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->m_bg2_tilemap, (_t3 = any_String(any_obj(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_level_data()), "layer", 2))), FlxTilemap_new(_t3, (*((Library_inited ? (void)0 : Library_static_init()), &Library_chp_grass_)), 1, 1)));
+	AS3_STORE_FIELD(FlxTilemap *, self, self->m_par_tilemap, (_t4 = any_String(any_obj(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_level_data()), "layer", 0))), FlxTilemap_new(_t4, (*((Library_inited ? (void)0 : Library_static_init()), &Library_chp_grass_)), 1, 1)));
 	(AS3_NN(FlxTilemap *, self->m_par_tilemap)->scrollFactor)->x = 0.5;
 	FlxLayer_add((FlxLayer *)self->m_layer_bg, (FlxCore *)self->m_par_tilemap);
 	FlxLayer_add((FlxLayer *)self->m_layer_bg, (FlxCore *)self->bg_effects);
@@ -124,7 +124,7 @@ void LevGameState_ctor(LevGameState *self)
 	FlxLayer_add((FlxLayer *)self->m_layer_bg, (FlxCore *)self->m_bg2_tilemap);
 	LevGameState_spawnNPCS((LevGameState *)self);
 	LevGameState_spawnCheckpoints((LevGameState *)self);
-	AS3_STORE_WB(LevPlayer *, self->m_player, LevPlayer_new());
+	AS3_STORE_FIELD(LevPlayer *, self, self->m_player, LevPlayer_new());
 	FlxLayer_add((FlxLayer *)self->m_layer_chip, (FlxCore *)self->m_player);
 	LevEventManager_registerEntity(((LevEntity *)(void *)self->m_player));
 	LevPlayer_init((LevPlayer *)self->m_player);
@@ -132,13 +132,13 @@ void LevGameState_ctor(LevGameState *self)
 	LevGameState_spawnObject((LevGameState *)self);
 	FlxLayer_add((FlxLayer *)self->m_layer_game, (FlxCore *)self->m_over_tilemap);
 	FlxLayer_add((FlxLayer *)self->m_layer_hud, (FlxCore *)AS3_NN(LevPlayer *, LevGameState_get_player(self))->hud);
-	AS3_STORE_WB(LevCam *, self->camera, LevCam_new());
+	AS3_STORE_FIELD(LevCam *, self, self->camera, LevCam_new());
 	FlxState_add((FlxState *)self, (FlxCore *)self->camera);
 	FlxState_add((FlxState *)self, (FlxCore *)self->m_layer_bg);
 	FlxState_add((FlxState *)self, (FlxCore *)self->m_layer_chip);
 	FlxState_add((FlxState *)self, (FlxCore *)self->m_layer_game);
 	FlxState_add((FlxState *)self, (FlxCore *)self->m_layer_effects);
-	AS3_STORE_WB(LevTitle *, self->m_img_title, LevTitle_new());
+	AS3_STORE_FIELD(LevTitle *, self, self->m_img_title, LevTitle_new());
 	FlxLayer_add((FlxLayer *)self->m_layer_game, (FlxCore *)self->m_img_title);
 	AS3_NN(LevPlayer *, self->m_player)->canLevel = true;
 	LevCodex_add((LevCodex *)(AS3_NN(LevPlayer *, LevGameState_get_player(self))->codex), "HOUSE", true);
@@ -293,21 +293,21 @@ void LevGameState_saveGame(LevGameState *self)
 	}
 	LevGameState_m_save_data = SavData_new();
 	AS3_NN(SavData *, LevGameState_m_save_data)->gems = LevPlayer_get_gems(LevGameState_get_player(self));
-	AS3_STORE_WB(As3List *, AS3_NN(SavData *, LevGameState_m_save_data)->levels, List_slice(AS3_NN(As3List *, LevPlayer_get_levels(LevGameState_get_player(self))), 0, 16777215));
-	AS3_STORE_WB(As3List *, AS3_NN(SavData *, LevGameState_m_save_data)->exp_, List_slice(AS3_NN(As3List *, LevPlayer_get_exp(LevGameState_get_player(self))), 0, 16777215));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, LevGameState_m_save_data), AS3_NN(SavData *, LevGameState_m_save_data)->levels, List_slice(AS3_NN(As3List *, LevPlayer_get_levels(LevGameState_get_player(self))), 0, 16777215));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, LevGameState_m_save_data), AS3_NN(SavData *, LevGameState_m_save_data)->exp_, List_slice(AS3_NN(As3List *, LevPlayer_get_exp(LevGameState_get_player(self))), 0, 16777215));
 	AS3_NN(SavData *, LevGameState_m_save_data)->age = LevPlayer_get_age(LevGameState_get_player(self));
-	AS3_STORE_WB(As3List *, AS3_NN(SavData *, LevGameState_m_save_data)->stats, List_slice(AS3_NN(As3List *, LevAchievements_get_allStats(AS3_NN(LevPlayer *, LevGameState_get_player(self))->m_achivements)), 0, 16777215));
-	AS3_STORE_WB(As3List *, AS3_NN(SavData *, LevGameState_m_save_data)->codex, List_slice(AS3_NN(As3List *, LevCodex_get_index(AS3_NN(LevPlayer *, LevGameState_get_player(self))->codex)), 0, 16777215));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, LevGameState_m_save_data), AS3_NN(SavData *, LevGameState_m_save_data)->stats, List_slice(AS3_NN(As3List *, LevAchievements_get_allStats(AS3_NN(LevPlayer *, LevGameState_get_player(self))->m_achivements)), 0, 16777215));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, LevGameState_m_save_data), AS3_NN(SavData *, LevGameState_m_save_data)->codex, List_slice(AS3_NN(As3List *, LevCodex_get_index(AS3_NN(LevPlayer *, LevGameState_get_player(self))->codex)), 0, 16777215));
 	AS3_NN(SavData *, LevGameState_m_save_data)->codex_count = LevCodex_get_count(AS3_NN(LevPlayer *, LevGameState_get_player(self))->codex);
 	AS3_NN(SavData *, LevGameState_m_save_data)->intro_complete = self->m_intro_done;
 	AS3_NN(SavData *, LevGameState_m_save_data)->time_ = AS3_INT(self->m_time_left);
 	AS3_NN(SavData *, LevGameState_m_save_data)->can_level = AS3_NN(LevPlayer *, LevGameState_get_player(self))->canLevel;
-	AS3_STORE_WB(const char *, AS3_NN(SavData *, LevGameState_m_save_data)->version, LevGameState_m_version);
+	AS3_STORE_FIELD(const char *, AS3_NN(SavData *, LevGameState_m_save_data), AS3_NN(SavData *, LevGameState_m_save_data)->version, LevGameState_m_version);
 	AS3_NN(SavData *, LevGameState_m_save_data)->good_day = self->m_boss_victory;
 	AS3_NN(SavData *, LevGameState_m_save_data)->story_complete = self->story_complete;
 	_loc1_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_gems))->length) - 1));
-	AS3_STORE_WB(As3List *, AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_c, List_newLength(_loc1_));
-	AS3_STORE_WB(As3List *, AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_d, List_newLength(_loc1_));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, LevGameState_m_save_data), AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_c, List_newLength(_loc1_));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, LevGameState_m_save_data), AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_d, List_newLength(_loc1_));
 	_loc2_ = _loc1_;
 	while (_loc2_ >= 0) {
 		List_set(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_c, AS3_INT(_loc2_), dyn_get_site(&_dx1, &LevGameState_class, List_get(((As3List *)self->m_gems), AS3_INT(_loc2_)), "collected"));
@@ -315,8 +315,8 @@ void LevGameState_saveGame(LevGameState *self)
 		_loc2_--;
 	}
 	_loc1_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_npcs))->length) - 1));
-	AS3_STORE_WB(As3List *, AS3_NN(SavData *, LevGameState_m_save_data)->npc_events, List_newLength(_loc1_));
-	AS3_STORE_WB(As3List *, AS3_NN(SavData *, LevGameState_m_save_data)->npc_scenes, List_newLength(_loc1_));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, LevGameState_m_save_data), AS3_NN(SavData *, LevGameState_m_save_data)->npc_events, List_newLength(_loc1_));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, LevGameState_m_save_data), AS3_NN(SavData *, LevGameState_m_save_data)->npc_scenes, List_newLength(_loc1_));
 	_loc2_ = _loc1_;
 	while (_loc2_ >= 0) {
 		_t1 = AS3_NN(SavData *, LevGameState_m_save_data)->npc_events, _t2 = _loc2_, _t3 = LevEntity_get_event_id((LevEntity *)((LevNPC *)any_cast(List_get(((As3List *)self->m_npcs), AS3_INT(_loc2_)), &LevNPC_class))), List_set(_t1, AS3_INT(_t2), any_num(_t3));
@@ -324,7 +324,7 @@ void LevGameState_saveGame(LevGameState *self)
 		_loc2_--;
 	}
 	_loc1_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_checkpoints))->length) - 1));
-	AS3_STORE_WB(As3List *, AS3_NN(SavData *, LevGameState_m_save_data)->postboxes, List_newLength(_loc1_));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, LevGameState_m_save_data), AS3_NN(SavData *, LevGameState_m_save_data)->postboxes, List_newLength(_loc1_));
 	_loc2_ = _loc1_;
 	while (_loc2_ >= 0) {
 		_t7 = AS3_NN(SavData *, LevGameState_m_save_data)->postboxes, _t8 = _loc2_, _t9 = LevCheckpoint_get_enabled(((LevCheckpoint *)any_cast(List_get(((As3List *)self->m_checkpoints), AS3_INT(_loc2_)), &LevCheckpoint_class))), List_set(_t7, AS3_INT(_t8), any_bool(_t9));
@@ -332,7 +332,7 @@ void LevGameState_saveGame(LevGameState *self)
 	}
 	AS3_NN(SavData *, LevGameState_m_save_data)->water = self->m_water_is_on;
 	AS3_NN(SavData *, LevGameState_m_save_data)->time_ = AS3_INT(self->m_time_left);
-	AS3_STORE_WB(As3List *, AS3_NN(SavData *, LevGameState_m_save_data)->hints, List_slice(AS3_NN(As3List *, LevHUD_get_hint_status(AS3_NN(LevPlayer *, LevGameState_get_player(self))->hud)), 0, 16777215));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, LevGameState_m_save_data), AS3_NN(SavData *, LevGameState_m_save_data)->hints, List_slice(AS3_NN(As3List *, LevHUD_get_hint_status(AS3_NN(LevPlayer *, LevGameState_get_player(self))->hud)), 0, 16777215));
 	AS3_NN(SavData *, LevGameState_m_save_data)->player_x = AS3_INT(AS3_NN(LevPlayer *, LevGameState_get_player(self))->x);
 	AS3_NN(SavData *, LevGameState_m_save_data)->player_y = AS3_INT(AS3_NN(LevPlayer *, LevGameState_get_player(self))->y);
 	dyn_set_site(&_dx3, &LevGameState_class, AS3_NN(SharedObject *, LevGameState_m_saved)->data, "main", any_obj(NULL));
@@ -482,7 +482,7 @@ void LevGameState_loadLevel(LevGameState *self)
 		V_FlxCore_kill(self->m_tilemap);
 	}
 	if (!LevGameState_m_boss_mode) {
-		AS3_STORE_WB(FlxTilemap *, self->m_tilemap, (_t1 = any_String(any_obj(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_level_data()), "layer", 3))), FlxTilemap_new(_t1, (*((Library_inited ? (void)0 : Library_static_init()), &Library_chp_grass_)), 279, 1)));
+		AS3_STORE_FIELD(FlxTilemap *, self, self->m_tilemap, (_t1 = any_String(any_obj(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_level_data()), "layer", 3))), FlxTilemap_new(_t1, (*((Library_inited ? (void)0 : Library_static_init()), &Library_chp_grass_)), 279, 1)));
 		self->m_time_max = LevPlayer_get_wakeTime(LevGameState_get_player(self));
 		self->m_time_left = self->m_time_max;
 		if (LevPlayer_get_age(LevGameState_get_player(self)) > 0) {
@@ -504,7 +504,7 @@ void LevGameState_loadLevel(LevGameState *self)
 		AS3_NN(LevBossBG *, self->bg_effects)->visible = false;
 	} else {
 		AS3_NN(LevPlayer *, LevGameState_get_player(self))->menu = false;
-		AS3_STORE_WB(FlxTilemap *, self->m_tilemap, (_t2 = any_String(any_obj(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_boss_data()), "layer", 0))), FlxTilemap_new(_t2, (*((Library_inited ? (void)0 : Library_static_init()), &Library_chp_boss_)), 1, 1)));
+		AS3_STORE_FIELD(FlxTilemap *, self, self->m_tilemap, (_t2 = any_String(any_obj(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_boss_data()), "layer", 0))), FlxTilemap_new(_t2, (*((Library_inited ? (void)0 : Library_static_init()), &Library_chp_boss_)), 1, 1)));
 		LevGameState_spawnBoss((LevGameState *)self);
 		AS3_NN(LevPlayer *, self->m_player)->canLevel = false;
 		AS3_NN(FlxTilemap *, self->m_over_tilemap)->visible = false;
@@ -612,8 +612,8 @@ void LevGameState_spawnCheckpoints(LevGameState *self)
 		_loc3_ = any_to_xml(List_get(_l3, _i3));
 		List_push(AS3_NN(As3List *, ((As3List *)self->m_hints)), any_obj(LevHint_new(AS3_INT(as3_str_num(Xml_attr(_loc3_, "x"))), AS3_INT(as3_str_num(Xml_attr(_loc3_, "y"))), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_hints))->length) - 1)))));
 	}
-	AS3_STORE_WB(LevRaceFinish *, self->m_race_finish, LevRaceFinish_new(AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ41", 0), "x"))), AS3_INT((as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ41", 0), "y")) - 1))));
-	AS3_STORE_WB(LevRaceStart *, self->m_race_start, LevRaceStart_new(AS3_INT((as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ40", 0), "x")) - 1)), AS3_INT((as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ40", 0), "y")) - 1))));
+	AS3_STORE_FIELD(LevRaceFinish *, self, self->m_race_finish, LevRaceFinish_new(AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ41", 0), "x"))), AS3_INT((as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ41", 0), "y")) - 1))));
+	AS3_STORE_FIELD(LevRaceStart *, self, self->m_race_start, LevRaceStart_new(AS3_INT((as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ40", 0), "x")) - 1)), AS3_INT((as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ40", 0), "y")) - 1))));
 	FlxArray_add((FlxArray *)self->m_race, any_obj(self->m_race_finish));
 	FlxArray_add((FlxArray *)self->m_race, any_obj(self->m_race_start));
 	LevRaceStart_reset((LevRaceStart *)self->m_race_start);
@@ -667,7 +667,7 @@ void LevGameState_spawnBoss(LevGameState *self)
 	AS3_SELF(self);
 	LevGameState_stopTime();
 	self->m_boss_time = 0;
-	AS3_STORE_WB(LevBoss *, self->m_boss, LevBoss_new(self->m_player));
+	AS3_STORE_FIELD(LevBoss *, self, self->m_boss, LevBoss_new(self->m_player));
 	FlxLayer_add((FlxLayer *)self->m_layer_game, (FlxCore *)self->m_boss);
 	FlxArray_add((FlxArray *)self->m_boss_array, any_obj(self->m_boss));
 	LevEventManager_event_end((LevEventManager *)self->m_event_manager);
@@ -739,7 +739,7 @@ void LevGameState_spawnObject(LevGameState *self)
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc3_ = NULL;
-	AS3_STORE_WB(FlxArray *, self->m_enemies, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->m_enemies, FlxArray_new());
 	_loc1_ = Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_level_data()), "objects", 0);
 	for (_l1 = Xml_child(_loc1_, "OBJ1"), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
@@ -808,7 +808,7 @@ void LevGameState_spawnObject(LevGameState *self)
 		FlxLayer_add((FlxLayer *)self->m_layer_bg, _loc3_);
 	}
 	FlxLayer_add((FlxLayer *)self->m_layer_game, (FlxCore *)LevPipe_new(AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ25", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ25", 0), "y")))));
-	AS3_STORE_WB(LevDoor *, self->m_door, LevDoor_new(AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ25", 0), "x"))), AS3_INT((as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ25", 0), "y")) - 1))));
+	AS3_STORE_FIELD(LevDoor *, self, self->m_door, LevDoor_new(AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ25", 0), "x"))), AS3_INT((as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ25", 0), "y")) - 1))));
 	FlxLayer_add((FlxLayer *)self->m_layer_game, (FlxCore *)self->m_door);
 }
 
@@ -882,7 +882,7 @@ void LevGameState_spawnNPCS(LevGameState *self)
 	_loc4_ = NULL;
 	_loc1_ = Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_level_data()), "objects", 0);
 	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevBoyfriend_new(AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ11", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ11", 0), "y"))))));
-	AS3_STORE_WB(LevBoyfriend *, self->m_boyfriend, ((LevBoyfriend *)List_getObj(((As3List *)self->m_npcs), 0)));
+	AS3_STORE_FIELD(LevBoyfriend *, self, self->m_boyfriend, ((LevBoyfriend *)List_getObj(((As3List *)self->m_npcs), 0)));
 	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Fleet", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_skinny_)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ12", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ12", 0), "y"))), 24, 32, 0, NULL, true)));
 	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Joy", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ13", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ13", 0), "y"))), 24, 32, 0, NULL, true)));
 	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Mama", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_mama_)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ14", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ14", 0), "y"))), 24, 32, 0, LIST(any_num(0), any_num(1), any_num(1), any_num(2), any_num(2), any_num(3), any_num(3), any_num(2), any_num(2), any_num(1), any_num(1), any_num(0)), true)));
@@ -1083,7 +1083,7 @@ void LevGameState_update(LevGameState *self)
 				}
 				_loc2_ = AS3_INT(((((LevSprite_get_x_center((LevSprite *)self->m_player) - AS3_NN(LevGem *, _loc4_)->x)) * ((LevSprite_get_x_center((LevSprite *)self->m_player) - AS3_NN(LevGem *, _loc4_)->x))) + (((LevSprite_get_y_center((LevSprite *)self->m_player) - AS3_NN(LevGem *, _loc4_)->y)) * ((LevSprite_get_y_center((LevSprite *)self->m_player) - AS3_NN(LevGem *, _loc4_)->y)))));
 				if (_loc2_ < LevPlayer_get_drag_dist(self->m_player)) {
-					AS3_STORE_WB(LevPlayer *, AS3_NN(LevGem *, _loc4_)->drag_targ, self->m_player);
+					AS3_STORE_FIELD(LevPlayer *, AS3_NN(LevGem *, _loc4_), AS3_NN(LevGem *, _loc4_)->drag_targ, self->m_player);
 				}
 			}
 		}

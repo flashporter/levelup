@@ -32,7 +32,7 @@ GathEvent *GathEvent_new(As3List *param1)
 void GathEvent_ctor(GathEvent *self, As3List *param1)
 {
 	SUPER(FlxCore_ctor((FlxCore *)self));
-	AS3_STORE_WB(As3List *, self->m_script, param1);
+	AS3_STORE_FIELD(As3List *, self, self->m_script, param1);
 }
 
 As3Xml *GathEvent_get_current_line(GathEvent *self)

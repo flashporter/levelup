@@ -38,7 +38,7 @@ FlxLayer *FlxLayer_new(void)
 void FlxLayer_ctor(FlxLayer *self)
 {
 	SUPER(FlxCore_ctor((FlxCore *)self));
-	AS3_STORE_WB(FlxArray *, self->_children, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->_children, FlxArray_new());
 }
 
 FlxCore *FlxLayer_add(FlxLayer *self, FlxCore *param1)

@@ -47,7 +47,7 @@ LevelUp *LevelUp_new(void)
 	self->_quakeIntensity = NAN;
 	self->_elapsed = NAN;
 	self->_consoleY = NAN;
-	AS3_STORE_WB(const char *, self->junk, "FlxGame_junk");
+	AS3_STORE_FIELD(const char *, self, self->junk, "FlxGame_junk");
 	AS3_STORE_WB_ANY(self->_flashComplete, ANY_NULL);
 	self->_quakeTimer = NAN;
 	self->MAX_ELAPSED = 0.0333;

@@ -31,10 +31,10 @@ LevBossBG *LevBossBG_new(void)
 
 void LevBossBG_ctor(LevBossBG *self)
 {
-	AS3_STORE_WB(FlxArray *, self->m_objects, FlxArray_new());
-	AS3_STORE_WB(As3List *, self->m_colours, LIST(any_num(2236996), any_num(2241348), any_num(3346739), any_num(3355443)));
-	AS3_STORE_WB(As3List *, self->m_words, LIST(any_str("Rage"), any_str("Hate"), any_str("Fury"), any_str("Scorn"), any_str("Malice"), any_str("Loathing"), any_str("Fear"), any_str("Agony"), any_str("Terror"), any_str("Pain"), any_str("Cursed"), any_str("Misery"), any_str("Torment"), any_str("Suffering"), any_str("Darkness"), any_str("Shadows"), any_str("Evil"), any_str("Malevolent"), any_str("Venom"), any_str("Anathema")));
-	AS3_STORE_WB(As3List *, self->m_size, LIST(any_num(8), any_num(12), any_num(16), any_num(18), any_num(24), any_num(32)));
+	AS3_STORE_FIELD(FlxArray *, self, self->m_objects, FlxArray_new());
+	AS3_STORE_FIELD(As3List *, self, self->m_colours, LIST(any_num(2236996), any_num(2241348), any_num(3346739), any_num(3355443)));
+	AS3_STORE_FIELD(As3List *, self, self->m_words, LIST(any_str("Rage"), any_str("Hate"), any_str("Fury"), any_str("Scorn"), any_str("Malice"), any_str("Loathing"), any_str("Fear"), any_str("Agony"), any_str("Terror"), any_str("Pain"), any_str("Cursed"), any_str("Misery"), any_str("Torment"), any_str("Suffering"), any_str("Darkness"), any_str("Shadows"), any_str("Evil"), any_str("Malevolent"), any_str("Venom"), any_str("Anathema")));
+	AS3_STORE_FIELD(As3List *, self, self->m_size, LIST(any_num(8), any_num(12), any_num(16), any_num(18), any_num(24), any_num(32)));
 	SUPER(FlxLayer_ctor((FlxLayer *)self));
 	self->visible = false;
 }

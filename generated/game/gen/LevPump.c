@@ -50,7 +50,7 @@ void LevPump_ctor(LevPump *self, int32_t param1, int32_t param2)
 	FlxSprite_addAnimation((FlxSprite *)self, "fire", LIST(any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11)), 12, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)LevPump_animDone));
 	FlxSprite_play((FlxSprite *)self, "idle_off", false);
-	AS3_STORE_WB(FlxSprite *, self->m_base, FlxSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_spring_base_)), AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)(((int64_t)param2 + 1)) * 16)), true, false, 16, 16, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->m_base, FlxSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_spring_base_)), AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)(((int64_t)param2 + 1)) * 16)), true, false, 16, 16, 0));
 	FlxSprite_addAnimation((FlxSprite *)self->m_base, "off", LIST(any_num(0)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)self->m_base, "on", LIST(any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, true);
 	FlxSprite_addAnimation((FlxSprite *)self->m_base, "button", LIST(any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15), any_num(16)), 12, false);

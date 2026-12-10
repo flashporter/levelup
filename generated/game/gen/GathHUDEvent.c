@@ -25,7 +25,7 @@ GathHUDEvent *GathHUDEvent_new(GathEventManager *param1)
 	self->x = NAN;
 	self->y = NAN;
 	self->m_blip_timer = NAN;
-	AS3_STORE_WB(const char *, self->m_choice_string, "Yes / No");
+	AS3_STORE_FIELD(const char *, self, self->m_choice_string, "Yes / No");
 	self->WIDTH = 304;
 	self->HEIGHT = 54;
 	self->m_allTextVisible = false;
@@ -39,7 +39,7 @@ GathHUDEvent *GathHUDEvent_new(GathEventManager *param1)
 void GathHUDEvent_ctor(GathHUDEvent *self, GathEventManager *param1)
 {
 	SUPER(FlxLayer_ctor((FlxLayer *)self));
-	AS3_STORE_WB(GathEventManager *, self->m_manager, param1);
+	AS3_STORE_FIELD(GathEventManager *, self, self->m_manager, param1);
 	self->visible = false;
 }
 
@@ -104,9 +104,9 @@ void GathHUDEvent_setChoice(GathHUDEvent *self, As3List *param1)
 	_loc9_ = AS3_INT(((Number)(((int64_t)320 - _loc8_)) / 2));
 	_loc10_ = AS3_INT(((Number)(((int64_t)200 - _loc7_)) / 2));
 	self->m_choice_pos = 0;
-	AS3_STORE_WB(GathHUDSprite *, self->m_choice_bg, GathHUDSprite_new(NULL, _loc9_, _loc10_, false, false, AS3_UINT(_loc8_), AS3_UINT(_loc7_), 1711289207));
-	AS3_STORE_WB(GathHUDText *, self->m_choice_text, GathHUDText_new((Number)(((int64_t)_loc9_ + 2)), (Number)(((int64_t)_loc10_ + 2)), (uint32_t)(((int64_t)_loc8_ - _loc6_)), (uint32_t)(((int64_t)_loc7_ - _loc6_)), _loc5_, 16777215, "ProFont", 9, "left", 0, false));
-	AS3_STORE_WB(GathHUDSprite *, self->m_choice_pointer, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_pointer_)), (int32_t)(uint32_t)(((int64_t)_loc9_ - 15)), (int32_t)(uint32_t)(((int64_t)_loc10_ + 4)), true, false, 0, 0, 0));
+	AS3_STORE_FIELD(GathHUDSprite *, self, self->m_choice_bg, GathHUDSprite_new(NULL, _loc9_, _loc10_, false, false, AS3_UINT(_loc8_), AS3_UINT(_loc7_), 1711289207));
+	AS3_STORE_FIELD(GathHUDText *, self, self->m_choice_text, GathHUDText_new((Number)(((int64_t)_loc9_ + 2)), (Number)(((int64_t)_loc10_ + 2)), (uint32_t)(((int64_t)_loc8_ - _loc6_)), (uint32_t)(((int64_t)_loc7_ - _loc6_)), _loc5_, 16777215, "ProFont", 9, "left", 0, false));
+	AS3_STORE_FIELD(GathHUDSprite *, self, self->m_choice_pointer, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_pointer_)), (int32_t)(uint32_t)(((int64_t)_loc9_ - 15)), (int32_t)(uint32_t)(((int64_t)_loc10_ + 4)), true, false, 0, 0, 0));
 	FlxSprite_addAnimation((FlxSprite *)self->m_choice_pointer, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 12, true);
 	FlxSprite_play((FlxSprite *)self->m_choice_pointer, "idle", false);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_choice_bg);
@@ -219,7 +219,7 @@ void GathHUDEvent_setDialog(GathHUDEvent *self, const char *param1, const char *
 		AS3_NN(GathHUDText *, self->m_text)->width = (uint32_t)(((int64_t)self->WIDTH - 4));
 	}
 	GathFaces_setFace((GathFaces *)self->m_face_pic, param2);
-	AS3_STORE_WB(const char *, self->m_string, param1);
+	AS3_STORE_FIELD(const char *, self, self->m_string, param1);
 	FlxG_log(param1);
 }
 
@@ -227,10 +227,10 @@ void GathHUDEvent_open(GathHUDEvent *self, const char *param1, const char *param
 {
 	AS3_SELF(self);
 	self->m_anim_timer = 0;
-	AS3_STORE_WB(GathHUDText *, self->m_text, GathHUDText_new((Number)(((int64_t)self->X + 1)), (Number)(((int64_t)self->Y + 1)), (uint32_t)(((int64_t)self->WIDTH - 48)), (uint32_t)(((int64_t)self->HEIGHT - 2)), param1, 16777215, NULL, 8, "left", 0, false));
-	AS3_STORE_WB(GathHUDSprite *, self->m_bg, GathHUDSprite_new(NULL, self->X, self->Y, false, false, AS3_UINT(self->WIDTH), AS3_UINT(self->HEIGHT), 2281714551u));
-	AS3_STORE_WB(GathFaces *, self->m_face_pic, GathFaces_new());
-	AS3_STORE_WB(GathHUDSprite *, self->m_next_indicator, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_x_icon)), (int32_t)(uint32_t)(((int64_t)((int64_t)self->X + self->WIDTH) - 16)), (int32_t)(uint32_t)(((int64_t)((int64_t)self->Y + self->HEIGHT) - 16)), true, false, 9, 15, 0));
+	AS3_STORE_FIELD(GathHUDText *, self, self->m_text, GathHUDText_new((Number)(((int64_t)self->X + 1)), (Number)(((int64_t)self->Y + 1)), (uint32_t)(((int64_t)self->WIDTH - 48)), (uint32_t)(((int64_t)self->HEIGHT - 2)), param1, 16777215, NULL, 8, "left", 0, false));
+	AS3_STORE_FIELD(GathHUDSprite *, self, self->m_bg, GathHUDSprite_new(NULL, self->X, self->Y, false, false, AS3_UINT(self->WIDTH), AS3_UINT(self->HEIGHT), 2281714551u));
+	AS3_STORE_FIELD(GathFaces *, self, self->m_face_pic, GathFaces_new());
+	AS3_STORE_FIELD(GathHUDSprite *, self, self->m_next_indicator, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_x_icon)), (int32_t)(uint32_t)(((int64_t)((int64_t)self->X + self->WIDTH) - 16)), (int32_t)(uint32_t)(((int64_t)((int64_t)self->Y + self->HEIGHT) - 16)), true, false, 9, 15, 0));
 	FlxSprite_addAnimation((FlxSprite *)self->m_next_indicator, "idle", LIST(any_num(0)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)self->m_next_indicator, "press", LIST(any_num(0), any_num(1), any_num(1), any_num(2), any_num(0), any_num(0), any_num(0), any_num(0)), 12, true);
 	self->visible = true;
@@ -243,7 +243,7 @@ void GathHUDEvent_close(GathHUDEvent *self)
 	AS3_SELF(self);
 	self->m_decos_visible = false;
 	self->m_anim_timer = 11;
-	AS3_STORE_WB(const char *, self->m_string, "");
+	AS3_STORE_FIELD(const char *, self, self->m_string, "");
 	V_FlxText_setText(self->m_text, "", false);
 	self->m_allTextVisible = false;
 	self->m_cur_char = 0;

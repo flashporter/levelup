@@ -49,7 +49,7 @@ void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, 
 	if (param5 == NULL) {
 		param5 = "";
 	}
-	AS3_STORE_WB(TextField *, self->_tf, TextField_new());
+	AS3_STORE_FIELD(TextField *, self, self->_tf, TextField_new());
 	V_DisplayObject_set_width(self->_tf, (Number)(self->width));
 	V_DisplayObject_set_height(self->_tf, (Number)(self->height));
 	AS3_NN(TextField *, self->_tf)->embedFonts = true;
@@ -57,7 +57,7 @@ void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, 
 	AS3_NN(TextField *, self->_tf)->sharpness = 100;
 	TextField_set_defaultTextFormat(self->_tf, TextFormat_new(param7, any_num(param8), any_num(param6), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, param9, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
 	TextField_set_text(self->_tf, param5);
-	AS3_STORE_WB(Matrix *, self->_mtx, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
+	AS3_STORE_FIELD(Matrix *, self, self->_mtx, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
 	Matrix_translate((Matrix *)self->_mtx, (-(Number)(AS3_SAR((int32_t)(self->width), 1))), (-(Number)(AS3_SAR((int32_t)(self->height), 1))));
 	Matrix_rotate((Matrix *)self->_mtx, ((Math_PI * 2) * (((Number)self->angle / 360))));
 	_t1 = (as3_floor(self->x) + (AS3_SAR((int32_t)(self->width), 1))), Matrix_translate((Matrix *)self->_mtx, _t1, (as3_floor(self->y) + (AS3_SAR((int32_t)(self->height), 1))));
@@ -99,7 +99,7 @@ void FlxText_update(FlxText *self)
 		self->_dirty = false;
 		_loc2_ = TextField_getLineMetrics((TextField *)self->_tf, 0);
 		_loc3_ = (_t1 = AS3_NN(TextLineMetrics *, _loc2_)->x, (_t1 - as3_floor(AS3_NN(TextLineMetrics *, _loc2_)->x)));
-		AS3_STORE_WB(Matrix *, self->_mtx, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
+		AS3_STORE_FIELD(Matrix *, self, self->_mtx, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
 		Matrix_translate((Matrix *)self->_mtx, (-(Number)(AS3_SAR((int32_t)(self->width), 1))), (-(Number)(AS3_SAR((int32_t)(self->height), 1))));
 		Matrix_rotate((Matrix *)self->_mtx, ((Math_PI * 2) * (((Number)self->angle / 360))));
 		Matrix_translate((Matrix *)self->_mtx, ((_loc3_ + _loc1_->x) + (AS3_SAR((int32_t)(self->width), 1))), (_loc1_->y + (AS3_SAR((int32_t)(self->height), 1))));

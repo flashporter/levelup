@@ -52,7 +52,7 @@ void LevRaceStart_ctor(LevRaceStart *self, int32_t param1, int32_t param2)
 	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0)), 0, true);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)LevRaceStart_anim_finished));
 	FlxSprite_play((FlxSprite *)self, "idle", false);
-	AS3_STORE_WB(const char *, self->m_name, "start");
+	AS3_STORE_FIELD(const char *, self, self->m_name, "start");
 }
 
 void LevRaceStart_anim_finished(LevRaceStart *self, const char *param1, int32_t param2, int32_t param3)

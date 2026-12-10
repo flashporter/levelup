@@ -50,9 +50,9 @@ void FlxSprite_ctor(FlxSprite *self, const void *param1, int32_t param2, int32_t
 	Number _t1;
 	SUPER(FlxCore_ctor((FlxCore *)self));
 	if (param1 == NULL) {
-		AS3_STORE_WB(BitmapData *, self->pixels, FlxG_createBitmap(param6, param7, param8));
+		AS3_STORE_FIELD(BitmapData *, self, self->pixels, FlxG_createBitmap(param6, param7, param8));
 	} else {
-		AS3_STORE_WB(BitmapData *, self->pixels, FlxG_addBitmap(param1, param5));
+		AS3_STORE_FIELD(BitmapData *, self, self->pixels, FlxG_addBitmap(param1, param5));
 	}
 	self->x = param2;
 	self->y = param3;
@@ -65,33 +65,33 @@ void FlxSprite_ctor(FlxSprite *self, const void *param1, int32_t param2, int32_t
 	}
 	self->width = (self->_bw = param6);
 	self->height = AS3_UINT((_t1 = self->pixels->height, self->_bh = AS3_UINT(_t1), _t1));
-	AS3_STORE_WB(Point *, self->offset, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->velocity, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->acceleration, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->drag, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->maxVelocity, Point_alloc(10000, 10000));
+	AS3_STORE_FIELD(Point *, self, self->offset, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->velocity, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->acceleration, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->drag, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->maxVelocity, Point_alloc(10000, 10000));
 	self->angle = 0;
 	self->angularVelocity = 0;
 	self->angularAcceleration = 0;
 	self->angularDrag = 0;
 	self->maxAngular = 10000;
 	self->thrust = 0;
-	AS3_STORE_WB(Point *, self->scale, Point_alloc(1, 1));
+	AS3_STORE_FIELD(Point *, self, self->scale, Point_alloc(1, 1));
 	self->finished = false;
 	self->_facing = true;
-	AS3_STORE_WB(FlxArray *, self->_animations, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->_animations, FlxArray_new());
 	if (param5) {
 		self->_flipped = AS3_UINT(AS3_SAR(self->pixels->width, 1));
 	} else {
 		self->_flipped = 0;
 	}
-	AS3_STORE_WB(FlxAnim *, self->_curAnim, NULL);
+	AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, NULL);
 	self->_curFrame = 0;
 	self->_frameTimer = 0;
-	AS3_STORE_WB(Point *, self->_p, Point_alloc(self->x, self->y));
-	AS3_STORE_WB(Point *, self->_pZero, Point_alloc(0, 0));
-	AS3_STORE_WB(Rectangle *, self->_r, Rectangle_alloc(0, 0, (Number)(self->_bw), (Number)(self->_bh)));
-	AS3_STORE_WB(BitmapData *, self->_pixels, BitmapData_new((int32_t)(self->width), (int32_t)(self->height), true, 4294967295));
+	AS3_STORE_FIELD(Point *, self, self->_p, Point_alloc(self->x, self->y));
+	AS3_STORE_FIELD(Point *, self, self->_pZero, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Rectangle *, self, self->_r, Rectangle_alloc(0, 0, (Number)(self->_bw), (Number)(self->_bh)));
+	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, BitmapData_new((int32_t)(self->width), (int32_t)(self->height), true, 4294967295));
 	BitmapData_copyPixels((BitmapData *)self->_pixels, (const BitmapData *)self->pixels, (*self->_r), (*self->_pZero), false);
 	self->health = 1;
 	FlxSprite_set_alpha(self, 1);
@@ -193,7 +193,7 @@ void FlxSprite_play(FlxSprite *self, const char *param1, bool param2)
 	while (_loc3_ < AS3_NN(As3List *, ((As3List *)self->_animations))->length) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx1, &FlxSprite_class, List_get(((As3List *)self->_animations), (int32_t)(_loc3_)), "name")), param1)) {
 			self->finished = false;
-			AS3_STORE_WB(FlxAnim *, self->_curAnim, ((FlxAnim *)List_getObj(((As3List *)self->_animations), (int32_t)(_loc3_))));
+			AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, ((FlxAnim *)List_getObj(((As3List *)self->_animations), (int32_t)(_loc3_))));
 			FlxSprite_calcFrame((FlxSprite *)self);
 			return;
 		}

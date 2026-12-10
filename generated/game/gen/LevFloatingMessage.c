@@ -43,7 +43,7 @@ void LevFloatingMessage_ctor(LevFloatingMessage *self, const char *param1, FlxSp
 	const char *_t3;
 	uint32_t _t4;
 	if (param2 != NULL) {
-		AS3_STORE_WB(FlxSprite *, self->m_target, param2);
+		AS3_STORE_FIELD(FlxSprite *, self, self->m_target, param2);
 		param4 = AS3_INT((AS3_NN(FlxSprite *, self->m_target)->x - 64));
 		param5 = AS3_INT((AS3_NN(FlxSprite *, self->m_target)->y - 64));
 	}

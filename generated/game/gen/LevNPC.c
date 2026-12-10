@@ -39,7 +39,7 @@ LevNPC *LevNPC_new(const char *param1, const void *param2, int32_t param3, int32
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(const char *, self->m_scene_id, " Init");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, " Init");
 	self->m_event_id = 0;
 	self->m_idle = true;
 	LevNPC_ctor(self, param1, param2, param3, param4, param5, param6, param7, param8, param9);
@@ -58,8 +58,8 @@ void LevNPC_ctor(LevNPC *self, const char *param1, const void *param2, int32_t p
 	}
 	FlxSprite_addAnimation((FlxSprite *)self, "idle", param8, 6, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
-	AS3_STORE_WB(const char *, self->m_id, param1);
-	AS3_STORE_WB(const char *, self->m_scene_id, AS3_CAT(self->m_id, " Init"));
+	AS3_STORE_FIELD(const char *, self, self->m_id, param1);
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, AS3_CAT(self->m_id, " Init"));
 	self->offset->y = param7;
 }
 

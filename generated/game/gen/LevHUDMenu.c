@@ -32,7 +32,7 @@ LevHUDMenu *LevHUDMenu_new(const char *param1)
 void LevHUDMenu_ctor(LevHUDMenu *self, const char *param1)
 {
 	SUPER(FlxLayer_ctor((FlxLayer *)self));
-	AS3_STORE_WB(const char *, self->m_name, param1);
+	AS3_STORE_FIELD(const char *, self, self->m_name, param1);
 }
 
 void LevHUDMenu_close(LevHUDMenu *self)

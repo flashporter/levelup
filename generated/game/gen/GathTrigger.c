@@ -42,7 +42,7 @@ GathTrigger *GathTrigger_new(int32_t param1, int32_t param2, Number param3, cons
 	self->health = NAN;
 	self->_frameTimer = NAN;
 	self->ONCE = 0;
-	AS3_STORE_WB(const char *, self->m_scene_id, "");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, "");
 	self->m_event_id = 0;
 	self->MANY = 1;
 	GathTrigger_ctor(self, param1, param2, param3, param4, param5, param6);
@@ -56,7 +56,7 @@ void GathTrigger_ctor(GathTrigger *self, int32_t param1, int32_t param2, Number 
 	const char *_t2;
 	As3_traceOn ? as3_trace(Xml_attr(any_to_xml(dyn_callv_site(&_dx1, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "scene")) : (void)0;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param4, AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)param2 * 16)), false, false, AS3_UINT(param5), AS3_UINT(param6), 16711680));
-	AS3_STORE_WB(const char *, self->m_scene_id, Xml_attr(any_to_xml(dyn_callv_site(&_dx2, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "scene"));
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, Xml_attr(any_to_xml(dyn_callv_site(&_dx2, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "scene"));
 	_loc7_ = Xml_attr(any_to_xml(dyn_callv_site(&_dx3, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "type");
 	self->m_event_id = 0;
 	_t2 = _loc7_;

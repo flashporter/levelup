@@ -38,7 +38,7 @@ GathExit *GathExit_new(int32_t param1, int32_t param2, int32_t param3)
 	self->health = NAN;
 	self->_frameTimer = NAN;
 	self->ONCE = 0;
-	AS3_STORE_WB(const char *, self->m_scene_id, "");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, "");
 	self->m_event_id = 0;
 	self->MANY = 1;
 	GathExit_ctor(self, param1, param2, param3);

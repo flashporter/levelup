@@ -41,11 +41,11 @@ void File_ctor(File *self, const char *path)
 	int32_t dot = 0;
 	SUPER(FileReference_ctor((FileReference *)self));
 	if (path != NULL) {
-		AS3_STORE_WB(const char *, self->nativePath, path);
+		AS3_STORE_FIELD(const char *, self, self->nativePath, path);
 	}
-	AS3_STORE_WB(const char *, self->name, as3_str_substr(AS3_NN(const char *, self->nativePath), (Number)(((int64_t)(as3_str_lastIndexOf(AS3_NN(const char *, self->nativePath), "/", 0x7fffffff)) + 1)), 0x7fffffff));
+	AS3_STORE_FIELD(const char *, self, self->name, as3_str_substr(AS3_NN(const char *, self->nativePath), (Number)(((int64_t)(as3_str_lastIndexOf(AS3_NN(const char *, self->nativePath), "/", 0x7fffffff)) + 1)), 0x7fffffff));
 	dot = as3_str_lastIndexOf(AS3_NN(const char *, self->name), ".", 0x7fffffff);
-	AS3_STORE_WB(const char *, self->extension, ((dot >= 0) ? as3_str_substr(AS3_NN(const char *, self->name), (Number)(((int64_t)dot + 1)), 0x7fffffff) : NULL));
+	AS3_STORE_FIELD(const char *, self, self->extension, ((dot >= 0) ? as3_str_substr(AS3_NN(const char *, self->name), (Number)(((int64_t)dot + 1)), 0x7fffffff) : NULL));
 	self->isDirectory = any_eq(dyn_index_in(&File_class, File_made, any_str(self->nativePath)), any_bool(true));
 }
 
@@ -207,7 +207,7 @@ void File_canonicalize(File *self)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void File_fields(File *self)
 {
-	AS3_STORE_WB(const char *, self->nativePath, "");
+	AS3_STORE_FIELD(const char *, self, self->nativePath, "");
 	self->isDirectory = false;
 	self->isHidden = false;
 	self->isPackage = false;

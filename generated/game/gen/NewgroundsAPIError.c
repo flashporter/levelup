@@ -40,10 +40,10 @@ void NewgroundsAPIError_ctor(NewgroundsAPIError *self, Any param1, const char *p
 	}
 	As3_traceOn ? as3_trace(any_to_str(param1)) : (void)0;
 	self->code = any_to_num(param1);
-	AS3_STORE_WB(const char *, self->message, param2);
-	AS3_STORE_WB(const char *, self->name, any_coerce_str(dyn_index_in(&NewgroundsAPIError_class, NewgroundsAPIError_error_names, param1)));
+	AS3_STORE_FIELD(const char *, self, self->message, param2);
+	AS3_STORE_FIELD(const char *, self, self->name, any_coerce_str(dyn_index_in(&NewgroundsAPIError_class, NewgroundsAPIError_error_names, param1)));
 	As3_traceOn ? as3_trace(self->name) : (void)0;
-	AS3_STORE_WB(const char *, self->alias, any_coerce_str(dyn_index_in(&NewgroundsAPIError_class, any_obj(NewgroundsAPIError_aliases), param1)));
+	AS3_STORE_FIELD(const char *, self, self->alias, any_coerce_str(dyn_index_in(&NewgroundsAPIError_class, any_obj(NewgroundsAPIError_aliases), param1)));
 }
 
 As3List *NewgroundsAPIError_init_names(void)

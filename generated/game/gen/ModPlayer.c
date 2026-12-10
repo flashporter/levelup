@@ -406,10 +406,10 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 	_loc24_ = 0;
 	_loc4_ = 64;
 	_loc5_ = List_ofNums(_table3, 1344);
-	AS3_STORE_WB(As3List *, self->periods, _loc5_);
+	AS3_STORE_FIELD(As3List *, self, self->periods, _loc5_);
 	ModPlayer_xtrace((ModPlayer *)self, "Parsing mod data...");
 	self->chancount = 4;
-	AS3_STORE_WB(As3List *, self->smp, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->smp, List_new());
 	if (((As3Bytes_get(param1, 1080) == 77) && (((As3Bytes_get(param1, 1081) == 46) && (((As3Bytes_get(param1, 1082) == 75) && (As3Bytes_get(param1, 1083) == 46)))))) || ((((As3Bytes_get(param1, 1080) == 70) && (((As3Bytes_get(param1, 1081) == 76) && (((As3Bytes_get(param1, 1082) == 84) && (As3Bytes_get(param1, 1083) == 52)))))) || ((As3Bytes_get(param1, 1080) == 52) && (((As3Bytes_get(param1, 1081) == 67) && (((As3Bytes_get(param1, 1082) == 72) && (As3Bytes_get(param1, 1083) == 78))))))))) {
 		_loc2_ = 31;
 	} else if ((As3Bytes_get(param1, 1080) == 52) && (((As3Bytes_get(param1, 1081) == 67) && (((As3Bytes_get(param1, 1082) == 72) && (As3Bytes_get(param1, 1083) == 78)))))) {
@@ -464,7 +464,7 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 		self->songlength = 1;
 	}
 	As3Bytes_readUnsignedByte(param1);
-	AS3_STORE_WB(As3List *, self->order, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->order, List_new());
 	_loc7_ = 0;
 	while (_loc7_ < 128) {
 		_loc8_ = _loc7_++;
@@ -485,7 +485,7 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 	}
 	_loc3_ += 1;
 	ModPlayer_xtrace((ModPlayer *)self, AS3_CAT("Pattern count: ", as3_num_str(_loc3_)));
-	AS3_STORE_WB(As3List *, self->pat, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->pat, List_new());
 	_loc7_ = 0;
 	while (_loc7_ < _loc3_) {
 		_loc8_ = _loc7_++;
@@ -579,8 +579,8 @@ void ModPlayer_genWaveform(ModPlayer *self, Any param1)
 	_loc4_ = 0;
 	self->corder = 0;
 	self->cpat = AS3_INT(any_to_num(List_get(self->order, self->corder)));
-	AS3_STORE_WB(Pattern *, self->cpattern, ((Pattern *)List_getObj(self->pat, self->cpat)));
-	AS3_STORE_WB(As3List *, self->states, List_new());
+	AS3_STORE_FIELD(Pattern *, self, self->cpattern, ((Pattern *)List_getObj(self->pat, self->cpat)));
+	AS3_STORE_FIELD(As3List *, self, self->states, List_new());
 	self->rowspermin = 500;
 	self->ticksperrow = 6;
 	self->tickspermin = AS3_INT(((Number)self->rowspermin * self->ticksperrow));
@@ -589,8 +589,8 @@ void ModPlayer_genWaveform(ModPlayer *self, Any param1)
 	self->checkrow = true;
 	self->checktick = true;
 	self->delaypattern = 0;
-	AS3_STORE_WB(As3List *, self->sinewave, List_ofNums(_table4, 64));
-	AS3_STORE_WB(As3List *, self->notsupflag, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->sinewave, List_ofNums(_table4, 64));
+	AS3_STORE_FIELD(As3List *, self, self->notsupflag, List_new());
 	_loc2_ = 0;
 	while (_loc2_ < 256) {
 		_loc3_ = _loc2_++;
@@ -612,7 +612,7 @@ void ModPlayer_genWaveform(ModPlayer *self, Any param1)
 		dyn_set_site(&_dx42, NULL, List_get(self->states, _loc4_), "tremolowave", any_num(0));
 	}
 	ModPlayer_xtrace((ModPlayer *)self, "Generating waveform from module data");
-	AS3_STORE_WB(As3Bytes *, self->wave, As3Bytes_new());
+	AS3_STORE_FIELD(As3Bytes *, self, self->wave, As3Bytes_new());
 	As3Bytes_set_length(self->wave, AS3_UINT((self->wavelen = 1000000)));
 	self->cnt = 0;
 	self->stopnow = false;
@@ -672,7 +672,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 							break;
 						}
 						self->cpat = AS3_INT(any_to_num(List_get(self->order, self->corder)));
-						AS3_STORE_WB(Pattern *, self->cpattern, ((Pattern *)List_getObj(self->pat, self->cpat)));
+						AS3_STORE_FIELD(Pattern *, self, self->cpattern, ((Pattern *)List_getObj(self->pat, self->cpat)));
 						self->breakpatonrow = false;
 						self->delaypattern = 0;
 					}
@@ -698,7 +698,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 				AS3_NN(ChanState *, _loc3_)->vibrato = ((AS3_NN(Note *, _loc9_)->command == 4) || (AS3_NN(Note *, _loc9_)->command == 6));
 				AS3_NN(ChanState *, _loc3_)->tremolo = false;
 				if (AS3_NN(Note *, _loc9_)->sample != NULL) {
-					AS3_STORE_WB(Sample *, AS3_NN(ChanState *, _loc3_)->csmp, AS3_NN(Note *, _loc9_)->sample);
+					AS3_STORE_FIELD(Sample *, AS3_NN(ChanState *, _loc3_), AS3_NN(ChanState *, _loc3_)->csmp, AS3_NN(Note *, _loc9_)->sample);
 					AS3_NN(ChanState *, _loc3_)->cvolume = (AS3_NN(ChanState *, _loc3_)->rvolume = AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->volume);
 					AS3_NN(ChanState *, _loc3_)->cslength = ((int32_t)((uint32_t)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->length) << (16 & 31)));
 					AS3_NN(ChanState *, _loc3_)->cslooplen = AS3_NN(ChanState *, _loc3_)->cslength;
@@ -813,7 +813,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 								self->corder = (int32_t)(uint32_t)(((int64_t)(int32_t)(AS3_NN(As3List *, self->order)->length) - 1));
 								self->crow = 63;
 								self->cpat = AS3_INT(any_to_num(List_get(self->order, self->corder)));
-								AS3_STORE_WB(Pattern *, self->cpattern, ((Pattern *)List_getObj(self->pat, self->cpat)));
+								AS3_STORE_FIELD(Pattern *, self, self->cpattern, ((Pattern *)List_getObj(self->pat, self->cpat)));
 							} else {
 								self->crow = 0;
 							}
@@ -957,7 +957,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 				if (self->rowtick > 0) {
 					if (AS3_NN(ChanState *, _loc3_)->cutsample && (AS3_NN(ChanState *, _loc3_)->cutsampleticks <= self->rowtick)) {
 						AS3_NN(ChanState *, _loc3_)->cvolume = (AS3_NN(ChanState *, _loc3_)->rvolume = 0);
-						AS3_STORE_WB(Sample *, AS3_NN(ChanState *, _loc3_)->csmp, NULL);
+						AS3_STORE_FIELD(Sample *, AS3_NN(ChanState *, _loc3_), AS3_NN(ChanState *, _loc3_)->csmp, NULL);
 						AS3_NN(ChanState *, _loc3_)->cutsample = false;
 					}
 					if (AS3_NN(ChanState *, _loc3_)->delaynote && (AS3_NN(ChanState *, _loc3_)->delaynoteticks <= self->rowtick)) {
@@ -1048,7 +1048,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 				AS3_NN(ChanState *, _loc3_)->csp += AS3_NN(ChanState *, _loc3_)->cspinc;
 				if (AS3_NN(ChanState *, _loc3_)->csp >= AS3_NN(ChanState *, _loc3_)->cslooplen) {
 					if (AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->looplen < 2) {
-						AS3_STORE_WB(Sample *, AS3_NN(ChanState *, _loc3_)->csmp, NULL);
+						AS3_STORE_FIELD(Sample *, AS3_NN(ChanState *, _loc3_), AS3_NN(ChanState *, _loc3_)->csmp, NULL);
 					} else {
 						AS3_NN(ChanState *, _loc3_)->csp = ((int32_t)((uint32_t)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->loopstart) << (16 & 31)));
 						AS3_NN(ChanState *, _loc3_)->cslooplen = (int32_t)(uint32_t)(((int64_t)(AS3_NN(ChanState *, _loc3_)->csp) + (((int32_t)((uint32_t)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->looplen) << (16 & 31))))));
@@ -1103,7 +1103,7 @@ void ModPlayer_calcSegTask(ModPlayer *self, Any param1)
 			self->stopnow = false;
 			return;
 		}
-		AS3_STORE_WB(Timer *, self->tmr, Timer_new(1, 1));
+		AS3_STORE_FIELD(Timer *, self, self->tmr, Timer_new(1, 1));
 		V_EventDispatcher_addEventListener(self->tmr, TimerEvent_TIMER_COMPLETE, any_fn(self, (void *)ModPlayer_calcSegTask), false, 0, false);
 		Timer_start((Timer *)self->tmr);
 	}
@@ -1116,7 +1116,7 @@ void ModPlayer_beginPlayback(ModPlayer *self)
 		return;
 	}
 	ModPlayer_xtrace((ModPlayer *)self, "Beginning playback");
-	AS3_STORE_WB(Loader *, self->ldr, DynSound_playSound(self->wave, self->repeating, true));
+	AS3_STORE_FIELD(Loader *, self, self->ldr, DynSound_playSound(self->wave, self->repeating, true));
 	As3Bytes_set_length(self->wave, 0);
 }
 

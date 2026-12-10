@@ -58,8 +58,8 @@ void LevMusic_ctor(LevMusic *self)
 	_env->up = NULL;
 	_env->self = self;
 	SUPER(Sprite_ctor((Sprite *)self));
-	AS3_STORE_WB(Boot *, self->haxebooter, Boot_new(MovieClip_new()));
-	AS3_STORE_WB(ModPlayer *, self->mp, ModPlayer_new());
+	AS3_STORE_FIELD(Boot *, self, self->haxebooter, Boot_new(MovieClip_new()));
+	AS3_STORE_FIELD(ModPlayer *, self, self->mp, ModPlayer_new());
 	AS3_STORE_WB_ANY(AS3_NN(ModPlayer *, self->mp)->onProgress, any_fn4(_env, (void *)LevMusic_fn1, LevMusic_fn1_thunk, 1));
 	V_EventDispatcher_addEventListener(self, Event_ADDED_TO_STAGE, any_fn(self, (void *)LevMusic_init), false, 0, false);
 }
@@ -97,7 +97,7 @@ void LevMusic_play(LevMusic *self, const void *param1)
 	if (param1 == NULL) {
 		param1 = self->m_old_song;
 	} else {
-		AS3_STORE_WB(const void *, self->m_old_song, param1);
+		AS3_STORE_FIELD(const void *, self, self->m_old_song, param1);
 	}
 	ModPlayer_playBytes((ModPlayer *)self->mp, ((As3Bytes *)any_to_obj(as3_newv(param1, 0, NULL))));
 }

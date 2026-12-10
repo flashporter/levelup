@@ -37,7 +37,7 @@ void GathEffects_ctor(GathEffects *self)
 	SUPER(FlxLayer_ctor((FlxLayer *)self));
 	self->rain = false;
 	self->thunder = false;
-	AS3_STORE_WB(FlxArray *, self->m_drops, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->m_drops, FlxArray_new());
 	self->m_thunder_timer = ((Math_random() * 3) + 2.5);
 }
 
@@ -50,7 +50,7 @@ void GathEffects_update(GathEffects *self)
 	if (self->rain) {
 		_loc1_ = 0;
 		while (_loc1_ <= self->m_drop_amount) {
-			AS3_STORE_WB(FlxSprite *, self->m_new_drop, (_t1 = AS3_INT((Math_random() * 320)), FlxSprite_new(NULL, _t1, (-10), false, false, 1, 7, 1433892829)));
+			AS3_STORE_FIELD(FlxSprite *, self, self->m_new_drop, (_t1 = AS3_INT((Math_random() * 320)), FlxSprite_new(NULL, _t1, (-10), false, false, 1, 7, 1433892829)));
 			(AS3_NN(FlxSprite *, self->m_new_drop)->maxVelocity)->y = 300;
 			(AS3_NN(FlxSprite *, self->m_new_drop)->velocity)->y = ((Math_random() * 30) + 270);
 			(AS3_NN(FlxSprite *, self->m_new_drop)->scrollFactor)->x = ((AS3_NN(FlxSprite *, self->m_new_drop)->scrollFactor)->y = 0);

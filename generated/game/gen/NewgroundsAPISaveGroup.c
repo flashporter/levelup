@@ -43,12 +43,12 @@ NewgroundsAPISaveGroup *NewgroundsAPISaveGroup_new(uint32_t param1, const char *
 void NewgroundsAPISaveGroup_ctor(NewgroundsAPISaveGroup *self, uint32_t param1, const char *param2, uint32_t param3)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(const char *, self->_name, param2);
+	AS3_STORE_FIELD(const char *, self, self->_name, param2);
 	self->_id = param1;
 	self->_type = param3;
-	AS3_STORE_WB(As3List *, self->_ratings, List_new());
-	AS3_STORE_WB(As3List *, self->_keys, List_new());
-	AS3_STORE_WB(As3List *, self->_files, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_ratings, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_keys, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_files, List_new());
 }
 
 NewgroundsAPISaveGroup *NewgroundsAPISaveGroup_createFromObject(Any param1)

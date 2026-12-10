@@ -16,10 +16,10 @@ GathMap *GathMap_new(const void *param1, const void *param2, const char *param3,
 void GathMap_ctor(GathMap *self, const void *param1, const void *param2, const char *param3, const void *param4)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(const void *, self->m_chipset, param1);
-	AS3_STORE_WB(const void *, self->m_tilemap, param2);
-	AS3_STORE_WB(const void *, self->m_music, param4);
-	AS3_STORE_WB(const char *, self->m_name, param3);
+	AS3_STORE_FIELD(const void *, self, self->m_chipset, param1);
+	AS3_STORE_FIELD(const void *, self, self->m_tilemap, param2);
+	AS3_STORE_FIELD(const void *, self, self->m_music, param4);
+	AS3_STORE_FIELD(const char *, self, self->m_name, param3);
 }
 
 const void *GathMap_get_music(GathMap *self)

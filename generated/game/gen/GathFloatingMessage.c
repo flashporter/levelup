@@ -43,7 +43,7 @@ void GathFloatingMessage_ctor(GathFloatingMessage *self, const char *param1, Gat
 	const char *_t3;
 	uint32_t _t4;
 	if (param2 != NULL) {
-		AS3_STORE_WB(GathSprite *, self->m_target, param2);
+		AS3_STORE_FIELD(GathSprite *, self, self->m_target, param2);
 		param4 = AS3_INT((AS3_NN(GathSprite *, self->m_target)->x - 64));
 		param5 = AS3_INT((AS3_NN(GathSprite *, self->m_target)->y - 32));
 	}

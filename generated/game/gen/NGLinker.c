@@ -47,7 +47,7 @@ NGLinker *NGLinker_new(void)
 void NGLinker_ctor(NGLinker *self)
 {
 	Bitmap *_loc1_ = NULL;
-	AS3_STORE_WB(const void *, self->imgData, &NGLinker_imgData_class);
+	AS3_STORE_FIELD(const void *, self, self->imgData, &NGLinker_imgData_class);
 	SUPER(Sprite_ctor((Sprite *)self));
 	_loc1_ = AS3_AS(any_to_inst(as3_newv(self->imgData, 0, NULL)), Bitmap);
 	Graphics_beginBitmapFill((Graphics *)(Sprite_get_graphics((Sprite *)self)), AS3_NN(Bitmap *, _loc1_)->bitmapData, NULL, false, false);

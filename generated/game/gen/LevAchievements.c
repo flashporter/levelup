@@ -54,7 +54,7 @@ LevAchievements *LevAchievements_new(void)
 	self->angularVelocity = NAN;
 	self->health = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(const char *, self->m_scene_id, " Init");
+	AS3_STORE_FIELD(const char *, self, self->m_scene_id, " Init");
 	self->m_event_id = 0;
 	self->m_stat_postboxes = 0;
 	self->RanThroughTheLevelQuickly = false;
@@ -88,11 +88,11 @@ LevAchievements *LevAchievements_new(void)
 
 void LevAchievements_ctor(LevAchievements *self)
 {
-	AS3_STORE_WB(As3List *, self->m_portal_descriptions, LIST(any_str("Beat the game on Day 0"), any_str("Defeated Shadow with 1 LOVE level"), any_str("Collected all 660 small gems"), any_str("Filled out every CODEX entry"), any_str("Collect all 5 huge gems"), any_str("Got every level type up to 5"), any_str("Collected 100 gems"), any_str("Collected 400 gems"), any_str("Finished the dashing course in 25 seconds"), any_str("Unlocked every checkpoint"), any_str("Learned every skill"), any_str("Got 100% completion rating"), any_str("Played up to Day 7"), any_str("Beat the game")));
-	AS3_STORE_WB(As3List *, self->portal_data, LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false)));
-	AS3_STORE_WB(As3List *, self->m_portal_strings, LIST(any_str("DAY_0"), any_str("NO_LOVE"), any_str("ALL_GEMS"), any_str("ALL_CODEX"), any_str("ALL_HUGE"), any_str("ALL_LEVELS"), any_str("100_GEMS"), any_str("400_GEMS"), any_str("RACE"), any_str("ALL_CHECK"), any_str("ALL_SKILLS"), any_str("100"), any_str("7_DAYS"), any_str("GAME_END")));
+	AS3_STORE_FIELD(As3List *, self, self->m_portal_descriptions, LIST(any_str("Beat the game on Day 0"), any_str("Defeated Shadow with 1 LOVE level"), any_str("Collected all 660 small gems"), any_str("Filled out every CODEX entry"), any_str("Collect all 5 huge gems"), any_str("Got every level type up to 5"), any_str("Collected 100 gems"), any_str("Collected 400 gems"), any_str("Finished the dashing course in 25 seconds"), any_str("Unlocked every checkpoint"), any_str("Learned every skill"), any_str("Got 100% completion rating"), any_str("Played up to Day 7"), any_str("Beat the game")));
+	AS3_STORE_FIELD(As3List *, self, self->portal_data, LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false)));
+	AS3_STORE_FIELD(As3List *, self, self->m_portal_strings, LIST(any_str("DAY_0"), any_str("NO_LOVE"), any_str("ALL_GEMS"), any_str("ALL_CODEX"), any_str("ALL_HUGE"), any_str("ALL_LEVELS"), any_str("100_GEMS"), any_str("400_GEMS"), any_str("RACE"), any_str("ALL_CHECK"), any_str("ALL_SKILLS"), any_str("100"), any_str("7_DAYS"), any_str("GAME_END")));
 	self->m_stat_race_time = INFINITY;
-	AS3_STORE_WB(As3List *, self->m_portal_titles, LIST(any_str("Insomniac"), any_str("Heartbreaker"), any_str("Gem Addict"), any_str("Fountain of Knowledge"), any_str("Gem Connoisseur"), any_str("Grinding Maniac"), any_str("Gem Collector"), any_str("Gem Hoarder"), any_str("Dashing Course Legend"), any_str("Moving the Mail"), any_str("Mad Skills"), any_str("Obsessive"), any_str("Time Waster"), any_str("Have a nice flashback")));
+	AS3_STORE_FIELD(As3List *, self, self->m_portal_titles, LIST(any_str("Insomniac"), any_str("Heartbreaker"), any_str("Gem Addict"), any_str("Fountain of Knowledge"), any_str("Gem Connoisseur"), any_str("Grinding Maniac"), any_str("Gem Collector"), any_str("Gem Hoarder"), any_str("Dashing Course Legend"), any_str("Moving the Mail"), any_str("Mad Skills"), any_str("Obsessive"), any_str("Time Waster"), any_str("Have a nice flashback")));
 	SUPER(LevEntity_ctor((LevEntity *)self, "Achievement", NULL, (-200), (-200), false, false, 1, 1, 0));
 	LevEventManager_registerEntity((LevEntity *)self);
 }
@@ -145,8 +145,8 @@ void LevAchievements_restoreMedals(LevAchievements *self)
 	_loc3_ = 0;
 	_loc4_ = NULL;
 	self->restore = true;
-	AS3_STORE_WB(SharedObject *, self->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
-	AS3_STORE_WB(As3List *, self->portal_data, ((As3List *)any_to_obj(dyn_callv_site(&_dx2, &LevAchievements_class, dyn_get_site(&_dx1, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats"), "slice", 0, NULL))));
+	AS3_STORE_FIELD(SharedObject *, self, self->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
+	AS3_STORE_FIELD(As3List *, self, self->portal_data, ((As3List *)any_to_obj(dyn_callv_site(&_dx2, &LevAchievements_class, dyn_get_site(&_dx1, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats"), "slice", 0, NULL))));
 	if (self->portal_data == NULL) {
 		return;
 	}
@@ -270,7 +270,7 @@ void LevAchievements_logPortalAchive(LevAchievements *self, const char *param1)
 		dyn_callv_site(&_dx7, &LevAchievements_class, dyn_get_site(&_dx6, &LevAchievements_class, AS3_NN(FlxKong *, FlxG_kong)->kongregate, "stats"), "submit", 2, (Any[]){List_get(self->m_portal_titles, _loc2_), any_num(1)});
 		_t1 = any_String(List_get(self->m_portal_strings, _loc2_)), _t2 = any_String(List_get(self->m_portal_titles, _loc2_)), LevAchievements_addMedalPopup((LevAchievements *)self, _t1, _t2, any_String(List_get(self->m_portal_descriptions, _loc2_)));
 	}
-	AS3_STORE_WB(SharedObject *, self->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
+	AS3_STORE_FIELD(SharedObject *, self, self->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
 	dyn_set_site(&_dx8, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats", any_obj(List_slice(AS3_NN(As3List *, self->portal_data), 0, 16777215)));
 	SharedObject_flush((SharedObject *)self->portal_save, 0);
 }
@@ -491,7 +491,7 @@ void LevAchievements_set_stat_air_time(LevAchievements *self, Number param1)
 void LevAchievements_initSO(LevAchievements *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(SharedObject *, self->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
+	AS3_STORE_FIELD(SharedObject *, self, self->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
 	if (any_is_null(dyn_get_site(&_dx12, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats"))) {
 		dyn_set_site(&_dx13, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats", any_obj(List_slice(AS3_NN(As3List *, self->portal_data), 0, 16777215)));
 	}

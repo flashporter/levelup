@@ -17,9 +17,9 @@ JSONParseError *JSONParseError_new(const char *param1, int32_t param2, const cha
 void JSONParseError_ctor(JSONParseError *self, const char *param1, int32_t param2, const char *param3)
 {
 	SUPER(Error_ctor((Error *)self, param1, 0));
-	AS3_STORE_WB(const char *, self->name, "JSONParseError");
+	AS3_STORE_FIELD(const char *, self, self->name, "JSONParseError");
 	self->_location = param2;
-	AS3_STORE_WB(const char *, self->_text, param3);
+	AS3_STORE_FIELD(const char *, self, self->_text, param3);
 }
 
 int32_t JSONParseError_get_location(JSONParseError *self)

@@ -49,15 +49,15 @@ Preloader *Preloader_new(void)
 
 void Preloader_ctor(Preloader *self)
 {
-	AS3_STORE_WB(const void *, self->bg, &Preloader_bg_class);
-	AS3_STORE_WB(const char *, self->className, "LevelUp");
-	AS3_STORE_WB(const char *, self->ng_id, "9846");
-	AS3_STORE_WB(const char *, self->ng_encryption, "");
+	AS3_STORE_FIELD(const void *, self, self->bg, &Preloader_bg_class);
+	AS3_STORE_FIELD(const char *, self, self->className, "LevelUp");
+	AS3_STORE_FIELD(const char *, self, self->ng_id, "9846");
+	AS3_STORE_FIELD(const char *, self, self->ng_encryption, "");
 	self->advert_x = 170;
 	self->advert_y = 30;
-	AS3_STORE_WB(const void *, self->background, self->bg);
+	AS3_STORE_FIELD(const void *, self, self->background, self->bg);
 	self->enableAds = false;
-	AS3_STORE_WB(const char *, self->version, "");
+	AS3_STORE_FIELD(const char *, self, self->version, "");
 	SUPER(NewgroundsFlxFactory_ctor((NewgroundsFlxFactory *)self));
 }
 
