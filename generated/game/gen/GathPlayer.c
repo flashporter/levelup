@@ -122,10 +122,11 @@ void GathPlayer_set_hp(GathPlayer *self, int32_t param1)
 
 void GathPlayer_hurt(GathPlayer *self, Number param1)
 {
+	const char *_t1;
 	AS3_SELF(self);
 	if (self->m_isDodging) {
 		if (self->m_showDodge) {
-			FlxState_add((FlxState *)FlxG_state, (FlxCore *)GathFloatingMessage_new("DODGE!", (GathSprite *)self, "white", 0, 0));
+			FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t1 = NativeText_lang("GathPlayer.hurt#1", "DODGE!"), GathFloatingMessage_new(_t1, (GathSprite *)self, "white", 0, 0)));
 		}
 		self->m_showDodge = false;
 		return;

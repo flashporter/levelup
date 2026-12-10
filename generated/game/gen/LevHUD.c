@@ -31,7 +31,6 @@ LevHUD *LevHUD_new(void)
 	self->m_startup_count = 0;
 	self->m_start_sound = false;
 	self->m_message_timer = 0;
-	AS3_STORE_FIELD(const char *, self, self->m_save_string, "Saving");
 	self->m_cutscene_text_timer = NAN;
 	AS3_STORE_WB_ANY(self->m_callback, ANY_NULL);
 	self->TIME_TEXT = 2;
@@ -74,6 +73,7 @@ void LevHUD_ctor(LevHUD *self)
 	As3List *_l27;
 	uint32_t _i28;
 	As3List *_l28;
+	AS3_STORE_FIELD(const char *, self, self->m_save_string, NativeText_lang("LevHUD.m_save_string#1", "Saving"));
 	AS3_STORE_FIELD(As3List *, self, self->m_hint_strings, Vector_make(List_new(), false));
 	AS3_STORE_FIELD(As3List *, self, self->m_hints, List_new());
 	_loc1_ = NULL;
@@ -371,7 +371,7 @@ void LevHUD_startupText(LevHUD *self, int32_t param1, int32_t param2)
 	AS3_SELF(self);
 	AS3_STORE_FIELD(const char *, self, self->m_save_dots, "");
 	if (param2 == 1) {
-		AS3_STORE_FIELD(const char *, self, self->m_save_string, "Loading");
+		AS3_STORE_FIELD(const char *, self, self->m_save_string, NativeText_lang("LevHUD.startupText#2", "Loading"));
 	} else {
 		AS3_STORE_FIELD(const char *, self, self->m_save_string, "");
 	}

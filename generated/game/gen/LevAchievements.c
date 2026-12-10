@@ -88,11 +88,37 @@ LevAchievements *LevAchievements_new(void)
 
 void LevAchievements_ctor(LevAchievements *self)
 {
-	AS3_STORE_FIELD(As3List *, self, self->m_portal_descriptions, LIST(any_str("Beat the game on Day 0"), any_str("Defeated Shadow with 1 LOVE level"), any_str("Collected all 660 small gems"), any_str("Filled out every CODEX entry"), any_str("Collect all 5 huge gems"), any_str("Got every level type up to 5"), any_str("Collected 100 gems"), any_str("Collected 400 gems"), any_str("Finished the dashing course in 25 seconds"), any_str("Unlocked every checkpoint"), any_str("Learned every skill"), any_str("Got 100% completion rating"), any_str("Played up to Day 7"), any_str("Beat the game")));
+	Any _t1;
+	Any _t2;
+	Any _t3;
+	Any _t4;
+	Any _t5;
+	Any _t6;
+	Any _t7;
+	Any _t8;
+	Any _t9;
+	Any _t10;
+	Any _t11;
+	Any _t12;
+	Any _t13;
+	Any _t14;
+	Any _t15;
+	Any _t16;
+	Any _t17;
+	Any _t18;
+	Any _t19;
+	Any _t20;
+	Any _t21;
+	Any _t22;
+	Any _t23;
+	Any _t24;
+	Any _t25;
+	Any _t26;
+	AS3_STORE_FIELD(As3List *, self, self->m_portal_descriptions, (_t1 = any_str(NativeText_lang("LevAchievements.m_portal_descriptions#1", "Beat the game on Day 0")), _t2 = any_str(NativeText_lang("LevAchievements.m_portal_descriptions#2", "Defeated Shadow with 1 LOVE level")), _t3 = any_str(NativeText_lang("LevAchievements.m_portal_descriptions#3", "Collected all 660 small gems")), _t4 = any_str(NativeText_lang("LevAchievements.m_portal_descriptions#4", "Filled out every CODEX entry")), _t5 = any_str(NativeText_lang("LevAchievements.m_portal_descriptions#5", "Collect all 5 huge gems")), _t6 = any_str(NativeText_lang("LevAchievements.m_portal_descriptions#6", "Got every level type up to 5")), _t7 = any_str(NativeText_lang("LevAchievements.m_portal_descriptions#7", "Collected 100 gems")), _t8 = any_str(NativeText_lang("LevAchievements.m_portal_descriptions#8", "Collected 400 gems")), _t9 = any_str(NativeText_lang("LevAchievements.m_portal_descriptions#9", "Finished the dashing course in 25 seconds")), _t10 = any_str(NativeText_lang("LevAchievements.m_portal_descriptions#10", "Unlocked every checkpoint")), _t11 = any_str(NativeText_lang("LevAchievements.m_portal_descriptions#11", "Learned every skill")), _t12 = any_str(NativeText_lang("LevAchievements.m_portal_descriptions#12", "Got 100% completion rating")), _t13 = any_str(NativeText_lang("LevAchievements.m_portal_descriptions#13", "Played up to Day 7")), LIST(_t1, _t2, _t3, _t4, _t5, _t6, _t7, _t8, _t9, _t10, _t11, _t12, _t13, any_str(NativeText_lang("LevAchievements.m_portal_descriptions#14", "Beat the game")))));
 	AS3_STORE_FIELD(As3List *, self, self->portal_data, LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false)));
 	AS3_STORE_FIELD(As3List *, self, self->m_portal_strings, LIST(any_str("DAY_0"), any_str("NO_LOVE"), any_str("ALL_GEMS"), any_str("ALL_CODEX"), any_str("ALL_HUGE"), any_str("ALL_LEVELS"), any_str("100_GEMS"), any_str("400_GEMS"), any_str("RACE"), any_str("ALL_CHECK"), any_str("ALL_SKILLS"), any_str("100"), any_str("7_DAYS"), any_str("GAME_END")));
 	self->m_stat_race_time = INFINITY;
-	AS3_STORE_FIELD(As3List *, self, self->m_portal_titles, LIST(any_str("Insomniac"), any_str("Heartbreaker"), any_str("Gem Addict"), any_str("Fountain of Knowledge"), any_str("Gem Connoisseur"), any_str("Grinding Maniac"), any_str("Gem Collector"), any_str("Gem Hoarder"), any_str("Dashing Course Legend"), any_str("Moving the Mail"), any_str("Mad Skills"), any_str("Obsessive"), any_str("Time Waster"), any_str("Have a nice flashback")));
+	AS3_STORE_FIELD(As3List *, self, self->m_portal_titles, (_t14 = any_str(NativeText_lang("LevAchievements.m_portal_titles#1", "Insomniac")), _t15 = any_str(NativeText_lang("LevAchievements.m_portal_titles#2", "Heartbreaker")), _t16 = any_str(NativeText_lang("LevAchievements.m_portal_titles#3", "Gem Addict")), _t17 = any_str(NativeText_lang("LevAchievements.m_portal_titles#4", "Fountain of Knowledge")), _t18 = any_str(NativeText_lang("LevAchievements.m_portal_titles#5", "Gem Connoisseur")), _t19 = any_str(NativeText_lang("LevAchievements.m_portal_titles#6", "Grinding Maniac")), _t20 = any_str(NativeText_lang("LevAchievements.m_portal_titles#7", "Gem Collector")), _t21 = any_str(NativeText_lang("LevAchievements.m_portal_titles#8", "Gem Hoarder")), _t22 = any_str(NativeText_lang("LevAchievements.m_portal_titles#9", "Dashing Course Legend")), _t23 = any_str(NativeText_lang("LevAchievements.m_portal_titles#10", "Moving the Mail")), _t24 = any_str(NativeText_lang("LevAchievements.m_portal_titles#11", "Mad Skills")), _t25 = any_str(NativeText_lang("LevAchievements.m_portal_titles#12", "Obsessive")), _t26 = any_str(NativeText_lang("LevAchievements.m_portal_titles#13", "Time Waster")), LIST(_t14, _t15, _t16, _t17, _t18, _t19, _t20, _t21, _t22, _t23, _t24, _t25, _t26, any_str(NativeText_lang("LevAchievements.m_portal_titles#14", "Have a nice flashback")))));
 	SUPER(LevEntity_ctor((LevEntity *)self, "Achievement", NULL, (-200), (-200), false, false, 1, 1, 0));
 	LevEventManager_registerEntity((LevEntity *)self);
 }

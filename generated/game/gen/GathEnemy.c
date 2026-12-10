@@ -114,25 +114,27 @@ int32_t GathEnemy_get_health_max(GathEnemy *self)
 
 void GathEnemy_takeDamage(GathEnemy *self, int32_t param1)
 {
+	const char *_t1;
 	AS3_SELF(self);
 	GathEnemy_damageParticles((GathEnemy *)self);
 	if ((Math_random() * 100) < self->m_hit_chance) {
 		V_FlxSprite_hurt(self, param1);
 		GathTargetInfo_updateHealth((GathTargetInfo *)(GathEnemy_get_info(self)));
 	} else {
-		FlxState_add((FlxState *)self->level, (FlxCore *)GathFloatingMessage_new("MISS!", (GathSprite *)self, "green", 0, 0));
+		FlxState_add((FlxState *)self->level, (FlxCore *)(_t1 = NativeText_lang("GathEnemy.takeDamage#1", "MISS!"), GathFloatingMessage_new(_t1, (GathSprite *)self, "green", 0, 0)));
 	}
 }
 
 void GathEnemy_hurt(GathEnemy *self, Number param1)
 {
+	const char *_t1;
 	AS3_SELF(self);
 	if (param1 > 0) {
 		FlxG_play((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_snd_hit_enemy)), 1);
 		FlxState_add((FlxState *)self->level, (FlxCore *)GathFloatingMessage_new(AS3_CAT("-", as3_num_str(param1)), (GathSprite *)self, "red", 0, 0));
 		SUPER(FlxSprite_hurt((FlxSprite *)self, param1));
 	} else {
-		FlxState_add((FlxState *)self->level, (FlxCore *)GathFloatingMessage_new("NO EFFECT", (GathSprite *)self, "red", 0, 0));
+		FlxState_add((FlxState *)self->level, (FlxCore *)(_t1 = NativeText_lang("GathEnemy.hurt#3", "NO EFFECT"), GathFloatingMessage_new(_t1, (GathSprite *)self, "red", 0, 0)));
 	}
 }
 

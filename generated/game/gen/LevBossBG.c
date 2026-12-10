@@ -31,9 +31,28 @@ LevBossBG *LevBossBG_new(void)
 
 void LevBossBG_ctor(LevBossBG *self)
 {
+	Any _t1;
+	Any _t2;
+	Any _t3;
+	Any _t4;
+	Any _t5;
+	Any _t6;
+	Any _t7;
+	Any _t8;
+	Any _t9;
+	Any _t10;
+	Any _t11;
+	Any _t12;
+	Any _t13;
+	Any _t14;
+	Any _t15;
+	Any _t16;
+	Any _t17;
+	Any _t18;
+	Any _t19;
 	AS3_STORE_FIELD(FlxArray *, self, self->m_objects, FlxArray_new());
 	AS3_STORE_FIELD(As3List *, self, self->m_colours, LIST(any_num(2236996), any_num(2241348), any_num(3346739), any_num(3355443)));
-	AS3_STORE_FIELD(As3List *, self, self->m_words, LIST(any_str("Rage"), any_str("Hate"), any_str("Fury"), any_str("Scorn"), any_str("Malice"), any_str("Loathing"), any_str("Fear"), any_str("Agony"), any_str("Terror"), any_str("Pain"), any_str("Cursed"), any_str("Misery"), any_str("Torment"), any_str("Suffering"), any_str("Darkness"), any_str("Shadows"), any_str("Evil"), any_str("Malevolent"), any_str("Venom"), any_str("Anathema")));
+	AS3_STORE_FIELD(As3List *, self, self->m_words, (_t1 = any_str(NativeText_lang("LevBossBG.m_words#1", "Rage")), _t2 = any_str(NativeText_lang("LevBossBG.m_words#2", "Hate")), _t3 = any_str(NativeText_lang("LevBossBG.m_words#3", "Fury")), _t4 = any_str(NativeText_lang("LevBossBG.m_words#4", "Scorn")), _t5 = any_str(NativeText_lang("LevBossBG.m_words#5", "Malice")), _t6 = any_str(NativeText_lang("LevBossBG.m_words#6", "Loathing")), _t7 = any_str(NativeText_lang("LevBossBG.m_words#7", "Fear")), _t8 = any_str(NativeText_lang("LevBossBG.m_words#8", "Agony")), _t9 = any_str(NativeText_lang("LevBossBG.m_words#9", "Terror")), _t10 = any_str(NativeText_lang("LevBossBG.m_words#10", "Pain")), _t11 = any_str(NativeText_lang("LevBossBG.m_words#11", "Cursed")), _t12 = any_str(NativeText_lang("LevBossBG.m_words#12", "Misery")), _t13 = any_str(NativeText_lang("LevBossBG.m_words#13", "Torment")), _t14 = any_str(NativeText_lang("LevBossBG.m_words#14", "Suffering")), _t15 = any_str(NativeText_lang("LevBossBG.m_words#15", "Darkness")), _t16 = any_str(NativeText_lang("LevBossBG.m_words#16", "Shadows")), _t17 = any_str(NativeText_lang("LevBossBG.m_words#17", "Evil")), _t18 = any_str(NativeText_lang("LevBossBG.m_words#18", "Malevolent")), _t19 = any_str(NativeText_lang("LevBossBG.m_words#19", "Venom")), LIST(_t1, _t2, _t3, _t4, _t5, _t6, _t7, _t8, _t9, _t10, _t11, _t12, _t13, _t14, _t15, _t16, _t17, _t18, _t19, any_str(NativeText_lang("LevBossBG.m_words#20", "Anathema")))));
 	AS3_STORE_FIELD(As3List *, self, self->m_size, LIST(any_num(8), any_num(12), any_num(16), any_num(18), any_num(24), any_num(32)));
 	SUPER(FlxLayer_ctor((FlxLayer *)self));
 	self->visible = false;

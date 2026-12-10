@@ -232,16 +232,16 @@ void LevBoss_changeLevel(LevBoss *self, int32_t param1, int32_t param2)
 	_s1 = (_t2 == self->EXP_SLASH) ? 0 : (_t2 == self->EXP_MAGIC) ? 1 : (_t2 == self->EXP_FORTITUDE) ? 2 : (_t2 == self->EXP_RANGE) ? 3 : -1;
 	switch (_s1) {
 	case 0:
-		_loc3_ = "SLASH";
+		_loc3_ = NativeText_lang("LevBoss.changeLevel#1", "SLASH");
 		break;
 	case 1:
-		_loc3_ = "MAGIC";
+		_loc3_ = NativeText_lang("LevBoss.changeLevel#2", "MAGIC");
 		break;
 	case 2:
-		_loc3_ = "FORTITUDE";
+		_loc3_ = NativeText_lang("LevBoss.changeLevel#3", "FORTITUDE");
 		break;
 	case 3:
-		_loc3_ = "RANGE";
+		_loc3_ = NativeText_lang("LevBoss.changeLevel#4", "RANGE");
 		;
 	}
 	if (param2 > 0) {
@@ -260,7 +260,7 @@ void LevBoss_changeLevel(LevBoss *self, int32_t param1, int32_t param2)
 	} else {
 		List_set(self->m_level, param1, any_num(1));
 	}
-	FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t3 = AS3_CAT(_loc3_, "\n Lv.", any_String(List_get(self->m_level, param1))), LevFloatingMessage_new(_t3, (FlxSprite *)self, _loc4_, 0, 0)));
+	FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t3 = AS3_CAT(_loc3_, NativeText_lang("LevBoss.changeLevel#7", "\n Lv."), any_String(List_get(self->m_level, param1))), LevFloatingMessage_new(_t3, (FlxSprite *)self, _loc4_, 0, 0)));
 	LevBoss_updateStats((LevBoss *)self);
 }
 

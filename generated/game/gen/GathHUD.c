@@ -44,6 +44,9 @@ GathHUD *GathHUD_new(void)
 
 void GathHUD_ctor(GathHUD *self)
 {
+	Number _t1;
+	Number _t2;
+	const char *_t3;
 	AS3_STORE_FIELD(As3List *, self, self->m_hint_strings, Vector_make(List_new(), false));
 	SUPER(FlxLayer_ctor((FlxLayer *)self));
 	AS3_STORE_FIELD(GathHUDSprite *, self, self->m_hp_bar, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_health_big)), self->X_HEALTH, self->Y_HEALTH, true, false, 50, 7, 0));
@@ -54,7 +57,7 @@ void GathHUD_ctor(GathHUD *self)
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_hp_bar);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_karma_bg);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_karma_bar);
-	AS3_STORE_FIELD(GathHUDText *, self, self->m_level, GathHUDText_new((Number)(((int64_t)self->X_HEALTH + 51)), (Number)(((int64_t)self->Y_HEALTH + 4)), 32, 12, "Lv.", 4294967295u, NULL, 8, "left", 0, false));
+	AS3_STORE_FIELD(GathHUDText *, self, self->m_level, (_t1 = (Number)(((int64_t)self->X_HEALTH + 51)), _t2 = (Number)(((int64_t)self->Y_HEALTH + 4)), _t3 = NativeText_lang("GathHUD.GathHUD#3", "Lv."), GathHUDText_new(_t1, _t2, 32, 12, _t3, 4294967295u, NULL, 8, "left", 0, false)));
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_level);
 	AS3_STORE_FIELD(As3List *, self, self->m_message_queue, List_new());
 	AS3_STORE_FIELD(FlxArray *, self, self->m_message_objects, FlxArray_new());
@@ -113,7 +116,7 @@ void GathHUD_hideTitle(GathHUD *self)
 void GathHUD_updateLevel(GathHUD *self, int32_t param1)
 {
 	AS3_SELF(self);
-	V_FlxText_setText(self->m_level, AS3_CAT("Lv.", as3_num_str(param1)), false);
+	V_FlxText_setText(self->m_level, AS3_CAT(NativeText_lang("GathHUD.updateLevel#1", "Lv."), as3_num_str(param1)), false);
 }
 
 void GathHUD_update(GathHUD *self)

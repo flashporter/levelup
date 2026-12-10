@@ -3,7 +3,7 @@
 	<npcs>
 		<NPC>
 			<ID>Hero</ID>
-			<NAME>The Hero</NAME>
+			<NAME>Le Héros</NAME>
 			<OBJ>CHAR0</OBJ>
 			<FACE>face_hero</FACE>
 		</NPC>
@@ -51,44 +51,44 @@
 		</scene>
 		<scene name="Child init">
 			<event>
-				<speak>She's far too distraught to talk to anyone right now.</speak>
+				<speak>Elle est bien trop bouleversée pour parler à qui que ce soit.</speak>
 			</event>
 		</scene>
 		<scene name="Dead_Mom init">
 			<event>
-				<speak>The lower half of his corpse is charred, it's Sable's signature.</speak>
+				<speak>La moitié inférieure de son corps est carbonisée : la signature de Sable.</speak>
 			</event>
 		</scene>
 		<scene name="Dead_Dad init">
 			<event>
-				<speak>She didn't stand a chance.</speak>
+				<speak>Elle n'avait aucune chance.</speak>
 			</event>
 		</scene>
 		<scene name="Mentor one">
 			<event>
-				<speak>Hero:"What are you doing here?"</speak>
+				<speak>Hero:"Qu'est-ce que tu fais ici ?"</speak>
 				<emote>Hero:angry</emote>
-				<speak>Mentor:"Sable was here, I've come to see what the damage is."</speak>
-				<speak>Hero:"Like watching train wrecks, do you?"</speak>
+				<speak>Mentor:"Sable est passé par ici, je viens voir l'étendue des dégâts."</speak>
+				<speak>Hero:"Tu aimes regarder les catastrophes, c'est ça ?"</speak>
 				<emote>Hero:angry</emote>
-				<speak>Mentor:"The child almost certainly has Deity Syndrom and yet, she is still alive. Sable certainly doesn't have that supposed ability to detect it."</speak>
-				<speak>Hero:"How would you know. It's not heriditary."</speak>
+				<speak>Mentor:"L'enfant a presque certainement le Syndrome Divin, et pourtant elle est en vie. Sable n'a sûrement pas ce prétendu don pour le détecter."</speak>
+				<speak>Hero:"Comment tu le saurais ? Ce n'est pas héréditaire."</speak>
 				<emote>Mentor:happy</emote>
-				<speak>Mentor:"God told me"</speak>
+				<speak>Mentor:"Dieu me l'a dit"</speak>
 				<emote>Hero:!</emote>
 				<wait time="1" />
-				<speak>Hero:"I don't suppose God told you how to stop Sable"</speak>
-				<speak>Mentor:"It's funny you should ask"</speak>
-				<speak>Hero:"Why?"</speak>
-				<speak>Mentor:"Go look inside the temple ahead. You'll see."</speak>
-				<speak>Hero:"What about the girl?"</speak>
-				<speak>Mentor:"You can help her when you come back out again."</speak>
+				<speak>Hero:"Dieu ne t'a pas dit comment arrêter Sable, par hasard ?"</speak>
+				<speak>Mentor:"C'est drôle que tu demandes ça"</speak>
+				<speak>Hero:"Pourquoi ?"</speak>
+				<speak>Mentor:"Va voir dans le temple plus loin. Tu verras."</speak>
+				<speak>Hero:"Et la fille ?"</speak>
+				<speak>Mentor:"Tu pourras l'aider en ressortant."</speak>
 				<emote>Hero:!</emote>
-				<speak>Hero:"You aren't going to do anything for her?"</speak>
-				<speak>Mentor:"You don't get to be dark and mysterious by helping little girls, you know."</speak>
+				<speak>Hero:"Tu ne vas rien faire pour elle ?"</speak>
+				<speak>Mentor:"On ne devient pas sombre et mystérieux en aidant les petites filles, tu sais."</speak>
 				<anim>Mentor:teleport:kill</anim>
 				<wait time="2"/>
-				<speak>Hero:"What a jerk."</speak>
+				<speak>Hero:"Quel crétin."</speak>
 			</event>
 		</scene>
 		<scene name ="intro 1" cont="true">
@@ -108,13 +108,13 @@
 		</scene>
 	</scenes>
 	<hints>
-		<hint>!You can automatically climb up low ledges by touching them.</hint>
-		<hint>!You will jump automatically at the edge of platforms.</hint>
-		<hint>!Interact with objects/charcters using the DOWN arrow</hint>
-		<hint>!Draw your guns and shoot with the A button.</hint>
-		<hint>!You will automatically target the nearest enemy.</hint>
-		<hint>!Press the DOWN arrow to holster your guns.</hint>
-		<hint>!Press UP whilst to do a backflip dodge.</hint>
-		<hint>!Whilst dodging you won't take any damage.</hint>
+		<hint>!Tu grimpes tout seul sur les rebords bas en les touchant.</hint>
+		<hint>!Tu sautes tout seul au bord des plateformes.</hint>
+		<hint>!Parle aux objets et personnages avec BAS sur la croix</hint>
+		<hint>!Dégaine tes armes et tire avec le bouton A.</hint>
+		<hint>!Tu vises tout seul l'ennemi le plus proche.</hint>
+		<hint>!Appuie sur BAS sur la croix pour ranger tes armes.</hint>
+		<hint>!Appuie sur HAUT pour faire un salto arrière d'esquive.</hint>
+		<hint>!Pendant l'esquive, tu ne subis aucun dégât.</hint>
 	</hints>
 </data>

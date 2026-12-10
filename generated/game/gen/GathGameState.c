@@ -50,8 +50,13 @@ GathGameState *GathGameState_new(void)
 
 void GathGameState_ctor(GathGameState *self)
 {
-	Any _t1;
-	AS3_STORE_FIELD(As3List *, self, self->maplist, (_t1 = any_obj(GathMap_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_chip_dark)), (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_map_2)), "OVERLAND", NULL)), LIST(_t1, any_obj(GathMap_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_chip_temple)), (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_map_1)), "PORTAL TEMPLE", (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_mus_temple)))))));
+	const void *_t1;
+	const void *_t2;
+	const void *_t3;
+	const void *_t4;
+	const char *_t5;
+	Any _t6;
+	AS3_STORE_FIELD(As3List *, self, self->maplist, (_t6 = any_obj((_t1 = (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_chip_dark)), _t2 = (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_map_2)), GathMap_new(_t1, _t2, NativeText_lang("GathGameState.maplist#1", "OVERLAND"), NULL))), LIST(_t6, any_obj((_t3 = (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_chip_temple)), _t4 = (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_map_1)), _t5 = NativeText_lang("GathGameState.maplist#2", "PORTAL TEMPLE"), GathMap_new(_t3, _t4, _t5, (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_mus_temple))))))));
 	SUPER(FlxState_ctor((FlxState *)self));
 	AS3_STORE_FIELD(FlxArray *, self, self->m_npcs, FlxArray_new());
 	AS3_STORE_FIELD(FlxArray *, self, self->m_enemies, FlxArray_new());
@@ -244,7 +249,7 @@ void GathGameState_loadArea(GathGameState *self, int32_t param1)
 	FlxState_add((FlxState *)self, (FlxCore *)self->m_layer_hud);
 	FlxG_follow((FlxCore *)self->m_player, 3);
 	FlxG_followAdjust(0.5, 0);
-	GathHUD_addMessage((GathHUD *)(AS3_NN(GathPlayer *, GathGameState_get_player(self))->hud), AS3_CAT("Entering Area ", GathMap_get_name(_loc2_)));
+	GathHUD_addMessage((GathHUD *)(AS3_NN(GathPlayer *, GathGameState_get_player(self))->hud), AS3_CAT(NativeText_lang("GathGameState.loadArea#2", "Entering Area "), GathMap_get_name(_loc2_)));
 	GathPlayer_init((GathPlayer *)(GathGameState_get_player(self)));
 	if (GathMap_get_music(_loc2_) != NULL) {
 		FlxG_setMusic(GathMap_get_music(_loc2_), 1, true);

@@ -1,8 +1,72 @@
+GathEnemy.hurt#3	SANS EFFET
+GathEnemy.takeDamage#1	RATÉ !
+GathGameState.loadArea#2	Entrée dans la zone : 
+GathGameState.maplist#1	SURFACE
+GathGameState.maplist#2	TEMPLE DU PORTAIL
+GathHUD.GathHUD#3	Niv.
+GathHUD.updateLevel#1	Niv.
+GathHUDEvent.m_choice_string#1	Oui / Non
+GathPlayer.hurt#1	ESQUIVE !
+GathSplashState.m_disclaimer_string#1	Cette démo vient d'une version en cours de production et ne reflète pas la qualité du produit final. Mais on peut faire des saltos arrière depuis les falaises, ce qui est plutôt cool.
+LevAchievements.m_portal_descriptions#1	A fini le jeu au Jour 0
+LevAchievements.m_portal_descriptions#10	A débloqué tous les points de contrôle
+LevAchievements.m_portal_descriptions#11	A appris tous les pouvoirs
+LevAchievements.m_portal_descriptions#12	A atteint 100 % de complétion
+LevAchievements.m_portal_descriptions#13	A joué jusqu'au Jour 7
+LevAchievements.m_portal_descriptions#14	A fini le jeu
+LevAchievements.m_portal_descriptions#2	A vaincu l'Ombre au niveau 1 d'AMOUR
+LevAchievements.m_portal_descriptions#3	A ramassé les 660 petites gemmes
+LevAchievements.m_portal_descriptions#4	A rempli tout le CODEX
+LevAchievements.m_portal_descriptions#5	Ramasse les 5 gemmes géantes
+LevAchievements.m_portal_descriptions#6	Tous les niveaux à 5
+LevAchievements.m_portal_descriptions#7	A ramassé 100 gemmes
+LevAchievements.m_portal_descriptions#8	A ramassé 400 gemmes
+LevAchievements.m_portal_descriptions#9	Parcours de sprint en 25 secondes
+LevAchievements.m_portal_titles#1	Insomniaque
+LevAchievements.m_portal_titles#10	Faire suivre le courrier
+LevAchievements.m_portal_titles#11	Pouvoirs de dingue
+LevAchievements.m_portal_titles#12	Obsessionnelle
+LevAchievements.m_portal_titles#13	Perte de temps
+LevAchievements.m_portal_titles#14	Bon retour en arrière
+LevAchievements.m_portal_titles#2	Bourreau des cœurs
+LevAchievements.m_portal_titles#3	Accro aux gemmes
+LevAchievements.m_portal_titles#4	Puits de science
+LevAchievements.m_portal_titles#5	Connaisseuse de gemmes
+LevAchievements.m_portal_titles#6	Folle du grind
+LevAchievements.m_portal_titles#7	Collectionneuse
+LevAchievements.m_portal_titles#8	Amasseuse de gemmes
+LevAchievements.m_portal_titles#9	Légende du sprint
+LevBoss.changeLevel#1	TAILLADE
+LevBoss.changeLevel#2	MAGIE
+LevBoss.changeLevel#3	ENDURANCE
+LevBoss.changeLevel#4	PORTÉE
+LevBoss.changeLevel#7	\n Niv.
+LevBossBG.m_words#1	Rage
+LevBossBG.m_words#10	Douleur
+LevBossBG.m_words#11	Maudit
+LevBossBG.m_words#12	Misère
+LevBossBG.m_words#13	Tourment
+LevBossBG.m_words#14	Souffrance
+LevBossBG.m_words#15	Ténèbres
+LevBossBG.m_words#16	Ombres
+LevBossBG.m_words#17	Mal
+LevBossBG.m_words#18	Malfaisant
+LevBossBG.m_words#19	Venin
+LevBossBG.m_words#2	Haine
+LevBossBG.m_words#20	Anathème
+LevBossBG.m_words#3	Fureur
+LevBossBG.m_words#4	Mépris
+LevBossBG.m_words#5	Malveillance
+LevBossBG.m_words#6	Dégoût
+LevBossBG.m_words#7	Peur
+LevBossBG.m_words#8	Agonie
+LevBossBG.m_words#9	Terreur
 LevCheckpoint.enable#1	PARTIE SAUVÉE !
 LevCodex.add#2	Ajouté au CODEX : 
 LevCodex.add#3	
 LevCodex.addIndex#1	Ajouté au CODEX : 
 LevCodex.addIndex#2	
+LevComp.update#5	C:/> \n>Memrest.exe \n>Contrôle RJHFC \n>État requis :\n
 LevHUD.LevHUD#1	Plus une action a un niveau élevé, mieux elle marche
 LevHUD.LevHUD#10	Appuyez sur [DOWN] pour utiliser les objets.
 LevHUD.LevHUD#11	Appuyez sur [DOWN] pour voyager entre les points de contrôle.
@@ -16,6 +80,8 @@ LevHUD.LevHUD#6	Restez au même endroit pour récupérer de la santé perdue
 LevHUD.LevHUD#7	Restez immobile pour récupérer.
 LevHUD.LevHUD#8	Si vous mourez, vous réapparaissez au dernier point de contrôle touché.
 LevHUD.LevHUD#9	Appuyez sur [DOWN] pour parler aux PNJ.
+LevHUD.m_save_string#1	Sauvegarde
+LevHUD.startupText#2	Chargement
 LevHUD.startupText#4	JOUR 
 LevHUD.startupText#6	Cherchez des gemmes
 LevHUDCodex.LevHUDCodex#1	CODEX
@@ -26,8 +92,19 @@ LevHUDMainMenu.LevHUDMainMenu#3	CHARGER
 LevHUDMainMenu.LevHUDMainMenu#4	REJOUER
 LevHUDMainMenu.LevHUDMainMenu#5	    AUTRES \nJEUX
 LevHUDStats.LevHUDStats#1	STATS
+LevHUDStats.updateText#10	SOIN:\t\t
+LevHUDStats.updateText#14	ENDURANCE:\t
+LevHUDStats.updateText#18	COLLECTE:\t
+LevHUDStats.updateText#2	COURSE:\t\t
+LevHUDStats.updateText#22	AMOUR:\t\t
+LevHUDStats.updateText#24	INACTION:\t
+LevHUDStats.updateText#26	SOMMEIL:\t
+LevHUDStats.updateText#28	INTERACTION:\t
+LevHUDStats.updateText#30	SAVOIR:\t\t
 LevHUDStats.updateText#32	Gemmes rouges : \t\t
 LevHUDStats.updateText#34	Gemmes bleues : \t\t
+LevHUDStats.updateText#36	Boîtes postales : \t
+LevHUDStats.updateText#38	Codex : \t\t\t
 LevHUDStats.updateText#40	Complétion : \t
 LevHUDStats.updateText#46	Ramassé en un jour : \t\t
 LevHUDStats.updateText#48	Soigné d'un coup : \t\t
@@ -36,13 +113,62 @@ LevHUDStats.updateText#52	Plus long vol : \t\t
 LevHUDStats.updateText#54	Meilleure course : \t\t
 LevHUDStats.updateText#56	Coups reçus : \t\t\t\t
 LevHUDStats.updateText#58	Dégâts reçus : \t\t
+LevHUDStats.updateText#6	SAUT:\t\t
 LevHUDStats.updateText#60	Morts : \t\t\t
 LevHUDStats.updateText#62	Santé soignée : \t\t\t
 LevHUDStats.updateText#64	Jours écoulés : \t\t
 LevHUDStats.updateText#66	Défaites face au boss : \t\t\t
 LevHUDStats.updateText#68	Victoires sur le boss : \t\t
 LevMedalPopup.LevMedalPopup#4	MÉDAILLE OBTENUE
+LevPlayer.changeLevel#1	COURSE
+LevPlayer.changeLevel#10	SOMMEIL
+LevPlayer.changeLevel#13	\n Niv.
+LevPlayer.changeLevel#2	SAUT
+LevPlayer.changeLevel#3	SOIN
+LevPlayer.changeLevel#4	COLLECTE
+LevPlayer.changeLevel#5	ENDURANCE
+LevPlayer.changeLevel#6	RELATION
+LevPlayer.changeLevel#7	SAVOIR
+LevPlayer.changeLevel#8	INTERACTION
+LevPlayer.changeLevel#9	INACTION
+LevPlayer.hurt#3	ESQUIVE
+LevPlayer.m_title_end#1	Novice
+LevPlayer.m_title_end#10	Légende
+LevPlayer.m_title_end#11	Déesse
+LevPlayer.m_title_end#2	Apprentie
+LevPlayer.m_title_end#3	Acolyte
+LevPlayer.m_title_end#4	Aventurière
+LevPlayer.m_title_end#5	Rôdeuse
+LevPlayer.m_title_end#6	Compagnonne
+LevPlayer.m_title_end#7	Exploratrice
+LevPlayer.m_title_end#8	Héroïne
+LevPlayer.m_title_end#9	Maîtresse
+LevPlayer.m_title_mid#1	Squarienne
+LevPlayer.m_title_mid#10	Roundite
+LevPlayer.m_title_mid#2	Oblongue
+LevPlayer.m_title_mid#3	Trapézoïde
+LevPlayer.m_title_mid#4	Polyligne
+LevPlayer.m_title_mid#5	Droite
+LevPlayer.m_title_mid#6	Informe
+LevPlayer.m_title_mid#7	Bézier
+LevPlayer.m_title_mid#8	Elliptique
+LevPlayer.m_title_mid#9	Courbée
+LevPlayer.m_title_start#1	Indécise
+LevPlayer.m_title_start#10	Savante
+LevPlayer.m_title_start#11	Équilibrée
+LevPlayer.m_title_start#2	Rapide
+LevPlayer.m_title_start#3	Gracieuse
+LevPlayer.m_title_start#4	Autonome
+LevPlayer.m_title_start#5	Invincible
+LevPlayer.m_title_start#6	Obsédée
+LevPlayer.m_title_start#7	Aimante
+LevPlayer.m_title_start#8	Curieuse
+LevPlayer.m_title_start#9	Paresseuse
 LevPlayer.update#1	-60 SECONDES
+LevelUp.LevelUp#1	Sauter
+LevelUp.LevelUp#2	Menu
+LevelUp.LevelUp#3	Rien
+LevelUp.LevelUp#4	Bouger
 port.again	touchez encore pour choisir
 port.back	RETOUR
 port.complete	TERMINÉ

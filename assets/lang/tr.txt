@@ -1,8 +1,72 @@
+GathEnemy.hurt#3	ETKİSİZ
+GathEnemy.takeDamage#1	ISKA!
+GathGameState.loadArea#2	Bölgeye giriliyor: 
+GathGameState.maplist#1	DIŞ DÜNYA
+GathGameState.maplist#2	GEÇİT TAPINAĞI
+GathHUD.GathHUD#3	Sv.
+GathHUD.updateLevel#1	Sv.
+GathHUDEvent.m_choice_string#1	Evet / Hayır
+GathPlayer.hurt#1	KAÇTI!
+GathSplashState.m_disclaimer_string#1	Bu demo yapım aşamasındaki bir sürümden alındı ve son ürünün kalitesini yansıtmıyor. Ama uçurumlardan geriye takla atabiliyorsun, bu da epey havalı.
+LevAchievements.m_portal_descriptions#1	Oyunu 0. Günde bitirdi
+LevAchievements.m_portal_descriptions#10	Her kontrol noktasını açtı
+LevAchievements.m_portal_descriptions#11	Her yeteneği öğrendi
+LevAchievements.m_portal_descriptions#12	%100 tamamlama derecesi aldı
+LevAchievements.m_portal_descriptions#13	7. Güne kadar oynadı
+LevAchievements.m_portal_descriptions#14	Oyunu bitirdi
+LevAchievements.m_portal_descriptions#2	Gölge'yi 1. SEVGİ seviyesinde yendi
+LevAchievements.m_portal_descriptions#3	660 küçük taşın hepsini topladı
+LevAchievements.m_portal_descriptions#4	KODEKS'in her girdisini doldurdu
+LevAchievements.m_portal_descriptions#5	5 dev taşın hepsini topla
+LevAchievements.m_portal_descriptions#6	Her seviye türünü 5'e çıkardı
+LevAchievements.m_portal_descriptions#7	100 taş topladı
+LevAchievements.m_portal_descriptions#8	400 taş topladı
+LevAchievements.m_portal_descriptions#9	Atılma parkurunu 25 saniyede bitirdi
+LevAchievements.m_portal_titles#1	Uykusuz
+LevAchievements.m_portal_titles#10	Postacı
+LevAchievements.m_portal_titles#11	Müthiş Yetenekler
+LevAchievements.m_portal_titles#12	Takıntılı
+LevAchievements.m_portal_titles#13	Zaman Kaybı
+LevAchievements.m_portal_titles#14	İyi Geri Dönüşler
+LevAchievements.m_portal_titles#2	Kalp Kırıcı
+LevAchievements.m_portal_titles#3	Taş Bağımlısı
+LevAchievements.m_portal_titles#4	Bilgi Pınarı
+LevAchievements.m_portal_titles#5	Taş Uzmanı
+LevAchievements.m_portal_titles#6	Kasma Manyağı
+LevAchievements.m_portal_titles#7	Taş Koleksiyoncusu
+LevAchievements.m_portal_titles#8	Taş İstifçisi
+LevAchievements.m_portal_titles#9	Atılma Parkuru Efsanesi
+LevBoss.changeLevel#1	KESİK
+LevBoss.changeLevel#2	BÜYÜ
+LevBoss.changeLevel#3	DAYANIKLILIK
+LevBoss.changeLevel#4	MENZİL
+LevBoss.changeLevel#7	\n Sv.
+LevBossBG.m_words#1	Öfke
+LevBossBG.m_words#10	Acı
+LevBossBG.m_words#11	Lanetli
+LevBossBG.m_words#12	Sefalet
+LevBossBG.m_words#13	Eziyet
+LevBossBG.m_words#14	Çile
+LevBossBG.m_words#15	Karanlık
+LevBossBG.m_words#16	Gölgeler
+LevBossBG.m_words#17	Kötülük
+LevBossBG.m_words#18	Habis
+LevBossBG.m_words#19	Zehir
+LevBossBG.m_words#2	Nefret
+LevBossBG.m_words#20	Aforoz
+LevBossBG.m_words#3	Hiddet
+LevBossBG.m_words#4	Küçümseme
+LevBossBG.m_words#5	Kin
+LevBossBG.m_words#6	İğrenme
+LevBossBG.m_words#7	Korku
+LevBossBG.m_words#8	Işkence
+LevBossBG.m_words#9	Dehşet
 LevCheckpoint.enable#1	OYUN KAYDEDİLDİ!
 LevCodex.add#2	
 LevCodex.add#3	 KODEKS'e eklendi
 LevCodex.addIndex#1	
 LevCodex.addIndex#2	 KODEKS'e eklendi
+LevComp.update#5	C:/> \n>Memrest.exe \n>RJHFC Denetimi \n>Gereksinim Durumu:\n
 LevHUD.LevHUD#1	Bir hareketin seviyesi ne kadar yüksekse o kadar iyi işler
 LevHUD.LevHUD#10	Nesneleri kullanmak için [DOWN]'a bas.
 LevHUD.LevHUD#11	Kontrol noktaları arasında geçmek için [DOWN]'a bas.
@@ -16,6 +80,8 @@ LevHUD.LevHUD#6	Yerinde durarak kaybettiğin canı geri kazanabilirsin
 LevHUD.LevHUD#7	Can kazanmak için kıpırdamadan dur.
 LevHUD.LevHUD#8	Ölünce dokunduğun son kontrol noktasında yeniden doğarsın.
 LevHUD.LevHUD#9	Karakterlerle konuşmak için [DOWN]'a bas.
+LevHUD.m_save_string#1	Kayıt
+LevHUD.startupText#2	Yükleme
 LevHUD.startupText#4	GÜN 
 LevHUD.startupText#6	Taş ara
 LevHUDCodex.LevHUDCodex#1	KODEKS
@@ -26,8 +92,19 @@ LevHUDMainMenu.LevHUDMainMenu#3	YÜKLE
 LevHUDMainMenu.LevHUDMainMenu#4	BAŞTAN
 LevHUDMainMenu.LevHUDMainMenu#5	    BAŞKA \nOYUN
 LevHUDStats.LevHUDStats#1	DURUM
+LevHUDStats.updateText#10	İYİLEŞME:\t
+LevHUDStats.updateText#14	DAYANIKLILIK:\t
+LevHUDStats.updateText#18	TOPLAMA:\t
+LevHUDStats.updateText#2	KOŞMA:\t\t
+LevHUDStats.updateText#22	SEVGİ:\t\t
+LevHUDStats.updateText#24	BOŞTA:\t\t
+LevHUDStats.updateText#26	UYKU:\t\t
+LevHUDStats.updateText#28	ETKİLEŞİM:\t
+LevHUDStats.updateText#30	BİLGİ:\t\t
 LevHUDStats.updateText#32	Kırmızı taş: \t\t
 LevHUDStats.updateText#34	Mavi taş: \t\t
+LevHUDStats.updateText#36	Posta kutusu: \t\t
+LevHUDStats.updateText#38	Kodeks: \t\t\t
 LevHUDStats.updateText#40	Tamamlanma: \t
 LevHUDStats.updateText#46	Bir günde toplanan: \t\t
 LevHUDStats.updateText#48	Tek seferde iyileşen: \t\t
@@ -36,13 +113,62 @@ LevHUDStats.updateText#52	En uzun havada kalma: \t\t
 LevHUDStats.updateText#54	En iyi yarış süresi: \t\t
 LevHUDStats.updateText#56	Alınan darbe: \t\t\t\t
 LevHUDStats.updateText#58	Alınan hasar: \t\t
+LevHUDStats.updateText#6	ZIPLAMA:\t
 LevHUDStats.updateText#60	Toplam ölüm: \t\t\t
 LevHUDStats.updateText#62	İyileşen can: \t\t\t
 LevHUDStats.updateText#64	Geçen oyun günü: \t\t
 LevHUDStats.updateText#66	Patrona yenilgi: \t\t\t
 LevHUDStats.updateText#68	Patrona galibiyet: \t\t
 LevMedalPopup.LevMedalPopup#4	MADALYA AÇILDI
+LevPlayer.changeLevel#1	KOŞMA
+LevPlayer.changeLevel#10	UYKU
+LevPlayer.changeLevel#13	\n Sv.
+LevPlayer.changeLevel#2	ZIPLAMA
+LevPlayer.changeLevel#3	İYİLEŞME
+LevPlayer.changeLevel#4	TOPLAMA
+LevPlayer.changeLevel#5	DAYANIKLILIK
+LevPlayer.changeLevel#6	İLİŞKİ
+LevPlayer.changeLevel#7	BİLGİ
+LevPlayer.changeLevel#8	ETKİLEŞİM
+LevPlayer.changeLevel#9	BOŞTA DURMA
+LevPlayer.hurt#3	SAVUŞTU
+LevPlayer.m_title_end#1	Acemi
+LevPlayer.m_title_end#10	Efsane
+LevPlayer.m_title_end#11	Tanrıça
+LevPlayer.m_title_end#2	Çırak
+LevPlayer.m_title_end#3	Mürit
+LevPlayer.m_title_end#4	Maceracı
+LevPlayer.m_title_end#5	Korucu
+LevPlayer.m_title_end#6	Kalfa
+LevPlayer.m_title_end#7	Kaşif
+LevPlayer.m_title_end#8	Kahraman
+LevPlayer.m_title_end#9	Usta
+LevPlayer.m_title_mid#1	Squarian
+LevPlayer.m_title_mid#10	Roundite
+LevPlayer.m_title_mid#2	Dikdörtgen
+LevPlayer.m_title_mid#3	Yamuk
+LevPlayer.m_title_mid#4	Çokçizgi
+LevPlayer.m_title_mid#5	Düz Kenarlı
+LevPlayer.m_title_mid#6	Şekilsiz
+LevPlayer.m_title_mid#7	Bezier
+LevPlayer.m_title_mid#8	Eliptik
+LevPlayer.m_title_mid#9	Kıvrımlı
+LevPlayer.m_title_start#1	Kararsız
+LevPlayer.m_title_start#10	Bilgili
+LevPlayer.m_title_start#11	Dengeli
+LevPlayer.m_title_start#2	Hızlı
+LevPlayer.m_title_start#3	Zarif
+LevPlayer.m_title_start#4	Kendine Yeten
+LevPlayer.m_title_start#5	Yenilmez
+LevPlayer.m_title_start#6	Takıntılı
+LevPlayer.m_title_start#7	Sevgi Dolu
+LevPlayer.m_title_start#8	Meraklı
+LevPlayer.m_title_start#9	Tembel
 LevPlayer.update#1	-60 SANİYE
+LevelUp.LevelUp#1	Zıpla
+LevelUp.LevelUp#2	Menü
+LevelUp.LevelUp#3	Hiçbir şey
+LevelUp.LevelUp#4	Hareket
 port.again	seçmek için yine dokun
 port.back	GERİ
 port.complete	TAMAM

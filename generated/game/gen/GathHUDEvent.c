@@ -25,7 +25,6 @@ GathHUDEvent *GathHUDEvent_new(GathEventManager *param1)
 	self->x = NAN;
 	self->y = NAN;
 	self->m_blip_timer = NAN;
-	AS3_STORE_FIELD(const char *, self, self->m_choice_string, "Yes / No");
 	self->WIDTH = 304;
 	self->HEIGHT = 54;
 	self->m_allTextVisible = false;
@@ -38,6 +37,7 @@ GathHUDEvent *GathHUDEvent_new(GathEventManager *param1)
 
 void GathHUDEvent_ctor(GathHUDEvent *self, GathEventManager *param1)
 {
+	AS3_STORE_FIELD(const char *, self, self->m_choice_string, NativeText_lang("GathHUDEvent.m_choice_string#1", "Yes / No"));
 	SUPER(FlxLayer_ctor((FlxLayer *)self));
 	AS3_STORE_FIELD(GathEventManager *, self, self->m_manager, param1);
 	self->visible = false;

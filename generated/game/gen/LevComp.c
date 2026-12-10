@@ -110,7 +110,7 @@ void LevComp_update(LevComp *self)
 				++self->m_screen_id;
 			}
 		} else {
-			_t1 = AS3_CAT("C:/> \n>Memrest.exe \n>RJHFC Check \n>Requirment State:\n", as3_str_substr(AS3_NN(const char *, as3_num_str(self->m_display_per)), 0, 4), "%"), V_FlxText_setText(self->m_percentage, _t1, true);
+			_t1 = AS3_CAT(NativeText_lang("LevComp.update#5", "C:/> \n>Memrest.exe \n>RJHFC Check \n>Requirment State:\n"), as3_str_substr(AS3_NN(const char *, as3_num_str(self->m_display_per)), 0, 4), "%"), V_FlxText_setText(self->m_percentage, _t1, true);
 			if (self->m_display_per < self->m_per) {
 				self->m_display_per += 1;
 			} else {

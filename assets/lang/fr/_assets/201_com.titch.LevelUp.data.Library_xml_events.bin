@@ -410,16 +410,16 @@
 					<if>
 						<fork_level type="LOVE">
 							<fork>
-								<speak>Give 50 gems to the crazy amnesiac who landed in your garden?</speak>
+								<speak>Donner 50 gemmes au fou amnésique tombé dans ton jardin ?</speak>
 							</fork>
 							<fork>
-								<speak>Trade 50 gems to the strange, but slightly cute guy in your garden</speak>
+								<speak>Échanger 50 gemmes avec le type étrange, mais un peu mignon, de ton jardin</speak>
 							</fork>
 							<fork>
-								<speak>Gift 50 gems to the heroic looking fellow in your garden?</speak>
+								<speak>Offrir 50 gemmes au gaillard à l'air héroïque de ton jardin ?</speak>
 							</fork>
 							<fork>
-								<speak>Let the handsome stranger who hangs out near your house have 50 gems</speak>
+								<speak>Laisser 50 gemmes au bel inconnu qui traîne près de ta maison</speak>
 							</fork>
 							<fork>
 								<end/>					
@@ -430,8 +430,8 @@
 								<start scene="Boy Trade" event="1"></start>
 							</yes>
 							<no>
-								<speak>Boy:"I'll just ummm... Stand over here and do nothing then, shall I?"</speak>
-								<speak>Girl:"No... you're going to stand over here and fix my fence!"</speak>
+								<speak>Boy:"Je vais juste euh... rester là à rien faire, alors ?"</speak>
+								<speak>Girl:"Non... tu vas rester là et réparer ma clôture !"</speak>
 								<emote>Boy:unhappy</emote>
 							</no>
 						</choice>
@@ -444,34 +444,34 @@
 			<event>
 				<fork_level type="LOVE">
 					<fork>
-						<speak>Boy:"You really brought some gems back for me?"</speak>
-						<speak>Girl:"Yes. Take them, before I change my mind."</speak>
+						<speak>Boy:"Tu m'as vraiment rapporté des gemmes ?"</speak>
+						<speak>Girl:"Oui. Prends-les, avant que je change d'avis."</speak>
 						<emote>Boy:happy</emote>
 						<speak>Boy:"Merci."</speak>
-						<speak>Girl:"So you DO remember how to be polite."</speak>
+						<speak>Girl:"Alors tu te SOUVIENS de la politesse."</speak>
 					</fork>
 					<fork>
-						<speak>Girl:"Here, you gem addicted fool"</speak>
+						<speak>Girl:"Tiens, accro aux gemmes"</speak>
 						<emote>Boy:happy</emote>
-						<speak>Boy:"Wow, even more</speak>
-						<speak>Girl:"Ok, don't get over-excited. Otherwise you might bash your head and forget everything again"</speak>
-						<speak>Boy:"Har. Har. Har."</speak>
+						<speak>Boy:"Waouh, encore plus</speak>
+						<speak>Girl:"Ok, ne t'emballe pas. Tu pourrais te cogner la tête et tout oublier encore"</speak>
+						<speak>Boy:"Ha. Ha. Ha."</speak>
 					</fork>
 					<fork>
-						<speak>Girl:"So... anything coming back to you yet?"</speak>
+						<speak>Girl:"Alors... des souvenirs qui reviennent ?"</speak>
 						<emote>Boy:unhappy</emote>
-						<speak>Boy:"Not really. Oh. Just one thing"</speak>
-						<speak>Boy:"This really pretty Girl bought me a bunch of gems earlier though, it was very kind"</speak>
-						<speak>Girl:"That was me, you idiot."</speak>
-						<speak>Boy:"I know. It was supposed to be a compliment"</speak>
+						<speak>Boy:"Pas vraiment. Oh. Juste une chose"</speak>
+						<speak>Boy:"Une très jolie fille m'a apporté plein de gemmes tout à l'heure, c'était très gentil"</speak>
+						<speak>Girl:"C'était moi, idiot."</speak>
+						<speak>Boy:"Je sais. C'était censé être un compliment"</speak>
 						<emote>Girl:elipses</emote>
-						<speak>Boy:I'll just shut up now"</speak>
+						<speak>Boy:Je vais me taire maintenant"</speak>
 					</fork>
 					<fork>
-						<speak>Boy:"You've been bringing me a lot of gems y'know"</speak>
-						<speak>Girl:"It's no big deal, you get all cute and flustered when I'm nice to you"</speak>
+						<speak>Boy:"Tu m'apportes beaucoup de gemmes, tu sais"</speak>
+						<speak>Girl:"Ce n'est rien, tu deviens tout mignon et gêné quand je suis gentille"</speak>
 						<emote>Boy:elipses</emote>
-						<speak>Girl:"Yeah, like that"</speak>
+						<speak>Girl:"Oui, comme ça"</speak>
 						<emote>Boy:elipses</emote>
 						<emote>Girl:heart</emote>
 						<emote>Boy:unhappy</emote>
@@ -480,7 +480,7 @@
 				</fork_level>
 				<level type="5" amount="1" />
 				<gems amount="-50" />
-				<speak>Relationship has levelled up!</speak>
+				<speak>Relation a monté d'un niveau !</speak>
 				<set>Boy.emotional_state:1</set>
 				<emote>Boy:heart</emote>
 				<end />
@@ -488,19 +488,19 @@
 		</scene>
 		<scene name="Fleet Init">
 			<event>
-				<speak>Fleet:"I got all the way up here and now I can't get down again"</speak>
-				<speak>Girl:"Not too keen on jumping back down?"</speak>
-				<speak>Fleet:"No. For I am Fleet! Champion Running Roundite. I don't go anywhere if I'm not running"</speak>
-				<speak>Girl:"So how did you get up here then?"</speak>
-				<speak>Fleet:"I ran!"</speak>
+				<speak>Fleet:"Je suis monté jusqu'ici et maintenant je ne peux plus descendre"</speak>
+				<speak>Girl:"Pas très chaud pour sauter en bas ?"</speak>
+				<speak>Fleet:"Non. Car je suis Fleet ! Roundite champion de course. Je ne vais nulle part sans courir"</speak>
+				<speak>Girl:"Alors comment tu es monté ici ?"</speak>
+				<speak>Fleet:"J'ai couru !"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Girl:"Ran... upwards?"</speak>
+				<speak>Girl:"Couru... vers le haut ?"</speak>
 				<emote>Fleet:elipses</emote>
-				<speak>Fleet:"I can teach you to be almost as fast as me - giving you DASH powers, if you succeed at my special CHALLENGE"</speak>
-				<speak>Girl:"Oh this aught to be good..."</speak>
-				<speak>Fleet:"No one has been able to beat my time on my Super Dashing Course. Starting from the Tree, you have to get to the Magma Caves in 60 seconds"</speak>
-				<speak>Girl:"So if I do that, you'll teach me DASH?"</speak>
-				<speak>Fleet:"Well, for a price. But much cheaper than those Squarian Jerks will be trying to sell it for"</speak>
+				<speak>Fleet:"Je peux t'apprendre à être presque aussi rapide que moi - le pouvoir du SPRINT, si tu réussis mon DÉFI spécial"</speak>
+				<speak>Girl:"Oh, ça promet..."</speak>
+				<speak>Fleet:"Personne n'a battu mon temps sur mon Super Parcours de Sprint. En partant de l'Arbre, il faut atteindre les Grottes de Magma en 60 secondes"</speak>
+				<speak>Girl:"Donc si je le fais, tu m'apprends le SPRINT ?"</speak>
+				<speak>Fleet:"Eh bien, contre un prix. Mais bien moins cher que ces crétins de Squarians essaieront de le vendre"</speak>
 				<camera>
 					<node>46,182,1,0.5</node>
 					<node>87,169,1,0.5</node>
@@ -509,37 +509,37 @@
 					<node>148,143,1,0.5</node>
 					<node>160,137,1,0.5</node>
 				</camera>
-				<speak>Girl:"So- to get your ability for a cheap price, I have to run from there..."</speak>
-				<speak>Fleet:"Yep"</speak>
-				<speak>Girl:"...to a point you can't see"</speak>
-				<speak>Fleet:"Yep!"</speak>
-				<speak>Girl:"How would you be able to tell if I was telling you the truth or not?"</speak>
+				<speak>Girl:"Donc- pour avoir ton pouvoir pas cher, je dois courir de là-bas..."</speak>
+				<speak>Fleet:"Oui"</speak>
+				<speak>Girl:"...jusqu'à un endroit que tu ne vois pas"</speak>
+				<speak>Fleet:"Oui !"</speak>
+				<speak>Girl:"Comment saurais-tu si je dis la vérité ou pas ?"</speak>
 				<emote>Fleet:elipses</emote>
-				<speak>Girl:"Well! I'd better go 'running' then!"</speak>
+				<speak>Girl:"Bon ! Je ferais mieux d'aller « courir » alors !"</speak>
 				<advance npc="Fleet" />
 			</event>
 			<event>
-				<speak>Fleet:"Look at you. Not even worked up a sweat yet!"</speak>
+				<speak>Fleet:"Regarde-toi. Même pas en sueur !"</speak>
 				<emote>Fleet:unhappy</emote>
 				<start scene="Fleet Trade" event="0" />
 			</event>
 			<event>
-				<speak>Fleet:"Hey. Erm... Can you help me down?"</speak>
+				<speak>Fleet:"Hé. Euh... Tu peux m'aider à descendre ?"</speak>
 			</event>
 		</scene>
 		<scene name="Fleet Trade">
 			<event>
 				<case var1="Achievement.RanThroughTheLevelQuickly" is="equal to" var2="true">
 					<if>
-						<speak>Fleet:"No way. You didn't run the course that quickly!"</speak>
-						<speak>Girl:"Didn't even break a sweat doing it. That'd require extra animation work..."</speak>
-						<speak>Fleet:"Wow. So, I guess you want to learn how to DASH then?"</speak>
+						<speak>Fleet:"Impossible. Tu n'as pas fait le parcours aussi vite !"</speak>
+						<speak>Girl:"Sans même transpirer. Ça demanderait de l'animation en plus..."</speak>
+						<speak>Fleet:"Waouh. Alors, tu veux apprendre le SPRINT ?"</speak>
 						<start scene="Fleet Trade" event="1" />
 					</if>
 					<else>
-						<speak>Fleet:"Can't beat my time, can you?"</speak>
-						<speak>Girl:"Sure I can. Erm... in fact I just did. Phew. I'm really something aren't I?"</speak>
-						<speak>Fleet:"Nice try. But you're not going to be able to run rings around me that way"</speak>
+						<speak>Fleet:"Tu ne bats pas mon temps, hein ?"</speak>
+						<speak>Girl:"Bien sûr que si. Euh... en fait je viens de le faire. Pfiou. Je suis quelqu'un, hein ?"</speak>
+						<speak>Fleet:"Bien essayé. Mais tu ne me feras pas tourner en rond comme ça"</speak>
 						<emote>Girl:elipses</emote>
 						<end />
 					</else>
@@ -549,39 +549,39 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="50">
 					<if>
-						<speak>Girl:"Is this going to be enough gems?"</speak>
-						<speak>Fleet:"Certainly!"</speak>
+						<speak>Girl:"Ça fera assez de gemmes ?"</speak>
+						<speak>Fleet:"Certainement !"</speak>
 						<start scene="Fleet Trade" event="2" />
 					</if>
 					<else>
-						<speak>Fleet:"Sadly though, you're not carrying enough gems"</speak>
-						<speak>Girl:"Wha?"</speak>
-						<speak>Fleet:"You're going to need 50 to buy my awesome secrets"</speak>
-						<speak>Girl:"What awesome secrets?! I beat your time! I'm faster than you! What do I have to learn from you?"</speak>
+						<speak>Fleet:"Malheureusement, tu n'as pas assez de gemmes sur toi"</speak>
+						<speak>Girl:"Quoi ?"</speak>
+						<speak>Fleet:"Il t'en faut 50 pour acheter mes secrets géniaux"</speak>
+						<speak>Girl:"Quels secrets géniaux ?! J'ai battu ton temps ! Je suis plus rapide que toi ! Qu'est-ce que j'ai à apprendre de toi ?"</speak>
 						<emote>Fleet:elipses</emote>
-						<speak>Fleet:"Proper Running Posture?"</speak>
-						<speak>Girl:"Oh for pity's sake..."</speak>
+						<speak>Fleet:"La bonne posture de course ?"</speak>
+						<speak>Girl:"Oh, pour l'amour du ciel..."</speak>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 50 gems to the fastest Roundite?</speak>
+				<speak>Donner 50 gemmes au Roundite le plus rapide ?</speak>
 				<choice>
 					<yes>
-						<speak>Fleet:"Hey, thanks a bunch lady."</speak>
-						<speak>Girl:"So, are you going to give some generic and eerily convenient speech on how DASH works?"</speak>
-						<speak>Fleet:"Well I'm glad you asked. If you double tap left or right you can rush foward a short distance. You can jump a loooong way while Dashing and don't get thrown back by damage."</speak>
-						<speak>Girl:"If you know how to do that, how on earth did you end up stuck here?"</speak>
-						<speak>Fleet:"You sure ask a lot of questions...Have you been grinding your INQUISITIVENESS level."</speak>
-						<speak>Girl:"You have GOT to be kidding me..."</speak>
+						<speak>Fleet:"Hé, merci bien madame."</speak>
+						<speak>Girl:"Alors, tu vas faire un discours banal et étrangement pratique sur le fonctionnement du SPRINT ?"</speak>
+						<speak>Fleet:"Content que tu demandes. Appuie deux fois vite à gauche ou à droite et tu fonces sur une courte distance. Tu sautes trèèès loin en sprintant et les dégâts ne te repoussent pas."</speak>
+						<speak>Girl:"Si tu sais faire ça, comment tu t'es retrouvé coincé ici ?"</speak>
+						<speak>Fleet:"Tu poses beaucoup de questions... Tu montes ton niveau de CURIOSITÉ ?"</speak>
+						<speak>Girl:"Tu te FICHES de moi..."</speak>
 						<gems amount="-50" />
 						<advance npc="Fleet" />
 						<start scene="get_dash" event="0" />
 					</yes>
 					<no>
-						<speak>Fleet:"Have it your way, I'm not going anywhere in a hurry."</speak>
-						<speak>Girl:"Not compared to me anyway..."</speak>
+						<speak>Fleet:"Comme tu veux, je ne vais nulle part de sitôt."</speak>
+						<speak>Girl:"Pas comparé à moi, en tout cas..."</speak>
 						<emote>Fleet:unhappy</emote>
 					</no>
 				</choice>
@@ -591,43 +591,43 @@
 		
 		<scene name="Joy Init">
 			<event>
-				<speak>Joy:"Shun the square! The corners that bite, the edges that snap! Embrace the circle, unlike those vorpal edged Squarian fools."</speak>
-				<speak>Girl:"This schism between Roundites and Squarians... it's all about WINDOW shape?"</speak>
-				<speak>Joy:"I am beamish to say that it is so."</speak>
-				<speak>Girl:"No offense, but that's the most ridiculous reason to go to war, ever."</speak>
+				<speak>Joy:"Fuis le carré ! Les coins qui mordent, les bords qui claquent ! Embrasse le cercle, pas comme ces fous de Squarians aux bords vorpaux."</speak>
+				<speak>Girl:"Ce schisme entre Roundites et Squarians... c'est une histoire de forme de FENÊTRE ?"</speak>
+				<speak>Joy:"Je suis rayonnant de dire qu'il en est ainsi."</speak>
+				<speak>Girl:"Sans vouloir te vexer, c'est la raison la plus ridicule de faire la guerre."</speak>
 				<emote>Joy:unhappy</emote>
 				<advance npc="Joy" />
 				<start scene="Joy Trade" event="0" />
 			</event>
 			<event>
-				<speak>Joy:"And hast thou slain the Jabberwock?"</speak>
-				<speak>Girl:"You're all mad here..."</speak>
+				<speak>Joy:"Et as-tu occis le Jabberwock ?"</speak>
+				<speak>Girl:"Vous êtes tous fous ici..."</speak>
 				<start scene="Joy Trade" event="0" />
 			</event>
 			<event>
-				<speak>Joy:"The momeraths have gotten out again"</speak>
-				<speak>Girl:"You're all mad here..."</speak>
+				<speak>Joy:"Les chourgnes se sont encore échappés"</speak>
+				<speak>Girl:"Vous êtes tous fous ici..."</speak>
 			</event>	
 		</scene>
 		<scene name="Joy Trade">
 			<event>
 				<case var1="Achievement.StayedAirbourne" is="equal to" var2="true">
 					<if>
-						<speak>Joy:"O frabjous day! Callooh! Callay! You managed to soar through the winds like a jubjub bird!"</speak>
-						<speak>Girl:"... what's a Callooh?"</speak>
+						<speak>Joy:"Ô jour frabieux ! Callouh ! Callock ! Tu as plané dans les vents comme un oiseau jubjub !"</speak>
+						<speak>Girl:"... c'est quoi, un Callouh ?"</speak>
 						<start scene="Joy Trade" event="1" />
 					</if>
 					<else>
-						<speak>Joy:"Despite your mimsy ways, I wish to show you how to jump for joy like me"</speak>
-						<speak>Girl:"Jump for Joy... like Joy?"</speak>
-						<speak>Joy:"But first you have to succeed at a manxome task"</speak>
+						<speak>Joy:"Malgré tes airs flivoreux, je veux te montrer comment sauter de joie comme moi"</speak>
+						<speak>Girl:"Sauter de joie... comme Joy ?"</speak>
+						<speak>Joy:"Mais d'abord tu dois réussir une tâche manxiale"</speak>
 						<emote>Girl:...</emote>
-						<speak>Girl:"Manxome?"</speak>
-						<speak>Joy:"A truly frabjous feat"</speak>
-						<speak>Girl:"Does anyone know how to translate this?"</speak>
-						<speak>Joy:"Travel momewards and remain in the air for 2.6 seconds!"</speak>
-						<speak>Girl:"And then you'll sell me a jump ability?"</speak>
-						<speak>Joy:"A DOUBLE JUMP ability... as soon as you've come galumphing back"</speak>
+						<speak>Girl:"Manxiale ?"</speak>
+						<speak>Joy:"Un exploit vraiment frabieux"</speak>
+						<speak>Girl:"Quelqu'un sait traduire ça ?"</speak>
+						<speak>Joy:"Va vers la chourgnerie et reste en l'air 2,6 secondes !"</speak>
+						<speak>Girl:"Et ensuite tu me vends un pouvoir de saut ?"</speak>
+						<speak>Joy:"Un pouvoir de DOUBLE SAUT... dès que tu reviens en galumphant"</speak>
 						<end />
 					</else>
 				</case>
@@ -638,30 +638,30 @@
 						<start scene="Joy Trade" event="2" />
 					</if>
 					<else>
-						<speak>Joy:"Oh no! A bandersnatch must have stolen all your gems!"</speak>
-						<speak>Girl:"Erm... yeah. That pesky bandersnatch."</speak>
-						<speak>Joy:"You better go forth and slay it and return with 50 gems"</speak>
-						<speak>Girl:"I'll get right on it. As soon as I find my vorpal sword..."</speak>
+						<speak>Joy:"Oh non ! Un bandersnatch a dû voler toutes tes gemmes !"</speak>
+						<speak>Girl:"Euh... oui. Ce satané bandersnatch."</speak>
+						<speak>Joy:"Va le terrasser et reviens avec 50 gemmes"</speak>
+						<speak>Girl:"J'y vais tout de suite. Dès que je trouve mon épée vorpale..."</speak>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 50 gems to the nonsense spouting Roundite?</speak>
+				<speak>Donner 50 gemmes au Roundite qui dit des absurdités ?</speak>
 				<choice>
 					<yes>
-						<speak>Joy:"Callooh!"</speak>
-						<speak>Girl:"Less nonsense, more explanation of how this new ability works"</speak>
-						<speak>Joy:"Ah. DOUBLE JUMP allows you to JUMP one extra time once you are already in the air. Easy as that, and should allow your beamish self to find new tulgey areas"</speak>
-						<speak>Girl:"Thanks for the ability"</speak>
-						<speak>Joy:"Now make haste! Tis nearly brillig!"</speak>
-						<speak>Girl:"And the momeraths, outgrabe?"</speak>
-						<speak>Joy:"Exactly!"</speak>
+						<speak>Joy:"Callouh !"</speak>
+						<speak>Girl:"Moins d'absurdités, plus d'explications sur ce nouveau pouvoir"</speak>
+						<speak>Joy:"Ah. Le DOUBLE SAUT te laisse SAUTER une fois de plus quand tu es déjà en l'air. C'est tout, et ton moi rayonnant pourra trouver de nouveaux coins touffus"</speak>
+						<speak>Girl:"Merci pour le pouvoir"</speak>
+						<speak>Joy:"Maintenant, hâte-toi ! Il est presque l'heure grilheure !"</speak>
+						<speak>Girl:"Et les chourgnes, ils mugissent ?"</speak>
+						<speak>Joy:"Exactement !"</speak>
 						<gems amount="-50" />
 						<start scene="get_double" event="0" />
 					</yes>
 					<no>
-						<speak>Joy:"How uffish"</speak>
+						<speak>Joy:"Comme c'est furibond"</speak>
 						<emote>Joy:unhappy</emote>
 					</no>
 				</choice>
@@ -671,64 +671,64 @@
 		
 		<scene name="Hulker Init">
 			<event>
-				<speak>Hulker:"#Hulker Strong and Hulker Tough!# 
-			#Hulker Big and Hulker Rough!#"</speak>
-				<speak>Hulker:"#Hulker Ripped and Hulker Buff!# 
-			#Hulker rip all Squarians up!#"</speak>
-				<speak>Girl:"Oh dear..."</speak>
-				<speak>Hulker:"#Hulker shove Squarians through tables#
-			#Hulker love those tasty bagels!#"</speak>
-				<speak>Hulker:"#Hulker win the title belt!#
-			#Hulker causes ice to melt#"</speak>
-				<speak>Hulker:"#Hulker he be no jabroni!#
-			#Hulker taste of pepperoni#"</speak>
-				<speak>Hulker:"#Hulker Best by Huge Degree!#
-			#Does Girl like Hulker poetry?#"</speak>
+				<speak>Hulker:"#Hulker fort et Hulker dur !#
+			#Hulker grand et Hulker mûr !#"</speak>
+				<speak>Hulker:"#Hulker musclé et Hulker baraqué !#
+			#Hulker va tous les Squarians écraser !#"</speak>
+				<speak>Girl:"Oh là là..."</speak>
+				<speak>Hulker:"#Hulker jette les Squarians sur les tables#
+			#Hulker aime les bagels, c'est indéniable !#"</speak>
+				<speak>Hulker:"#Hulker gagne la ceinture du titre !#
+			#Hulker fait fondre la glace des vitres#"</speak>
+				<speak>Hulker:"#Hulker n'est pas un amateur !#
+			#Hulker a le goût du pepperoni en sueur#"</speak>
+				<speak>Hulker:"#Hulker le meilleur, de très loin !#
+			#La Fille aime les poèmes de Hulker, hein ?#"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Girl:"Not really..."</speak>
+				<speak>Girl:"Pas vraiment..."</speak>
 				<emote>Hulker:unhappy</emote>
-				<speak>Hulker:"#Hulker sad and Hulker sour#
-			#Hulker worked on that for an hour#"</speak>
+				<speak>Hulker:"#Hulker triste et Hulker aigri#
+			#Hulker a mis une heure à écrire ceci#"</speak>
 				<advance npc="Hulker" />
 				<start scene="Hulker Trade" event="0" />
 			</event>
 			<event>
-				<speak>Hulker:"#Hulker got a perfect defence!#"</speak>
-				<speak>Girl:"#Can't we please just skip this sequence?#"</speak>
+				<speak>Hulker:"#Hulker a une défense parfaite !#"</speak>
+				<speak>Girl:"#On peut sauter cette scène, s'il te plaît, c'est faite ?#"</speak>
 				<start scene="Hulker Trade" event="0" />
 			</event>
 			<event>
-				<speak>Hulker:"#Hulker Strong and Hulker Tough!#
-			#Hulker Big and Hulker Rough!#"</speak>
-				<speak>Hulker:"#Hulker Ripped and Hulker Buff!#
-			#Hulker rip all Squarians up!#"</speak>
+				<speak>Hulker:"#Hulker fort et Hulker dur !#
+			#Hulker grand et Hulker mûr !#"</speak>
+				<speak>Hulker:"#Hulker musclé et Hulker baraqué !#
+			#Hulker va tous les Squarians écraser !#"</speak>
 			</event>	
 		</scene>
 		<scene name="Hulker Trade">
 			<event>
 				<case var1="Achievement.DamagePerSecond" is="equal to" var2="true">
 					<if>
-						<speak>Hulker:"#Hulker see that you been beat#
-				#Hulker amazed you on your feet#"</speak>
-						<speak>Hulker:"#Hulker proud and Hulker honoured#
-				#Hulker trick will now be share-ed#"</speak>
-						<speak>Girl:"That one was pretty strained"</speak>
+						<speak>Hulker:"#Hulker voit que tu as été battue#
+				#Hulker surpris que tu sois encore debout#"</speak>
+						<speak>Hulker:"#Hulker fier et Hulker honoré#
+				#Hulker va son astuce partager#"</speak>
+						<speak>Girl:"Celle-là était un peu forcée"</speak>
 						<start scene="Hulker Trade" event="1" />
 					</if>
 					<else>
-						<speak>Hulker:"#Hulker skin is very thick#
-				#Hulker got an awesome trick#"</speak>
-						<speak>Hulker:"#Hulker teach you a thing or three#
-				#Hulker special ability#"</speak>
-						<speak>Hulker:"#Hulker, he is pretty HARDY#
-				#You can be too, you will soon see#"</speak>
-						<speak>Hulker:"#Take damage five times in a row#
-				#Don't touch the floor till the final blow#"</speak>
-						<speak>Hulker:"#Hulker Strong and Hulker Tough!#
-				#Hulker Big and Hulker Rough!#"</speak>
-						<speak>Hulker:"#Hulker Ripped and Hulker Buff!#
-				#Hulker rip all Squarians up!#"</speak>
-						<speak>Girl:"... I'm going this way now. Bye..."</speak>
+						<speak>Hulker:"#Hulker a la peau très épaisse#
+				#Hulker a une astuce qui épate la jeunesse#"</speak>
+						<speak>Hulker:"#Hulker t'apprend une chose ou trois#
+				#Le pouvoir spécial de Hulker, crois-moi#"</speak>
+						<speak>Hulker:"#Hulker est vraiment ROBUSTE#
+				#Toi aussi bientôt, c'est juste#"</speak>
+						<speak>Hulker:"#Prends des dégâts cinq fois d'affilée#
+				#Sans toucher le sol jusqu'au dernier coup porté#"</speak>
+						<speak>Hulker:"#Hulker fort et Hulker dur !#
+				#Hulker grand et Hulker mûr !#"</speak>
+						<speak>Hulker:"#Hulker musclé et Hulker baraqué !#
+				#Hulker va tous les Squarians écraser !#"</speak>
+						<speak>Girl:"... Je m'en vais par là maintenant. Salut..."</speak>
 						<end />
 					</else>
 				</case>
@@ -736,46 +736,46 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="50">
 					<if>
-						<speak>Hulker:"#Hulker he be king of ring!#
-				#Hulker can beat anything!#"</speak>
-						<speak>Hulker:"#Hulker he take 50 gems now#
-				#Hulker teach trick - and then KAPOW!#"</speak>
+						<speak>Hulker:"#Hulker est le roi du ring !#
+				#Hulker bat tout, même un king !#"</speak>
+						<speak>Hulker:"#Hulker prend 50 gemmes maintenant#
+				#Hulker t'apprend l'astuce - et BAM, évidemment !#"</speak>
 						<start scene="Hulker Trade" event="2" />
 					</if>
 					<else>
-						<speak>Hulker:"#Hulker he be King of Ring!#
-				#Hulker can beat anything!#"</speak>
-						<speak>Hulker:"#Hulker needs his gems however#
-				#Hulker needs ten of them, whenever#"</speak>
-						<speak>Girl:"#Hulker greedy, Hulker lame!#
-				#Hulker's rhymes all sound the same!#"</speak>
+						<speak>Hulker:"#Hulker est le Roi du Ring !#
+				#Hulker bat tout, même un king !#"</speak>
+						<speak>Hulker:"#Hulker a besoin de ses gemmes pourtant#
+				#Hulker en veut dix, n'importe quand#"</speak>
+						<speak>Girl:"#Hulker avide, Hulker nul !#
+				#Les rimes de Hulker tournent en bulle !#"</speak>
 						<emote>Hulker:unhappy</emote>
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 50 gems to the king-of-the-Roundite ring?</speak>
+				<speak>Donner 50 gemmes au roi du ring Roundite ?</speak>
 				<choice>
 					<yes>
-						<speak>Hulker:"#Hulker takes your gift with glee#
-					#Hulker teach ability!#"</speak>
-						<speak>Hulker:"#Hulker now give you HARDY secrets# 
-					#In the form of helpful leaflets!#"</speak>
-						<speak>Girl:"... you're going to give me a pamphlet? What? Can't rhyme an explanation for me?"</speak>
-						<speak>Hulker:"#Hulker work on special song#
-					#HARDY explanation long!#"</speak>
-						<speak>Hulker:"#Hulker Strong and Hulker Tough!#
-					#Hulker Big and Hulker Rough!#"</speak>
-						<speak>Girl:"Yeah yeah, I get it..."</speak>
-						<speak>Girl:"#Hulker Ripped and Hulker Buff!#
-					#Hulker rip all Squarians up!#"</speak>
-						<speak>Hulker:"And don't you forget it!"</speak>
+						<speak>Hulker:"#Hulker prend ton cadeau avec joie#
+					#Hulker t'apprend le pouvoir, crois-moi !#"</speak>
+						<speak>Hulker:"#Hulker te donne les secrets ROBUSTES#
+					#Sous forme de dépliants, c'est juste !#"</speak>
+						<speak>Girl:"... tu vas me donner une brochure ? Quoi ? Tu ne peux pas m'expliquer en rimes ?"</speak>
+						<speak>Hulker:"#Hulker travaille une chanson spéciale#
+					#L'explication ROBUSTE est longue, c'est normal !#"</speak>
+						<speak>Hulker:"#Hulker fort et Hulker dur !#
+					#Hulker grand et Hulker mûr !#"</speak>
+						<speak>Girl:"Oui oui, j'ai compris..."</speak>
+						<speak>Girl:"#Hulker musclé et Hulker baraqué !#
+					#Hulker va tous les Squarians écraser !#"</speak>
+						<speak>Hulker:"Et ne l'oublie pas !"</speak>
 						<gems amount="-50" />
 						<start scene="get_hardy" event="1" />
 					</yes>
 					<no>
-						<speak>Hulker:"#Hulker sad and filled with shame...#"</speak>
-						<speak>Girl:"#Hulker obsessed with his name#"</speak>
+						<speak>Hulker:"#Hulker triste et plein de honte...#"</speak>
+						<speak>Girl:"#Hulker obsédé par son nom, quelle honte#"</speak>
 						<emote>Hulker:unhappy</emote>
 					</no>
 				</choice>
@@ -785,46 +785,46 @@
 		
 		<scene name="Mama Init">
 			<event>
-				<speak>Mama:"What's wrong child? Tell Mama your problems."</speak>
-				<speak>Girl:"It's... erm... complicated actually."</speak>
-				<speak>Mama:"Have those nasty Squarians been picking on you again?"</speak>
-				<speak>Girl:"I think you must have me confused for someone else..."</speak>
-				<speak>Mama:"When you were growing up they always teased you and called you names and pulled your pigtails..."</speak>
-				<speak>Girl:"Look I'm going to get going--"</speak>
-				<speak>Mama:"Oh don't be like that. Look, I cooked your favourite meal, just so you and I could catch up."</speak>
+				<speak>Mama:"Qu'est-ce qui ne va pas, mon enfant ? Raconte tes problèmes à Maman."</speak>
+				<speak>Girl:"C'est... euh... compliqué en fait."</speak>
+				<speak>Mama:"Ces méchants Squarians t'ont encore embêtée ?"</speak>
+				<speak>Girl:"Je crois que tu me confonds avec quelqu'un d'autre..."</speak>
+				<speak>Mama:"Quand tu grandissais, ils te taquinaient, t'insultaient et tiraient tes couettes..."</speak>
+				<speak>Girl:"Écoute, je vais y aller--"</speak>
+				<speak>Mama:"Oh, ne sois pas comme ça. Regarde, j'ai cuisiné ton plat préféré, juste pour qu'on discute."</speak>
 				<advance npc="Mama" />
 				<start scene="Mama Trade" event="0" />
 			</event>
 			<event>
-				<speak>Mama:"Did you come back for some more of your favourite meal?"</speak>
+				<speak>Mama:"Tu reviens pour encore un peu de ton plat préféré ?"</speak>
 				<start scene="Mama Trade" event="0" />
 			</event>
 			<event>
-				<speak>Mama:"Come back any time sweetie. Bring that nice boy of yours down as well."</speak>
+				<speak>Mama:"Reviens quand tu veux, ma chérie. Amène aussi ce gentil garçon."</speak>
 			</event>	
 		</scene>
 		<scene name="Mama Trade">
 			<event>
 				<case var1="Achievement.HealedInASession" is="equal to" var2="true">
 					<if>
-						<speak>Mama:"Mama proud you grew up so well girl."</speak>
-						<speak>Mama:"You've been taking care of your wounds so well."</speak>
-						<speak>Girl:"Thanks... Mama Roundite."</speak>
-						<speak>Mama:"Just call me Mama sweetie..."</speak>
+						<speak>Mama:"Maman est fière que tu aies si bien grandi, ma fille."</speak>
+						<speak>Mama:"Tu soignes si bien tes blessures."</speak>
+						<speak>Girl:"Merci... Maman Roundite."</speak>
+						<speak>Mama:"Appelle-moi juste Maman, ma chérie..."</speak>
 						<start scene="Mama Trade" event="1" />
 					</if>
 					<else>
-						<speak>Mama:"Now what are we going to do about those nasty Squarians?"</speak>
-						<speak>Girl:"Look the Squarians aren't the problem - I'm having some trouble sl--."</speak>
-						<speak>Mama:"You're going to get tough, but show some LOVE sweetie."</speak>
-						<speak>Girl:"... get... tough?."</speak>
-						<speak>Mama:"You need to prove to Mama that you can heal yourself, so that even when those nasty Squarians call you names, you can just walk on with your head held high"</speak>
+						<speak>Mama:"Maintenant, qu'allons-nous faire de ces méchants Squarians ?"</speak>
+						<speak>Girl:"Écoute, les Squarians ne sont pas le problème - j'ai du mal à dor--."</speak>
+						<speak>Mama:"Tu vas t'endurcir, mais montre un peu d'AMOUR, ma chérie."</speak>
+						<speak>Girl:"... m'endurcir ?."</speak>
+						<speak>Mama:"Tu dois prouver à Maman que tu sais te soigner, pour que même quand ces méchants Squarians t'insultent, tu passes ton chemin la tête haute"</speak>
 						<emote>Girl:elipses</emote>
-						<speak>Mama:"And then Mama can teach you REGEN!"</speak>
-						<speak>Girl:"Ooh... okay. So... erm... how much do I have to heal?"</speak>
-						<speak>Mama:"Heal yourself 15 health in one go. Then we'll see how you're doing."</speak>
-						<speak>Girl:"Well erm... thanks. I'll be back I guess."</speak>
-						<speak>Mama:"Don't you want any of your favourite meal?"</speak>
+						<speak>Mama:"Et ensuite Maman pourra t'apprendre la RÉGÉNÉRATION !"</speak>
+						<speak>Girl:"Ooh... d'accord. Alors... euh... combien dois-je me soigner ?"</speak>
+						<speak>Mama:"Soigne-toi de 15 points de santé d'un coup. Ensuite, on verra."</speak>
+						<speak>Girl:"Bon euh... merci. Je reviendrai, je suppose."</speak>
+						<speak>Mama:"Tu ne veux pas de ton plat préféré ?"</speak>
 						<end />
 					</else>
 				</case>
@@ -832,36 +832,36 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="50">
 					<if>
-						<speak>Mama:"Aww sweetie, you brought me my favourite gems"</speak>
-						<speak>Girl:"I... did?"</speak>
-						<speak>Mama:"Let Mama put them back in her jewellery box and she'll go get you the REGEN recipe..."</speak>
+						<speak>Mama:"Oh ma chérie, tu m'as apporté mes gemmes préférées"</speak>
+						<speak>Girl:"Je... vraiment ?"</speak>
+						<speak>Mama:"Laisse Maman les ranger dans sa boîte à bijoux et elle va te chercher la recette de la RÉGÉNÉRATION..."</speak>
 						<start scene="Mama Trade" event="2" />
 					</if>
 					<else>
-						<speak>Mama:"Now where did I put my jewellery?"</speak>
+						<speak>Mama:"Où ai-je mis mes bijoux ?"</speak>
 						<emote>Girl:elipses</emote>
-						<speak>Mama:"Mama can't teach you a special ability without her gem necklace. It just isn't done"</speak>
+						<speak>Mama:"Maman ne peut pas t'apprendre un pouvoir spécial sans son collier de gemmes. Ça ne se fait pas"</speak>
 						<emote>Girl:elipses</emote>
-						<speak>Mama:"Be a dear and go find my fifty-gem necklace"</speak>
-						<speak>Girl:"... yes Mama..."</speak>
+						<speak>Mama:"Sois gentille, va trouver mon collier de cinquante gemmes"</speak>
+						<speak>Girl:"... oui Maman..."</speak>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 50 gems to Mama Roundite?</speak>
+				<speak>Donner 50 gemmes à Maman Roundite ?</speak>
 				<choice>
 					<yes>
-						<speak>Mama:"Now dear, stand up straight and pay attention to your Mama. REGEN is a special trick..."</speak>
-						<speak>Mama:"It works by, you have something on your lip sweetie, by automatically healing you as you're moving along, and halfing your stationary heal time"</speak>
-						<speak>Girl:"Thanks again"</speak>
+						<speak>Mama:"Maintenant ma chérie, tiens-toi droite et écoute ta Maman. La RÉGÉNÉRATION est une astuce spéciale..."</speak>
+						<speak>Mama:"Elle marche, tu as quelque chose sur la lèvre ma chérie, en te soignant toute seule quand tu bouges, et en réduisant de moitié ton temps de soin à l'arrêt"</speak>
+						<speak>Girl:"Merci encore"</speak>
 						<gems amount="-50" />
 						<start scene="get_regen" />
 					</yes>
 					<no>
-						<speak>Mama:"Oh I understand. You've got a boy to impress."</speak>
+						<speak>Mama:"Oh, je comprends. Tu as un garçon à impressionner."</speak>
 						<emote>Girl:!</emote>
-						<speak>Mama:"Well, when you're done, bring them back and we'll teach you REGEN"</speak>
+						<speak>Mama:"Bon, quand tu auras fini, rapporte-les et on t'apprendra la RÉGÉNÉRATION"</speak>
 					</no>
 				</choice>
 				<end />
@@ -870,52 +870,52 @@
 		
 		<scene name="Nails Init">
 			<event>
-				<speak>Nails:"Hey."</speak>
-				<speak>Girl:"Hey?"</speak>
-				<speak>Nails:"Hey, y'know?"</speak>
-				<speak>Girl:"...know what?"</speak>
-				<speak>Nails:"Aww you don't get it maan. There's a revolution going on"</speak>
-				<speak>Girl:"I... don't follow"</speak>
-				<speak>Nails:"Against those Squarian cats man. We're going to bring them crashing down"</speak>
-				<speak>Nails:"Crush their regime, anarchists unite! Y'know?"</speak>
+				<speak>Nails:"Hé."</speak>
+				<speak>Girl:"Hé ?"</speak>
+				<speak>Nails:"Hé, tu vois ?"</speak>
+				<speak>Girl:"...voir quoi ?"</speak>
+				<speak>Nails:"Ah, t'as pas compris, mec. Il y a une révolution en marche"</speak>
+				<speak>Girl:"Je... ne te suis pas"</speak>
+				<speak>Nails:"Contre ces Squarians, mec. On va les faire tomber"</speak>
+				<speak>Nails:"Écrasons leur régime, anarchistes, unissez-vous ! Tu vois ?"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Nails:"Hey, you want to help?"</speak>
-				<speak>Girl:"Not if it's going to involve property damage."</speak>
-				<speak>Nails:"Naa. Nothing like that..."</speak>
+				<speak>Nails:"Hé, tu veux aider ?"</speak>
+				<speak>Girl:"Pas s'il faut casser des choses."</speak>
+				<speak>Nails:"Nan. Rien de tout ça..."</speak>
 				<advance npc="Nails" />
 				<start scene="Nails Trade" event="0" />
 			</event>
 			<event>
-				<speak>Nails:"Hey."</speak>
-				<speak>Girl:"Dried Grass to you too..."</speak>
+				<speak>Nails:"Hé."</speak>
+				<speak>Girl:"Herbe sèche à toi aussi..."</speak>
 				<start scene="Nails Trade" event="0" />
 			</event>
 			<event>
-				<speak>Girl:"So it says here you're a punk, but a lot of the time you've been speaking like a hippy..."</speak>
-				<speak>Girl:"... and other times like someone who's read too much Karl Marx, and then like a Surfer Dude. What gives?"</speak>
-				<speak>Nails:"You just don't get it maaan..."</speak>
+				<speak>Girl:"Il est écrit ici que tu es un punk, mais la plupart du temps tu parles comme un hippie..."</speak>
+				<speak>Girl:"... et d'autres fois comme quelqu'un qui a trop lu Karl Marx, puis comme un surfeur. C'est quoi ton truc ?"</speak>
+				<speak>Nails:"T'as rien compris, meeec..."</speak>
 			</event>	
 		</scene>
 		<scene name="Nails Trade">
 			<event>
 				<case var1="Achievement.Collect450GemsOneDay" is="equal to" var2="true">
 					<if>
-						<speak>Girl:"So I'm, like, hardcore enough to have got 450 of these things in one day"</speak>
-						<speak>Nails:"Dude you're like, really far out there"</speak>
-						<speak>Girl:"Or possibly a kleptomaniac..."</speak>
+						<speak>Girl:"Donc je suis, genre, assez hardcore pour en avoir eu 450 en une journée"</speak>
+						<speak>Nails:"Mec t'es, genre, vraiment perchée"</speak>
+						<speak>Girl:"Ou peut-être kleptomane..."</speak>
 						<start scene="Nails Trade" event="1" />
 					</if>
 					<else>
-						<speak>Nails:"So like there's a tonne of gems around, and we need someone to really quickly collect a load in a day"</speak>
-						<speak>Girl:"Why all in one day?"</speak>
-						<speak>Nails:"Because that'll send those Squarians a sign, y'know?"</speak>
-						<speak>Nails:"They'll be all 'Whoa. Where did all the gems go' and you'll be all like 'Hey, I've got them'..."</speak>
-						<speak>Nails:"It'll shock their reality to the CORE man. It'll blow their minds WIDE OPEN!"</speak>
+						<speak>Nails:"Genre il y a des tonnes de gemmes partout, et il faut quelqu'un pour en ramasser un paquet très vite en une journée"</speak>
+						<speak>Girl:"Pourquoi en une seule journée ?"</speak>
+						<speak>Nails:"Parce que ça enverra un message à ces Squarians, tu vois ?"</speak>
+						<speak>Nails:"Ils vont faire « Whoa. Où sont passées les gemmes » et toi tu feras genre « Hé, c'est moi qui les ai »..."</speak>
+						<speak>Nails:"Ça va secouer leur réalité jusqu'au CŒUR, mec. Ça va leur EXPLOSER le cerveau !"</speak>
 						<emote>Girl:elipses</emote>
-						<speak>Girl:"And what's in it for me?"</speak>
-						<speak>Nails:"If you get 450 of them, I'll sell you my old RADAR guitar for fifty of them"</speak>
-						<speak>Girl:"Wait... you don't want all 450?"</speak>
-						<speak>Nails:"Pfft... What would I want 450 gems for? You just don't get it"</speak>
+						<speak>Girl:"Et moi, j'y gagne quoi ?"</speak>
+						<speak>Nails:"Si tu en as 450, je te vends ma vieille guitare RADAR pour cinquante"</speak>
+						<speak>Girl:"Attends... tu ne veux pas les 450 ?"</speak>
+						<speak>Nails:"Pff... Qu'est-ce que je ferais de 450 gemmes ? T'as rien compris"</speak>
 						<end />
 					</else>
 				</case>
@@ -923,35 +923,35 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="50">
 					<if>
-						<speak>Girl:"So that's a totally bitchin' RADAR guitar you've got there"</speak>
-						<speak>Nails:"I know. I'll let you have it for ten gems"</speak>
-						<speak>Girl:"Sounds..."</speak>
+						<speak>Girl:"Elle est carrément dingue, ta guitare RADAR"</speak>
+						<speak>Nails:"Je sais. Je te la laisse pour dix gemmes"</speak>
+						<speak>Girl:"Ça a l'air..."</speak>
 						<start scene="Nails Trade" event="2" />
 					</if>
 					<else>
-						<speak>Girl:"So that's a totally bitchin' RADAR guitar you've got there"</speak>
-						<speak>Nails:"Yeah. But you've managed to spend four hundred and fifty gems in one day, capitalist stooge"</speak>
-						<speak>Nails:"Why don't you, like, buy a new one. Your money grubbing kind wouldn't like this one"</speak>
+						<speak>Girl:"Elle est carrément dingue, ta guitare RADAR"</speak>
+						<speak>Nails:"Ouais. Mais t'as réussi à dépenser quatre cent cinquante gemmes en un jour, larbin capitaliste"</speak>
+						<speak>Nails:"Pourquoi tu t'en achètes pas, genre, une neuve. Les rapaces comme toi n'aimeraient pas celle-là"</speak>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 50 gems to the Roundite Punk?</speak>
+				<speak>Donner 50 gemmes au Punk Roundite ?</speak>
 				<choice>
 					<yes>
-						<speak>Girl:"Awesome. Hand me that axe"</speak>
-						<speak>Nails:"Like, totally. Hey, wanna know how to really make it squeal?"</speak>
-						<speak>Girl:"Not really. Just how the RADAR part of it works"</speak>
-						<speak>Nails:"Oh in that case... RADAR works by pointing, like, to the nearest gem. It'll hover around you, and then fly off towards the nearest shiny things."</speak>
-						<speak>Girl:"You keep fighting that revolution, man"</speak>
-						<speak>Nails:"Later dude"</speak>
+						<speak>Girl:"Génial. Passe-moi cette gratte"</speak>
+						<speak>Nails:"Carrément. Hé, tu veux savoir comment la faire hurler ?"</speak>
+						<speak>Girl:"Pas vraiment. Juste comment marche la partie RADAR"</speak>
+						<speak>Nails:"Ah, dans ce cas... le RADAR marche en pointant, genre, la gemme la plus proche. Il flotte autour de toi, puis file vers les trucs brillants les plus proches."</speak>
+						<speak>Girl:"Continue ta révolution, mec"</speak>
+						<speak>Nails:"À plus, mec"</speak>
 						<gems amount="-50" />
 						<start scene="get_radar" event="0" />
 					</yes>
 					<no>
-						<speak>Girl:"...Pathetic ..."</speak>
-						<speak>Nails:"Screw you maaaan"</speak>
+						<speak>Girl:"...Pathétique..."</speak>
+						<speak>Nails:"Va te faire, meeec"</speak>
 					</no>
 				</choice>
 				<end />
@@ -960,67 +960,67 @@
 		
 		<scene name="Fingers Init">
 			<event>
-				<speak>Fingers:"Psst... Hey- hey youz."</speak>
-				<speak>Girl:"Who? Me?"</speak>
-				<speak>Fingers:"Youz look like a woman who knows 'er onions. Propa' sort of lady with an eye for a barg'in, eh?"</speak>
-				<speak>Girl:"I... what?"</speak>
-				<speak>Fingers:"'Owz abaat this gen-you-wine Roundex watch. One previous owner, just fell off the back of a lorry. Youzez for the special price of a thousand red gems."</speak>
+				<speak>Fingers:"Psst... Hé- hé toi."</speak>
+				<speak>Girl:"Qui ? Moi ?"</speak>
+				<speak>Fingers:"T'as l'air d'une dame qui s'y connaît. Le genre de dame qui sait r'pérer une affaire, hein ?"</speak>
+				<speak>Girl:"Je... quoi ?"</speak>
+				<speak>Fingers:"Qu'est-ce que tu dis d'cette montre Roundex au-then-tique. Un seul propriétaire, tombée du camion. Pour toi, prix spécial de mille gemmes rouges."</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Fingers:"But I can let it go for eight hundred if youz keep it all very hush-hush. Limited stock y'know..."</speak>
+				<speak>Fingers:"Mais j'peux la laisser à huit cents si tu gardes ça bien secret. Stock limité, tu vois..."</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Fingers:"Fair enough, fair enough, I can see youz not interested in this old tosh..."</speak>
-				<speak>Girl:"Not by a long sho--"</speak>
-				<speak>Fingers:"Which is why I save my SPECIAL stock for people like youz. Got me some SPECIAL items for my SPECIAL customers."</speak>
-				<speak>Girl:"Why do I get the feeling you're going to try selling me the bridge outside my house?"</speak>
-				<speak>Fingers:"Naa- Nothin like THAT. Got some special sneakers see. And before you start, yes, genuine, not some cheap knock offs"</speak>
+				<speak>Fingers:"D'accord, d'accord, j'vois que ce vieux truc t'intéresse pas..."</speak>
+				<speak>Girl:"Pas le moins du mon--"</speak>
+				<speak>Fingers:"C'est pour ça que je garde mon stock SPÉCIAL pour les gens comme toi. J'ai des articles SPÉCIAUX pour mes clients SPÉCIAUX."</speak>
+				<speak>Girl:"Pourquoi j'ai l'impression que tu vas essayer de me vendre le pont devant chez moi ?"</speak>
+				<speak>Fingers:"Nan- Rien de TOUT ÇA. J'ai des baskets spéciales, vois-tu. Et avant que tu dises quoi que ce soit, oui, des vraies, pas des contrefaçons"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Fingers:"Don't believe me? These come with DASH abilities. Youz know, super speed. Slip 'em on, and Bob's your Uncle - here to the other side of the map no time."</speak>
-				<speak>Girl:"Assuming I believe you here, how much is this going to cost me?"</speak>
+				<speak>Fingers:"Tu me crois pas ? Elles ont le pouvoir de SPRINT. Tu vois, super vitesse. Enfile-les, et hop - à l'autre bout de la carte en un rien de temps."</speak>
+				<speak>Girl:"En admettant que je te croie, combien ça va me coûter ?"</speak>
 				<advance npc="Fingers" />
 				<start scene="Fingers Trade" event="0" />
 			</event>
 			<event>
-				<speak>Fingers:"Ah! Youz back for more of my exceptional wares I take it?"</speak>
-				<speak>Girl:"My wallet and senses of morality and fair-trading are bracing themselves as we speak..."</speak>
+				<speak>Fingers:"Ah ! Tu reviens pour mes marchandises exceptionnelles, j'imagine ?"</speak>
+				<speak>Girl:"Mon porte-monnaie et mon sens de la morale et du commerce équitable se préparent pendant qu'on parle..."</speak>
 				<start scene="Fingers Trade" event="0" />
 			</event>
 			<event>
-				<speak>Fingers:"So about that watch..."</speak>
+				<speak>Fingers:"Alors, pour cette montre..."</speak>
 			</event>
 		</scene>
 		<scene name="Fingers Trade">
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="150">
 					<if>
-						<speak>Fingers:"This is pair of DASH sneakers can be youzez for the low, low price of 150 Gems."</speak>
-						<speak>Girl:"... sure, why not."</speak>
+						<speak>Fingers:"Cette paire de baskets de SPRINT peut être à toi pour le prix tout petit de 150 Gemmes."</speak>
+						<speak>Girl:"... d'accord, pourquoi pas."</speak>
 						<start scene="Fingers Trade" event="1" />
 					</if>
 					<else>
-						<speak>Fingers:"This is pair of DASH sneakers can be yours for the low, low price of 150 Gems."</speak>
-						<speak>Girl:"Any chance of being able to haggle you down?"</speak>
-						<speak>Fingers:"Sorry luv, no chance. Youz don't want to know what I had to do to get this ka-wality merchandise."</speak>
-						<speak>Girl:"Especially since that'd probably make me an accessory to it..."</speak>
+						<speak>Fingers:"Cette paire de baskets de SPRINT peut être à toi pour le prix tout petit de 150 Gemmes."</speak>
+						<speak>Girl:"Une chance de marchander ?"</speak>
+						<speak>Fingers:"Désolé ma belle, aucune chance. Tu veux pas savoir c'que j'ai dû faire pour avoir cette marchandise de kwa-lité."</speak>
+						<speak>Girl:"Surtout que ça ferait sans doute de moi une complice..."</speak>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 150 gems to the less-than-reputable Squarian dodgy-dealer?</speak>
+				<speak>Donner 150 gemmes au trafiquant Squarian peu recommandable ?</speak>
 				<choice>
 					<yes>
-						<speak>Fingers:"Smart choice luv, youz won't regret it in a hurry."</speak>
-						<speak>Girl:"So. How do these sneakers work?"</speak>
-						<speak>Fingers:"Easy as you like really. You double tap LEFT or RIGHT and you sorta start running really quick. While you're dashing you can jump massive distances, and you're too busy to react to being thrown back by damage"</speak>
-						<speak>Girl:"Okay. Thanks."</speak>
-						<speak>Fingers:"((Heh... heh... There's one born every minute.))"</speak>
+						<speak>Fingers:"Bon choix ma belle, tu vas pas le regretter de sitôt."</speak>
+						<speak>Girl:"Alors. Comment marchent ces baskets ?"</speak>
+						<speak>Fingers:"Facile comme tout. Tu appuies deux fois vite à GAUCHE ou à DROITE et tu te mets à courir super vite. En sprintant tu sautes très loin, et t'es trop occupée pour être repoussée par les dégâts"</speak>
+						<speak>Girl:"D'accord. Merci."</speak>
+						<speak>Fingers:"((Hé... hé... Il en naît un chaque minute.))"</speak>
 						<gems amount="-150" />
 						<advance npc="Fingers" />
 						<start scene="get_dash" event="0" />
 					</yes>
 					<no>
-						<speak>Fingers:"Well if youz change your mind, better get back quickly. Ka-wality product like this? Why, I'll be cleared out in no time!"</speak>
-						<speak>Girl:"Just like the warehouse these all vanished from then..."</speak>
+						<speak>Fingers:"Si tu changes d'avis, reviens vite. Un produit d'cette kwa-lité ? Ça va partir en un rien de temps !"</speak>
+						<speak>Girl:"Comme l'entrepôt d'où tout ça a disparu..."</speak>
 					</no>
 				</choice>
 				<end />
@@ -1029,16 +1029,16 @@
 		
 		<scene name="Joe Init">
 			<event>
-				<speak>Joe:"It's my job to stand around an spout useful information."</speak>
+				<speak>Joe:"Mon travail, c'est de rester là et de débiter des infos utiles."</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Joe:"Am I doing well?"</speak>
-				<speak>Girl:"You haven't told me anything useful yet and I have a feeling you won't ever"</speak>
+				<speak>Joe:"Je me débrouille bien ?"</speak>
+				<speak>Girl:"Tu ne m'as encore rien dit d'utile et j'ai l'impression que tu ne le feras jamais"</speak>
 				<start scene="Joe Trade" event="0" />
 			</event>
 			<event>
-				<speak>Joe:"Did you know..."</speak>
+				<speak>Joe:"Savais-tu que..."</speak>
 				<emote>Girl:angry</emote>
-				<speak>Girl:"Just...SHUT UP. I don't know what possessed me to talk to you again!"</speak>
+				<speak>Girl:"Juste... TAIS-TOI. Je ne sais pas ce qui m'a pris de te reparler !"</speak>
 				<emote>Joe:unhappy</emote>
 			</event>
 		</scene>
@@ -1046,59 +1046,59 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="100">
 					<if>
-						<speak>Joe:"For the small price of 100 gems I can teach you the Squarian secret of DOUBLE JUMP!"</speak>
-						<speak>Girl:"I thought you're job was to spout useful information"</speak>
-						<speak>Joe:"Well it is, but you've gotta make a living..."</speak>
+						<speak>Joe:"Pour seulement 100 gemmes, je peux t'apprendre le secret Squarian du DOUBLE SAUT !"</speak>
+						<speak>Girl:"Je croyais que ton travail était de débiter des infos utiles"</speak>
+						<speak>Joe:"C'est vrai, mais il faut bien gagner sa vie..."</speak>
 						<start scene="Joe Trade" event="1" />
 					</if>
 					<else>
 						<fork_level type="COLLECT">
 							<fork>
-								<speak>Joe:"Did you know that the tenth digit of Pi is 5?"</speak>
-								<speak>Girl:"Why would I need to?"</speak>
+								<speak>Joe:"Savais-tu que la dixième décimale de Pi est 5 ?"</speak>
+								<speak>Girl:"Pourquoi aurais-je besoin de le savoir ?"</speak>
 							</fork>
 							<fork>
-								<speak>Joe:"I can tell you that Odontophobia is the fear of teeth!"</speak>
+								<speak>Joe:"Je peux te dire que l'odontophobie est la peur des dents !"</speak>
 							</fork>
 							<fork>
-								<speak>Joe:"Elephants are the only mammals that can't jump."</speak>
+								<speak>Joe:"Les éléphants sont les seuls mammifères qui ne peuvent pas sauter."</speak>
 							</fork>
 							<fork>
-								<speak>Joe:"The surface area of an average-sized brick is 79 cm squared."</speak>
-								<speak>Girl:"Oh come on. What defines an average-sized brick? What country? What material? What BRICKS? Where are you getting these facts from?"</speak>
+								<speak>Joe:"La surface d'une brique de taille moyenne est de 79 centimètres carrés."</speak>
+								<speak>Girl:"Oh allez. C'est quoi une brique de taille moyenne ? Quel pays ? Quel matériau ? Quelles BRIQUES ? Où trouves-tu ces infos ?"</speak>
 								<emote>Joe:unhappy</emote>
 							</fork>
 							<fork>
-								<speak>Joe:"Cats can hear ultrasound."</speak>
-								<speak>Girl:"I hate cats."</speak>
+								<speak>Joe:"Les chats entendent les ultrasons."</speak>
+								<speak>Girl:"Je déteste les chats."</speak>
 								<emote>Joe:unhappy</emote>
 							</fork>
 						</fork_level>
-						<speak>Girl:"Don't you have some kind of abilities to sell? Apparently everyone else does."</speak>
-						<speak>Joe:"Hey, I'm just trying to break the mould. Besides, you can't afford the DOUBLE JUMP"</speak>
+						<speak>Girl:"Tu n'as pas un pouvoir à vendre ? Apparemment tout le monde en a."</speak>
+						<speak>Joe:"Hé, j'essaie juste de sortir du moule. Et puis tu n'as pas de quoi te payer le DOUBLE SAUT"</speak>
 						<emote>Girl:elipses</emote>
-						<speak>Girl:"Here's a useful fact for YOU then, being original is not always a good idea."</speak>
+						<speak>Girl:"Voilà une info utile pour TOI : être original n'est pas toujours une bonne idée."</speak>
 						<emote>Joe:unhappy</emote>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 100 gems to the Squarian who is full of "Useful Information"</speak>
+				<speak>Donner 100 gemmes au Squarian plein d'« Infos Utiles » ?</speak>
 				<choice>
 					<yes>
-						<speak>Joe:"Did you know that the DOUBLE JUMP is TOTALLY SWEET?"</speak>
-						<speak>Girl:"Now this is a fact I can use! What does it do?"</speak>
-						<speak>Joe:"It lets you jump...TWICE."</speak>
-						<speak>Girl:"I can do that already..."</speak>
-						<speak>Joe:"Yeah, but can you jump again whilst you are already in the air?!"</speak>
-						<speak>Girl:"I guess I will... once you have given me the bloody skill"</speak>
+						<speak>Joe:"Savais-tu que le DOUBLE SAUT est TROP GÉNIAL ?"</speak>
+						<speak>Girl:"Voilà une info qui me sert ! Ça fait quoi ?"</speak>
+						<speak>Joe:"Ça te fait sauter... DEUX FOIS."</speak>
+						<speak>Girl:"Je sais déjà faire ça..."</speak>
+						<speak>Joe:"Oui, mais peux-tu sauter encore quand tu es déjà en l'air ?!"</speak>
+						<speak>Girl:"Je pense que oui... dès que tu m'auras donné ce fichu pouvoir"</speak>
 						<advance npc="Joe" />
 						<gems amount="-100" />
 						<start scene="get_double" event="0" />
 					</yes>
 					<no>
-						<speak>Joe:"Come back when you want to hear more interesting facts."</speak>
+						<speak>Joe:"Reviens quand tu voudras entendre d'autres infos intéressantes."</speak>
 						<emote>Joe:happy</emote>
 					</no>
 				</choice>
@@ -1108,79 +1108,79 @@
 		
 		<scene name="Brains Init">
 			<event>
-				<speak>Brains:"I know, and I see all"</speak>
-				<speak>Girl:"You're not going to start quoting facts at me, are you?"</speak>
-				<speak>Brains:"No. Not only because I know it aggravates you, but because I know you don't have time for this."</speak>
-				<speak>Girl:"What are you-"</speak>
-				<speak>Brains:"talking about? I know what is happening to this world. I know all of it. Everything"</speak>
-				<speak>Girl:"All of what?"</speak>
-				<speak>Brains:"All of how this world works. Everything from the reason behind the Squarian and Roundite Wars..."</speak>
-				<speak>Brains:"... to why this world only has two dimensions and hundreds of magical gems"</speak>
-				<speak>Girl:"Then can you explain to me why I--"</speak>
-				<speak>Brains:"No. Fortunately I do not spoil the ending for you."</speak>
-				<speak>Girl:"That sounds like a cop out..."</speak>
-				<speak>Brains:"In good time, you will discover the reason behind it all. Unless this window gets closed in frustration."</speak>
-				<speak>Girl:"... now you're just spouting gibberish"</speak>
-				<speak>Brains:"Be that as it may, my purpose within this world, other than knowing everything, is to provide you an ability. Listen to my wisdom."</speak>
+				<speak>Brains:"Je sais, et je vois tout"</speak>
+				<speak>Girl:"Tu ne vas pas me débiter des infos, hein ?"</speak>
+				<speak>Brains:"Non. Pas seulement parce que je sais que ça t'agace, mais parce que je sais que tu n'as pas le temps."</speak>
+				<speak>Girl:"De quoi est-ce que-"</speak>
+				<speak>Brains:"je parle ? Je sais ce qui arrive à ce monde. Je sais tout. Absolument tout"</speak>
+				<speak>Girl:"Tout quoi ?"</speak>
+				<speak>Brains:"Tout sur le fonctionnement de ce monde. De la raison des Guerres entre Squarians et Roundites..."</speak>
+				<speak>Brains:"... à pourquoi ce monde n'a que deux dimensions et des centaines de gemmes magiques"</speak>
+				<speak>Girl:"Alors peux-tu m'expliquer pourquoi je--"</speak>
+				<speak>Brains:"Non. Heureusement, je ne te gâche pas la fin."</speak>
+				<speak>Girl:"Ça ressemble à une dérobade..."</speak>
+				<speak>Brains:"En temps voulu, tu découvriras la raison de tout cela. À moins que cette fenêtre soit fermée de frustration."</speak>
+				<speak>Girl:"... là tu racontes n'importe quoi"</speak>
+				<speak>Brains:"Quoi qu'il en soit, mon rôle dans ce monde, à part tout savoir, est de te fournir un pouvoir. Écoute ma sagesse."</speak>
 				<advance npc="Brains" />
 				<start scene="Brains Trade" event="0" />
 			</event>
 			<event>
-				<speak>Brains:"I knew you would be back"</speak>
-				<speak>Girl:"Weirdo..."</speak>
+				<speak>Brains:"Je savais que tu reviendrais"</speak>
+				<speak>Girl:"Bizarre..."</speak>
 				<start scene="Brains Trade" event="0" />
 			</event>
 			<event>
-				<speak>Brains:"You bought HARDY from Hulker Roundite I see"</speak>
-				<speak>Brains:"How on Earth did you put up with his poems?"</speak>
-				<speak>Girl:"... how did you kn--"</speak>
-				<speak>Brains:"I know, and I see all."</speak>
-				<speak>Brains:"I knew you would attempt his challenge. And so I priced my ability above your means"</speak>
-				<speak>Girl:"I... I..."</speak>
-				<speak>Brains:"Would you like to know the secrets to time travel?"</speak>
+				<speak>Brains:"Tu as acheté la ROBUSTESSE à Hulker Roundite, je vois"</speak>
+				<speak>Brains:"Comment as-tu supporté ses poèmes ?"</speak>
+				<speak>Girl:"... comment tu le sa--"</speak>
+				<speak>Brains:"Je sais, et je vois tout."</speak>
+				<speak>Brains:"Je savais que tu tenterais son défi. Alors j'ai mis mon pouvoir hors de tes moyens"</speak>
+				<speak>Girl:"Je... je..."</speak>
+				<speak>Brains:"Veux-tu connaître les secrets du voyage dans le temps ?"</speak>
 				<advance npc="Brains" />
 			</event>
 			<event>
-				<speak>Brains:"Trouble sleeping?"</speak>
+				<speak>Brains:"Du mal à dormir ?"</speak>
 				<flash col="0xFFFFFF00" dur="1" />
-				<speak>Girl:"... shut up."</speak>
-				<speak>Brains:"He wasn't responsible for the fence you know."</speak>
-				<speak>Girl:"SHUT. UP."</speak>
-				<speak>Brains:"He's only doing his job you know..."</speak>
-				<speak>Girl:"SHUT. UP."</speak>
+				<speak>Girl:"... tais-toi."</speak>
+				<speak>Brains:"Ce n'était pas lui, la clôture, tu sais."</speak>
+				<speak>Girl:"TAIS. TOI."</speak>
+				<speak>Brains:"Il fait juste son travail, tu sais..."</speak>
+				<speak>Girl:"TAIS. TOI."</speak>
 				<emote>Girl:angry</emote>
 				<advance npc="Brains" />
 			</event>
 			<event>
-				<speak>Brains:"Trouble sleeping?"</speak>
+				<speak>Brains:"Du mal à dormir ?"</speak>
 				<flash col="0xFFFFFF00" dur="1" />
-				<speak>Girl:"... shut up."</speak>
-				<speak>Brains:"He wasn't responsible for the fence you know."</speak>
-				<speak>Girl:"SHUT. UP."</speak>
+				<speak>Girl:"... tais-toi."</speak>
+				<speak>Brains:"Ce n'était pas lui, la clôture, tu sais."</speak>
+				<speak>Girl:"TAIS. TOI."</speak>
 				<emote>Girl:angry</emote>
 				<advance npc="Brains" />
 			</event>
 			<event>
-				<speak>Brains:"Acknowledge the Adverts."</speak>
+				<speak>Brains:"Reconnais les publicités."</speak>
 				<emote>Girl:?</emote>
-				<speak>Brains:"The game designer spent a lot of time working on this game that you have spent a fairly long time playing, for less than a minimum wage in return."</speak>
-				<speak>Brains:"Even with a sponsorship payment, the amount of time spent making this full time would have been better spent at a fast food franchise."</speak>
-				<speak>Brains:"The least you could do is click on the adverts, or turn off Adblock while playing these games so that they can support future game production."</speak>
-				<speak>Girl:"But they're aggravating. They break immersion and form a barrier to play."</speak>
-				<speak>Brains:"The alternative is to charge for in game content, or even for the games themselves, and this is something people are not prepared to do for Flash games."</speak>
-				<speak>Brains:"People will even to go as far as to crack, decompile and pirate the very games they seek to enjoy."</speak>
-				<speak>Girl:"I'm sure most people would want to help out independent game developers who provide so much content for the Internet- especially if it means no more adverts."</speak>
-				<speak>Brains:"We can only hope... otherwise the Web will be full of lowest common denominator casual games full of advertisements, with only a few gifted souls seeking to produce really interesting pieces for next to nothing..."</speak>
-				<speak>Internet Awareness has levelled up!</speak>
+				<speak>Brains:"Le concepteur a passé beaucoup de temps sur ce jeu auquel tu joues depuis assez longtemps, pour moins que le salaire minimum."</speak>
+				<speak>Brains:"Même avec un sponsor, ce temps aurait été mieux payé dans un fast-food."</speak>
+				<speak>Brains:"Le moins que tu puisses faire, c'est cliquer sur les publicités, ou couper Adblock en jouant, pour soutenir les jeux à venir."</speak>
+				<speak>Girl:"Mais elles sont agaçantes. Elles cassent l'immersion et gênent le jeu."</speak>
+				<speak>Brains:"L'alternative est de faire payer le contenu, ou même les jeux, et les gens ne sont pas prêts à le faire pour des jeux Flash."</speak>
+				<speak>Brains:"Les gens vont même jusqu'à craquer, décompiler et pirater les jeux qu'ils veulent apprécier."</speak>
+				<speak>Girl:"Je suis sûre que la plupart des gens voudraient aider les développeurs indépendants qui offrent tant à Internet- surtout si ça veut dire fini les publicités."</speak>
+				<speak>Brains:"On ne peut qu'espérer... sinon le Web sera plein de jeux occasionnels au plus bas niveau, bourrés de publicités, avec seulement quelques âmes douées créant des œuvres intéressantes pour presque rien..."</speak>
+				<speak>Conscience d'Internet a monté d'un niveau !</speak>
 				<codex item="InternetAwareness" />
 				<advance npc="Brains" />
 			</event>
 			<event>
-				<speak>Brains:"Trouble sleeping?"</speak>
+				<speak>Brains:"Du mal à dormir ?"</speak>
 				<flash col="0xFFFF00FF" dur="1" />
-				<speak>Girl:"... shut up."</speak>
-				<speak>Brains:"He wasn't responsible for the fence you know."</speak>
-				<speak>Girl:"SHUT. UP."</speak>
+				<speak>Girl:"... tais-toi."</speak>
+				<speak>Brains:"Ce n'était pas lui, la clôture, tu sais."</speak>
+				<speak>Girl:"TAIS. TOI."</speak>
 				<emote>Girl:angry</emote>
 			</event>
 		</scene>
@@ -1188,43 +1188,43 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="150">
 					<if>
-						<speak>Brains:"For 150 gems I will sell you the HARDY skill"</speak>
-						<speak>Brains:"And I already know that you have enough to purchase it, and went through a lot of trouble to obtain them"</speak>
-						<speak>Girl:"And do I buy it from you?"</speak>
-						<speak>Brains:"You make a choice, entirely determined by another's actions."</speak>
-						<speak>Girl:"Another cop out..."</speak>
+						<speak>Brains:"Pour 150 gemmes, je te vends le pouvoir ROBUSTESSE"</speak>
+						<speak>Brains:"Et je sais déjà que tu en as assez pour l'acheter, et que tu t'es donné beaucoup de mal pour les obtenir"</speak>
+						<speak>Girl:"Et est-ce que je te l'achète ?"</speak>
+						<speak>Brains:"Tu fais un choix, entièrement déterminé par les actes d'un autre."</speak>
+						<speak>Girl:"Encore une dérobade..."</speak>
 						<emote>Girl:angry</emote>
 						<start scene="Brains Trade" event="1" />
 					</if>
 					<else>
-						<speak>Brains:"For 150 gems I will sell you the HARDY skill."</speak>
-						<speak>Brains:"Return when you have collected this many."</speak>
-						<speak>Girl:"Since you 'know everything'..."</speak>
-						<speak>Brains:"No. I do not teach you it early knowing that you will eventually return to me with 150 gems."</speak>
-						<speak>Girl:"But if you know it's going to happen..."</speak>
-						<speak>Brains:"Alternatives exist. That is all I say here"</speak>
-						<speak>Girl:"Somehow omniscience..."</speak>
-						<speak>Brains:"... isn't everything it is cracked up to be? Only from your perspective."</speak>
+						<speak>Brains:"Pour 150 gemmes, je te vends le pouvoir ROBUSTESSE."</speak>
+						<speak>Brains:"Reviens quand tu en auras autant."</speak>
+						<speak>Girl:"Puisque tu « sais tout »..."</speak>
+						<speak>Brains:"Non. Je ne te l'apprends pas en avance en sachant que tu reviendras avec 150 gemmes."</speak>
+						<speak>Girl:"Mais si tu sais que ça va arriver..."</speak>
+						<speak>Brains:"D'autres possibilités existent. C'est tout ce que je dis ici"</speak>
+						<speak>Girl:"D'une certaine façon, l'omniscience..."</speak>
+						<speak>Brains:"... n'est pas aussi géniale qu'on le dit ? Seulement de ton point de vue."</speak>
 						<emote>Girl:angry</emote>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 150 gems to the omniscient Squarian?</speak>
+				<speak>Donner 150 gemmes au Squarian omniscient ?</speak>
 				<choice>
 					<yes>
-						<speak>Brains:"The HARDY skill is yours..."</speak>
-						<speak>Girl:"I feel there was a better way to get this skill."</speak>
-						<speak>Brains:"There potentially was. But you chose this method instead. The timestream has been realigned. Go now and finish what you started."</speak>
-						<speak>Girl:"This makes my head ache."</speak>
+						<speak>Brains:"Le pouvoir ROBUSTESSE est à toi..."</speak>
+						<speak>Girl:"J'ai l'impression qu'il y avait une meilleure façon d'avoir ce pouvoir."</speak>
+						<speak>Brains:"Il y en avait peut-être une. Mais tu as choisi celle-ci. Le flux du temps a été réaligné. Va, et termine ce que tu as commencé."</speak>
+						<speak>Girl:"Ça me donne mal à la tête."</speak>
 						<gems amount="-150" />
 						<start scene="get_hardy"/>
 					</yes>
 					<no>
-						<speak>Brains:"It is interesting how much you are trying to deny fate"</speak>
-						<speak>Girl:"Hey. I have free will remember! You can't tell me there's someone up there pulling my strings, telling me what to do!"</speak>
-						<speak>Brains:"More accurately, they're at a keyboard..."</speak>
+						<speak>Brains:"C'est intéressant à quel point tu essaies de nier le destin"</speak>
+						<speak>Girl:"Hé. J'ai mon libre arbitre, souviens-toi ! Tu ne vas pas me dire que quelqu'un là-haut tire mes ficelles et me dit quoi faire !"</speak>
+						<speak>Brains:"Plus précisément, ils sont devant un clavier..."</speak>
 						<emote>Girl:?</emote>
 					</no>
 				</choice>
@@ -1234,28 +1234,28 @@
 		
 		<scene name="Gordon Init">
 			<event>
-				<speak>Gordon:"Boo!..."</speak>
+				<speak>Gordon:"Bouh !..."</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Girl:"Is that supposed to be scary?"	</speak>
-				<speak>Gordon:"I suppose... I think I'm having a bit of an identity crisis."</speak>
-				<speak>Girl:"Well you certainly don't make a very good ghost"</speak>
+				<speak>Girl:"C'est censé faire peur ?"	</speak>
+				<speak>Gordon:"Je suppose... je crois que je traverse une petite crise d'identité."</speak>
+				<speak>Girl:"En tout cas tu ne fais pas un très bon fantôme"</speak>
 				<emote>Gordon:unhappy</emote>
-				<speak>Gordon:"Tell you what though. Unlike other ghosts I'll trade with you for the secrets of healing."</speak>
-				<speak>Girl:"Because they clearly worked for you SO WELL..."</speak>
+				<speak>Gordon:"Mais écoute. Contrairement aux autres fantômes, j'échange avec toi les secrets de la guérison."</speak>
+				<speak>Girl:"Parce qu'ils t'ont SI BIEN réussi..."</speak>
 				<advance npc="Gordon" />
 				<start scene="Gordon Trade" event="0" />
 			</event>
 			<event>
-				<speak>Gordon:"Boo!..."</speak>
-				<speak>Girl:"...Ahhhh!?"	</speak>
-				<speak>Gordon:"You know... you could try being frightening, just a little"</speak>
+				<speak>Gordon:"Bouh !..."</speak>
+				<speak>Girl:"...Aaaah !?"	</speak>
+				<speak>Gordon:"Tu sais... tu pourrais essayer d'avoir un peu peur"</speak>
 				<emote>Gordon:unhappy</emote>
 				<start scene="Gordon Trade" event="0" />
 			</event>
 			<event>
-				<speak>Gordon:"Woooooo!! I'm a ghost!"</speak>
-				<speak>Girl:"OH NOES A ZOMBIE GOAST"</speak>
-				<speak>Gordon:"No, no. Just a regular ghost. No Zombies... and with 'ghost' spelt with an H"</speak>
+				<speak>Gordon:"Hououuuu !! Je suis un fantôme !"</speak>
+				<speak>Girl:"OH NON UN FANTOM ZOMBI"</speak>
+				<speak>Gordon:"Non, non. Juste un fantôme normal. Pas de zombis... et « fantôme » s'écrit avec un E"</speak>
 				<emote>Girl:elipses</emote>
 			</event>
 		</scene>
@@ -1263,38 +1263,38 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="100">
 					<if>
-						<speak>Gordon:"So, 100 gems for the REGEN trait, how about it?"</speak>
-						<speak>Girl:"What an earth would someone who doesn't even have a body want with gems?"	</speak>
-						<speak>Gordon:"Ghosts have a very complex mating ritual, y'know..."</speak>
-						<speak>Girl:"I think I've heard enough!"	</speak>
+						<speak>Gordon:"Alors, 100 gemmes pour la RÉGÉNÉRATION, qu'en dis-tu ?"</speak>
+						<speak>Girl:"Que ferait de gemmes quelqu'un qui n'a même pas de corps ?"	</speak>
+						<speak>Gordon:"Les fantômes ont un rituel d'accouplement très complexe, tu sais..."</speak>
+						<speak>Girl:"J'en ai assez entendu !"	</speak>
 						<start scene="Gordon Trade" event="1" />
 					</if>
 					<else>
-						<speak>Gordon:"It's 100 gems for the REGEN trait. But you don't have enough."</speak>
-						<speak>Girl:"And you couldn't frighten a pigeon."</speak>
+						<speak>Gordon:"C'est 100 gemmes pour la RÉGÉNÉRATION. Mais tu n'en as pas assez."</speak>
+						<speak>Girl:"Et toi tu ne ferais pas peur à un pigeon."</speak>
 						<emote>Gordon:unhappy</emote>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 100 gems to the Squarian who isn't very good at haunting?</speak>
+				<speak>Donner 100 gemmes au Squarian qui hante très mal ?</speak>
 				<choice>
 					<yes>
-						<speak>Gordon:"So REGEN. Well, it works by healing back the damage you have taken-"</speak>
-						<speak>Gordon:"I guess I can rest in peace now."</speak>
-						<speak>Girl:"Don't start that!"</speak>
-						<speak>Gordon:"What?"</speak>
-						<speak>Girl:"Spinning of a bunch of bad ghost puns instead of trying to scare people."</speak>
-						<speak>Gordon:"It wasn't a joke."</speak>
+						<speak>Gordon:"Donc la RÉGÉNÉRATION. Elle marche en soignant les dégâts que tu as subis-"</speak>
+						<speak>Gordon:"Je crois que je peux reposer en paix maintenant."</speak>
+						<speak>Girl:"Ne commence pas !"</speak>
+						<speak>Gordon:"Quoi ?"</speak>
+						<speak>Girl:"À sortir une série de mauvais jeux de mots de fantôme au lieu d'essayer de faire peur aux gens."</speak>
+						<speak>Gordon:"Ce n'était pas une blague."</speak>
 						<emote>Gordon:unhappy</emote>
-						<speak>Girl:"Look, here are the gems and lets just not talk about this again, okay?"</speak>
+						<speak>Girl:"Écoute, voilà les gemmes et n'en parlons plus, d'accord ?"</speak>
 						<advance npc="Gordon" />
 						<gems amount="-100" />
 						<start scene="get_regen" event="0" />
 					</yes>
 					<no>
-						<speak>Gordon:"Come back and walk over my grave any time"</speak>
+						<speak>Gordon:"Reviens marcher sur ma tombe quand tu veux"</speak>
 					</no>
 				</choice>
 				<end />
@@ -1303,74 +1303,74 @@
 		
 		<scene name="Junior Init">
 			<event>
-				<speak>Junior:"WAAAAA!! WAAAAAAAAAAAAAH!!-----"</speak>
+				<speak>Junior:"OUINNN !! OUINNNNNNNNNNNNN !!-----"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Junior:"WAAAAA!! WAAAAAAAAAAAH!!-----"</speak>
-				<speak>Girl:"I'm not sure how to comfort a baby with a television for a head..."</speak>
-				<speak>Junior:"WAAAAAAA!! WAAAAAAAAAH!!-----"</speak>
-				<speak>Girl:"Maybe it comes with a mute button..."</speak>
-				<speak>Junior:"WAAAAAAA!! WAAAAAAAAAH!!-----"</speak>
-				<speak>Junior:"GEMS! WAAAAAAAH!-----"</speak>
+				<speak>Junior:"OUINNN !! OUINNNNNNNNNNN !!-----"</speak>
+				<speak>Girl:"Je ne sais pas comment consoler un bébé avec une télé à la place de la tête..."</speak>
+				<speak>Junior:"OUINNNNNN !! OUINNNNNNNNN !!-----"</speak>
+				<speak>Girl:"Il y a peut-être un bouton muet..."</speak>
+				<speak>Junior:"OUINNNNNN !! OUINNNNNNNNN !!-----"</speak>
+				<speak>Junior:"GEMMES ! OUINNNNNNN !-----"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Junior:"GEMS! WAAAAAAAH!-----"</speak>
-				<speak>Girl:"Okay! Okay! Gems. Fine! I can get gems!"</speak>
+				<speak>Junior:"GEMMES ! OUINNNNNNN !-----"</speak>
+				<speak>Girl:"D'accord ! D'accord ! Des gemmes. Bon ! Je peux trouver des gemmes !"</speak>
 				<emote>Junior:happy</emote>
-				<speak>Junior:"Baah baah! Goo-goo bah bah!"</speak>
-				<speak>Girl:"But in return you have to be reee--ally quiet."</speak>
-				<speak>Junior:"Buh? RADAR bahh baah waa?"</speak>
-				<speak>Girl:"... yeah sure, and the RADAR skill..."</speak>
+				<speak>Junior:"Baah baah ! Gou-gou bah bah !"</speak>
+				<speak>Girl:"Mais en échange tu dois être trèèè--s sage."</speak>
+				<speak>Junior:"Buh ? RADAR bahh baah ouin ?"</speak>
+				<speak>Girl:"... oui bien sûr, et le pouvoir RADAR..."</speak>
 				<advance npc="Junior" />
 				<start scene="Junior Trade" event="0" />
 			</event>
 			<event>
-				<speak>Junior:"WAAAAAAAAAAAAAAAAAAAAAAAAAH----"</speak>
-				<speak>Girl:"Shush now. Shush now... got you some gems to play with..."</speak>
+				<speak>Junior:"OUINNNNNNNNNNNNNNNNNNNNNNNNN----"</speak>
+				<speak>Girl:"Chut maintenant. Chut... je t'ai apporté des gemmes pour jouer..."</speak>
 				<start scene="Junior Trade" event="0" />
 			</event>
 			<event>
 				<speak>Junior:"zZz... zZz... zZz..."</speak>
 				<emote>Junior:happy</emote>
 				<emote>Girl:happy</emote>
-				<speak>Junior:"WAAAAAAAAAAAAAAAAAAAHH----"</speak>
-				<speak>Girl:"Oh for the love of-"</speak>
+				<speak>Junior:"OUINNNNNNNNNNNNNNNNNNN----"</speak>
+				<speak>Girl:"Oh, pour l'amour de-"</speak>
 				<advance npc="Junior" />
 			</event>
 			<event>
-				<speak>Junior:"WAAAAAAAAAAAAAAAAAAAHH----"</speak>
+				<speak>Junior:"OUINNNNNNNNNNNNNNNNNNN----"</speak>
 			</event>
 		</scene>
 		<scene name="Junior Trade">
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="150">
 					<if>
-						<speak>Girl:"Is this going to be enough?"</speak>
+						<speak>Girl:"Ça va suffire ?"</speak>
 						<emote>Junior:elipses</emote>
-						<speak>Junior:"Googaa GEMS gaa! Gaagaa! "</speak>
-						<speak>Girl:"Somehow that makes sense. 150 for the RADAR skill?"</speak>
-						<speak>Junior:"Gaa!"</speak>
+						<speak>Junior:"Gougaa GEMMES gaa ! Gaagaa ! "</speak>
+						<speak>Girl:"Bizarrement, ça a du sens. 150 pour le pouvoir RADAR ?"</speak>
+						<speak>Junior:"Gaa !"</speak>
 						<start scene="Junior Trade" event="1" />
 					</if>
 					<else>
-						<speak>Girl:"Is this going to be enough?"</speak>
+						<speak>Girl:"Ça va suffire ?"</speak>
 						<emote>Junior:elipses</emote>
-						<speak>Junior:"WAAAAAAAAAAAAH! GEMS!! WAAAAAAAH!"</speak>
-						<speak>Girl:"Apparently not..."</speak>
-						<speak>Junior:"WAAAAAAAAAAAAH! GEMS!! WAAAAAAAH!"</speak>
+						<speak>Junior:"OUINNNNNNNNNNNN ! GEMMES !! OUINNNNNNN !"</speak>
+						<speak>Girl:"Apparemment non..."</speak>
+						<speak>Junior:"OUINNNNNNNNNNNN ! GEMMES !! OUINNNNNNN !"</speak>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 150 gems to the screaming baby Squarian?</speak>
+				<speak>Donner 150 gemmes au bébé Squarian qui hurle ?</speak>
 				<choice>
 					<yes>
-						<speak>Junior:"Bah bah! Gems! Baa! Eee!"</speak>
+						<speak>Junior:"Bah bah ! Gemmes ! Baa ! Iii !"</speak>
 						<emote>Junior:happy</emote>
-						<speak>Junior:"Gah boo boo bah. Bah bah. Goo gaa gah boo bah bah RADAR boo bah!"</speak>
-						<speak>Girl:"I think you just said that the RADAR skill works by hovering around me, and flying towards the nearest gems to my location."</speak>
-						<speak>Girl:"... right?"</speak>
-						<speak>Junior:"Gaa!"</speak>
-						<speak>Girl:"Good baby. You go back to sleep now"</speak>
+						<speak>Junior:"Gah bou bou bah. Bah bah. Gou gaa gah bou bah bah RADAR bou bah !"</speak>
+						<speak>Girl:"Je crois que tu viens de dire que le RADAR flotte autour de moi et vole vers les gemmes les plus proches de l'endroit où je suis."</speak>
+						<speak>Girl:"... c'est ça ?"</speak>
+						<speak>Junior:"Gaa !"</speak>
+						<speak>Girl:"Bon bébé. Rendors-toi maintenant"</speak>
 						<emote>Junior:happy</emote>
 						<speak>Junior:"zzz"</speak>
 						<gems amount="-150" />
@@ -1378,9 +1378,9 @@
 						<start scene="get_radar" event="0" />
 					</yes>
 					<no>
-						<speak>Junior:"WAAAAAAAAAAAAH! WAAAAAAH!! WAAAAAAAH!"</speak>
+						<speak>Junior:"OUINNNNNNNNNNNN ! OUINNNNNN !! OUINNNNNNN !"</speak>
 						<emote>Junior:angry</emote>
-						<speak>Girl:"Maybe that wasn't the smartest thing to do..."</speak>
+						<speak>Girl:"Ce n'était peut-être pas la chose la plus maligne à faire..."</speak>
 					</no>
 				</choice>
 				<end />
@@ -1388,10 +1388,10 @@
 		</scene>
 		<scene name="Lock Init">
 			<event>
-			<speak>This door requires 100 Gems to open</speak>
+			<speak>Cette porte demande 100 Gemmes pour s'ouvrir</speak>
 			<case var1="Girl.gems" is="greater than" var2="100">
 				<if>
-					<speak>Trade 100 gems to open the door?</speak>
+					<speak>Échanger 100 gemmes pour ouvrir la porte ?</speak>
 					<choice>
 						<yes>
 							<gems amount="-100" />
@@ -1408,7 +1408,7 @@
 				</case>
 			</event>
 			<event>
-				<speak>Door opening sequance activated</speak>
+				<speak>Séquence d'ouverture de la porte activée</speak>
 				<function>Lock:open</function>
 				<function>Pipe:open</function>
 				<function>Door:open</function>
@@ -1417,13 +1417,13 @@
 		</scene>
 		<scene name="Comp Init">
 			<event>
-				<speak>Comp:Activating biological scan</speak>
-				<speak>Comp:Running impartiality matrix</speak>
-				<speak>Comp:Biological Scan Complete, I have detected a number of large irregularities in your memory. Do you want me to attempt to repair them?</speak>
+				<speak>Comp:Lancement du scan biologique</speak>
+				<speak>Comp:Exécution de la matrice d'impartialité</speak>
+				<speak>Comp:Scan biologique terminé, j'ai détecté de grandes irrégularités dans ta mémoire. Veux-tu que j'essaie de les réparer ?</speak>
 				<choice>
 					<yes>
 						<function>Comp:runProgram</function>
-						<speak>Comp:Scan Complete</speak>
+						<speak>Comp:Scan terminé</speak>
 						<case var1="Achievement.MaxLevel" is="==" var2="true">
 							<if>
 								<case var1="Achievement.MaxLevel" is="==" var2="true">
@@ -1432,32 +1432,32 @@
 										<start scene="Memory Restore" event="0" />
 									</if>
 									<else>
-										<speak>Comp: You lack the minimum required levels to run MemRest.exe. Return when you have 5 levels in each of the basic skills: RUN,JUMP,HEAL,FORTITUDE and COLLECT.</speak>
+										<speak>Comp: Tu n'as pas les niveaux minimum pour lancer MemRest.exe. Reviens quand tu auras 5 niveaux dans chaque compétence de base : COURSE, SAUT, SOIN, ENDURANCE et COLLECTE.</speak>
 									</else>
 								</case>
 							</if>
 							<else>
-								<speak>Comp:Error. Maximum Potential too low</speak>
-								<speak>Comp:Return when Levels are Increased</speak>
-								<speak>Comp:System Error. Abort, Retry or Fail?</speak>
+								<speak>Comp:Erreur. Potentiel maximum trop bas</speak>
+								<speak>Comp:Reviens quand les niveaux auront augmenté</speak>
+								<speak>Comp:Erreur système. Abandonner, Réessayer ou Échouer ?</speak>
 							</else>
 						</case>
 					</yes>
 					<no>
-						<speak>Girl:I think I'll pass</speak>
-						<speak>Comp:Program Terminated</speak>
+						<speak>Girl:Je crois que je vais passer</speak>
+						<speak>Comp:Programme terminé</speak>
 					</no>
 				</choice>	
 			</event>
 			<event>
-				<speak>Comp:Checking Game Complete Functions</speak>
+				<speak>Comp:Vérification des fonctions de fin de jeu</speak>
 				<case var1="Achievement.stat_everything_done" is="equal to" var2="true">
 					<if>
-						<speak>Unlock 100% completion rewards (WARNING - On Exit you will be returned to the title screen of Level Up!)</speak>
+						<speak>Débloquer les récompenses de 100 % (ATTENTION - En sortant, tu reviendras à l'écran titre de Level Up!)</speak>
 						<choice>
 							<yes>
-								<speak>Execute Program SAB-L3:
-Are you sure? You will loose all unsaved progress since the last game day!</speak>
+								<speak>Exécuter le programme SAB-L3 :
+En es-tu sûre ? Tu perdras toute progression non sauvée depuis le dernier jour de jeu !</speak>
 								<choice>
 									<yes>
 										<function>Comp:loadDemo</function>
@@ -1471,21 +1471,21 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 						</choice>
 					</if>
 					<else>	
-						<speak>Get 100% completion rating for a special bonus!</speak>
+						<speak>Atteins 100 % de complétion pour un bonus spécial !</speak>
 					</else>
 				</case>
-				<speak>Retrive game complete code?</speak>
+				<speak>Récupérer le code de fin de jeu ?</speak>
 				<choice>
 					<yes>
-						<speak>Save Game Code (Copy carry over data into Gather Up)</speak>
+						<speak>Sauver le code de jeu (copier les données à transférer dans Gather Up)</speak>
 						<function>Girl:showCode</function>
-						<speak>Done</speak>
+						<speak>Terminé</speak>
 						<function>Girl:killCode</function>
 					</yes>
 					<no>
 					</no>
 				</choice>
-				<speak>Re-watch ending/credits?</speak>
+				<speak>Revoir la fin et le générique ?</speak>
 						<choice>
 							<yes>
 								<start scene="Memory Restore" event="0" />
@@ -1594,7 +1594,7 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="get_dash">
 			<event>
 				<skill name="DASH" />
-				<speak>You learned the DASH skill. You record how to use this skill in your CODEX</speak>
+				<speak>Tu as appris le SPRINT. Tu notes comment l'utiliser dans ton CODEX</speak>
 				<advance npc="Fleet"  event="2"/>
                 <advance npc="Fingers" event="2" />
 			</event>
@@ -1602,7 +1602,7 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="get_double">
 			<event>
 				<skill name="DOUBLE" />
-				<speak>You learned the DOUBLE JUMP skill. It's important enough that you write it down in your CODEX</speak>
+				<speak>Tu as appris le DOUBLE SAUT. C'est assez important pour l'écrire dans ton CODEX</speak>
 				<advance npc="Joy"  event="2"/>
                 <advance npc="Joe" event="1" />
 			</event>
@@ -1610,13 +1610,13 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="get_hardy">
 			<event>
 				<skill name="HARDY" />
-				<speak>You learned how to be HARDY. You write it down in your CODEX.</speak>
+				<speak>Tu as appris à être ROBUSTE. Tu l'écris dans ton CODEX.</speak>
 				<advance npc="Hulker"  event="2"/>
                 <advance npc="Brains" event="3" />
 			</event>
 			<event>
 				<skill name="HARDY" />
-				<speak>You learned how to be HARDY. You write it down in your CODEX.</speak>
+				<speak>Tu as appris à être ROBUSTE. Tu l'écris dans ton CODEX.</speak>
 				<advance npc="Hulker"  event="2"/>
                 <advance npc="Brains" event="2" />
 			</event>
@@ -1624,7 +1624,7 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="get_regen">
 			<event>
 				<skill name="REGEN" />
-				<speak>You learned how to REGEN. You scribble down some notes on it in your CODEX.</speak>
+				<speak>Tu as appris la RÉGÉNÉRATION. Tu griffonnes quelques notes dans ton CODEX.</speak>
 				<advance npc="Gordon" event="2"/>
                 <advance npc="Mama" event="2"/>
 			</event>
@@ -1632,7 +1632,7 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="get_radar">
 			<event>
 				<skill name="RADAR" />
-				<speak>You learned the RADAR skill. Your CODEX has been updated to show you how it's used.</speak>
+				<speak>Tu as appris le RADAR. Ton CODEX a été mis à jour pour montrer comment l'utiliser.</speak>
 				<advance npc="Nails"  event="2" />
                 <advance npc="Junior" event="2" />
 			</event>
@@ -1641,14 +1641,14 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="nightmare_win">
 			<event>
 				<music name="none"></music>
-				<speak>As your hands curl around the last black gem, the Shadow creature bursts into whisps and is sucked back into your body</speak>
-				<speak>Relief floods over you, but you can feel it's not over</speak>
-				<speak>But perhaps, with another twelve hours, you might be able to stop it</speak>
+				<speak>Tandis que tes mains se referment sur la dernière gemme noire, la créature d'Ombre éclate en volutes et est aspirée dans ton corps</speak>
+				<speak>Le soulagement t'envahit, mais tu sens que ce n'est pas fini</speak>
+				<speak>Mais peut-être qu'avec douze heures de plus, tu pourrais l'arrêter</speak>
 				<sleep />
 			</event>
 			<event>
-				<speak>You wake up feeling quite refreshed but haunted by your memories of the nightmare</speak>
-				<speak>All your LEVELS and EXP remain the same. If you cannot fix your memory you will have to fight again tonight</speak>
+				<speak>Tu te réveilles plutôt reposée mais hantée par le souvenir du cauchemar</speak>
+				<speak>Tous tes NIVEAUX et ton EXP restent les mêmes. Si tu ne répares pas ta mémoire, tu devras te battre encore cette nuit</speak>
 				<function>Girl:startupText</function>
 				<music name="mus_day_good"/>
 			</event>
@@ -1656,47 +1656,47 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="nightmare_loose">
 			<event>
 				<music name="none"></music>
-				<speak>The horror of your nightmare overwhelms you.</speak>
-				<speak>You black out and remember nothing of the shadowy figure with the flaming sword</speak>
+				<speak>L'horreur de ton cauchemar te submerge.</speak>
+				<speak>Tu t'évanouis et ne te souviens de rien de la silhouette ténébreuse à l'épée enflammée</speak>
 				<sleep />
 			</event>
 			<event>
-				<speak>You awake feeling tired and stressed. A strange sense of dread hangs over you</speak>
-				<speak>All of your memories prior to this point where ERASED. All your LEVELS and EXP have returned to ONE. You retain all your SKILLS, CHECKPOINTS and GEMS</speak>
+				<speak>Tu te réveilles fatiguée et stressée. Un étrange sentiment d'effroi pèse sur toi</speak>
+				<speak>Tous tes souvenirs avant ce moment ont été EFFACÉS. Tous tes NIVEAUX et ton EXP sont revenus à UN. Tu gardes tous tes POUVOIRS, POINTS DE CONTRÔLE et GEMMES</speak>
 				<function>Girl:startupText</function>
 				<music name="mus_day_bad"/>
 			</event>
 		</scene>
 		<scene name="sleep">
 			<event>
-				<speak>It's getting late and you start to feel tired</speak>
-				<speak>You decide to go home and sleep.</speak>
+				<speak>Il se fait tard et tu commences à être fatiguée</speak>
+				<speak>Tu décides de rentrer dormir.</speak>
 				<sleep/>
 			</event>
 		</scene>
 		<scene name="Pass Boy">
 			<event>
-				<speak>Boy:"Oww.....</speak>
+				<speak>Boy:"Aïe.....</speak>
 				<emote>Girl:...</emote>
-				<speak>Boy:"...help"</speak>
+				<speak>Boy:"...à l'aide"</speak>
 				<emote>Boy:unhappy</emote>
-				<speak>Girl:"I suppose I should go see if he's alright..."</speak>
+				<speak>Girl:"Je devrais aller voir s'il va bien..."</speak>
 				<set>Boy.emotional_state:-2</set>
 				<advance npc="Boy" event="5"/>
 			</event>
 		</scene>
 		<scene name="Lever Init">
 			<event>
-				<speak>Girl:"Theres a note attached to this thing..."</speak>
-				<speak>Please don't pull me, levers have feelings too you know.</speak>
-				<speak>Girl:"This is really very silly"</speak>
-				<speak>Lever:"Don't mind my note, a smoking girl like you can pull me any day"</speak>
-				<speak>Girl:"I'm sorry... what?!"</speak>
+				<speak>Girl:"Il y a une note accrochée à ce truc..."</speak>
+				<speak>Ne me tire pas s'il te plaît, les leviers ont des sentiments aussi, tu sais.</speak>
+				<speak>Girl:"C'est vraiment très bête"</speak>
+				<speak>Lever:"Ne fais pas attention à ma note, une fille canon comme toi peut me tirer quand elle veut"</speak>
+				<speak>Girl:"Pardon... quoi ?!"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Girl:"I don't suppose you can tell me what you do"</speak>
+				<speak>Girl:"Tu ne peux pas me dire à quoi tu sers, je suppose"</speak>
 				<emote>Lever:elipses</emote>
 				<wait time="1"></wait>
-				<speak>Girl:"I must be imagining things."</speak>
+				<speak>Girl:"Je dois avoir des visions."</speak>
 				<wait time="1" />
 				<camera>
 					<node>140,160,1,0.5</node>
@@ -1706,16 +1706,16 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 				<function>Lever:activate</function>
 				<sound name="snd_water_start" />
 				<wait time="2" />
-				<speak>Girl:"Sounds like I turned the water back on."</speak>
-				<speak>Lever:"I was turned on too."</speak>
-				<speak>Girl:"Gross."</speak>
-				<speak>Lever:"Any chance of a cigarette?"</speak>
-				<speak>You can now use the water pumps to launch yourself upward using [DOWN] on the D-Pad</speak>
+				<speak>Girl:"On dirait que j'ai rouvert l'eau."</speak>
+				<speak>Lever:"Moi aussi, je suis tout ouvert."</speak>
+				<speak>Girl:"Dégoûtant."</speak>
+				<speak>Lever:"Une petite cigarette, peut-être ?"</speak>
+				<speak>Tu peux maintenant utiliser les pompes à eau pour te propulser vers le haut avec [DOWN] sur la croix</speak>
 				<advance npc="Lever" />
 			</event>
 			<event>
-				<speak>Girl:"I don't know why I should fiddle with this any more"</speak>
-				<speak>Lever:"You can fiddle with me ANYTIME babe"</speak>
+				<speak>Girl:"Je ne vois pas pourquoi je jouerais encore avec ça"</speak>
+				<speak>Lever:"Tu peux jouer avec moi QUAND TU VEUX, chérie"</speak>
 				<emote>Girl:elipses</emote>
 				<wait time="1" />
 				<function>Lever:activate</function>
@@ -1783,10 +1783,10 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 				<text string="Thanks : mokesmoe, Overdose, TOM SENNETT, Rumrusher" />
 				<music name="none" />
 				<end_game />
-				<speak>Save Game Code (Copy carry over data into Gather Up)</speak>
+				<speak>Sauver le code de jeu (copier les données à transférer dans Gather Up)</speak>
 				<function>Girl:showCode</function>
-				<speak>THIS CODE IS FOR CARRY OVER DATA FOR ANOTHER GAME. Put it somewhere safe</speak>
-				<speak>Complete game save?</speak>
+				<speak>CE CODE SERT À TRANSFÉRER DES DONNÉES DANS UN AUTRE JEU. Garde-le en lieu sûr</speak>
+				<speak>Sauvegarde de fin de jeu ?</speak>
 				<function>Girl:killCode</function>
 				<choice>
 					<yes>
@@ -1796,8 +1796,8 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 					</no>
 				</choice>
 				<end_game_done/>
-				<speak>Congrats on completing Level Up! Although the story is over, you can continue to play the game to your hearts content to grab those last few gems, or whatever else.</speak>
-				<speak>Return to the computer when you have 100% completion for a SPECIAL reward ;)</speak>
+				<speak>Bravo d'avoir terminé Level Up! L'histoire est finie, mais tu peux continuer à jouer autant que tu veux pour ramasser les dernières gemmes, ou autre chose.</speak>
+				<speak>Reviens à l'ordinateur quand tu auras 100 % pour une récompense SPÉCIALE ;)</speak>
 				<music name="mus_day_good" />
 				</event>
 			</scene>

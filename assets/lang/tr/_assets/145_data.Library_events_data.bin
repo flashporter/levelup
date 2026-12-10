@@ -3,7 +3,7 @@
 	<npcs>
 		<NPC>
 			<ID>Hero</ID>
-			<NAME>The Hero</NAME>
+			<NAME>Kahraman</NAME>
 			<OBJ>CHAR0</OBJ>
 			<FACE>face_hero</FACE>
 		</NPC>
@@ -51,44 +51,44 @@
 		</scene>
 		<scene name="Child init">
 			<event>
-				<speak>She's far too distraught to talk to anyone right now.</speak>
+				<speak>Kimseyle konuşamayacak kadar perişan.</speak>
 			</event>
 		</scene>
 		<scene name="Dead_Mom init">
 			<event>
-				<speak>The lower half of his corpse is charred, it's Sable's signature.</speak>
+				<speak>Cesedinin alt yarısı kömürleşmiş; Sable'ın imzası.</speak>
 			</event>
 		</scene>
 		<scene name="Dead_Dad init">
 			<event>
-				<speak>She didn't stand a chance.</speak>
+				<speak>Hiç şansı yoktu.</speak>
 			</event>
 		</scene>
 		<scene name="Mentor one">
 			<event>
-				<speak>Hero:"What are you doing here?"</speak>
+				<speak>Hero:"Burada ne arıyorsun?"</speak>
 				<emote>Hero:angry</emote>
-				<speak>Mentor:"Sable was here, I've come to see what the damage is."</speak>
-				<speak>Hero:"Like watching train wrecks, do you?"</speak>
+				<speak>Mentor:"Sable buradaydı, ne kadar zarar verdiğine bakmaya geldim."</speak>
+				<speak>Hero:"Tren kazası izlemeyi sever misin?"</speak>
 				<emote>Hero:angry</emote>
-				<speak>Mentor:"The child almost certainly has Deity Syndrom and yet, she is still alive. Sable certainly doesn't have that supposed ability to detect it."</speak>
-				<speak>Hero:"How would you know. It's not heriditary."</speak>
+				<speak>Mentor:"Çocukta neredeyse kesin Tanrı Sendromu var, yine de yaşıyor. Sable'da onu sezdiği söylenen o yetenek kesinlikle yok."</speak>
+				<speak>Hero:"Nereden bileceksin. Kalıtsal değil ki."</speak>
 				<emote>Mentor:happy</emote>
-				<speak>Mentor:"God told me"</speak>
+				<speak>Mentor:"Tanrı söyledi"</speak>
 				<emote>Hero:!</emote>
 				<wait time="1" />
-				<speak>Hero:"I don't suppose God told you how to stop Sable"</speak>
-				<speak>Mentor:"It's funny you should ask"</speak>
-				<speak>Hero:"Why?"</speak>
-				<speak>Mentor:"Go look inside the temple ahead. You'll see."</speak>
-				<speak>Hero:"What about the girl?"</speak>
-				<speak>Mentor:"You can help her when you come back out again."</speak>
+				<speak>Hero:"Tanrı sana Sable'ı nasıl durduracağını söylemedi herhalde"</speak>
+				<speak>Mentor:"Bunu sorman ne komik"</speak>
+				<speak>Hero:"Neden?"</speak>
+				<speak>Mentor:"İlerideki tapınağın içine bak. Göreceksin."</speak>
+				<speak>Hero:"Ya kız?"</speak>
+				<speak>Mentor:"Dışarı çıkınca ona yardım edersin."</speak>
 				<emote>Hero:!</emote>
-				<speak>Hero:"You aren't going to do anything for her?"</speak>
-				<speak>Mentor:"You don't get to be dark and mysterious by helping little girls, you know."</speak>
+				<speak>Hero:"Onun için hiçbir şey yapmayacak mısın?"</speak>
+				<speak>Mentor:"Küçük kızlara yardım ederek karanlık ve gizemli olunmaz, biliyorsun."</speak>
 				<anim>Mentor:teleport:kill</anim>
 				<wait time="2"/>
-				<speak>Hero:"What a jerk."</speak>
+				<speak>Hero:"Ne pislik."</speak>
 			</event>
 		</scene>
 		<scene name ="intro 1" cont="true">
@@ -108,13 +108,13 @@
 		</scene>
 	</scenes>
 	<hints>
-		<hint>!You can automatically climb up low ledges by touching them.</hint>
-		<hint>!You will jump automatically at the edge of platforms.</hint>
-		<hint>!Interact with objects/charcters using the DOWN arrow</hint>
-		<hint>!Draw your guns and shoot with the A button.</hint>
-		<hint>!You will automatically target the nearest enemy.</hint>
-		<hint>!Press the DOWN arrow to holster your guns.</hint>
-		<hint>!Press UP whilst to do a backflip dodge.</hint>
-		<hint>!Whilst dodging you won't take any damage.</hint>
+		<hint>!Alçak çıkıntılara dokununca kendiliğinden tırmanırsın.</hint>
+		<hint>!Platformların kenarında kendiliğinden zıplarsın.</hint>
+		<hint>!Nesnelerle/karakterlerle yön tuşlarında AŞAĞI ile etkileşime geç</hint>
+		<hint>!Silahlarını çek ve A düğmesiyle ateş et.</hint>
+		<hint>!En yakın düşmana kendiliğinden nişan alırsın.</hint>
+		<hint>!Silahlarını kılıfına koymak için yön tuşlarında AŞAĞI'ya bas.</hint>
+		<hint>!Geriye takla atıp kaçmak için YUKARI'ya bas.</hint>
+		<hint>!Kaçarken hiç hasar almazsın.</hint>
 	</hints>
 </data>

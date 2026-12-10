@@ -101,9 +101,38 @@ LevPlayer *LevPlayer_new(void)
 
 void LevPlayer_ctor(LevPlayer *self)
 {
-	AS3_STORE_FIELD(As3List *, self, self->m_title_mid, LIST(any_str("Squarian"), any_str("Oblong"), any_str("Trapeziod"), any_str("Polyline"), any_str("Strait Edged"), any_str("Shapeless"), any_str("Bezier"), any_str("Eliptical"), any_str("Curvatious"), any_str("Roundite")));
-	AS3_STORE_FIELD(As3List *, self, self->m_title_start, LIST(any_str("Indecisive"), any_str("Speedy"), any_str("Gracefull"), any_str("Self Supporting"), any_str("Invincible"), any_str("Obsessesive"), any_str("Loving"), any_str("Curious"), any_str("Lazy"), any_str("Knowledgable"), any_str("Balanced")));
-	AS3_STORE_FIELD(As3List *, self, self->m_title_end, LIST(any_str("Newbie"), any_str("Apprentice"), any_str("Accolyte"), any_str("Adventurer"), any_str("Ranger"), any_str("Journywoman"), any_str("Explorer"), any_str("Hero"), any_str("Master"), any_str("Legend"), any_str("Deity")));
+	Any _t1;
+	Any _t2;
+	Any _t3;
+	Any _t4;
+	Any _t5;
+	Any _t6;
+	Any _t7;
+	Any _t8;
+	Any _t9;
+	Any _t10;
+	Any _t11;
+	Any _t12;
+	Any _t13;
+	Any _t14;
+	Any _t15;
+	Any _t16;
+	Any _t17;
+	Any _t18;
+	Any _t19;
+	Any _t20;
+	Any _t21;
+	Any _t22;
+	Any _t23;
+	Any _t24;
+	Any _t25;
+	Any _t26;
+	Any _t27;
+	Any _t28;
+	Any _t29;
+	AS3_STORE_FIELD(As3List *, self, self->m_title_mid, (_t1 = any_str(NativeText_lang("LevPlayer.m_title_mid#1", "Squarian")), _t2 = any_str(NativeText_lang("LevPlayer.m_title_mid#2", "Oblong")), _t3 = any_str(NativeText_lang("LevPlayer.m_title_mid#3", "Trapeziod")), _t4 = any_str(NativeText_lang("LevPlayer.m_title_mid#4", "Polyline")), _t5 = any_str(NativeText_lang("LevPlayer.m_title_mid#5", "Strait Edged")), _t6 = any_str(NativeText_lang("LevPlayer.m_title_mid#6", "Shapeless")), _t7 = any_str(NativeText_lang("LevPlayer.m_title_mid#7", "Bezier")), _t8 = any_str(NativeText_lang("LevPlayer.m_title_mid#8", "Eliptical")), _t9 = any_str(NativeText_lang("LevPlayer.m_title_mid#9", "Curvatious")), LIST(_t1, _t2, _t3, _t4, _t5, _t6, _t7, _t8, _t9, any_str(NativeText_lang("LevPlayer.m_title_mid#10", "Roundite")))));
+	AS3_STORE_FIELD(As3List *, self, self->m_title_start, (_t10 = any_str(NativeText_lang("LevPlayer.m_title_start#1", "Indecisive")), _t11 = any_str(NativeText_lang("LevPlayer.m_title_start#2", "Speedy")), _t12 = any_str(NativeText_lang("LevPlayer.m_title_start#3", "Gracefull")), _t13 = any_str(NativeText_lang("LevPlayer.m_title_start#4", "Self Supporting")), _t14 = any_str(NativeText_lang("LevPlayer.m_title_start#5", "Invincible")), _t15 = any_str(NativeText_lang("LevPlayer.m_title_start#6", "Obsessesive")), _t16 = any_str(NativeText_lang("LevPlayer.m_title_start#7", "Loving")), _t17 = any_str(NativeText_lang("LevPlayer.m_title_start#8", "Curious")), _t18 = any_str(NativeText_lang("LevPlayer.m_title_start#9", "Lazy")), _t19 = any_str(NativeText_lang("LevPlayer.m_title_start#10", "Knowledgable")), LIST(_t10, _t11, _t12, _t13, _t14, _t15, _t16, _t17, _t18, _t19, any_str(NativeText_lang("LevPlayer.m_title_start#11", "Balanced")))));
+	AS3_STORE_FIELD(As3List *, self, self->m_title_end, (_t20 = any_str(NativeText_lang("LevPlayer.m_title_end#1", "Newbie")), _t21 = any_str(NativeText_lang("LevPlayer.m_title_end#2", "Apprentice")), _t22 = any_str(NativeText_lang("LevPlayer.m_title_end#3", "Accolyte")), _t23 = any_str(NativeText_lang("LevPlayer.m_title_end#4", "Adventurer")), _t24 = any_str(NativeText_lang("LevPlayer.m_title_end#5", "Ranger")), _t25 = any_str(NativeText_lang("LevPlayer.m_title_end#6", "Journywoman")), _t26 = any_str(NativeText_lang("LevPlayer.m_title_end#7", "Explorer")), _t27 = any_str(NativeText_lang("LevPlayer.m_title_end#8", "Hero")), _t28 = any_str(NativeText_lang("LevPlayer.m_title_end#9", "Master")), _t29 = any_str(NativeText_lang("LevPlayer.m_title_end#10", "Legend")), LIST(_t20, _t21, _t22, _t23, _t24, _t25, _t26, _t27, _t28, _t29, any_str(NativeText_lang("LevPlayer.m_title_end#11", "Deity")))));
 	AS3_STORE_FIELD(As3List *, self, self->m_level, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->m_exp, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->m_level_messages, List_new());
@@ -172,6 +201,7 @@ void LevPlayer_spring(LevPlayer *self)
 void LevPlayer_hurt(LevPlayer *self, Number param1)
 {
 	Number _t1;
+	const char *_t2;
 	AS3_SELF(self);
 	param1 -= AS3_INT((((any_to_num(List_get(self->m_level, self->FORTITUDE)) - 1)) * 1.5));
 	if (param1 < 0) {
@@ -200,7 +230,7 @@ void LevPlayer_hurt(LevPlayer *self, Number param1)
 				AS3_NN(LevAchievements *, self->m_achivements)->stat_total_hits += 1;
 				++self->m_chain_hits;
 			} else {
-				FlxState_add((FlxState *)FlxG_state, (FlxCore *)LevFloatingMessage_new("EVADE", (FlxSprite *)self, "green", 0, 0));
+				FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t2 = NativeText_lang("LevPlayer.hurt#3", "EVADE"), LevFloatingMessage_new(_t2, (FlxSprite *)self, "green", 0, 0)));
 			}
 			self->m_damage_timer = self->TIME_DAMAGE;
 		} else {
@@ -1051,34 +1081,34 @@ void LevPlayer_changeLevel(LevPlayer *self, int32_t param1, int32_t param2)
 	_s1 = (_t2 == self->RUN) ? 0 : (_t2 == self->JUMP) ? 1 : (_t2 == self->HEALING) ? 2 : (_t2 == self->COLLECT) ? 3 : (_t2 == self->FORTITUDE) ? 4 : (_t2 == self->LOVE) ? 5 : (_t2 == self->LEARNING) ? 6 : (_t2 == self->INTERACT) ? 7 : (_t2 == self->IDLE) ? 8 : (_t2 == self->SLEEP) ? 9 : -1;
 	switch (_s1) {
 	case 0:
-		_loc3_ = "RUN";
+		_loc3_ = NativeText_lang("LevPlayer.changeLevel#1", "RUN");
 		break;
 	case 1:
-		_loc3_ = "JUMP";
+		_loc3_ = NativeText_lang("LevPlayer.changeLevel#2", "JUMP");
 		break;
 	case 2:
-		_loc3_ = "HEALING";
+		_loc3_ = NativeText_lang("LevPlayer.changeLevel#3", "HEALING");
 		break;
 	case 3:
-		_loc3_ = "COLLECT";
+		_loc3_ = NativeText_lang("LevPlayer.changeLevel#4", "COLLECT");
 		break;
 	case 4:
-		_loc3_ = "FORTITUDE";
+		_loc3_ = NativeText_lang("LevPlayer.changeLevel#5", "FORTITUDE");
 		break;
 	case 5:
-		_loc3_ = "RELATIONSHIP";
+		_loc3_ = NativeText_lang("LevPlayer.changeLevel#6", "RELATIONSHIP");
 		break;
 	case 6:
-		_loc3_ = "LEARNING";
+		_loc3_ = NativeText_lang("LevPlayer.changeLevel#7", "LEARNING");
 		break;
 	case 7:
-		_loc3_ = "INTERACT";
+		_loc3_ = NativeText_lang("LevPlayer.changeLevel#8", "INTERACT");
 		break;
 	case 8:
-		_loc3_ = "IDLE";
+		_loc3_ = NativeText_lang("LevPlayer.changeLevel#9", "IDLE");
 		break;
 	case 9:
-		_loc3_ = "SLEEP";
+		_loc3_ = NativeText_lang("LevPlayer.changeLevel#10", "SLEEP");
 		;
 	}
 	if (param2 > 0) {
@@ -1102,7 +1132,7 @@ void LevPlayer_changeLevel(LevPlayer *self, int32_t param1, int32_t param2)
 	if (any_to_num(List_get(self->m_level, param1)) >= 5) {
 		self->m_main_level = param1;
 	}
-	FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t3 = AS3_CAT(_loc3_, "\n Lv.", any_String(List_get(self->m_level, param1))), LevFloatingMessage_new(_t3, (FlxSprite *)self, _loc4_, 0, 0)));
+	FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t3 = AS3_CAT(_loc3_, NativeText_lang("LevPlayer.changeLevel#13", "\n Lv."), any_String(List_get(self->m_level, param1))), LevFloatingMessage_new(_t3, (FlxSprite *)self, _loc4_, 0, 0)));
 	_loc5_ = 0;
 	_loc6_ = 9;
 	while (_loc6_ >= 0) {

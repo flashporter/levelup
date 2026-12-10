@@ -410,16 +410,16 @@
 					<if>
 						<fork_level type="LOVE">
 							<fork>
-								<speak>Give 50 gems to the crazy amnesiac who landed in your garden?</speak>
+								<speak>Bahçene düşen çılgın hafıza kaybına 50 taş verilsin mi?</speak>
 							</fork>
 							<fork>
-								<speak>Trade 50 gems to the strange, but slightly cute guy in your garden</speak>
+								<speak>Bahçendeki tuhaf ama biraz tatlı çocuğa 50 taş ver</speak>
 							</fork>
 							<fork>
-								<speak>Gift 50 gems to the heroic looking fellow in your garden?</speak>
+								<speak>Bahçendeki kahraman görünüşlü delikanlıya 50 taş hediye edilsin mi?</speak>
 							</fork>
 							<fork>
-								<speak>Let the handsome stranger who hangs out near your house have 50 gems</speak>
+								<speak>Evinin yakınında takılan yakışıklı yabancı 50 taşı alsın</speak>
 							</fork>
 							<fork>
 								<end/>					
@@ -430,8 +430,8 @@
 								<start scene="Boy Trade" event="1"></start>
 							</yes>
 							<no>
-								<speak>Boy:"I'll just ummm... Stand over here and do nothing then, shall I?"</speak>
-								<speak>Girl:"No... you're going to stand over here and fix my fence!"</speak>
+								<speak>Boy:"Ben de... şey... şurada durup hiçbir şey yapmayayım o zaman, olur mu?"</speak>
+								<speak>Girl:"Hayır... sen şuraya gelip çitimi tamir edeceksin!"</speak>
 								<emote>Boy:unhappy</emote>
 							</no>
 						</choice>
@@ -444,34 +444,34 @@
 			<event>
 				<fork_level type="LOVE">
 					<fork>
-						<speak>Boy:"You really brought some gems back for me?"</speak>
-						<speak>Girl:"Yes. Take them, before I change my mind."</speak>
+						<speak>Boy:"Gerçekten bana taş mı getirdin?"</speak>
+						<speak>Girl:"Evet. Al şunları, fikrimi değiştirmeden."</speak>
 						<emote>Boy:happy</emote>
 						<speak>Boy:"Sağ ol."</speak>
-						<speak>Girl:"So you DO remember how to be polite."</speak>
+						<speak>Girl:"Demek kibar olmayı HATIRLIYORSUN."</speak>
 					</fork>
 					<fork>
-						<speak>Girl:"Here, you gem addicted fool"</speak>
+						<speak>Girl:"Al bakalım, seni taş bağımlısı aptal"</speak>
 						<emote>Boy:happy</emote>
-						<speak>Boy:"Wow, even more</speak>
-						<speak>Girl:"Ok, don't get over-excited. Otherwise you might bash your head and forget everything again"</speak>
-						<speak>Boy:"Har. Har. Har."</speak>
+						<speak>Boy:"Vay, daha da fazla</speak>
+						<speak>Girl:"Tamam, fazla heyecanlanma. Yoksa kafanı çarpıp her şeyi yine unutursun"</speak>
+						<speak>Boy:"Ha. Ha. Ha."</speak>
 					</fork>
 					<fork>
-						<speak>Girl:"So... anything coming back to you yet?"</speak>
+						<speak>Girl:"Ee... bir şey hatırlamaya başladın mı?"</speak>
 						<emote>Boy:unhappy</emote>
-						<speak>Boy:"Not really. Oh. Just one thing"</speak>
-						<speak>Boy:"This really pretty Girl bought me a bunch of gems earlier though, it was very kind"</speak>
-						<speak>Girl:"That was me, you idiot."</speak>
-						<speak>Boy:"I know. It was supposed to be a compliment"</speak>
+						<speak>Boy:"Pek değil. Ah. Tek bir şey var"</speak>
+						<speak>Boy:"Çok güzel bir kız az önce bana bir sürü taş getirdi, çok naziklikti"</speak>
+						<speak>Girl:"O bendim, aptal."</speak>
+						<speak>Boy:"Biliyorum. İltifat etmeye çalışıyordum"</speak>
 						<emote>Girl:elipses</emote>
-						<speak>Boy:I'll just shut up now"</speak>
+						<speak>Boy:Ben artık susayım"</speak>
 					</fork>
 					<fork>
-						<speak>Boy:"You've been bringing me a lot of gems y'know"</speak>
-						<speak>Girl:"It's no big deal, you get all cute and flustered when I'm nice to you"</speak>
+						<speak>Boy:"Bana epey taş getirdin, biliyor musun"</speak>
+						<speak>Girl:"Önemli değil, sana iyi davranınca tatlı tatlı mahcup oluyorsun"</speak>
 						<emote>Boy:elipses</emote>
-						<speak>Girl:"Yeah, like that"</speak>
+						<speak>Girl:"Evet, aynen böyle"</speak>
 						<emote>Boy:elipses</emote>
 						<emote>Girl:heart</emote>
 						<emote>Boy:unhappy</emote>
@@ -480,7 +480,7 @@
 				</fork_level>
 				<level type="5" amount="1" />
 				<gems amount="-50" />
-				<speak>Relationship has levelled up!</speak>
+				<speak>İlişki seviye atladı!</speak>
 				<set>Boy.emotional_state:1</set>
 				<emote>Boy:heart</emote>
 				<end />
@@ -488,19 +488,19 @@
 		</scene>
 		<scene name="Fleet Init">
 			<event>
-				<speak>Fleet:"I got all the way up here and now I can't get down again"</speak>
-				<speak>Girl:"Not too keen on jumping back down?"</speak>
-				<speak>Fleet:"No. For I am Fleet! Champion Running Roundite. I don't go anywhere if I'm not running"</speak>
-				<speak>Girl:"So how did you get up here then?"</speak>
-				<speak>Fleet:"I ran!"</speak>
+				<speak>Fleet:"Ta buraya kadar çıktım, şimdi inemiyorum"</speak>
+				<speak>Girl:"Aşağı atlamaya pek hevesli değil misin?"</speak>
+				<speak>Fleet:"Hayır. Çünkü ben Fleet'im! Şampiyon Koşucu Roundite. Koşmadan hiçbir yere gitmem"</speak>
+				<speak>Girl:"Peki buraya nasıl çıktın?"</speak>
+				<speak>Fleet:"Koştum!"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Girl:"Ran... upwards?"</speak>
+				<speak>Girl:"Koştun... yukarı doğru mu?"</speak>
 				<emote>Fleet:elipses</emote>
-				<speak>Fleet:"I can teach you to be almost as fast as me - giving you DASH powers, if you succeed at my special CHALLENGE"</speak>
-				<speak>Girl:"Oh this aught to be good..."</speak>
-				<speak>Fleet:"No one has been able to beat my time on my Super Dashing Course. Starting from the Tree, you have to get to the Magma Caves in 60 seconds"</speak>
-				<speak>Girl:"So if I do that, you'll teach me DASH?"</speak>
-				<speak>Fleet:"Well, for a price. But much cheaper than those Squarian Jerks will be trying to sell it for"</speak>
+				<speak>Fleet:"Özel MEYDAN OKUMAMI başarırsan sana neredeyse benim kadar hızlı olmayı öğretirim - sana ATILMA gücü veririm"</speak>
+				<speak>Girl:"Bu iyi olacak galiba..."</speak>
+				<speak>Fleet:"Süper Atılma Parkurumda kimse benim süremi geçemedi. Ağaçtan başlayıp Magma Mağaralarına 60 saniyede varman gerek"</speak>
+				<speak>Girl:"Yani bunu yaparsam bana ATILMA'yı öğretecek misin?"</speak>
+				<speak>Fleet:"Yani, bir ücret karşılığında. Ama o Squarian pisliklerinin satmaya çalışacağından çok daha ucuza"</speak>
 				<camera>
 					<node>46,182,1,0.5</node>
 					<node>87,169,1,0.5</node>
@@ -509,37 +509,37 @@
 					<node>148,143,1,0.5</node>
 					<node>160,137,1,0.5</node>
 				</camera>
-				<speak>Girl:"So- to get your ability for a cheap price, I have to run from there..."</speak>
-				<speak>Fleet:"Yep"</speak>
-				<speak>Girl:"...to a point you can't see"</speak>
-				<speak>Fleet:"Yep!"</speak>
-				<speak>Girl:"How would you be able to tell if I was telling you the truth or not?"</speak>
+				<speak>Girl:"Yani- yeteneğini ucuza almak için oradan koşmam lazım..."</speak>
+				<speak>Fleet:"Evet"</speak>
+				<speak>Girl:"...senin göremediğin bir yere kadar"</speak>
+				<speak>Fleet:"Evet!"</speak>
+				<speak>Girl:"Doğruyu söyleyip söylemediğimi nereden bileceksin ki?"</speak>
 				<emote>Fleet:elipses</emote>
-				<speak>Girl:"Well! I'd better go 'running' then!"</speak>
+				<speak>Girl:"Peki! O zaman 'koşmaya' gitsem iyi olur!"</speak>
 				<advance npc="Fleet" />
 			</event>
 			<event>
-				<speak>Fleet:"Look at you. Not even worked up a sweat yet!"</speak>
+				<speak>Fleet:"Şuna bak. Daha terlemedin bile!"</speak>
 				<emote>Fleet:unhappy</emote>
 				<start scene="Fleet Trade" event="0" />
 			</event>
 			<event>
-				<speak>Fleet:"Hey. Erm... Can you help me down?"</speak>
+				<speak>Fleet:"Hey. Şey... İnmeme yardım eder misin?"</speak>
 			</event>
 		</scene>
 		<scene name="Fleet Trade">
 			<event>
 				<case var1="Achievement.RanThroughTheLevelQuickly" is="equal to" var2="true">
 					<if>
-						<speak>Fleet:"No way. You didn't run the course that quickly!"</speak>
-						<speak>Girl:"Didn't even break a sweat doing it. That'd require extra animation work..."</speak>
-						<speak>Fleet:"Wow. So, I guess you want to learn how to DASH then?"</speak>
+						<speak>Fleet:"Olamaz. Parkuru o kadar hızlı koşmuş olamazsın!"</speak>
+						<speak>Girl:"Terlemedim bile. Onun için fazladan animasyon çizmek gerekirdi..."</speak>
+						<speak>Fleet:"Vay. Demek şimdi ATILMA'yı öğrenmek istiyorsun?"</speak>
 						<start scene="Fleet Trade" event="1" />
 					</if>
 					<else>
-						<speak>Fleet:"Can't beat my time, can you?"</speak>
-						<speak>Girl:"Sure I can. Erm... in fact I just did. Phew. I'm really something aren't I?"</speak>
-						<speak>Fleet:"Nice try. But you're not going to be able to run rings around me that way"</speak>
+						<speak>Fleet:"Süremi geçemedin, değil mi?"</speak>
+						<speak>Girl:"Tabii ki geçerim. Şey... aslında az önce geçtim. Of. Ben bir harikayım, değil mi?"</speak>
+						<speak>Fleet:"İyi deneme. Ama beni böyle kandıramazsın"</speak>
 						<emote>Girl:elipses</emote>
 						<end />
 					</else>
@@ -549,39 +549,39 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="50">
 					<if>
-						<speak>Girl:"Is this going to be enough gems?"</speak>
-						<speak>Fleet:"Certainly!"</speak>
+						<speak>Girl:"Bu kadar taş yeter mi?"</speak>
+						<speak>Fleet:"Elbette!"</speak>
 						<start scene="Fleet Trade" event="2" />
 					</if>
 					<else>
-						<speak>Fleet:"Sadly though, you're not carrying enough gems"</speak>
-						<speak>Girl:"Wha?"</speak>
-						<speak>Fleet:"You're going to need 50 to buy my awesome secrets"</speak>
-						<speak>Girl:"What awesome secrets?! I beat your time! I'm faster than you! What do I have to learn from you?"</speak>
+						<speak>Fleet:"Ne yazık ki yanında yeterince taş yok"</speak>
+						<speak>Girl:"Ne?"</speak>
+						<speak>Fleet:"Muhteşem sırlarımı almak için 50 taş gerek"</speak>
+						<speak>Girl:"Ne muhteşem sırrı?! Süreni geçtim! Senden hızlıyım! Senden ne öğreneceğim?"</speak>
 						<emote>Fleet:elipses</emote>
-						<speak>Fleet:"Proper Running Posture?"</speak>
-						<speak>Girl:"Oh for pity's sake..."</speak>
+						<speak>Fleet:"Doğru Koşu Duruşu?"</speak>
+						<speak>Girl:"Allah aşkına..."</speak>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 50 gems to the fastest Roundite?</speak>
+				<speak>En hızlı Roundite'a 50 taş verilsin mi?</speak>
 				<choice>
 					<yes>
-						<speak>Fleet:"Hey, thanks a bunch lady."</speak>
-						<speak>Girl:"So, are you going to give some generic and eerily convenient speech on how DASH works?"</speak>
-						<speak>Fleet:"Well I'm glad you asked. If you double tap left or right you can rush foward a short distance. You can jump a loooong way while Dashing and don't get thrown back by damage."</speak>
-						<speak>Girl:"If you know how to do that, how on earth did you end up stuck here?"</speak>
-						<speak>Fleet:"You sure ask a lot of questions...Have you been grinding your INQUISITIVENESS level."</speak>
-						<speak>Girl:"You have GOT to be kidding me..."</speak>
+						<speak>Fleet:"Hey, çok sağ ol hanımefendi."</speak>
+						<speak>Girl:"Peki, ATILMA'nın nasıl çalıştığına dair basmakalıp ve tuhaf derecede işe yarar bir konuşma yapacak mısın?"</speak>
+						<speak>Fleet:"Sorduğuna sevindim. Sola ya da sağa iki kez hızlıca basarsan kısa bir mesafe ileri fırlarsın. Atılırken çoook uzağa zıplayabilirsin ve hasar seni geri itmez."</speak>
+						<speak>Girl:"Bunu yapmayı biliyorsan, nasıl oldu da burada mahsur kaldın?"</speak>
+						<speak>Fleet:"Ne çok soru soruyorsun... MERAK seviyeni mi kasıyorsun?"</speak>
+						<speak>Girl:"Şaka yapıyor OLMALISIN..."</speak>
 						<gems amount="-50" />
 						<advance npc="Fleet" />
 						<start scene="get_dash" event="0" />
 					</yes>
 					<no>
-						<speak>Fleet:"Have it your way, I'm not going anywhere in a hurry."</speak>
-						<speak>Girl:"Not compared to me anyway..."</speak>
+						<speak>Fleet:"Nasıl istersen, ben bir yere acele etmiyorum."</speak>
+						<speak>Girl:"Benimle kıyaslayınca hiç değil..."</speak>
 						<emote>Fleet:unhappy</emote>
 					</no>
 				</choice>
@@ -591,43 +591,43 @@
 		
 		<scene name="Joy Init">
 			<event>
-				<speak>Joy:"Shun the square! The corners that bite, the edges that snap! Embrace the circle, unlike those vorpal edged Squarian fools."</speak>
-				<speak>Girl:"This schism between Roundites and Squarians... it's all about WINDOW shape?"</speak>
-				<speak>Joy:"I am beamish to say that it is so."</speak>
-				<speak>Girl:"No offense, but that's the most ridiculous reason to go to war, ever."</speak>
+				<speak>Joy:"Kareden uzak dur! Isıran köşeler, kapan kenarlar! Çemberi kucakla, o keskin kenarlı Squarian budalaları gibi olma."</speak>
+				<speak>Girl:"Roundite'larla Squarian'lar arasındaki bu bölünme... hepsi PENCERE şekli yüzünden mi?"</speak>
+				<speak>Joy:"Öyle olduğunu söylemekten mutluluk duyarım."</speak>
+				<speak>Girl:"Alınma ama bu, savaşa girmek için duyduğum en saçma sebep."</speak>
 				<emote>Joy:unhappy</emote>
 				<advance npc="Joy" />
 				<start scene="Joy Trade" event="0" />
 			</event>
 			<event>
-				<speak>Joy:"And hast thou slain the Jabberwock?"</speak>
-				<speak>Girl:"You're all mad here..."</speak>
+				<speak>Joy:"Ve sen Jabberwock'u öldürdün mü?"</speak>
+				<speak>Girl:"Burada hepiniz delisiniz..."</speak>
 				<start scene="Joy Trade" event="0" />
 			</event>
 			<event>
-				<speak>Joy:"The momeraths have gotten out again"</speak>
-				<speak>Girl:"You're all mad here..."</speak>
+				<speak>Joy:"Momerathlar yine kaçmış"</speak>
+				<speak>Girl:"Burada hepiniz delisiniz..."</speak>
 			</event>	
 		</scene>
 		<scene name="Joy Trade">
 			<event>
 				<case var1="Achievement.StayedAirbourne" is="equal to" var2="true">
 					<if>
-						<speak>Joy:"O frabjous day! Callooh! Callay! You managed to soar through the winds like a jubjub bird!"</speak>
-						<speak>Girl:"... what's a Callooh?"</speak>
+						<speak>Joy:"Ah ne şahane gün! Kalluu! Kallay! Rüzgarların arasında bir jubjub kuşu gibi süzüldün!"</speak>
+						<speak>Girl:"... Kalluu ne?"</speak>
 						<start scene="Joy Trade" event="1" />
 					</if>
 					<else>
-						<speak>Joy:"Despite your mimsy ways, I wish to show you how to jump for joy like me"</speak>
-						<speak>Girl:"Jump for Joy... like Joy?"</speak>
-						<speak>Joy:"But first you have to succeed at a manxome task"</speak>
+						<speak>Joy:"Mimsi hallerine rağmen sana benim gibi sevinçten havaya zıplamayı göstermek istiyorum"</speak>
+						<speak>Girl:"Joy gibi... joy'la zıplamak mı?"</speak>
+						<speak>Joy:"Ama önce manksom bir görevi başarmalısın"</speak>
 						<emote>Girl:...</emote>
-						<speak>Girl:"Manxome?"</speak>
-						<speak>Joy:"A truly frabjous feat"</speak>
-						<speak>Girl:"Does anyone know how to translate this?"</speak>
-						<speak>Joy:"Travel momewards and remain in the air for 2.6 seconds!"</speak>
-						<speak>Girl:"And then you'll sell me a jump ability?"</speak>
-						<speak>Joy:"A DOUBLE JUMP ability... as soon as you've come galumphing back"</speak>
+						<speak>Girl:"Manksom mu?"</speak>
+						<speak>Joy:"Gerçekten şahane bir başarı"</speak>
+						<speak>Girl:"Bunu çevirebilen var mı?"</speak>
+						<speak>Joy:"Momeye doğru git ve 2,6 saniye havada kal!"</speak>
+						<speak>Girl:"Sonra bana zıplama yeteneği mi satacaksın?"</speak>
+						<speak>Joy:"Bir ÇİFT ZIPLAMA yeteneği... hoplaya zıplaya geri döner dönmez"</speak>
 						<end />
 					</else>
 				</case>
@@ -638,30 +638,30 @@
 						<start scene="Joy Trade" event="2" />
 					</if>
 					<else>
-						<speak>Joy:"Oh no! A bandersnatch must have stolen all your gems!"</speak>
-						<speak>Girl:"Erm... yeah. That pesky bandersnatch."</speak>
-						<speak>Joy:"You better go forth and slay it and return with 50 gems"</speak>
-						<speak>Girl:"I'll get right on it. As soon as I find my vorpal sword..."</speak>
+						<speak>Joy:"Eyvah! Bir bandersnatch bütün taşlarını çalmış olmalı!"</speak>
+						<speak>Girl:"Şey... evet. O baş belası bandersnatch."</speak>
+						<speak>Joy:"Git onu öldür ve 50 taşla geri dön"</speak>
+						<speak>Girl:"Hemen hallederim. Vorpal kılıcımı bulur bulmaz..."</speak>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 50 gems to the nonsense spouting Roundite?</speak>
+				<speak>Saçma sapan konuşan Roundite'a 50 taş verilsin mi?</speak>
 				<choice>
 					<yes>
-						<speak>Joy:"Callooh!"</speak>
-						<speak>Girl:"Less nonsense, more explanation of how this new ability works"</speak>
-						<speak>Joy:"Ah. DOUBLE JUMP allows you to JUMP one extra time once you are already in the air. Easy as that, and should allow your beamish self to find new tulgey areas"</speak>
-						<speak>Girl:"Thanks for the ability"</speak>
-						<speak>Joy:"Now make haste! Tis nearly brillig!"</speak>
-						<speak>Girl:"And the momeraths, outgrabe?"</speak>
-						<speak>Joy:"Exactly!"</speak>
+						<speak>Joy:"Kalluu!"</speak>
+						<speak>Girl:"Daha az saçmalık, bu yeni yeteneğin nasıl çalıştığına dair daha çok açıklama"</speak>
+						<speak>Joy:"Ah. ÇİFT ZIPLAMA, havadayken bir kez daha ZIPLAMANI sağlar. Bu kadar kolay; parlak benliğin yeni tulgi yerler bulabilir"</speak>
+						<speak>Girl:"Yetenek için sağ ol"</speak>
+						<speak>Joy:"Şimdi acele et! Neredeyse brillig vakti!"</speak>
+						<speak>Girl:"Ve momerathlar, avazı mı çıkıyor?"</speak>
+						<speak>Joy:"Aynen!"</speak>
 						<gems amount="-50" />
 						<start scene="get_double" event="0" />
 					</yes>
 					<no>
-						<speak>Joy:"How uffish"</speak>
+						<speak>Joy:"Ne uffiş"</speak>
 						<emote>Joy:unhappy</emote>
 					</no>
 				</choice>
@@ -671,64 +671,64 @@
 		
 		<scene name="Hulker Init">
 			<event>
-				<speak>Hulker:"#Hulker Strong and Hulker Tough!# 
-			#Hulker Big and Hulker Rough!#"</speak>
-				<speak>Hulker:"#Hulker Ripped and Hulker Buff!# 
-			#Hulker rip all Squarians up!#"</speak>
-				<speak>Girl:"Oh dear..."</speak>
-				<speak>Hulker:"#Hulker shove Squarians through tables#
-			#Hulker love those tasty bagels!#"</speak>
-				<speak>Hulker:"#Hulker win the title belt!#
-			#Hulker causes ice to melt#"</speak>
-				<speak>Hulker:"#Hulker he be no jabroni!#
-			#Hulker taste of pepperoni#"</speak>
-				<speak>Hulker:"#Hulker Best by Huge Degree!#
-			#Does Girl like Hulker poetry?#"</speak>
+				<speak>Hulker:"#Hulker güçlü, Hulker sert!#
+			#Hulker iri, Hulker dert!#"</speak>
+				<speak>Hulker:"#Hulker kaslı, Hulker yaman!#
+			#Squarian'ları yırtar Hulker, aman!#"</speak>
+				<speak>Girl:"Eyvah..."</speak>
+				<speak>Hulker:"#Hulker Squarian'ı masaya çarpar#
+			#Hulker o lezzetli simitleri kapar!#"</speak>
+				<speak>Hulker:"#Hulker kemeri aldı, şampiyon!#
+			#Hulker eritir buzları, bir milyon#"</speak>
+				<speak>Hulker:"#Hulker hiç değil acemi!#
+			#Hulker tadı sucuklu pizza gibi#"</speak>
+				<speak>Hulker:"#Hulker en iyisi, hem de fazlasıyla!#
+			#Kız sever mi Hulker şiirini, yoksa?#"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Girl:"Not really..."</speak>
+				<speak>Girl:"Pek değil..."</speak>
 				<emote>Hulker:unhappy</emote>
-				<speak>Hulker:"#Hulker sad and Hulker sour#
-			#Hulker worked on that for an hour#"</speak>
+				<speak>Hulker:"#Hulker üzgün, Hulker küs#
+			#Hulker bunun için bir saat etti çalışıp didiş#"</speak>
 				<advance npc="Hulker" />
 				<start scene="Hulker Trade" event="0" />
 			</event>
 			<event>
-				<speak>Hulker:"#Hulker got a perfect defence!#"</speak>
-				<speak>Girl:"#Can't we please just skip this sequence?#"</speak>
+				<speak>Hulker:"#Hulker savunması kusursuz!#"</speak>
+				<speak>Girl:"#Şu sahneyi geçsek, olmaz mı lütfen, sessiz?#"</speak>
 				<start scene="Hulker Trade" event="0" />
 			</event>
 			<event>
-				<speak>Hulker:"#Hulker Strong and Hulker Tough!#
-			#Hulker Big and Hulker Rough!#"</speak>
-				<speak>Hulker:"#Hulker Ripped and Hulker Buff!#
-			#Hulker rip all Squarians up!#"</speak>
+				<speak>Hulker:"#Hulker güçlü, Hulker sert!#
+			#Hulker iri, Hulker dert!#"</speak>
+				<speak>Hulker:"#Hulker kaslı, Hulker yaman!#
+			#Squarian'ları yırtar Hulker, aman!#"</speak>
 			</event>	
 		</scene>
 		<scene name="Hulker Trade">
 			<event>
 				<case var1="Achievement.DamagePerSecond" is="equal to" var2="true">
 					<if>
-						<speak>Hulker:"#Hulker see that you been beat#
-				#Hulker amazed you on your feet#"</speak>
-						<speak>Hulker:"#Hulker proud and Hulker honoured#
-				#Hulker trick will now be share-ed#"</speak>
-						<speak>Girl:"That one was pretty strained"</speak>
+						<speak>Hulker:"#Hulker görür, yenildin kızım#
+				#Hulker şaşkın, ayaktasın yine de, vızım#"</speak>
+						<speak>Hulker:"#Hulker gururlu, Hulker onurlu#
+				#Hulker numarasını paylaşır, umutlu#"</speak>
+						<speak>Girl:"Bu biraz zorlamaydı"</speak>
 						<start scene="Hulker Trade" event="1" />
 					</if>
 					<else>
-						<speak>Hulker:"#Hulker skin is very thick#
-				#Hulker got an awesome trick#"</speak>
-						<speak>Hulker:"#Hulker teach you a thing or three#
-				#Hulker special ability#"</speak>
-						<speak>Hulker:"#Hulker, he is pretty HARDY#
-				#You can be too, you will soon see#"</speak>
-						<speak>Hulker:"#Take damage five times in a row#
-				#Don't touch the floor till the final blow#"</speak>
-						<speak>Hulker:"#Hulker Strong and Hulker Tough!#
-				#Hulker Big and Hulker Rough!#"</speak>
-						<speak>Hulker:"#Hulker Ripped and Hulker Buff!#
-				#Hulker rip all Squarians up!#"</speak>
-						<speak>Girl:"... I'm going this way now. Bye..."</speak>
+						<speak>Hulker:"#Hulker derisi çok kalın#
+				#Hulker numarası pek havalı, alın#"</speak>
+						<speak>Hulker:"#Hulker sana öğretir bir iki üç şey#
+				#Hulker özel yeteneği, bu bir şey#"</speak>
+						<speak>Hulker:"#Hulker epey SAĞLAM, bil bunu#
+				#Sen de olursun, göreceksin sonu#"</speak>
+						<speak>Hulker:"#Üst üste beş kez hasar al#
+				#Son darbeye dek yere değme, havada kal#"</speak>
+						<speak>Hulker:"#Hulker güçlü, Hulker sert!#
+				#Hulker iri, Hulker dert!#"</speak>
+						<speak>Hulker:"#Hulker kaslı, Hulker yaman!#
+				#Squarian'ları yırtar Hulker, aman!#"</speak>
+						<speak>Girl:"... Ben şimdi bu taraftan gidiyorum. Hoşça kal..."</speak>
 						<end />
 					</else>
 				</case>
@@ -736,46 +736,46 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="50">
 					<if>
-						<speak>Hulker:"#Hulker he be king of ring!#
-				#Hulker can beat anything!#"</speak>
-						<speak>Hulker:"#Hulker he take 50 gems now#
-				#Hulker teach trick - and then KAPOW!#"</speak>
+						<speak>Hulker:"#Hulker ringin kralı!#
+				#Hulker yener her şeyi, tamamı!#"</speak>
+						<speak>Hulker:"#Hulker alır şimdi 50 taş#
+				#Hulker öğretir numara - sonra GÜM, yavaş!#"</speak>
 						<start scene="Hulker Trade" event="2" />
 					</if>
 					<else>
-						<speak>Hulker:"#Hulker he be King of Ring!#
-				#Hulker can beat anything!#"</speak>
-						<speak>Hulker:"#Hulker needs his gems however#
-				#Hulker needs ten of them, whenever#"</speak>
-						<speak>Girl:"#Hulker greedy, Hulker lame!#
-				#Hulker's rhymes all sound the same!#"</speak>
+						<speak>Hulker:"#Hulker ringin Kralı!#
+				#Hulker yener her şeyi, tamamı!#"</speak>
+						<speak>Hulker:"#Hulker taşlarını ister ama#
+				#Hulker on tane ister, ne zaman olursa olsun, hamma#"</speak>
+						<speak>Girl:"#Hulker açgözlü, Hulker berbat!#
+				#Hulker kafiyeleri hep aynı, inat!#"</speak>
 						<emote>Hulker:unhappy</emote>
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 50 gems to the king-of-the-Roundite ring?</speak>
+				<speak>Roundite ringinin kralına 50 taş verilsin mi?</speak>
 				<choice>
 					<yes>
-						<speak>Hulker:"#Hulker takes your gift with glee#
-					#Hulker teach ability!#"</speak>
-						<speak>Hulker:"#Hulker now give you HARDY secrets# 
-					#In the form of helpful leaflets!#"</speak>
-						<speak>Girl:"... you're going to give me a pamphlet? What? Can't rhyme an explanation for me?"</speak>
-						<speak>Hulker:"#Hulker work on special song#
-					#HARDY explanation long!#"</speak>
-						<speak>Hulker:"#Hulker Strong and Hulker Tough!#
-					#Hulker Big and Hulker Rough!#"</speak>
-						<speak>Girl:"Yeah yeah, I get it..."</speak>
-						<speak>Girl:"#Hulker Ripped and Hulker Buff!#
-					#Hulker rip all Squarians up!#"</speak>
-						<speak>Hulker:"And don't you forget it!"</speak>
+						<speak>Hulker:"#Hulker hediyeni alır neşeyle#
+					#Hulker öğretir yeteneği hevesle!#"</speak>
+						<speak>Hulker:"#Hulker şimdi verir SAĞLAMLIK sırrını#
+					#Yararlı broşürler halinde, al kağıdını!#"</speak>
+						<speak>Girl:"... bana broşür mü vereceksin? Ne? Açıklamayı kafiyeli anlatamıyor musun?"</speak>
+						<speak>Hulker:"#Hulker özel şarkı üstünde çalışır#
+					#SAĞLAMLIK açıklaması uzun sürer, karışır!#"</speak>
+						<speak>Hulker:"#Hulker güçlü, Hulker sert!#
+					#Hulker iri, Hulker dert!#"</speak>
+						<speak>Girl:"Tamam tamam, anladım..."</speak>
+						<speak>Girl:"#Hulker kaslı, Hulker yaman!#
+					#Squarian'ları yırtar Hulker, aman!#"</speak>
+						<speak>Hulker:"Sakın bunu unutma!"</speak>
 						<gems amount="-50" />
 						<start scene="get_hardy" event="1" />
 					</yes>
 					<no>
-						<speak>Hulker:"#Hulker sad and filled with shame...#"</speak>
-						<speak>Girl:"#Hulker obsessed with his name#"</speak>
+						<speak>Hulker:"#Hulker üzgün, utanç dolu...#"</speak>
+						<speak>Girl:"#Hulker kendi adına takıntılı#"</speak>
 						<emote>Hulker:unhappy</emote>
 					</no>
 				</choice>
@@ -785,46 +785,46 @@
 		
 		<scene name="Mama Init">
 			<event>
-				<speak>Mama:"What's wrong child? Tell Mama your problems."</speak>
-				<speak>Girl:"It's... erm... complicated actually."</speak>
-				<speak>Mama:"Have those nasty Squarians been picking on you again?"</speak>
-				<speak>Girl:"I think you must have me confused for someone else..."</speak>
-				<speak>Mama:"When you were growing up they always teased you and called you names and pulled your pigtails..."</speak>
-				<speak>Girl:"Look I'm going to get going--"</speak>
-				<speak>Mama:"Oh don't be like that. Look, I cooked your favourite meal, just so you and I could catch up."</speak>
+				<speak>Mama:"Neyin var yavrum? Derdini Ana'ya anlat."</speak>
+				<speak>Girl:"Şey... aslında biraz karışık."</speak>
+				<speak>Mama:"O kötü Squarian'lar yine mi sana sataştı?"</speak>
+				<speak>Girl:"Galiba beni başka biriyle karıştırıyorsun..."</speak>
+				<speak>Mama:"Sen büyürken hep seninle dalga geçer, sana lakap takar, saçını çekerlerdi..."</speak>
+				<speak>Girl:"Bak, ben artık gideyim--"</speak>
+				<speak>Mama:"Aa öyle yapma. Bak, en sevdiğin yemeği yaptım, sohbet ederiz diye."</speak>
 				<advance npc="Mama" />
 				<start scene="Mama Trade" event="0" />
 			</event>
 			<event>
-				<speak>Mama:"Did you come back for some more of your favourite meal?"</speak>
+				<speak>Mama:"En sevdiğin yemekten biraz daha almaya mı geldin?"</speak>
 				<start scene="Mama Trade" event="0" />
 			</event>
 			<event>
-				<speak>Mama:"Come back any time sweetie. Bring that nice boy of yours down as well."</speak>
+				<speak>Mama:"Ne zaman istersen gel tatlım. O tatlı oğlanı da getir."</speak>
 			</event>	
 		</scene>
 		<scene name="Mama Trade">
 			<event>
 				<case var1="Achievement.HealedInASession" is="equal to" var2="true">
 					<if>
-						<speak>Mama:"Mama proud you grew up so well girl."</speak>
-						<speak>Mama:"You've been taking care of your wounds so well."</speak>
-						<speak>Girl:"Thanks... Mama Roundite."</speak>
-						<speak>Mama:"Just call me Mama sweetie..."</speak>
+						<speak>Mama:"Ana bu kadar güzel büyüdüğün için seninle gurur duyuyor kızım."</speak>
+						<speak>Mama:"Yaralarına çok iyi bakıyorsun."</speak>
+						<speak>Girl:"Sağ ol... Roundite Ana."</speak>
+						<speak>Mama:"Bana sadece Ana de tatlım..."</speak>
 						<start scene="Mama Trade" event="1" />
 					</if>
 					<else>
-						<speak>Mama:"Now what are we going to do about those nasty Squarians?"</speak>
-						<speak>Girl:"Look the Squarians aren't the problem - I'm having some trouble sl--."</speak>
-						<speak>Mama:"You're going to get tough, but show some LOVE sweetie."</speak>
-						<speak>Girl:"... get... tough?."</speak>
-						<speak>Mama:"You need to prove to Mama that you can heal yourself, so that even when those nasty Squarians call you names, you can just walk on with your head held high"</speak>
+						<speak>Mama:"Şimdi o kötü Squarian'lar konusunda ne yapacağız?"</speak>
+						<speak>Girl:"Bak, sorun Squarian'lar değil - benim uyu-- konusunda bir derdim var."</speak>
+						<speak>Mama:"Güçlü olacaksın ama biraz SEVGİ de göstereceksin tatlım."</speak>
+						<speak>Girl:"... güçlü... mü olacağım?."</speak>
+						<speak>Mama:"Kendini iyileştirebildiğini Ana'ya kanıtlamalısın; o kötü Squarian'lar sana lakap taksa bile başın dik yürüyüp gidebilesin diye"</speak>
 						<emote>Girl:elipses</emote>
-						<speak>Mama:"And then Mama can teach you REGEN!"</speak>
-						<speak>Girl:"Ooh... okay. So... erm... how much do I have to heal?"</speak>
-						<speak>Mama:"Heal yourself 15 health in one go. Then we'll see how you're doing."</speak>
-						<speak>Girl:"Well erm... thanks. I'll be back I guess."</speak>
-						<speak>Mama:"Don't you want any of your favourite meal?"</speak>
+						<speak>Mama:"Sonra da Ana sana YENİLENME'yi öğretir!"</speak>
+						<speak>Girl:"Ooh... peki. Yani... şey... ne kadar iyileşmem gerek?"</speak>
+						<speak>Mama:"Tek seferde 15 can iyileş. Sonra bakarız nasılsın."</speak>
+						<speak>Girl:"Şey... sağ ol. Galiba geri geleceğim."</speak>
+						<speak>Mama:"En sevdiğin yemekten istemez misin?"</speak>
 						<end />
 					</else>
 				</case>
@@ -832,36 +832,36 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="50">
 					<if>
-						<speak>Mama:"Aww sweetie, you brought me my favourite gems"</speak>
-						<speak>Girl:"I... did?"</speak>
-						<speak>Mama:"Let Mama put them back in her jewellery box and she'll go get you the REGEN recipe..."</speak>
+						<speak>Mama:"Aww tatlım, bana en sevdiğim taşları getirmişsin"</speak>
+						<speak>Girl:"Ben... mi getirdim?"</speak>
+						<speak>Mama:"Ana bunları mücevher kutusuna koysun, sonra sana YENİLENME tarifini getirsin..."</speak>
 						<start scene="Mama Trade" event="2" />
 					</if>
 					<else>
-						<speak>Mama:"Now where did I put my jewellery?"</speak>
+						<speak>Mama:"Şimdi mücevherlerimi nereye koymuştum?"</speak>
 						<emote>Girl:elipses</emote>
-						<speak>Mama:"Mama can't teach you a special ability without her gem necklace. It just isn't done"</speak>
+						<speak>Mama:"Ana taşlı kolyesi olmadan sana özel bir yetenek öğretemez. Olmaz öyle şey"</speak>
 						<emote>Girl:elipses</emote>
-						<speak>Mama:"Be a dear and go find my fifty-gem necklace"</speak>
-						<speak>Girl:"... yes Mama..."</speak>
+						<speak>Mama:"Bir tatlılık yap da elli taşlı kolyemi bul"</speak>
+						<speak>Girl:"... peki Ana..."</speak>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 50 gems to Mama Roundite?</speak>
+				<speak>Roundite Ana'ya 50 taş verilsin mi?</speak>
 				<choice>
 					<yes>
-						<speak>Mama:"Now dear, stand up straight and pay attention to your Mama. REGEN is a special trick..."</speak>
-						<speak>Mama:"It works by, you have something on your lip sweetie, by automatically healing you as you're moving along, and halfing your stationary heal time"</speak>
-						<speak>Girl:"Thanks again"</speak>
+						<speak>Mama:"Şimdi canım, dik dur ve Ana'nı dinle. YENİLENME özel bir numaradır..."</speak>
+						<speak>Mama:"Şöyle çalışır, dudağında bir şey var tatlım, sen yürürken seni kendiliğinden iyileştirir ve dururken iyileşme süreni yarıya indirir"</speak>
+						<speak>Girl:"Tekrar sağ ol"</speak>
 						<gems amount="-50" />
 						<start scene="get_regen" />
 					</yes>
 					<no>
-						<speak>Mama:"Oh I understand. You've got a boy to impress."</speak>
+						<speak>Mama:"Ah anlıyorum. Etkilemen gereken bir oğlan var."</speak>
 						<emote>Girl:!</emote>
-						<speak>Mama:"Well, when you're done, bring them back and we'll teach you REGEN"</speak>
+						<speak>Mama:"Peki, işin bitince onları getir, sana YENİLENME'yi öğretelim"</speak>
 					</no>
 				</choice>
 				<end />
@@ -872,50 +872,50 @@
 			<event>
 				<speak>Nails:"Hey."</speak>
 				<speak>Girl:"Hey?"</speak>
-				<speak>Nails:"Hey, y'know?"</speak>
-				<speak>Girl:"...know what?"</speak>
-				<speak>Nails:"Aww you don't get it maan. There's a revolution going on"</speak>
-				<speak>Girl:"I... don't follow"</speak>
-				<speak>Nails:"Against those Squarian cats man. We're going to bring them crashing down"</speak>
-				<speak>Nails:"Crush their regime, anarchists unite! Y'know?"</speak>
+				<speak>Nails:"Hey, anlıyor musun?"</speak>
+				<speak>Girl:"...neyi?"</speak>
+				<speak>Nails:"Of, anlamıyorsun be kanka. Bir devrim oluyor"</speak>
+				<speak>Girl:"Ben... anlamadım"</speak>
+				<speak>Nails:"O Squarian tiplerine karşı be. Onları yerle bir edeceğiz"</speak>
+				<speak>Nails:"Rejimlerini ezin, anarşistler birleşin! Anlıyor musun?"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Nails:"Hey, you want to help?"</speak>
-				<speak>Girl:"Not if it's going to involve property damage."</speak>
-				<speak>Nails:"Naa. Nothing like that..."</speak>
+				<speak>Nails:"Hey, yardım etmek ister misin?"</speak>
+				<speak>Girl:"Mala zarar vermek varsa hayır."</speak>
+				<speak>Nails:"Yok be. Öyle bir şey yok..."</speak>
 				<advance npc="Nails" />
 				<start scene="Nails Trade" event="0" />
 			</event>
 			<event>
 				<speak>Nails:"Hey."</speak>
-				<speak>Girl:"Dried Grass to you too..."</speak>
+				<speak>Girl:"Sana da kuru ot..."</speak>
 				<start scene="Nails Trade" event="0" />
 			</event>
 			<event>
-				<speak>Girl:"So it says here you're a punk, but a lot of the time you've been speaking like a hippy..."</speak>
-				<speak>Girl:"... and other times like someone who's read too much Karl Marx, and then like a Surfer Dude. What gives?"</speak>
-				<speak>Nails:"You just don't get it maaan..."</speak>
+				<speak>Girl:"Burada senin bir punk olduğun yazıyor ama çoğu zaman hippi gibi konuşuyorsun..."</speak>
+				<speak>Girl:"... bazen de fazla Karl Marx okumuş biri gibi, sonra da sörfçü gibi. Neyin nesisin?"</speak>
+				<speak>Nails:"Anlamıyorsun be kankaaa..."</speak>
 			</event>	
 		</scene>
 		<scene name="Nails Trade">
 			<event>
 				<case var1="Achievement.Collect450GemsOneDay" is="equal to" var2="true">
 					<if>
-						<speak>Girl:"So I'm, like, hardcore enough to have got 450 of these things in one day"</speak>
-						<speak>Nails:"Dude you're like, really far out there"</speak>
-						<speak>Girl:"Or possibly a kleptomaniac..."</speak>
+						<speak>Girl:"Yani ben, bir günde bunlardan 450 tane toplayacak kadar sert biriyim"</speak>
+						<speak>Nails:"Kanka sen, baya uçmuşsun"</speak>
+						<speak>Girl:"Ya da kleptomanım..."</speak>
 						<start scene="Nails Trade" event="1" />
 					</if>
 					<else>
-						<speak>Nails:"So like there's a tonne of gems around, and we need someone to really quickly collect a load in a day"</speak>
-						<speak>Girl:"Why all in one day?"</speak>
-						<speak>Nails:"Because that'll send those Squarians a sign, y'know?"</speak>
-						<speak>Nails:"They'll be all 'Whoa. Where did all the gems go' and you'll be all like 'Hey, I've got them'..."</speak>
-						<speak>Nails:"It'll shock their reality to the CORE man. It'll blow their minds WIDE OPEN!"</speak>
+						<speak>Nails:"Yani etrafta bir ton taş var ve bir günde çok hızlı bir sürü taş toplayacak birine ihtiyacımız var"</speak>
+						<speak>Girl:"Neden hepsi bir günde?"</speak>
+						<speak>Nails:"Çünkü bu o Squarian'lara bir mesaj olur, anlıyor musun?"</speak>
+						<speak>Nails:"'Vay. Bütün taşlar nereye gitti' diyecekler, sen de 'Hey, onlar bende' diyeceksin..."</speak>
+						<speak>Nails:"Gerçekliklerini ÖZÜNDEN sarsacak be. Kafalarını AÇACAK!"</speak>
 						<emote>Girl:elipses</emote>
-						<speak>Girl:"And what's in it for me?"</speak>
-						<speak>Nails:"If you get 450 of them, I'll sell you my old RADAR guitar for fifty of them"</speak>
-						<speak>Girl:"Wait... you don't want all 450?"</speak>
-						<speak>Nails:"Pfft... What would I want 450 gems for? You just don't get it"</speak>
+						<speak>Girl:"Peki bana ne faydası var?"</speak>
+						<speak>Nails:"450 tane toplarsan eski RADAR gitarımı ellisine sana satarım"</speak>
+						<speak>Girl:"Dur... 450'nin hepsini istemiyor musun?"</speak>
+						<speak>Nails:"Pöh... 450 taşı ne yapayım? Anlamıyorsun işte"</speak>
 						<end />
 					</else>
 				</case>
@@ -923,35 +923,35 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="50">
 					<if>
-						<speak>Girl:"So that's a totally bitchin' RADAR guitar you've got there"</speak>
-						<speak>Nails:"I know. I'll let you have it for ten gems"</speak>
-						<speak>Girl:"Sounds..."</speak>
+						<speak>Girl:"Elindeki RADAR gitar resmen efsane"</speak>
+						<speak>Nails:"Biliyorum. Sana on taşa veririm"</speak>
+						<speak>Girl:"Kulağa..."</speak>
 						<start scene="Nails Trade" event="2" />
 					</if>
 					<else>
-						<speak>Girl:"So that's a totally bitchin' RADAR guitar you've got there"</speak>
-						<speak>Nails:"Yeah. But you've managed to spend four hundred and fifty gems in one day, capitalist stooge"</speak>
-						<speak>Nails:"Why don't you, like, buy a new one. Your money grubbing kind wouldn't like this one"</speak>
+						<speak>Girl:"Elindeki RADAR gitar resmen efsane"</speak>
+						<speak>Nails:"Evet. Ama sen bir günde dört yüz elli taş harcadın, kapitalist uşak"</speak>
+						<speak>Nails:"Neden, şey, yenisini almıyorsun. Senin gibi para düşkünleri bunu beğenmez"</speak>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 50 gems to the Roundite Punk?</speak>
+				<speak>Roundite Punk'a 50 taş verilsin mi?</speak>
 				<choice>
 					<yes>
-						<speak>Girl:"Awesome. Hand me that axe"</speak>
-						<speak>Nails:"Like, totally. Hey, wanna know how to really make it squeal?"</speak>
-						<speak>Girl:"Not really. Just how the RADAR part of it works"</speak>
-						<speak>Nails:"Oh in that case... RADAR works by pointing, like, to the nearest gem. It'll hover around you, and then fly off towards the nearest shiny things."</speak>
-						<speak>Girl:"You keep fighting that revolution, man"</speak>
-						<speak>Nails:"Later dude"</speak>
+						<speak>Girl:"Harika. Ver şu sazı"</speak>
+						<speak>Nails:"Aynen öyle. Hey, onu nasıl bağırtacağını öğrenmek ister misin?"</speak>
+						<speak>Girl:"Pek değil. Sadece RADAR kısmı nasıl çalışıyor"</speak>
+						<speak>Nails:"Ha, o zaman... RADAR, şey, en yakın taşı göstererek çalışır. Etrafında süzülür, sonra en yakın parlak şeylere doğru uçar."</speak>
+						<speak>Girl:"Sen o devrimi sürdür be kanka"</speak>
+						<speak>Nails:"Görüşürüz kanka"</speak>
 						<gems amount="-50" />
 						<start scene="get_radar" event="0" />
 					</yes>
 					<no>
-						<speak>Girl:"...Pathetic ..."</speak>
-						<speak>Nails:"Screw you maaaan"</speak>
+						<speak>Girl:"...Acınası..."</speak>
+						<speak>Nails:"Hadi oradan be kankaaa"</speak>
 					</no>
 				</choice>
 				<end />
@@ -960,67 +960,67 @@
 		
 		<scene name="Fingers Init">
 			<event>
-				<speak>Fingers:"Psst... Hey- hey youz."</speak>
-				<speak>Girl:"Who? Me?"</speak>
-				<speak>Fingers:"Youz look like a woman who knows 'er onions. Propa' sort of lady with an eye for a barg'in, eh?"</speak>
-				<speak>Girl:"I... what?"</speak>
-				<speak>Fingers:"'Owz abaat this gen-you-wine Roundex watch. One previous owner, just fell off the back of a lorry. Youzez for the special price of a thousand red gems."</speak>
+				<speak>Fingers:"Pşşt... Hey- hey sen."</speak>
+				<speak>Girl:"Kim? Ben mi?"</speak>
+				<speak>Fingers:"İşini bilen bir hanıma benziyorsun. Pazarlıktan anlayan cinsten bir hanım, ha?"</speak>
+				<speak>Girl:"Ben... ne?"</speak>
+				<speak>Fingers:"Şu hakiki Roundex saate ne dersin. Tek sahibi var, kamyonun arkasından yeni düştü. Sana özel fiyat bin kırmızı taş."</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Fingers:"But I can let it go for eight hundred if youz keep it all very hush-hush. Limited stock y'know..."</speak>
+				<speak>Fingers:"Ama her şeyi gizli tutarsan sekiz yüze bırakırım. Stok sınırlı, bilirsin..."</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Fingers:"Fair enough, fair enough, I can see youz not interested in this old tosh..."</speak>
-				<speak>Girl:"Not by a long sho--"</speak>
-				<speak>Fingers:"Which is why I save my SPECIAL stock for people like youz. Got me some SPECIAL items for my SPECIAL customers."</speak>
-				<speak>Girl:"Why do I get the feeling you're going to try selling me the bridge outside my house?"</speak>
-				<speak>Fingers:"Naa- Nothin like THAT. Got some special sneakers see. And before you start, yes, genuine, not some cheap knock offs"</speak>
+				<speak>Fingers:"Peki, peki, görüyorum bu eski püskü şeyle ilgilenmiyorsun..."</speak>
+				<speak>Girl:"Hiç de değil ilgi--"</speak>
+				<speak>Fingers:"İşte bu yüzden ÖZEL stoğumu senin gibilere saklarım. ÖZEL müşterilerim için ÖZEL mallarım var."</speak>
+				<speak>Girl:"Neden bana evimin önündeki köprüyü satmaya çalışacakmışsın gibi geliyor?"</speak>
+				<speak>Fingers:"Yok- ÖYLE bir şey yok. Özel spor ayakkabılarım var bak. Başlamadan söyleyeyim, evet, hakiki, ucuz taklit değil"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Fingers:"Don't believe me? These come with DASH abilities. Youz know, super speed. Slip 'em on, and Bob's your Uncle - here to the other side of the map no time."</speak>
-				<speak>Girl:"Assuming I believe you here, how much is this going to cost me?"</speak>
+				<speak>Fingers:"İnanmıyor musun? Bunlar ATILMA yeteneğiyle geliyor. Bilirsin, süper hız. Giy bunları, al sana - haritanın öbür ucuna bir anda."</speak>
+				<speak>Girl:"Diyelim inandım, bu bana kaça patlayacak?"</speak>
 				<advance npc="Fingers" />
 				<start scene="Fingers Trade" event="0" />
 			</event>
 			<event>
-				<speak>Fingers:"Ah! Youz back for more of my exceptional wares I take it?"</speak>
-				<speak>Girl:"My wallet and senses of morality and fair-trading are bracing themselves as we speak..."</speak>
+				<speak>Fingers:"Ah! Olağanüstü mallarımdan almaya geri geldin herhalde?"</speak>
+				<speak>Girl:"Cüzdanım, ahlak ve adil ticaret duygularım şu an konuşurken kendini hazırlıyor..."</speak>
 				<start scene="Fingers Trade" event="0" />
 			</event>
 			<event>
-				<speak>Fingers:"So about that watch..."</speak>
+				<speak>Fingers:"Şu saat konusuna gelince..."</speak>
 			</event>
 		</scene>
 		<scene name="Fingers Trade">
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="150">
 					<if>
-						<speak>Fingers:"This is pair of DASH sneakers can be youzez for the low, low price of 150 Gems."</speak>
-						<speak>Girl:"... sure, why not."</speak>
+						<speak>Fingers:"Bu ATILMA ayakkabıları senin olabilir, hem de 150 Taş gibi düşük mü düşük bir fiyata."</speak>
+						<speak>Girl:"... tabii, neden olmasın."</speak>
 						<start scene="Fingers Trade" event="1" />
 					</if>
 					<else>
-						<speak>Fingers:"This is pair of DASH sneakers can be yours for the low, low price of 150 Gems."</speak>
-						<speak>Girl:"Any chance of being able to haggle you down?"</speak>
-						<speak>Fingers:"Sorry luv, no chance. Youz don't want to know what I had to do to get this ka-wality merchandise."</speak>
-						<speak>Girl:"Especially since that'd probably make me an accessory to it..."</speak>
+						<speak>Fingers:"Bu ATILMA ayakkabıları senin olabilir, hem de 150 Taş gibi düşük mü düşük bir fiyata."</speak>
+						<speak>Girl:"Biraz pazarlık şansım var mı?"</speak>
+						<speak>Fingers:"Kusura bakma canım, şansın yok. Bu ka-liteli malı almak için ne yaptığımı bilmek istemezsin."</speak>
+						<speak>Girl:"Hele ki bu beni suç ortağı yapacaksa..."</speak>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 150 gems to the less-than-reputable Squarian dodgy-dealer?</speak>
+				<speak>Pek de güvenilir olmayan Squarian karaborsacıya 150 taş verilsin mi?</speak>
 				<choice>
 					<yes>
-						<speak>Fingers:"Smart choice luv, youz won't regret it in a hurry."</speak>
-						<speak>Girl:"So. How do these sneakers work?"</speak>
-						<speak>Fingers:"Easy as you like really. You double tap LEFT or RIGHT and you sorta start running really quick. While you're dashing you can jump massive distances, and you're too busy to react to being thrown back by damage"</speak>
-						<speak>Girl:"Okay. Thanks."</speak>
-						<speak>Fingers:"((Heh... heh... There's one born every minute.))"</speak>
+						<speak>Fingers:"Akıllıca seçim canım, kolay kolay pişman olmazsın."</speak>
+						<speak>Girl:"Peki. Bu ayakkabılar nasıl çalışıyor?"</speak>
+						<speak>Fingers:"Çok kolay aslında. SOLA ya da SAĞA iki kez hızlıca basarsın ve bir anda çok hızlı koşmaya başlarsın. Atılırken çok uzaklara zıplayabilirsin ve hasar seni geri itse de umursamayacak kadar meşgul olursun"</speak>
+						<speak>Girl:"Tamam. Sağ ol."</speak>
+						<speak>Fingers:"((He... he... Enayi her dakika doğar.))"</speak>
 						<gems amount="-150" />
 						<advance npc="Fingers" />
 						<start scene="get_dash" event="0" />
 					</yes>
 					<no>
-						<speak>Fingers:"Well if youz change your mind, better get back quickly. Ka-wality product like this? Why, I'll be cleared out in no time!"</speak>
-						<speak>Girl:"Just like the warehouse these all vanished from then..."</speak>
+						<speak>Fingers:"Fikrini değiştirirsen çabuk gel. Böyle ka-liteli bir mal mı? Hemen tükenir!"</speak>
+						<speak>Girl:"Tıpkı bunların kaybolduğu depo gibi..."</speak>
 					</no>
 				</choice>
 				<end />
@@ -1029,16 +1029,16 @@
 		
 		<scene name="Joe Init">
 			<event>
-				<speak>Joe:"It's my job to stand around an spout useful information."</speak>
+				<speak>Joe:"Benim işim ortalıkta durup yararlı bilgiler sıralamak."</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Joe:"Am I doing well?"</speak>
-				<speak>Girl:"You haven't told me anything useful yet and I have a feeling you won't ever"</speak>
+				<speak>Joe:"İyi gidiyor muyum?"</speak>
+				<speak>Girl:"Bana henüz yararlı hiçbir şey söylemedin ve hiç söylemeyeceğini sanıyorum"</speak>
 				<start scene="Joe Trade" event="0" />
 			</event>
 			<event>
-				<speak>Joe:"Did you know..."</speak>
+				<speak>Joe:"Biliyor muydun..."</speak>
 				<emote>Girl:angry</emote>
-				<speak>Girl:"Just...SHUT UP. I don't know what possessed me to talk to you again!"</speak>
+				<speak>Girl:"Sadece... SUS. Seninle yine konuşmak nereden aklıma geldi bilmiyorum!"</speak>
 				<emote>Joe:unhappy</emote>
 			</event>
 		</scene>
@@ -1046,59 +1046,59 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="100">
 					<if>
-						<speak>Joe:"For the small price of 100 gems I can teach you the Squarian secret of DOUBLE JUMP!"</speak>
-						<speak>Girl:"I thought you're job was to spout useful information"</speak>
-						<speak>Joe:"Well it is, but you've gotta make a living..."</speak>
+						<speak>Joe:"Yalnızca 100 taşa sana Squarian'ların ÇİFT ZIPLAMA sırrını öğretebilirim!"</speak>
+						<speak>Girl:"Senin işin yararlı bilgi sıralamak sanıyordum"</speak>
+						<speak>Joe:"Öyle ama, insan geçimini de sağlamalı..."</speak>
 						<start scene="Joe Trade" event="1" />
 					</if>
 					<else>
 						<fork_level type="COLLECT">
 							<fork>
-								<speak>Joe:"Did you know that the tenth digit of Pi is 5?"</speak>
-								<speak>Girl:"Why would I need to?"</speak>
+								<speak>Joe:"Pi'nin onuncu basamağının 5 olduğunu biliyor muydun?"</speak>
+								<speak>Girl:"Neden bilmem gereksin ki?"</speak>
 							</fork>
 							<fork>
-								<speak>Joe:"I can tell you that Odontophobia is the fear of teeth!"</speak>
+								<speak>Joe:"Odontofobinin diş korkusu olduğunu söyleyebilirim!"</speak>
 							</fork>
 							<fork>
-								<speak>Joe:"Elephants are the only mammals that can't jump."</speak>
+								<speak>Joe:"Zıplayamayan tek memeli fildir."</speak>
 							</fork>
 							<fork>
-								<speak>Joe:"The surface area of an average-sized brick is 79 cm squared."</speak>
-								<speak>Girl:"Oh come on. What defines an average-sized brick? What country? What material? What BRICKS? Where are you getting these facts from?"</speak>
+								<speak>Joe:"Ortalama boyutta bir tuğlanın yüzey alanı 79 santimetrekaredir."</speak>
+								<speak>Girl:"Hadi ama. Ortalama boyutta tuğla ne demek? Hangi ülke? Hangi malzeme? Hangi TUĞLALAR? Bu bilgileri nereden buluyorsun?"</speak>
 								<emote>Joe:unhappy</emote>
 							</fork>
 							<fork>
-								<speak>Joe:"Cats can hear ultrasound."</speak>
-								<speak>Girl:"I hate cats."</speak>
+								<speak>Joe:"Kediler ultrasesi duyabilir."</speak>
+								<speak>Girl:"Kedilerden nefret ederim."</speak>
 								<emote>Joe:unhappy</emote>
 							</fork>
 						</fork_level>
-						<speak>Girl:"Don't you have some kind of abilities to sell? Apparently everyone else does."</speak>
-						<speak>Joe:"Hey, I'm just trying to break the mould. Besides, you can't afford the DOUBLE JUMP"</speak>
+						<speak>Girl:"Satacak bir yeteneğin yok mu? Görünüşe göre herkesin var."</speak>
+						<speak>Joe:"Hey, ben sadece kalıpları kırmaya çalışıyorum. Hem ÇİFT ZIPLAMA'ya paran yetmez"</speak>
 						<emote>Girl:elipses</emote>
-						<speak>Girl:"Here's a useful fact for YOU then, being original is not always a good idea."</speak>
+						<speak>Girl:"O zaman SANA yararlı bir bilgi: özgün olmak her zaman iyi fikir değildir."</speak>
 						<emote>Joe:unhappy</emote>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 100 gems to the Squarian who is full of "Useful Information"</speak>
+				<speak>"Yararlı Bilgi" dolu Squarian'a 100 taş verilsin mi?</speak>
 				<choice>
 					<yes>
-						<speak>Joe:"Did you know that the DOUBLE JUMP is TOTALLY SWEET?"</speak>
-						<speak>Girl:"Now this is a fact I can use! What does it do?"</speak>
-						<speak>Joe:"It lets you jump...TWICE."</speak>
-						<speak>Girl:"I can do that already..."</speak>
-						<speak>Joe:"Yeah, but can you jump again whilst you are already in the air?!"</speak>
-						<speak>Girl:"I guess I will... once you have given me the bloody skill"</speak>
+						<speak>Joe:"ÇİFT ZIPLAMA'nın MÜTHİŞ HAVALI olduğunu biliyor muydun?"</speak>
+						<speak>Girl:"İşte işime yarayacak bir bilgi! Ne işe yarıyor?"</speak>
+						<speak>Joe:"Zıplamanı sağlıyor...İKİ KEZ."</speak>
+						<speak>Girl:"Onu zaten yapabiliyorum..."</speak>
+						<speak>Joe:"Evet ama havadayken tekrar zıplayabiliyor musun?!"</speak>
+						<speak>Girl:"Galiba zıplayacağım... sen bana şu lanet yeteneği verince"</speak>
 						<advance npc="Joe" />
 						<gems amount="-100" />
 						<start scene="get_double" event="0" />
 					</yes>
 					<no>
-						<speak>Joe:"Come back when you want to hear more interesting facts."</speak>
+						<speak>Joe:"Daha ilginç bilgiler duymak istersen gel."</speak>
 						<emote>Joe:happy</emote>
 					</no>
 				</choice>
@@ -1108,79 +1108,79 @@
 		
 		<scene name="Brains Init">
 			<event>
-				<speak>Brains:"I know, and I see all"</speak>
-				<speak>Girl:"You're not going to start quoting facts at me, are you?"</speak>
-				<speak>Brains:"No. Not only because I know it aggravates you, but because I know you don't have time for this."</speak>
-				<speak>Girl:"What are you-"</speak>
-				<speak>Brains:"talking about? I know what is happening to this world. I know all of it. Everything"</speak>
-				<speak>Girl:"All of what?"</speak>
-				<speak>Brains:"All of how this world works. Everything from the reason behind the Squarian and Roundite Wars..."</speak>
-				<speak>Brains:"... to why this world only has two dimensions and hundreds of magical gems"</speak>
-				<speak>Girl:"Then can you explain to me why I--"</speak>
-				<speak>Brains:"No. Fortunately I do not spoil the ending for you."</speak>
-				<speak>Girl:"That sounds like a cop out..."</speak>
-				<speak>Brains:"In good time, you will discover the reason behind it all. Unless this window gets closed in frustration."</speak>
-				<speak>Girl:"... now you're just spouting gibberish"</speak>
-				<speak>Brains:"Be that as it may, my purpose within this world, other than knowing everything, is to provide you an ability. Listen to my wisdom."</speak>
+				<speak>Brains:"Bilirim ve her şeyi görürüm"</speak>
+				<speak>Girl:"Bana bilgi sıralamaya başlamayacaksın, değil mi?"</speak>
+				<speak>Brains:"Hayır. Yalnızca seni sinirlendirdiğini bildiğim için değil, buna vaktin olmadığını da bildiğim için."</speak>
+				<speak>Girl:"Sen neden-"</speak>
+				<speak>Brains:"bahsediyorum? Bu dünyaya ne olduğunu biliyorum. Hepsini biliyorum. Her şeyi"</speak>
+				<speak>Girl:"Neyin hepsini?"</speak>
+				<speak>Brains:"Bu dünyanın nasıl işlediğinin hepsini. Squarian ve Roundite Savaşlarının sebebinden..."</speak>
+				<speak>Brains:"... bu dünyanın neden yalnızca iki boyutu ve yüzlerce sihirli taşı olduğuna kadar"</speak>
+				<speak>Girl:"O zaman bana neden benim--"</speak>
+				<speak>Brains:"Hayır. Neyse ki sonunu sana söyleyip bozmam."</speak>
+				<speak>Girl:"Bu kaçamak bir cevap gibi..."</speak>
+				<speak>Brains:"Zamanı gelince her şeyin ardındaki sebebi keşfedeceksin. Bu pencere sinirle kapatılmazsa tabii."</speak>
+				<speak>Girl:"... artık saçmalıyorsun"</speak>
+				<speak>Brains:"Öyle olsun; bu dünyadaki amacım, her şeyi bilmenin yanı sıra, sana bir yetenek vermek. Bilgeliğimi dinle."</speak>
 				<advance npc="Brains" />
 				<start scene="Brains Trade" event="0" />
 			</event>
 			<event>
-				<speak>Brains:"I knew you would be back"</speak>
-				<speak>Girl:"Weirdo..."</speak>
+				<speak>Brains:"Geri geleceğini biliyordum"</speak>
+				<speak>Girl:"Tuhaf..."</speak>
 				<start scene="Brains Trade" event="0" />
 			</event>
 			<event>
-				<speak>Brains:"You bought HARDY from Hulker Roundite I see"</speak>
-				<speak>Brains:"How on Earth did you put up with his poems?"</speak>
-				<speak>Girl:"... how did you kn--"</speak>
-				<speak>Brains:"I know, and I see all."</speak>
-				<speak>Brains:"I knew you would attempt his challenge. And so I priced my ability above your means"</speak>
-				<speak>Girl:"I... I..."</speak>
-				<speak>Brains:"Would you like to know the secrets to time travel?"</speak>
+				<speak>Brains:"SAĞLAMLIK'ı Hulker Roundite'tan aldığını görüyorum"</speak>
+				<speak>Brains:"Onun şiirlerine nasıl katlandın?"</speak>
+				<speak>Girl:"... nereden bil--"</speak>
+				<speak>Brains:"Bilirim ve her şeyi görürüm."</speak>
+				<speak>Brains:"Onun meydan okumasını deneyeceğini biliyordum. Bu yüzden yeteneğime gücünün yetmeyeceği bir fiyat koydum"</speak>
+				<speak>Girl:"Ben... ben..."</speak>
+				<speak>Brains:"Zaman yolculuğunun sırlarını öğrenmek ister misin?"</speak>
 				<advance npc="Brains" />
 			</event>
 			<event>
-				<speak>Brains:"Trouble sleeping?"</speak>
+				<speak>Brains:"Uyumakta zorlanıyor musun?"</speak>
 				<flash col="0xFFFFFF00" dur="1" />
-				<speak>Girl:"... shut up."</speak>
-				<speak>Brains:"He wasn't responsible for the fence you know."</speak>
-				<speak>Girl:"SHUT. UP."</speak>
-				<speak>Brains:"He's only doing his job you know..."</speak>
-				<speak>Girl:"SHUT. UP."</speak>
+				<speak>Girl:"... sus."</speak>
+				<speak>Brains:"Çit onun suçu değildi, biliyorsun."</speak>
+				<speak>Girl:"SUS. ARTIK."</speak>
+				<speak>Brains:"O sadece işini yapıyor, biliyorsun..."</speak>
+				<speak>Girl:"SUS. ARTIK."</speak>
 				<emote>Girl:angry</emote>
 				<advance npc="Brains" />
 			</event>
 			<event>
-				<speak>Brains:"Trouble sleeping?"</speak>
+				<speak>Brains:"Uyumakta zorlanıyor musun?"</speak>
 				<flash col="0xFFFFFF00" dur="1" />
-				<speak>Girl:"... shut up."</speak>
-				<speak>Brains:"He wasn't responsible for the fence you know."</speak>
-				<speak>Girl:"SHUT. UP."</speak>
+				<speak>Girl:"... sus."</speak>
+				<speak>Brains:"Çit onun suçu değildi, biliyorsun."</speak>
+				<speak>Girl:"SUS. ARTIK."</speak>
 				<emote>Girl:angry</emote>
 				<advance npc="Brains" />
 			</event>
 			<event>
-				<speak>Brains:"Acknowledge the Adverts."</speak>
+				<speak>Brains:"Reklamları takdir et."</speak>
 				<emote>Girl:?</emote>
-				<speak>Brains:"The game designer spent a lot of time working on this game that you have spent a fairly long time playing, for less than a minimum wage in return."</speak>
-				<speak>Brains:"Even with a sponsorship payment, the amount of time spent making this full time would have been better spent at a fast food franchise."</speak>
-				<speak>Brains:"The least you could do is click on the adverts, or turn off Adblock while playing these games so that they can support future game production."</speak>
-				<speak>Girl:"But they're aggravating. They break immersion and form a barrier to play."</speak>
-				<speak>Brains:"The alternative is to charge for in game content, or even for the games themselves, and this is something people are not prepared to do for Flash games."</speak>
-				<speak>Brains:"People will even to go as far as to crack, decompile and pirate the very games they seek to enjoy."</speak>
-				<speak>Girl:"I'm sure most people would want to help out independent game developers who provide so much content for the Internet- especially if it means no more adverts."</speak>
-				<speak>Brains:"We can only hope... otherwise the Web will be full of lowest common denominator casual games full of advertisements, with only a few gifted souls seeking to produce really interesting pieces for next to nothing..."</speak>
-				<speak>Internet Awareness has levelled up!</speak>
+				<speak>Brains:"Oyun tasarımcısı, senin epey uzun süredir oynadığın bu oyun üzerinde asgari ücretten az bir karşılık için çok zaman harcadı."</speak>
+				<speak>Brains:"Sponsorluk ödemesiyle bile, bunu tam zamanlı yapmaya harcanan zaman bir fast food zincirinde daha iyi değerlendirilirdi."</speak>
+				<speak>Brains:"Yapabileceğin en küçük şey reklamlara tıklamak ya da bu oyunları oynarken Adblock'u kapatmak; böylece gelecekteki oyunlar desteklenir."</speak>
+				<speak>Girl:"Ama sinir bozucular. Oyuna dalmayı bozuyorlar ve oynamaya engel oluyorlar."</speak>
+				<speak>Brains:"Alternatifi oyun içi içerik ya da oyunların kendisi için para istemek; insanlar da Flash oyunlar için buna hazır değil."</speak>
+				<speak>Brains:"İnsanlar keyif almak istedikleri oyunları kırmaya, kaynak koduna dökmeye ve korsanlamaya kadar bile giderler."</speak>
+				<speak>Girl:"Eminim çoğu insan internete bu kadar içerik sağlayan bağımsız oyun geliştiricilerine yardım etmek ister- hele ki reklamların biteceği anlamına geliyorsa."</speak>
+				<speak>Brains:"Ancak umabiliriz... yoksa internet reklam dolu, en sıradan gündelik oyunlarla dolacak; yalnızca birkaç yetenekli ruh neredeyse bedavaya gerçekten ilginç işler üretmeye çalışacak..."</speak>
+				<speak>İnternet Bilinci seviye atladı!</speak>
 				<codex item="InternetAwareness" />
 				<advance npc="Brains" />
 			</event>
 			<event>
-				<speak>Brains:"Trouble sleeping?"</speak>
+				<speak>Brains:"Uyumakta zorlanıyor musun?"</speak>
 				<flash col="0xFFFF00FF" dur="1" />
-				<speak>Girl:"... shut up."</speak>
-				<speak>Brains:"He wasn't responsible for the fence you know."</speak>
-				<speak>Girl:"SHUT. UP."</speak>
+				<speak>Girl:"... sus."</speak>
+				<speak>Brains:"Çit onun suçu değildi, biliyorsun."</speak>
+				<speak>Girl:"SUS. ARTIK."</speak>
 				<emote>Girl:angry</emote>
 			</event>
 		</scene>
@@ -1188,43 +1188,43 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="150">
 					<if>
-						<speak>Brains:"For 150 gems I will sell you the HARDY skill"</speak>
-						<speak>Brains:"And I already know that you have enough to purchase it, and went through a lot of trouble to obtain them"</speak>
-						<speak>Girl:"And do I buy it from you?"</speak>
-						<speak>Brains:"You make a choice, entirely determined by another's actions."</speak>
-						<speak>Girl:"Another cop out..."</speak>
+						<speak>Brains:"150 taşa sana SAĞLAMLIK yeteneğini satarım"</speak>
+						<speak>Brains:"Ve almaya yetecek kadar taşın olduğunu, onları elde etmek için çok uğraştığını zaten biliyorum"</speak>
+						<speak>Girl:"Peki senden alıyor muyum?"</speak>
+						<speak>Brains:"Tamamen başkasının eylemleriyle belirlenen bir seçim yaparsın."</speak>
+						<speak>Girl:"Yine kaçamak bir cevap..."</speak>
 						<emote>Girl:angry</emote>
 						<start scene="Brains Trade" event="1" />
 					</if>
 					<else>
-						<speak>Brains:"For 150 gems I will sell you the HARDY skill."</speak>
-						<speak>Brains:"Return when you have collected this many."</speak>
-						<speak>Girl:"Since you 'know everything'..."</speak>
-						<speak>Brains:"No. I do not teach you it early knowing that you will eventually return to me with 150 gems."</speak>
-						<speak>Girl:"But if you know it's going to happen..."</speak>
-						<speak>Brains:"Alternatives exist. That is all I say here"</speak>
-						<speak>Girl:"Somehow omniscience..."</speak>
-						<speak>Brains:"... isn't everything it is cracked up to be? Only from your perspective."</speak>
+						<speak>Brains:"150 taşa sana SAĞLAMLIK yeteneğini satarım."</speak>
+						<speak>Brains:"Bu kadar topladığında geri dön."</speak>
+						<speak>Girl:"Madem 'her şeyi biliyorsun'..."</speak>
+						<speak>Brains:"Hayır. Sonunda bana 150 taşla döneceğini bilerek onu sana erkenden öğretmem."</speak>
+						<speak>Girl:"Ama olacağını biliyorsan..."</speak>
+						<speak>Brains:"Başka olasılıklar da var. Burada söyleyeceğim bu kadar"</speak>
+						<speak>Girl:"Her şeyi bilmek bir şekilde..."</speak>
+						<speak>Brains:"... sanıldığı kadar iyi bir şey değil mi? Yalnızca senin açından."</speak>
 						<emote>Girl:angry</emote>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 150 gems to the omniscient Squarian?</speak>
+				<speak>Her şeyi bilen Squarian'a 150 taş verilsin mi?</speak>
 				<choice>
 					<yes>
-						<speak>Brains:"The HARDY skill is yours..."</speak>
-						<speak>Girl:"I feel there was a better way to get this skill."</speak>
-						<speak>Brains:"There potentially was. But you chose this method instead. The timestream has been realigned. Go now and finish what you started."</speak>
-						<speak>Girl:"This makes my head ache."</speak>
+						<speak>Brains:"SAĞLAMLIK yeteneği artık senin..."</speak>
+						<speak>Girl:"Bu yeteneği almanın daha iyi bir yolu varmış gibi geliyor."</speak>
+						<speak>Brains:"Belki vardı. Ama sen bu yolu seçtin. Zaman akışı yeniden hizalandı. Şimdi git ve başladığın işi bitir."</speak>
+						<speak>Girl:"Bu başımı ağrıtıyor."</speak>
 						<gems amount="-150" />
 						<start scene="get_hardy"/>
 					</yes>
 					<no>
-						<speak>Brains:"It is interesting how much you are trying to deny fate"</speak>
-						<speak>Girl:"Hey. I have free will remember! You can't tell me there's someone up there pulling my strings, telling me what to do!"</speak>
-						<speak>Brains:"More accurately, they're at a keyboard..."</speak>
+						<speak>Brains:"Kaderi inkar etmeye bu kadar çalışman ilginç"</speak>
+						<speak>Girl:"Hey. Özgür irademin olduğunu unutma! Yukarıda biri iplerimi çekip ne yapacağımı söylüyor diyemezsin!"</speak>
+						<speak>Brains:"Daha doğrusu, klavyenin başındalar..."</speak>
 						<emote>Girl:?</emote>
 					</no>
 				</choice>
@@ -1234,28 +1234,28 @@
 		
 		<scene name="Gordon Init">
 			<event>
-				<speak>Gordon:"Boo!..."</speak>
+				<speak>Gordon:"Böö!..."</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Girl:"Is that supposed to be scary?"	</speak>
-				<speak>Gordon:"I suppose... I think I'm having a bit of an identity crisis."</speak>
-				<speak>Girl:"Well you certainly don't make a very good ghost"</speak>
+				<speak>Girl:"Bunun korkutucu olması mı gerekiyordu?"	</speak>
+				<speak>Gordon:"Galiba... sanırım biraz kimlik bunalımı yaşıyorum."</speak>
+				<speak>Girl:"Pek iyi bir hayalet olmadığın kesin"</speak>
 				<emote>Gordon:unhappy</emote>
-				<speak>Gordon:"Tell you what though. Unlike other ghosts I'll trade with you for the secrets of healing."</speak>
-				<speak>Girl:"Because they clearly worked for you SO WELL..."</speak>
+				<speak>Gordon:"Ama bak ne diyeceğim. Öteki hayaletlerin aksine, iyileşmenin sırlarını sana takas ederim."</speak>
+				<speak>Girl:"Çünkü sana ÇOK İYİ yaradıkları belli..."</speak>
 				<advance npc="Gordon" />
 				<start scene="Gordon Trade" event="0" />
 			</event>
 			<event>
-				<speak>Gordon:"Boo!..."</speak>
-				<speak>Girl:"...Ahhhh!?"	</speak>
-				<speak>Gordon:"You know... you could try being frightening, just a little"</speak>
+				<speak>Gordon:"Böö!..."</speak>
+				<speak>Girl:"...Aaaah!?"	</speak>
+				<speak>Gordon:"Biliyor musun... biraz korkutucu olmayı deneyebilirsin"</speak>
 				<emote>Gordon:unhappy</emote>
 				<start scene="Gordon Trade" event="0" />
 			</event>
 			<event>
-				<speak>Gordon:"Woooooo!! I'm a ghost!"</speak>
-				<speak>Girl:"OH NOES A ZOMBIE GOAST"</speak>
-				<speak>Gordon:"No, no. Just a regular ghost. No Zombies... and with 'ghost' spelt with an H"</speak>
+				<speak>Gordon:"Huuuuu!! Ben bir hayaletim!"</speak>
+				<speak>Girl:"AMAN TANRIM BİR ZOMBİ HAYLET"</speak>
+				<speak>Gordon:"Hayır, hayır. Sıradan bir hayalet. Zombi yok... ve 'hayalet' de A ile yazılır"</speak>
 				<emote>Girl:elipses</emote>
 			</event>
 		</scene>
@@ -1263,38 +1263,38 @@
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="100">
 					<if>
-						<speak>Gordon:"So, 100 gems for the REGEN trait, how about it?"</speak>
-						<speak>Girl:"What an earth would someone who doesn't even have a body want with gems?"	</speak>
-						<speak>Gordon:"Ghosts have a very complex mating ritual, y'know..."</speak>
-						<speak>Girl:"I think I've heard enough!"	</speak>
+						<speak>Gordon:"Peki, YENİLENME özelliği için 100 taş, ne dersin?"</speak>
+						<speak>Girl:"Bedeni bile olmayan biri taşları ne yapsın?"	</speak>
+						<speak>Gordon:"Hayaletlerin çok karmaşık bir çiftleşme ritüeli var, biliyorsun..."</speak>
+						<speak>Girl:"Bu kadarı yeter, duydum!"	</speak>
 						<start scene="Gordon Trade" event="1" />
 					</if>
 					<else>
-						<speak>Gordon:"It's 100 gems for the REGEN trait. But you don't have enough."</speak>
-						<speak>Girl:"And you couldn't frighten a pigeon."</speak>
+						<speak>Gordon:"YENİLENME özelliği 100 taş. Ama yeterince taşın yok."</speak>
+						<speak>Girl:"Sen de bir güvercini bile korkutamazsın."</speak>
 						<emote>Gordon:unhappy</emote>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 100 gems to the Squarian who isn't very good at haunting?</speak>
+				<speak>Hayalet olmayı pek beceremeyen Squarian'a 100 taş verilsin mi?</speak>
 				<choice>
 					<yes>
-						<speak>Gordon:"So REGEN. Well, it works by healing back the damage you have taken-"</speak>
-						<speak>Gordon:"I guess I can rest in peace now."</speak>
-						<speak>Girl:"Don't start that!"</speak>
-						<speak>Gordon:"What?"</speak>
-						<speak>Girl:"Spinning of a bunch of bad ghost puns instead of trying to scare people."</speak>
-						<speak>Gordon:"It wasn't a joke."</speak>
+						<speak>Gordon:"YENİLENME işte. Aldığın hasarı geri iyileştirerek çalışır-"</speak>
+						<speak>Gordon:"Artık huzur içinde yatabilirim galiba."</speak>
+						<speak>Girl:"Başlama şimdi!"</speak>
+						<speak>Gordon:"Ne?"</speak>
+						<speak>Girl:"İnsanları korkutmaya çalışmak yerine bir sürü kötü hayalet esprisi yapmaya."</speak>
+						<speak>Gordon:"Şaka değildi."</speak>
 						<emote>Gordon:unhappy</emote>
-						<speak>Girl:"Look, here are the gems and lets just not talk about this again, okay?"</speak>
+						<speak>Girl:"Bak, al şu taşları ve bu konuyu bir daha konuşmayalım, tamam mı?"</speak>
 						<advance npc="Gordon" />
 						<gems amount="-100" />
 						<start scene="get_regen" event="0" />
 					</yes>
 					<no>
-						<speak>Gordon:"Come back and walk over my grave any time"</speak>
+						<speak>Gordon:"İstediğin zaman gel, mezarımın üstünde yürü"</speak>
 					</no>
 				</choice>
 				<end />
@@ -1303,74 +1303,74 @@
 		
 		<scene name="Junior Init">
 			<event>
-				<speak>Junior:"WAAAAA!! WAAAAAAAAAAAAAH!!-----"</speak>
+				<speak>Junior:"VAAAAA!! VAAAAAAAAAAAAAH!!-----"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Junior:"WAAAAA!! WAAAAAAAAAAAH!!-----"</speak>
-				<speak>Girl:"I'm not sure how to comfort a baby with a television for a head..."</speak>
-				<speak>Junior:"WAAAAAAA!! WAAAAAAAAAH!!-----"</speak>
-				<speak>Girl:"Maybe it comes with a mute button..."</speak>
-				<speak>Junior:"WAAAAAAA!! WAAAAAAAAAH!!-----"</speak>
-				<speak>Junior:"GEMS! WAAAAAAAH!-----"</speak>
+				<speak>Junior:"VAAAAA!! VAAAAAAAAAAAH!!-----"</speak>
+				<speak>Girl:"Kafası televizyon olan bir bebeği nasıl avutacağımı bilmiyorum..."</speak>
+				<speak>Junior:"VAAAAAAA!! VAAAAAAAAAH!!-----"</speak>
+				<speak>Girl:"Belki sessiz düğmesi vardır..."</speak>
+				<speak>Junior:"VAAAAAAA!! VAAAAAAAAAH!!-----"</speak>
+				<speak>Junior:"TAŞ! VAAAAAAAH!-----"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Junior:"GEMS! WAAAAAAAH!-----"</speak>
-				<speak>Girl:"Okay! Okay! Gems. Fine! I can get gems!"</speak>
+				<speak>Junior:"TAŞ! VAAAAAAAH!-----"</speak>
+				<speak>Girl:"Tamam! Tamam! Taş. Peki! Taş bulabilirim!"</speak>
 				<emote>Junior:happy</emote>
-				<speak>Junior:"Baah baah! Goo-goo bah bah!"</speak>
-				<speak>Girl:"But in return you have to be reee--ally quiet."</speak>
-				<speak>Junior:"Buh? RADAR bahh baah waa?"</speak>
-				<speak>Girl:"... yeah sure, and the RADAR skill..."</speak>
+				<speak>Junior:"Baah baah! Gu-gu bah bah!"</speak>
+				<speak>Girl:"Ama karşılığında çooo--k sessiz olacaksın."</speak>
+				<speak>Junior:"Buh? RADAR bahh baah vaa?"</speak>
+				<speak>Girl:"... evet tabii, bir de RADAR yeteneği..."</speak>
 				<advance npc="Junior" />
 				<start scene="Junior Trade" event="0" />
 			</event>
 			<event>
-				<speak>Junior:"WAAAAAAAAAAAAAAAAAAAAAAAAAH----"</speak>
-				<speak>Girl:"Shush now. Shush now... got you some gems to play with..."</speak>
+				<speak>Junior:"VAAAAAAAAAAAAAAAAAAAAAAAAAH----"</speak>
+				<speak>Girl:"Şşş hadi. Şşş... sana oynaman için taş getirdim..."</speak>
 				<start scene="Junior Trade" event="0" />
 			</event>
 			<event>
 				<speak>Junior:"zZz... zZz... zZz..."</speak>
 				<emote>Junior:happy</emote>
 				<emote>Girl:happy</emote>
-				<speak>Junior:"WAAAAAAAAAAAAAAAAAAAHH----"</speak>
-				<speak>Girl:"Oh for the love of-"</speak>
+				<speak>Junior:"VAAAAAAAAAAAAAAAAAAAHH----"</speak>
+				<speak>Girl:"Allah aşkına-"</speak>
 				<advance npc="Junior" />
 			</event>
 			<event>
-				<speak>Junior:"WAAAAAAAAAAAAAAAAAAAHH----"</speak>
+				<speak>Junior:"VAAAAAAAAAAAAAAAAAAAHH----"</speak>
 			</event>
 		</scene>
 		<scene name="Junior Trade">
 			<event>
 				<case var1="Girl.gems" is="greater than" var2="150">
 					<if>
-						<speak>Girl:"Is this going to be enough?"</speak>
+						<speak>Girl:"Bu yeter mi?"</speak>
 						<emote>Junior:elipses</emote>
-						<speak>Junior:"Googaa GEMS gaa! Gaagaa! "</speak>
-						<speak>Girl:"Somehow that makes sense. 150 for the RADAR skill?"</speak>
+						<speak>Junior:"Guga TAŞ gaa! Gaagaa! "</speak>
+						<speak>Girl:"Nedense bu mantıklı geliyor. RADAR yeteneği için 150 mi?"</speak>
 						<speak>Junior:"Gaa!"</speak>
 						<start scene="Junior Trade" event="1" />
 					</if>
 					<else>
-						<speak>Girl:"Is this going to be enough?"</speak>
+						<speak>Girl:"Bu yeter mi?"</speak>
 						<emote>Junior:elipses</emote>
-						<speak>Junior:"WAAAAAAAAAAAAH! GEMS!! WAAAAAAAH!"</speak>
-						<speak>Girl:"Apparently not..."</speak>
-						<speak>Junior:"WAAAAAAAAAAAAH! GEMS!! WAAAAAAAH!"</speak>
+						<speak>Junior:"VAAAAAAAAAAAAH! TAŞ!! VAAAAAAAH!"</speak>
+						<speak>Girl:"Galiba yetmiyor..."</speak>
+						<speak>Junior:"VAAAAAAAAAAAAH! TAŞ!! VAAAAAAAH!"</speak>
 						<end />
 					</else>
 				</case>
 			</event>
 			<event>
-				<speak>Give 150 gems to the screaming baby Squarian?</speak>
+				<speak>Çığlık atan bebek Squarian'a 150 taş verilsin mi?</speak>
 				<choice>
 					<yes>
-						<speak>Junior:"Bah bah! Gems! Baa! Eee!"</speak>
+						<speak>Junior:"Bah bah! Taş! Baa! İii!"</speak>
 						<emote>Junior:happy</emote>
-						<speak>Junior:"Gah boo boo bah. Bah bah. Goo gaa gah boo bah bah RADAR boo bah!"</speak>
-						<speak>Girl:"I think you just said that the RADAR skill works by hovering around me, and flying towards the nearest gems to my location."</speak>
-						<speak>Girl:"... right?"</speak>
+						<speak>Junior:"Gah bu bu bah. Bah bah. Gu gaa gah bu bah bah RADAR bu bah!"</speak>
+						<speak>Girl:"Galiba RADAR yeteneğinin etrafımda süzülüp bulunduğum yere en yakın taşlara doğru uçtuğunu söyledin."</speak>
+						<speak>Girl:"... değil mi?"</speak>
 						<speak>Junior:"Gaa!"</speak>
-						<speak>Girl:"Good baby. You go back to sleep now"</speak>
+						<speak>Girl:"Aferin bebeğe. Hadi şimdi yine uyu"</speak>
 						<emote>Junior:happy</emote>
 						<speak>Junior:"zzz"</speak>
 						<gems amount="-150" />
@@ -1378,9 +1378,9 @@
 						<start scene="get_radar" event="0" />
 					</yes>
 					<no>
-						<speak>Junior:"WAAAAAAAAAAAAH! WAAAAAAH!! WAAAAAAAH!"</speak>
+						<speak>Junior:"VAAAAAAAAAAAAH! VAAAAAAH!! VAAAAAAAH!"</speak>
 						<emote>Junior:angry</emote>
-						<speak>Girl:"Maybe that wasn't the smartest thing to do..."</speak>
+						<speak>Girl:"Belki de bu yaptığım en akıllıca şey değildi..."</speak>
 					</no>
 				</choice>
 				<end />
@@ -1388,10 +1388,10 @@
 		</scene>
 		<scene name="Lock Init">
 			<event>
-			<speak>This door requires 100 Gems to open</speak>
+			<speak>Bu kapıyı açmak için 100 Taş gerekiyor</speak>
 			<case var1="Girl.gems" is="greater than" var2="100">
 				<if>
-					<speak>Trade 100 gems to open the door?</speak>
+					<speak>Kapıyı açmak için 100 taş verilsin mi?</speak>
 					<choice>
 						<yes>
 							<gems amount="-100" />
@@ -1408,7 +1408,7 @@
 				</case>
 			</event>
 			<event>
-				<speak>Door opening sequance activated</speak>
+				<speak>Kapı açma işlemi başlatıldı</speak>
 				<function>Lock:open</function>
 				<function>Pipe:open</function>
 				<function>Door:open</function>
@@ -1417,13 +1417,13 @@
 		</scene>
 		<scene name="Comp Init">
 			<event>
-				<speak>Comp:Activating biological scan</speak>
-				<speak>Comp:Running impartiality matrix</speak>
-				<speak>Comp:Biological Scan Complete, I have detected a number of large irregularities in your memory. Do you want me to attempt to repair them?</speak>
+				<speak>Comp:Biyolojik tarama başlatılıyor</speak>
+				<speak>Comp:Tarafsızlık matrisi çalıştırılıyor</speak>
+				<speak>Comp:Biyolojik Tarama Tamamlandı, hafızanda çok sayıda büyük düzensizlik saptadım. Onarmayı denememi ister misin?</speak>
 				<choice>
 					<yes>
 						<function>Comp:runProgram</function>
-						<speak>Comp:Scan Complete</speak>
+						<speak>Comp:Tarama Tamamlandı</speak>
 						<case var1="Achievement.MaxLevel" is="==" var2="true">
 							<if>
 								<case var1="Achievement.MaxLevel" is="==" var2="true">
@@ -1432,32 +1432,32 @@
 										<start scene="Memory Restore" event="0" />
 									</if>
 									<else>
-										<speak>Comp: You lack the minimum required levels to run MemRest.exe. Return when you have 5 levels in each of the basic skills: RUN,JUMP,HEAL,FORTITUDE and COLLECT.</speak>
+										<speak>Comp: MemRest.exe'yi çalıştırmak için gereken en düşük seviyelerin yok. Temel becerilerin her birinde 5 seviyen olunca dön: KOŞMA, ZIPLAMA, İYİLEŞME, DAYANIKLILIK ve TOPLAMA.</speak>
 									</else>
 								</case>
 							</if>
 							<else>
-								<speak>Comp:Error. Maximum Potential too low</speak>
-								<speak>Comp:Return when Levels are Increased</speak>
-								<speak>Comp:System Error. Abort, Retry or Fail?</speak>
+								<speak>Comp:Hata. En Yüksek Potansiyel çok düşük</speak>
+								<speak>Comp:Seviyeler Artınca Dön</speak>
+								<speak>Comp:Sistem Hatası. İptal, Yeniden Dene ya da Başarısız?</speak>
 							</else>
 						</case>
 					</yes>
 					<no>
-						<speak>Girl:I think I'll pass</speak>
-						<speak>Comp:Program Terminated</speak>
+						<speak>Girl:Ben geçeyim galiba</speak>
+						<speak>Comp:Program Sonlandırıldı</speak>
 					</no>
 				</choice>	
 			</event>
 			<event>
-				<speak>Comp:Checking Game Complete Functions</speak>
+				<speak>Comp:Oyun Tamamlama İşlevleri Denetleniyor</speak>
 				<case var1="Achievement.stat_everything_done" is="equal to" var2="true">
 					<if>
-						<speak>Unlock 100% completion rewards (WARNING - On Exit you will be returned to the title screen of Level Up!)</speak>
+						<speak>%100 tamamlama ödüllerini aç (UYARI - Çıkışta Level Up!'ın başlık ekranına döneceksin)</speak>
 						<choice>
 							<yes>
-								<speak>Execute Program SAB-L3:
-Are you sure? You will loose all unsaved progress since the last game day!</speak>
+								<speak>SAB-L3 Programını Çalıştır:
+Emin misin? Son oyun gününden beri kaydedilmemiş tüm ilerlemeni kaybedeceksin!</speak>
 								<choice>
 									<yes>
 										<function>Comp:loadDemo</function>
@@ -1471,21 +1471,21 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 						</choice>
 					</if>
 					<else>	
-						<speak>Get 100% completion rating for a special bonus!</speak>
+						<speak>Özel bir ödül için %100 tamamlama derecesine ulaş!</speak>
 					</else>
 				</case>
-				<speak>Retrive game complete code?</speak>
+				<speak>Oyun tamamlama kodu alınsın mı?</speak>
 				<choice>
 					<yes>
-						<speak>Save Game Code (Copy carry over data into Gather Up)</speak>
+						<speak>Oyun Kodunu Kaydet (Gather Up'a aktarılacak verileri kopyala)</speak>
 						<function>Girl:showCode</function>
-						<speak>Done</speak>
+						<speak>Bitti</speak>
 						<function>Girl:killCode</function>
 					</yes>
 					<no>
 					</no>
 				</choice>
-				<speak>Re-watch ending/credits?</speak>
+				<speak>Son/jenerik yeniden izlensin mi?</speak>
 						<choice>
 							<yes>
 								<start scene="Memory Restore" event="0" />
@@ -1594,7 +1594,7 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="get_dash">
 			<event>
 				<skill name="DASH" />
-				<speak>You learned the DASH skill. You record how to use this skill in your CODEX</speak>
+				<speak>ATILMA yeteneğini öğrendin. Bu yeteneğin nasıl kullanılacağını KODEKS'ine yazıyorsun</speak>
 				<advance npc="Fleet"  event="2"/>
                 <advance npc="Fingers" event="2" />
 			</event>
@@ -1602,7 +1602,7 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="get_double">
 			<event>
 				<skill name="DOUBLE" />
-				<speak>You learned the DOUBLE JUMP skill. It's important enough that you write it down in your CODEX</speak>
+				<speak>ÇİFT ZIPLAMA yeteneğini öğrendin. KODEKS'ine yazacak kadar önemli</speak>
 				<advance npc="Joy"  event="2"/>
                 <advance npc="Joe" event="1" />
 			</event>
@@ -1610,13 +1610,13 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="get_hardy">
 			<event>
 				<skill name="HARDY" />
-				<speak>You learned how to be HARDY. You write it down in your CODEX.</speak>
+				<speak>SAĞLAM olmayı öğrendin. Bunu KODEKS'ine yazıyorsun.</speak>
 				<advance npc="Hulker"  event="2"/>
                 <advance npc="Brains" event="3" />
 			</event>
 			<event>
 				<skill name="HARDY" />
-				<speak>You learned how to be HARDY. You write it down in your CODEX.</speak>
+				<speak>SAĞLAM olmayı öğrendin. Bunu KODEKS'ine yazıyorsun.</speak>
 				<advance npc="Hulker"  event="2"/>
                 <advance npc="Brains" event="2" />
 			</event>
@@ -1624,7 +1624,7 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="get_regen">
 			<event>
 				<skill name="REGEN" />
-				<speak>You learned how to REGEN. You scribble down some notes on it in your CODEX.</speak>
+				<speak>YENİLENME'yi öğrendin. KODEKS'ine bununla ilgili birkaç not karalıyorsun.</speak>
 				<advance npc="Gordon" event="2"/>
                 <advance npc="Mama" event="2"/>
 			</event>
@@ -1632,7 +1632,7 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="get_radar">
 			<event>
 				<skill name="RADAR" />
-				<speak>You learned the RADAR skill. Your CODEX has been updated to show you how it's used.</speak>
+				<speak>RADAR yeteneğini öğrendin. KODEKS'in nasıl kullanıldığını gösterecek şekilde güncellendi.</speak>
 				<advance npc="Nails"  event="2" />
                 <advance npc="Junior" event="2" />
 			</event>
@@ -1641,14 +1641,14 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="nightmare_win">
 			<event>
 				<music name="none"></music>
-				<speak>As your hands curl around the last black gem, the Shadow creature bursts into whisps and is sucked back into your body</speak>
-				<speak>Relief floods over you, but you can feel it's not over</speak>
-				<speak>But perhaps, with another twelve hours, you might be able to stop it</speak>
+				<speak>Ellerin son kara taşı kavrarken Gölge yaratık dağılıp duman tellerine dönüşüyor ve yeniden bedenine çekiliyor</speak>
+				<speak>İçini bir rahatlama kaplıyor ama bunun bitmediğini hissediyorsun</speak>
+				<speak>Ama belki on iki saat daha olursa onu durdurabilirsin</speak>
 				<sleep />
 			</event>
 			<event>
-				<speak>You wake up feeling quite refreshed but haunted by your memories of the nightmare</speak>
-				<speak>All your LEVELS and EXP remain the same. If you cannot fix your memory you will have to fight again tonight</speak>
+				<speak>Oldukça dinlenmiş uyanıyorsun ama kabusun anıları peşini bırakmıyor</speak>
+				<speak>Bütün SEVİYELERİN ve TECRÜBEN aynı kalıyor. Hafızanı onaramazsan bu gece yine savaşmak zorunda kalacaksın</speak>
 				<function>Girl:startupText</function>
 				<music name="mus_day_good"/>
 			</event>
@@ -1656,47 +1656,47 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 		<scene name="nightmare_loose">
 			<event>
 				<music name="none"></music>
-				<speak>The horror of your nightmare overwhelms you.</speak>
-				<speak>You black out and remember nothing of the shadowy figure with the flaming sword</speak>
+				<speak>Kabusunun dehşeti seni ezip geçiyor.</speak>
+				<speak>Bayılıyorsun ve alevli kılıçlı gölgemsi figürden hiçbir şey hatırlamıyorsun</speak>
 				<sleep />
 			</event>
 			<event>
-				<speak>You awake feeling tired and stressed. A strange sense of dread hangs over you</speak>
-				<speak>All of your memories prior to this point where ERASED. All your LEVELS and EXP have returned to ONE. You retain all your SKILLS, CHECKPOINTS and GEMS</speak>
+				<speak>Yorgun ve gergin uyanıyorsun. Üzerinde tuhaf bir korku duygusu var</speak>
+				<speak>Bu ana kadarki bütün anıların SİLİNDİ. Bütün SEVİYELERİN ve TECRÜBEN BİR'e döndü. Bütün YETENEKLERİN, KONTROL NOKTALARIN ve TAŞLARIN duruyor</speak>
 				<function>Girl:startupText</function>
 				<music name="mus_day_bad"/>
 			</event>
 		</scene>
 		<scene name="sleep">
 			<event>
-				<speak>It's getting late and you start to feel tired</speak>
-				<speak>You decide to go home and sleep.</speak>
+				<speak>Saat geç oluyor ve yorulmaya başlıyorsun</speak>
+				<speak>Eve gidip uyumaya karar veriyorsun.</speak>
 				<sleep/>
 			</event>
 		</scene>
 		<scene name="Pass Boy">
 			<event>
-				<speak>Boy:"Oww.....</speak>
+				<speak>Boy:"Ahh.....</speak>
 				<emote>Girl:...</emote>
-				<speak>Boy:"...help"</speak>
+				<speak>Boy:"...imdat"</speak>
 				<emote>Boy:unhappy</emote>
-				<speak>Girl:"I suppose I should go see if he's alright..."</speak>
+				<speak>Girl:"Gidip iyi mi diye baksam iyi olur herhalde..."</speak>
 				<set>Boy.emotional_state:-2</set>
 				<advance npc="Boy" event="5"/>
 			</event>
 		</scene>
 		<scene name="Lever Init">
 			<event>
-				<speak>Girl:"Theres a note attached to this thing..."</speak>
-				<speak>Please don't pull me, levers have feelings too you know.</speak>
-				<speak>Girl:"This is really very silly"</speak>
-				<speak>Lever:"Don't mind my note, a smoking girl like you can pull me any day"</speak>
-				<speak>Girl:"I'm sorry... what?!"</speak>
+				<speak>Girl:"Bu şeye bir not iliştirilmiş..."</speak>
+				<speak>Lütfen beni çekme, kolların da duyguları var bilesin.</speak>
+				<speak>Girl:"Bu gerçekten çok saçma"</speak>
+				<speak>Lever:"Notuma aldırma, senin gibi ateşli bir kız beni her gün çekebilir"</speak>
+				<speak>Girl:"Pardon... ne?!"</speak>
 				<emote>Girl:elipses</emote>
-				<speak>Girl:"I don't suppose you can tell me what you do"</speak>
+				<speak>Girl:"Ne işe yaradığını söyleyemezsin herhalde"</speak>
 				<emote>Lever:elipses</emote>
 				<wait time="1"></wait>
-				<speak>Girl:"I must be imagining things."</speak>
+				<speak>Girl:"Hayal görüyor olmalıyım."</speak>
 				<wait time="1" />
 				<camera>
 					<node>140,160,1,0.5</node>
@@ -1706,16 +1706,16 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 				<function>Lever:activate</function>
 				<sound name="snd_water_start" />
 				<wait time="2" />
-				<speak>Girl:"Sounds like I turned the water back on."</speak>
-				<speak>Lever:"I was turned on too."</speak>
-				<speak>Girl:"Gross."</speak>
-				<speak>Lever:"Any chance of a cigarette?"</speak>
-				<speak>You can now use the water pumps to launch yourself upward using [DOWN] on the D-Pad</speak>
+				<speak>Girl:"Galiba suyu yeniden açtım."</speak>
+				<speak>Lever:"Ben de açıldım."</speak>
+				<speak>Girl:"İğrenç."</speak>
+				<speak>Lever:"Bir sigara şansı var mı?"</speak>
+				<speak>Artık yön tuşlarında [DOWN] ile su pompalarını kullanarak kendini yukarı fırlatabilirsin</speak>
 				<advance npc="Lever" />
 			</event>
 			<event>
-				<speak>Girl:"I don't know why I should fiddle with this any more"</speak>
-				<speak>Lever:"You can fiddle with me ANYTIME babe"</speak>
+				<speak>Girl:"Bununla daha fazla neden oynamam gerektiğini bilmiyorum"</speak>
+				<speak>Lever:"Benimle İSTEDİĞİN ZAMAN oynayabilirsin bebeğim"</speak>
 				<emote>Girl:elipses</emote>
 				<wait time="1" />
 				<function>Lever:activate</function>
@@ -1783,10 +1783,10 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 				<text string="Thanks : mokesmoe, Overdose, TOM SENNETT, Rumrusher" />
 				<music name="none" />
 				<end_game />
-				<speak>Save Game Code (Copy carry over data into Gather Up)</speak>
+				<speak>Oyun Kodunu Kaydet (Gather Up'a aktarılacak verileri kopyala)</speak>
 				<function>Girl:showCode</function>
-				<speak>THIS CODE IS FOR CARRY OVER DATA FOR ANOTHER GAME. Put it somewhere safe</speak>
-				<speak>Complete game save?</speak>
+				<speak>BU KOD BAŞKA BİR OYUNA AKTARILACAK VERİLER İÇİNDİR. Güvenli bir yere koy</speak>
+				<speak>Oyun kaydı tamamlansın mı?</speak>
 				<function>Girl:killCode</function>
 				<choice>
 					<yes>
@@ -1796,8 +1796,8 @@ Are you sure? You will loose all unsaved progress since the last game day!</spea
 					</no>
 				</choice>
 				<end_game_done/>
-				<speak>Congrats on completing Level Up! Although the story is over, you can continue to play the game to your hearts content to grab those last few gems, or whatever else.</speak>
-				<speak>Return to the computer when you have 100% completion for a SPECIAL reward ;)</speak>
+				<speak>Level Up!'ı bitirdiğin için tebrikler! Hikaye bitti ama son birkaç taşı toplamak ya da başka ne istersen onu yapmak için oyunu doyasıya oynamaya devam edebilirsin.</speak>
+				<speak>%100 tamamlamaya ulaşınca ÖZEL bir ödül için bilgisayara dön ;)</speak>
 				<music name="mus_day_good" />
 				</event>
 			</scene>

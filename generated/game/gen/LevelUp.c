@@ -64,8 +64,11 @@ LevelUp *LevelUp_new(void)
 
 void LevelUp_ctor(LevelUp *self)
 {
+	const char *_t1;
+	const char *_t2;
+	const char *_t3;
 	SUPER(FlxGame_ctor((FlxGame *)self, 320, 240, &FlxSplashState_class, 2, 9816831, true, (Number)(4294967295u), NULL, NULL, 0, 0));
-	FlxGame_help((FlxGame *)self, "Jump", "Menu", "Nothing", "Move");
+	_t1 = NativeText_lang("LevelUp.LevelUp#1", "Jump"), _t2 = NativeText_lang("LevelUp.LevelUp#2", "Menu"), _t3 = NativeText_lang("LevelUp.LevelUp#3", "Nothing"), FlxGame_help((FlxGame *)self, _t1, _t2, _t3, NativeText_lang("LevelUp.LevelUp#4", "Move"));
 }
 
 bool LevelUp_inited;

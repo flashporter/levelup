@@ -219,7 +219,7 @@ names no source defines (ReferenceError #1065 when reached, as in Flash Player):
 
 untranslated places (AS2C_TODO): 0
 
-texts by id (port/lang): 45 of 45 named ids are in the code
+texts by id (port/lang): 171 of 171 named ids are in the code
 
 engine functions that are called but not declared in the engine headers: 0
 
