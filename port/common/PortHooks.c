@@ -4,6 +4,7 @@
    game is as large as this screen. The stylus chooses in them.
    ADAPTATION: Flash has no second screen. */
 #include "platform/flash/port_hooks.h"
+#include "flash/text.h"
 
 static const uint32_t SKY = 0xFF00ADDCu, WHITE = 0xFFFFFFFFu, BLACK = 0xFF000000u, PILL = 0xFF7E8CF5u, FULL = 0xFF5A69E0u,
 	LIT = 0xFFB4BEFFu, BOARD = 0xFFF5F5F5u, GREY = 0xFF696969u, RED = 0xFFFF6464u;
@@ -127,7 +128,9 @@ static void pad(BitmapData *dst, int x, int y, int w, int h, const char *id, con
 	}
 	pill(dst, x, y, w, h, lit ? LIT : PILL, 0);
 	disc(dst, x + 5, y + h / 2 - 11, button);
-	PortHooks_text(dst, x + 26, y + h / 2 - 10, w - 28, word, 16, WHITE, "center", NULL);
+	/* a longer word (the Turkish and French ones) in the smaller size: it would run over the button's sign */
+	bool big = TextRender_advanceText("system", 16, word) <= w - 28;
+	PortHooks_text(dst, x + 26, y + h / 2 - (big ? 10 : 5), w - 28, word, big ? 16 : 8, WHITE, "center", NULL);
 }
 
 static void loading(BitmapData *dst)
