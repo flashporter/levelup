@@ -65,7 +65,7 @@ void LevMedalPopup_ctor(LevMedalPopup *self, const char *param1, const char *par
 	AS3_NN(Bitmap *, _loc6_)->y = 2;
 	_loc7_ = TextField_new();
 	TextField_set_defaultTextFormat(_loc7_, TextFormat_new("Arial", any_num(8), any_num(4294967295u), any_bool(true), any_bool(false), any_bool(false), NULL, NULL, "center", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
-	TextField_set_text(_loc7_, "MEDAL UNLOCK");
+	TextField_set_text(_loc7_, NativeText_lang("LevMedalPopup.LevMedalPopup#4", "MEDAL UNLOCK"));
 	V_DisplayObject_set_width(_loc7_, (Number)(((int64_t)self->WIDTH - 54)));
 	V_DisplayObject_set_height(_loc7_, 20);
 	AS3_NN(TextField *, _loc7_)->x = 54;

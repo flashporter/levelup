@@ -37,7 +37,7 @@ LevHUDCodex *LevHUDCodex_new(void)
 
 void LevHUDCodex_ctor(LevHUDCodex *self)
 {
-	SUPER(LevHUDMenu_ctor((LevHUDMenu *)self, "CODEX"));
+	SUPER(LevHUDMenu_ctor((LevHUDMenu *)self, NativeText_lang("LevHUDCodex.LevHUDCodex#1", "CODEX")));
 	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_list_bg, LevHUDSprite_new(NULL, self->X, self->Y, false, false, AS3_UINT(self->WIDTH), AS3_UINT(self->HEIGHT), 2281714551u));
 	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_picture_bg, LevHUDSprite_new(NULL, 28, 24, false, false, 68, 68, 2281714551u));
 	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_text_bg, LevHUDSprite_new(NULL, 1, 120, false, false, 128, 118, 2281714551u));

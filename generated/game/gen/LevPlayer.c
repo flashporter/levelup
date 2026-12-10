@@ -500,6 +500,7 @@ void LevPlayer_loadSkills(LevPlayer *self, As3List *param1)
 void LevPlayer_update(LevPlayer *self)
 {
 	Number _loc1_ = NAN;
+	const char *_t1;
 	AS3_SELF(self);
 	_loc1_ = FlxG_elapsed;
 	if (self->m_event_timer > 0) {
@@ -567,7 +568,7 @@ void LevPlayer_update(LevPlayer *self)
 			++self->m_respawn_state;
 		}
 		if (self->m_respawn_timer <= 0) {
-			FlxState_add((FlxState *)FlxG_state, (FlxCore *)LevFloatingMessage_new("-60 SECONDS", (FlxSprite *)self, "red", 0, 0));
+			FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t1 = NativeText_lang("LevPlayer.update#1", "-60 SECONDS"), LevFloatingMessage_new(_t1, (FlxSprite *)self, "red", 0, 0)));
 			LevRadar_resetPosition((LevRadar *)self->radar_object);
 			FlxSprite_set_alpha((FlxSprite *)self, 1);
 			LevPlayer_clearDamage((LevPlayer *)self);

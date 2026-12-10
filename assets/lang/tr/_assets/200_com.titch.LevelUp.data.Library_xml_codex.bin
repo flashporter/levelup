@@ -1,0 +1,289 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<data>
+  <!--EXP-->
+  <entry>
+    <name>Koşma</name>
+    <description>Koşmak için yön tuşlarında [&lt;] ve [&gt;] kullanın. Koşma seviyesi arttıkça yerdeki hızınız artar</description>
+    <id>RUN</id>
+  </entry>
+  <entry>
+    <name>Zıplama</name>
+    <description>Havaya zıplamak için [A] düğmesini kullanın. Daha yükseğe zıplamak için [A]'yı basılı tutun. En büyük yükseklik Zıplama seviyesiyle artar</description>
+    <id>JUMP</id>
+  </entry>
+  <entry>
+    <name>İyileşme</name>
+    <description>Hiçbir ŞEY yapmadan durarak can kazanın. Evet, hiçbir şey yapmamaktan tecrübe kazanıyorsunuz. İyileşme seviyesi arttıkça daha hızlı iyileşirsiniz</description>
+    <id>HEALING</id>
+  </entry>
+  <entry>
+    <name>Dayanıklılık</name>
+    <description>Hasardan korur ve sersemleme süresini kısaltır. Hasar aldıkça seviyesi artar. Öldürmeyen şey gerçekten de güçlendirir</description>
+    <id>FORTITUDE</id>
+  </entry>
+  <entry>
+    <name>Toplama</name>
+    <description>Taş toplamak bu beceriyi geliştirir. Seviyesi arttıkça taşlar tuhaf bir taş mıknatısı alanıyla daha uzaktan size çekilir.</description>
+    <id>COLLECT</id>
+  </entry>
+  <entry>
+    <name>İlişki</name>
+    <description>Evet. İlişkiyi bir beceri sayacak kadar alaycıyız. Seviyesi arttıkça en yüksek canınız artar (kalpler işte, anladınız mı?)</description>
+    <id>RELATIONSHIP</id>
+  </entry>
+  <entry>
+    <name>Etkileşim</name>
+    <description>Bir şeylerle etkileşmek için [DOWN]'a basın. Bu da seviyesi artabilen bir beceri, ama yüksek seviye onu daha etkili yapmaz.</description>
+    <id>INTERACT</id>
+  </entry>
+  <entry>
+    <name>Uyku</name>
+    <description>İyi uyumanın bir sanat olduğunu bilmiyordunuz, değil mi? Öyle, ve seviyesi arttıkça gün içinde daha uzun uyanık kalırsınız</description>
+    <id>SLEEP</id>
+  </entry>
+  <entry>
+    <name>Boşta Durma</name>
+    <description>Boşta durma seviyesi yeni bekleme animasyonları açar. Seviyesini artırmak için hiçbir şey yapmadan durun</description>
+    <id>IDLE</id>
+  </entry>
+  <entry>
+    <name>Bilgi</name>
+    <description>Ne kadar çok bilirseniz o kadar iyi anlarsınız. Bilgi seviyesi arttıkça her hareket daha çok tecrübe verir</description>
+    <id>LEARNING</id>
+  </entry>
+  <!--SKILLS-->
+  <entry>
+    <name>Havada Toparlanma</name>
+    <description>Hasar alırken toparlanıp sersemlememek için [A]'ya basarak zıplayın. Havalı da görünür. Bu size ZIPLAMA tecrübesi kazandırır.</description>
+    <id>AIR</id>
+  </entry>
+  <entry>
+    <name>Çift Zıplama</name>
+    <description>Zıplarken [A]'ya basıp fiziğe meydan okuyarak havada bir kez daha zıplayın. Çift zıplama, zıplamanın tepesinde (teknik konuşursak zirvesinde) daha etkilidir.</description>
+    <id>DOUBLE</id>
+  </entry>
+  <entry>
+    <name>Atılma</name>
+    <description>Hızla ileri atılmak için [&lt;] ya da [&gt;]'a iki kez basın. Sağlam bir şeye çarpana kadar koşmaya devam edersiniz...</description>
+    <id>DASH</id>
+  </entry>
+  <entry>
+    <name>Yenilenme</name>
+    <description>Hareket ederken bile sürekli can yenileyin. Peki neden durup iyileşesiniz? Çünkü artık durunca daha da hızlı iyileşiyorsunuz.</description>
+    <id>REGEN</id>
+  </entry>
+  <entry>
+    <name>Sağlamlık</name>
+    <description>Sersemleme süresini kısaltır ve hasardan sonraki dokunulmazlık süresini uzatır.</description>
+    <id>HARDY</id>
+  </entry>
+  <entry>
+    <name>Radar</name>
+    <description>Yakındaki taşları gösterir. DEV TAŞLAR'a yaklaştıkça daha parlak ışır.</description>
+    <id>RADAR</id>
+  </entry>
+  <!--NPCS-->
+  <entry>
+    <name>Kız</name>
+    <description>Bu sizsiniz! Sihirli taşlar toplayan ve dünyanın ortasındaki evde oturan bir kız. Hafıza sorunlarınız var, bu yüzden her şeyi KODEKS'e yazıyorsunuz</description>
+    <id>Girl</id>
+  </entry>
+  <entry>
+    <name>Oğlan</name>
+    <description>Bir gün bu yakışıklı ama epey ilgi bekleyen oğlan KIZ'ın bahçesine düştü ve o günden beri hiçbir şey hatırlamıyor. Zıplamayı bile. Sihirli taşlar istiyor ama nedenini bir türlü hatırlayamıyor.</description>
+    <id>Boy</id>
+  </entry>
+  <entry>
+    <name>Fleet</name>
+    <description>Bir ROUNDITE olarak çok koşa koşa sıskalaşıp ırkına ters düştü. Yüksek bir odaya kadar koştu ve şimdi orada mahsur. Aptal Fleet.</description>
+    <id>Fleet</id>
+  </entry>
+  <entry>
+    <name>Joy</name>
+    <description>Kızıl akşamdı, kaypak tovlar burgulardı çayırda... Bir de Bander..snatch diye bir şey vardı galiba?</description>
+    <id>Joy</id>
+  </entry>
+  <entry>
+    <name>Nails</name>
+    <description>İbikli, sert bir ROUNDITE, ama sevimli sayılmayacak kadar sert değil. Diğerleri saçı yüzünden ona Sahteibik dedi ve bunu hiç atlatamadı.</description>
+    <id>Nails</id>
+  </entry>
+  <entry>
+    <name>Hulker</name>
+    <description>Hareket eden hemen her şeyle, hatta etmeyen birkaç şeyle güreşmeyi seven çok tuhaf bir ROUNDITE. Vaktinin çoğunu spor yaparken şiir yazarak geçirir</description>
+    <id>Hulker</id>
+  </entry>
+  <entry>
+    <name>Roundite Ana</name>
+    <description>Sizi kızı sanan biraz hayalperest bir ROUNDITE. Daha kötüsü de olabilirdi, sanırım.</description>
+    <id>Mama</id>
+  </entry>
+  <entry>
+    <name>Joe</name>
+    <description>İlginç bilgiler dağıtmayı seven, son derece cana yakın bir SQUARIAN. Ne yazık ki bütün arkadaşları bunu inanılmaz sinir bozucu buluyor</description>
+    <id>Joe</id>
+  </entry>
+  <entry>
+    <name>Fingers</name>
+    <description>Eskiden Mafya'daydı. SQUARIAN Mafyası'nın dört kişilik minik bir köyde nasıl para kazandığı bugün hâlâ bir sır.</description>
+    <id>Fingers</id>
+  </entry>
+  <entry>
+    <name>John</name>
+    <description>SQUARIAN Freeman, 69'daki Zombi Hayalet salgınında öldü. Şimdi kiliseye musallat oluyor ve hayalet gösterisine çalışıyor.</description>
+    <id>Gordon</id>
+  </entry>
+  <entry>
+    <name>Brains</name>
+    <description>Fazlasıyla çok şey biliyormuş gibi görünen geniş ekran bir SQUARIAN. Dördüncü duvar onu durdurmuyor</description>
+    <id>Brains</id>
+  </entry>
+  <entry>
+    <name>Junior</name>
+    <description>Çoğu genç SQUARIAN gibi Bebek Junior da düzgün sinyal almakta, dolayısıyla konuşmakta zorlanıyor. Bu onun sürekli ağlamasına engel olmuyor.</description>
+    <id>Junior</id>
+  </entry>
+   <entry>
+    <name>Bilgisayar</name>
+    <description>Hafıza verilerini saklamak ve geri getirmek için tasarlanmış gelişmiş bir BİLGİSAYAR. Çalışması için belirli sayıda temel seviye gerekir.</description>
+    <id>Comp</id>
+  </entry>
+  <entry>
+  <name>Şebeke Suyu</name>
+    <description>Bölümdeki SU FIŞKIRTICILARI'nı yönetir. Yön tuşlarında [DOWN] ile açınca hepsi yeniden çalışır. SİZ ne düşünürseniz düşünün, kesinlikle konuşmaz.</description>
+  <id>Lever</id>
+  </entry>
+  <!--ENEMIES-->
+  <entry>
+    <name>Yağcı</name>
+    <description>Aynı yol parçasında ileri geri yürümeyi seven yapışkan bir yaratık. İçten yanmalı motor icat edilince muhtemelen nesli tükenecek.</description>
+    <id>LevOiler</id>
+  </entry>
+  <entry>
+    <name>Dikenli</name>
+    <description>Bütün hayatını tek bir noktada geçiren hareketsiz bir düşman. Üstüne basılmaktan bıkıp usanmış bir bitkiden evrimleşmiş.</description>
+    <id>LevSpiker</id>
+  </entry>
+    <entry>
+    <name>Koca Eşek Arısı</name>
+    <description>KOCA EŞEK ARISI'na kimse dev olmanın evrimsel bir avantaj olmadığını söylemedi. Söyleseler bile muhtemelen onları sokarak öldürmeye çalışırdı.</description>
+    <id>LevWasp</id>
+  </entry>
+  <entry>
+    <name>Frizbi Solucanı</name>
+    <description>Doğanın en sinir bozucu harikalarından biri. Yeraltında frizbi biriktirir ve yoldan geçen herkese fırlatır, çünkü acımasız bir omurgasızdır.</description>
+    <id>LevWorm</id>
+  </entry>
+  <entry>
+    <name>Zorba</name>
+    <description>Sırf her şeyden daha büyük ve korkunç olmak için orada duran dev bir düşman. Bir eksiğini kapatıyor herhalde.</description>
+    <id>LevTyrant</id>
+  </entry>
+  <entry>
+    <name>Gölge</name>
+    <description>Rüyalarınızda beliren ve dev alevli bir kılıçla peşinizden koşan karanlık bir figür. Gücünü kara taşlarda saklar, bu taşlar ancak GÖLGE kendi saldırısıyla kendine vurunca açığa çıkar.</description>
+    <id>LevBoss</id>
+  </entry>
+  <!--LOCATIONS-->
+  <entry>
+    <name>Evim</name>
+    <description>Evimin bulunduğu bölge. Sanki belli bir dizi hareketi zorla yaptırmak için tasarlanmış gibi.</description>
+  <id>HOUSE</id>
+  </entry>
+  <entry>
+    <name>Yerüstü</name>
+    <description>Dünyadaki pek çok yeri birbirine bağlayan, yerin üstünde geniş, açık bir alan.</description>
+    <id>OVERGROUND</id>
+  </entry>
+   <entry>
+    <name>Tüneller</name>
+    <description>ROUNDITE'ların yeraltı madenlerine kolay ulaşmak için yaptığı tüneller; hepsi yeraltına taşındığından beri pek kullanılmıyor.</description>
+    <id>TUNNEL</id>
+  </entry>
+  <entry>
+    <name>Maden</name>
+    <description>ROUNDITE'ların kazdığı, sonunda bölgedeki düşman yaratıkların istila ettiği büyük bir maden</description>
+    <id>MINE</id>
+  </entry>
+  <entry>
+    <name>Magma Mağarası</name>
+    <description>Her oyunda bir tane olur, sizi hemen öldürmeyen lavla dolu dev bir mağara. SU POMPA İSTASYONU buralarda bir yerde gizli.</description>
+    <id>MAGMA</id>
+  </entry>
+  <entry>
+    <name>Dev Ağaç</name>
+    <description>Gizemli üçüncü yaratık grubu HEXIE'lerin evi; ROUNDITE'lar ile SQUARIAN'lar arasındaki aptalca savaştan kaçmak için oraya taşınmışlar.</description>
+    <id>TREE</id>
+  </entry>
+  <entry>
+    <name>Kule</name>
+    <description>Göklere yükselen dev bir kule. Büyük ihtimalle sağlam değil ama tescilli bir yapı olduğu için yıkılamıyor.</description>
+    <id>TOWER</id>
+  </entry>
+  <entry>
+    <name>Gök Köyü</name>
+    <description>SQUARIAN'ların ROUNDITE'lardan olabildiğince uzak durmak için gökte kurduğu küçük bir köy. Biraz abartılı ama yine de çok havalı.</description>
+    <id>SKY</id>
+  </entry>
+  <entry>
+    <name>Toprak Köyü</name>
+    <description>ROUNDITE'ların SQUARIAN'lardan olabildiğince uzak durmak için yeraltında kurduğu küçük bir köy. MAGMA TÜNELLERİ'nden gelen lavla ısınan bir buhar banyoları var</description>
+    <id>EARTH</id>
+  </entry>
+  <entry>
+    <name>Kilise</name>
+    <description>Görünürde hiçbir sebep yokken gökte süzülen büyük bir kilise; içinde JOHN'un yalnız mezarı var.</description>
+    <id>CHURCH</id>
+  </entry>
+  <entry>
+    <name>Kutsal Topraklar</name>
+    <description>Bu yer ne kadar seviye atladığınızla bağlantılı görünüyor. Gördüğünüz kâbuslardan kurtulmanın anahtarı olabilir.</description>
+    <id>SACRED</id>
+  </entry>
+  <!--STUFF-->
+  <entry>
+    <name>Sihirli Taşlar</name>
+    <description>Gizemli güçleri olan, her yerde yerlerde durduğu düşünülürse inanılmaz değerli bir MacGuffin nesnesi</description>
+    <id>LevGem</id>
+  </entry>
+    <entry>
+    <name>Kara Taşlar</name>
+    <description>Gölge'nin gücü bu taşlarda saklı. Onları toplayarak gücünü tüketebilirsiniz.</description>
+    <id>DarkGem</id>
+  </entry>
+  <entry>
+    <name>Dev Taşlar</name>
+    <description>Sıradan taşların dev hâlleri. Uzun zamanda oluşurlar. Dev Taşlar şuralarda bulunmaz - roketlere bağlı, su altı uçaklarında, trenlerde ya da dev kuşlu kalelerde.</description>
+    <id>LevGemGiant</id>
+  </entry>
+  <entry>
+    <name>Posta Kutuları</name>
+    <description>Son posta grevi kamu posta hizmetini bitirince bütün posta kutuları ilerleme noktasına ve ışınlayıcıya dönüştürüldü. Bulduğunuz posta kutuları arasında [DOWN]'a basarak geçebilirsiniz.</description>
+    <id>LevPostbox</id>
+  </entry>
+  <entry>
+    <name>Lav</name>
+    <description>Dokunursanız bir sürü hasar verir. Yani dokunmayın. Gerçek sert adamlar (ve kadınlar) bunun içinden acımıyormuş gibi yürür.</description>
+    <id>LevLava</id>
+  </entry>
+  <entry>
+    <name>Su Pompası</name>
+    <description>Bunları [DOWN] ile açın ve bir su fıskiyesiyle havaya fırlayın; tabii biri ana vanadan kapatmamış olsaydı.</description>
+    <id>LevPump</id>
+  </entry>
+  <entry>
+    <name>Kilit</name>
+    <description>KUTSAL TOPRAKLAR bölgesinin kilit sistemi. Açmak için 100 taş gerekir. Elektronik bir kapı 100 taşı ne yapacak, Allah bilir.</description>
+    <id>Lock</id>
+  </entry>
+   <entry>
+    <name>Kodeks</name>
+    <description>Dünyada bulduğunuz şeylerin büyük bir sözlüğü ve günlüğü. Şu an okuduğunuz şey bu. Kendine gönderme!</description>
+    <id>Codex</id>
+  </entry>
+  <entry>
+    <name>İnternet Bilinci</name>
+    <description>Yerel bağımsız oyun geliştiricinizi destekleyin!</description>
+    <id>InternetAwareness</id>
+  </entry>
+</data>

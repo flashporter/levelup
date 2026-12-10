@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<data>
+	<npcs>
+		<NPC>
+			<ID>Hero</ID>
+			<NAME>The Hero</NAME>
+			<OBJ>CHAR0</OBJ>
+			<FACE>face_hero</FACE>
+		</NPC>
+		<NPC>
+			<ID>Mentor</ID>
+			<NAME>???</NAME>
+			<OBJ>CHAR3</OBJ>
+			<FACE>face_mentor</FACE>
+		</NPC>
+		<NPC>
+			<ID>Sabel</ID>
+			<NAME>Sabel</NAME>
+			<OBJ>CHAR10</OBJ>
+			<FACE>face_sabel</FACE>
+		</NPC>
+	</npcs>
+	<triggers>
+		<TR scene="rain_on" type="many" />
+		<TR scene="weather_on" type="many" />
+		<TR scene="weather_off" type="many" />
+		<TR scene="Mentor one" type="once" />
+		<TR scene="Sable flash" type="once" />
+		<TR scene="intro 1" type="once" />
+		<TR scene="intro 2"  type="once" />
+		<TR scene="endDemo" type="once" />
+	</triggers>
+	<scenes>
+		<scene name="weather_on" cont="true">
+			<event>
+			<function>rain_on</function>
+			<function>thunder_on</function>
+			</event>
+		</scene>
+		<scene name="weather_off" cont="true">
+			<event>
+				<function>rain_off</function>
+				<function>thunder_off</function>
+			</event>
+		</scene>
+		<scene name="Sable flash" cont="true">
+			<event>
+				<flash colour="0xFFFFFFFF"  time="1" />
+				<anim>GhostSable:slash:kill</anim>
+			</event>
+		</scene>
+		<scene name="Child init">
+			<event>
+				<speak>She's far too distraught to talk to anyone right now.</speak>
+			</event>
+		</scene>
+		<scene name="Dead_Mom init">
+			<event>
+				<speak>The lower half of his corpse is charred, it's Sable's signature.</speak>
+			</event>
+		</scene>
+		<scene name="Dead_Dad init">
+			<event>
+				<speak>She didn't stand a chance.</speak>
+			</event>
+		</scene>
+		<scene name="Mentor one">
+			<event>
+				<speak>Hero:"What are you doing here?"</speak>
+				<emote>Hero:angry</emote>
+				<speak>Mentor:"Sable was here, I've come to see what the damage is."</speak>
+				<speak>Hero:"Like watching train wrecks, do you?"</speak>
+				<emote>Hero:angry</emote>
+				<speak>Mentor:"The child almost certainly has Deity Syndrom and yet, she is still alive. Sable certainly doesn't have that supposed ability to detect it."</speak>
+				<speak>Hero:"How would you know. It's not heriditary."</speak>
+				<emote>Mentor:happy</emote>
+				<speak>Mentor:"God told me"</speak>
+				<emote>Hero:!</emote>
+				<wait time="1" />
+				<speak>Hero:"I don't suppose God told you how to stop Sable"</speak>
+				<speak>Mentor:"It's funny you should ask"</speak>
+				<speak>Hero:"Why?"</speak>
+				<speak>Mentor:"Go look inside the temple ahead. You'll see."</speak>
+				<speak>Hero:"What about the girl?"</speak>
+				<speak>Mentor:"You can help her when you come back out again."</speak>
+				<emote>Hero:!</emote>
+				<speak>Hero:"You aren't going to do anything for her?"</speak>
+				<speak>Mentor:"You don't get to be dark and mysterious by helping little girls, you know."</speak>
+				<anim>Mentor:teleport:kill</anim>
+				<wait time="2"/>
+				<speak>Hero:"What a jerk."</speak>
+			</event>
+		</scene>
+		<scene name ="intro 1" cont="true">
+			<event>
+				<text string="You probably wouldn't believe it..." />
+			</event>
+		</scene>
+		<scene name ="intro 2" cont="true">
+			<event>
+				<text string="But I was a hero once." />
+			</event>
+		</scene>
+		<scene name ="endDemo">
+			<event>
+				<function>endDemo</function>
+			</event>
+		</scene>
+	</scenes>
+	<hints>
+		<hint>!You can automatically climb up low ledges by touching them.</hint>
+		<hint>!You will jump automatically at the edge of platforms.</hint>
+		<hint>!Interact with objects/charcters using the DOWN arrow</hint>
+		<hint>!Draw your guns and shoot with the A button.</hint>
+		<hint>!You will automatically target the nearest enemy.</hint>
+		<hint>!Press the DOWN arrow to holster your guns.</hint>
+		<hint>!Press UP whilst to do a backflip dodge.</hint>
+		<hint>!Whilst dodging you won't take any damage.</hint>
+	</hints>
+</data>

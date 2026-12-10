@@ -1,0 +1,60 @@
+LevCheckpoint.enable#1	OYUN KAYDEDİLDİ!
+LevCodex.add#2	
+LevCodex.add#3	 KODEKS'e eklendi
+LevCodex.addIndex#1	
+LevCodex.addIndex#2	 KODEKS'e eklendi
+LevHUD.LevHUD#1	Bir hareketin seviyesi ne kadar yüksekse o kadar iyi işler
+LevHUD.LevHUD#10	Nesneleri kullanmak için [DOWN]'a bas.
+LevHUD.LevHUD#11	Kontrol noktaları arasında geçmek için [DOWN]'a bas.
+LevHUD.LevHUD#12	Ölmek 1 saat oyun zamanına mal olur (gerçekte 60 saniye)
+LevHUD.LevHUD#13	Her bilgi seviyesi kazanılan tecrübeyi %50 artırır
+LevHUD.LevHUD#14	Her uyku seviyesi uyanık kalma süreni 1 saat uzatır
+LevHUD.LevHUD#2	Daha yükseğe zıplamak için [A]'yı basılı tut.
+LevHUD.LevHUD#3	Karakterlerden beceri almak için taş topla
+LevHUD.LevHUD#4	Bir hareketi (KOŞ, ZIPLA, TOPLA, İYİLEŞ) yaptıkça seviyesi artar.
+LevHUD.LevHUD#6	Yerinde durarak kaybettiğin canı geri kazanabilirsin
+LevHUD.LevHUD#7	Can kazanmak için kıpırdamadan dur.
+LevHUD.LevHUD#8	Ölünce dokunduğun son kontrol noktasında yeniden doğarsın.
+LevHUD.LevHUD#9	Karakterlerle konuşmak için [DOWN]'a bas.
+LevHUD.startupText#4	GÜN 
+LevHUD.startupText#6	Taş ara
+LevHUDCodex.LevHUDCodex#1	KODEKS
+LevHUDEvent.m_choice_string#1	Evet / Hayır
+LevHUDMainMenu.LevHUDMainMenu#1	MENÜ
+LevHUDMainMenu.LevHUDMainMenu#2	GÜN SONU
+LevHUDMainMenu.LevHUDMainMenu#3	YÜKLE
+LevHUDMainMenu.LevHUDMainMenu#4	BAŞTAN
+LevHUDMainMenu.LevHUDMainMenu#5	    BAŞKA \nOYUN
+LevHUDStats.LevHUDStats#1	DURUM
+LevHUDStats.updateText#32	Kırmızı taş: \t\t
+LevHUDStats.updateText#34	Mavi taş: \t\t
+LevHUDStats.updateText#40	Tamamlanma: \t
+LevHUDStats.updateText#46	Bir günde toplanan: \t\t
+LevHUDStats.updateText#48	Tek seferde iyileşen: \t\t
+LevHUDStats.updateText#50	Üst üste darbe: \t\t
+LevHUDStats.updateText#52	En uzun havada kalma: \t\t
+LevHUDStats.updateText#54	En iyi yarış süresi: \t\t
+LevHUDStats.updateText#56	Alınan darbe: \t\t\t\t
+LevHUDStats.updateText#58	Alınan hasar: \t\t
+LevHUDStats.updateText#60	Toplam ölüm: \t\t\t
+LevHUDStats.updateText#62	İyileşen can: \t\t\t
+LevHUDStats.updateText#64	Geçen oyun günü: \t\t
+LevHUDStats.updateText#66	Patrona yenilgi: \t\t\t
+LevHUDStats.updateText#68	Patrona galibiyet: \t\t
+LevMedalPopup.LevMedalPopup#4	MADALYA AÇILDI
+LevPlayer.update#1	-60 SANİYE
+port.again	seçmek için yine dokun
+port.back	GERİ
+port.complete	TAMAM
+port.day	GÜN %d
+port.go_on	dokun ya da A: devam
+port.help	Yön: koş      A: zıpla      B: menü\nAşağı: konuş, oku, kullan
+port.help_long	Yön: koş\n\nA: zıpla, devam\n\nB: menü, geri\n\nAşağı: konuş, oku, kullan
+port.level_collect	TOPLAMA
+port.level_fortitude	DAYANIKLILIK
+port.level_healing	İYİLEŞME
+port.level_jump	ZIPLAMA
+port.level_run	KOŞMA
+port.loading	YÜKLENİYOR
+port.menu	MENÜ
+port.use	KULLAN

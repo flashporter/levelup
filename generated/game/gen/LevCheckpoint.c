@@ -65,9 +65,10 @@ void LevCheckpoint_player_touch(LevCheckpoint *self)
 
 void LevCheckpoint_enable(LevCheckpoint *self)
 {
+	const char *_t1;
 	AS3_SELF(self);
 	if (!self->m_last_touched) {
-		FlxState_add((FlxState *)FlxG_state, (FlxCore *)LevFloatingMessage_new("GAME SAVED!", (FlxSprite *)self, "white", 0, 0));
+		FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t1 = NativeText_lang("LevCheckpoint.enable#1", "GAME SAVED!"), LevFloatingMessage_new(_t1, (FlxSprite *)self, "white", 0, 0)));
 		self->m_last_touched = true;
 	}
 }

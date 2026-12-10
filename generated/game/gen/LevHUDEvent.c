@@ -25,7 +25,6 @@ LevHUDEvent *LevHUDEvent_new(void)
 	self->x = NAN;
 	self->y = NAN;
 	self->m_blip_timer = NAN;
-	AS3_STORE_FIELD(const char *, self, self->m_choice_string, "Yes / No");
 	self->WIDTH = 304;
 	self->HEIGHT = 54;
 	self->m_use_face = false;
@@ -38,6 +37,7 @@ LevHUDEvent *LevHUDEvent_new(void)
 
 void LevHUDEvent_ctor(LevHUDEvent *self)
 {
+	AS3_STORE_FIELD(const char *, self, self->m_choice_string, NativeText_lang("LevHUDEvent.m_choice_string#1", "Yes / No"));
 	SUPER(FlxLayer_ctor((FlxLayer *)self));
 	self->visible = false;
 }

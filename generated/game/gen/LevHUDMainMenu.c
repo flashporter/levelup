@@ -49,9 +49,9 @@ void LevHUDMainMenu_ctor(LevHUDMainMenu *self)
 	uint32_t _i6;
 	As3List *_l6;
 	_loc3_ = ANY_UNDEF;
-	SUPER(LevHUDMenu_ctor((LevHUDMenu *)self, "MAIN"));
+	SUPER(LevHUDMenu_ctor((LevHUDMenu *)self, NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#1", "MAIN")));
 	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_more_icon, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_more_icon_)), (int32_t)(uint32_t)(((int64_t)self->X + 4)), AS3_INT((((Number)6 * 21) + 4)), false, false, 18, 18, 4294967295u));
-	AS3_STORE_FIELD(As3List *, self, self->m_sub_menus, (_t1 = any_obj(LevHUDStats_new()), _t2 = any_obj(LevHUDCodex_new()), _t3 = any_obj(LevHUDMenu_new("END DAY")), _t4 = any_obj(LevHUDMenu_new("LOAD")), _t5 = any_obj(LevHUDMenu_new("RESTART")), LIST(_t1, _t2, _t3, _t4, _t5, any_obj(LevHUDMenu_new("    MORE \nGAMES")))));
+	AS3_STORE_FIELD(As3List *, self, self->m_sub_menus, (_t1 = any_obj(LevHUDStats_new()), _t2 = any_obj(LevHUDCodex_new()), _t3 = any_obj(LevHUDMenu_new(NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#2", "END DAY"))), _t4 = any_obj(LevHUDMenu_new(NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#3", "LOAD"))), _t5 = any_obj(LevHUDMenu_new(NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#4", "RESTART"))), LIST(_t1, _t2, _t3, _t4, _t5, any_obj(LevHUDMenu_new(NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#5", "    MORE \nGAMES"))))));
 	_loc1_ = "";
 	self->m_length = (int32_t)(AS3_NN(As3List *, self->m_sub_menus)->length);
 	_loc2_ = self->m_length;

@@ -1,0 +1,289 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<data>
+  <!--EXP-->
+  <entry>
+    <name>Course</name>
+    <description>Utilisez [&lt;] et [&gt;] sur la croix directionnelle pour courir. Votre vitesse au sol augmente avec le niveau de Course</description>
+    <id>RUN</id>
+  </entry>
+  <entry>
+    <name>Saut</name>
+    <description>Utilisez le bouton [A] pour sauter. Maintenez [A] pour sauter plus haut. La hauteur maximale augmente avec le niveau de Saut</description>
+    <id>JUMP</id>
+  </entry>
+  <entry>
+    <name>Soin</name>
+    <description>Récupérez des PV en restant sans RIEN faire. Eh oui, vous gagnez de l'expérience à ne rien faire. La récupération s'accélère avec le niveau de Soin</description>
+    <id>HEALING</id>
+  </entry>
+  <entry>
+    <name>Endurance</name>
+    <description>Protège des dégâts et réduit le temps d'étourdissement. Le niveau monte quand vous prenez des coups. Ce qui ne vous tue pas vous rend vraiment plus fort</description>
+    <id>FORTITUDE</id>
+  </entry>
+  <entry>
+    <name>Collecte</name>
+    <description>Ramasser des gemmes fait monter cette compétence. Plus son niveau est haut, plus les gemmes sont attirées de loin, par un étrange champ magnétique à gemmes.</description>
+    <id>COLLECT</id>
+  </entry>
+  <entry>
+    <name>Relation</name>
+    <description>Oui. Nous sommes assez cyniques pour faire de la Relation une compétence. Plus de niveaux augmentent vos PV max (ce sont des cœurs, vous voyez ?)</description>
+    <id>RELATIONSHIP</id>
+  </entry>
+  <entry>
+    <name>Interaction</name>
+    <description>Appuyez sur [DOWN] pour interagir avec les choses. C'est aussi une compétence qui monte de niveau, même si ça ne la rend pas plus efficace.</description>
+    <id>INTERACT</id>
+  </entry>
+  <entry>
+    <name>Sommeil</name>
+    <description>Je parie que vous ignoriez que bien dormir est un art. Et pourtant si, et plus vous avez de niveaux, plus vous restez éveillé longtemps</description>
+    <id>SLEEP</id>
+  </entry>
+  <entry>
+    <name>Inaction</name>
+    <description>Monter en inaction débloque de nouvelles animations d'attente. Restez là à ne rien faire pour la faire progresser</description>
+    <id>IDLE</id>
+  </entry>
+  <entry>
+    <name>Savoir</name>
+    <description>Plus on en sait, mieux on comprend. Plus de niveaux de savoir donnent plus d'EXP par action</description>
+    <id>LEARNING</id>
+  </entry>
+  <!--SKILLS-->
+  <entry>
+    <name>Rétablissement aérien</name>
+    <description>Appuyez sur [A] en prenant des dégâts pour vous rétablir et éviter l'étourdissement. Ça a aussi la classe. Cela donne de l'EXP de SAUT.</description>
+    <id>AIR</id>
+  </entry>
+  <entry>
+    <name>Double saut</name>
+    <description>Appuyez sur [A] en sautant pour sauter de nouveau en l'air, au mépris de la physique. Le double saut est plus efficace au sommet (ou zénith, pour être technique) du saut.</description>
+    <id>DOUBLE</id>
+  </entry>
+  <entry>
+    <name>Sprint</name>
+    <description>Appuyez deux fois sur [&lt;] ou [&gt;] pour foncer en avant. Vous courrez jusqu'à heurter quelque chose de solide...</description>
+    <id>DASH</id>
+  </entry>
+  <entry>
+    <name>Régénération</name>
+    <description>Régénérez votre vie en continu, même en mouvement. Pourquoi rester immobile pour se soigner, alors ? Parce que maintenant, ça soigne encore plus vite.</description>
+    <id>REGEN</id>
+  </entry>
+  <entry>
+    <name>Robustesse</name>
+    <description>Réduit le temps d'étourdissement et allonge l'invulnérabilité après des dégâts.</description>
+    <id>HARDY</id>
+  </entry>
+  <entry>
+    <name>Radar</name>
+    <description>Pointe vers les gemmes proches. Brille plus fort près des GEMMES GÉANTES.</description>
+    <id>RADAR</id>
+  </entry>
+  <!--NPCS-->
+  <entry>
+    <name>La Fille</name>
+    <description>C'est vous ! Une fille qui collectionne les gemmes magiques et habite la maison au milieu du monde. Vous avez des troubles de la mémoire, c'est pourquoi vous notez tout dans le CODEX</description>
+    <id>Girl</id>
+  </entry>
+  <entry>
+    <name>Le Garçon</name>
+    <description>Un jour, ce beau garçon un peu collant s'est écrasé dans le jardin de LA FILLE et n'arrive plus à se souvenir de rien. Même pas comment sauter. Il veut des gemmes magiques, sans savoir pourquoi.</description>
+    <id>Boy</id>
+  </entry>
+  <entry>
+    <name>Fleet</name>
+    <description>A trahi sa race de ROUNDITE en courant tellement qu'il est devenu tout maigre. A couru jusqu'à une haute salle et s'y retrouve coincé. Ce Fleet.</description>
+    <id>Fleet</id>
+  </entry>
+  <entry>
+    <name>Joy</name>
+    <description>Il était grilheure ; les slictueux toves gyraient sur l'alloinde et vriblaient... Oh, et un truc à propos d'un Bander..snatch ?</description>
+    <id>Joy</id>
+  </entry>
+  <entry>
+    <name>Nails</name>
+    <description>ROUNDITE punk à crête, mais pas assez punk pour ne pas être mignon. Les autres l'appellent Fauxhawk à cause de sa coiffure et il ne s'en est jamais remis.</description>
+    <id>Nails</id>
+  </entry>
+  <entry>
+    <name>Hulker</name>
+    <description>Un ROUNDITE très étrange qui aime lutter contre à peu près tout ce qui bouge et quelques choses qui ne bougent pas. Il passe son temps à composer des poèmes en faisant du sport</description>
+    <id>Hulker</id>
+  </entry>
+  <entry>
+    <name>Maman Roundite</name>
+    <description>Une ROUNDITE un peu dérangée qui croit que vous êtes sa fille. Ça pourrait être pire, après tout.</description>
+    <id>Mama</id>
+  </entry>
+  <entry>
+    <name>Joe</name>
+    <description>Un SQUARIAN tout à fait sympathique qui aime partager des faits intéressants. Malheureusement, tous ses amis trouvent ça terriblement agaçant</description>
+    <id>Joe</id>
+  </entry>
+  <entry>
+    <name>Fingers</name>
+    <description>Il était dans la Mafia. Ce que la Mafia SQUARIAN pouvait bien gagner dans un village de quatre habitants reste un mystère.</description>
+    <id>Fingers</id>
+  </entry>
+  <entry>
+    <name>John</name>
+    <description>Le SQUARIAN Freeman est mort pendant l'épidémie de Zombies Fantômes de 69. Il hante désormais l'église et travaille son numéro de fantôme.</description>
+    <id>Gordon</id>
+  </entry>
+  <entry>
+    <name>Brains</name>
+    <description>SQUARIAN écran large qui semble en savoir beaucoup trop. Le quatrième mur ne l'arrête pas</description>
+    <id>Brains</id>
+  </entry>
+  <entry>
+    <name>Junior</name>
+    <description>Comme la plupart des jeunes SQUARIANS, Bébé Junior a du mal à capter un signal stable, donc aussi à parler. Ça ne l'empêche pas de brailler tout le temps.</description>
+    <id>Junior</id>
+  </entry>
+   <entry>
+    <name>Ordinateur</name>
+    <description>Un ORDINATEUR avancé conçu pour stocker et restituer des souvenirs. Il faut un certain nombre de niveaux de base pour le faire fonctionner.</description>
+    <id>Comp</id>
+  </entry>
+  <entry>
+  <name>Réseau d'eau</name>
+    <description>Contrôle les JETS D'EAU du niveau. L'actionner avec [DOWN] sur la croix les réactive tous. Il ne parle certainement pas, quoi que VOUS en pensiez.</description>
+  <id>Lever</id>
+  </entry>
+  <!--ENEMIES-->
+  <entry>
+    <name>Huileur</name>
+    <description>Une créature visqueuse qui aime faire des allers-retours sur le même bout de terrain. Sera sans doute en voie de disparition quand on inventera le moteur à explosion.</description>
+    <id>LevOiler</id>
+  </entry>
+  <entry>
+    <name>Piqueur</name>
+    <description>Un ennemi immobile qui passe toute sa vie au même endroit. Il descend de plantes qui en avaient assez qu'on leur marche dessus.</description>
+    <id>LevSpiker</id>
+  </entry>
+    <entry>
+    <name>Grosse Guêpe</name>
+    <description>Personne n'a dit à la GROSSE GUÊPE qu'être géante n'est pas un avantage évolutif. Même si on le lui disait, elle essaierait sans doute de piquer à mort le messager.</description>
+    <id>LevWasp</id>
+  </entry>
+  <entry>
+    <name>Ver à frisbee</name>
+    <description>L'une des merveilles les plus agaçantes de la nature. Il cache des frisbees sous terre et les lance sur les passants, car c'est un invertébré sans pitié.</description>
+    <id>LevWorm</id>
+  </entry>
+  <entry>
+    <name>Tyran</name>
+    <description>Un ennemi géant qui n'existe que pour être plus grand et plus effrayant que tout le reste. Il compense quelque chose.</description>
+    <id>LevTyrant</id>
+  </entry>
+  <entry>
+    <name>Ombre</name>
+    <description>Une silhouette sombre qui apparaît dans vos rêves et vous poursuit avec une épée géante enflammée. Son pouvoir est dans des gemmes noires, exposées quand l'OMBRE se frappe avec ses propres attaques.</description>
+    <id>LevBoss</id>
+  </entry>
+  <!--LOCATIONS-->
+  <entry>
+    <name>Ma maison</name>
+    <description>Le coin où se trouve ma maison. On dirait qu'il a été conçu pour imposer une certaine série d'actions.</description>
+  <id>HOUSE</id>
+  </entry>
+  <entry>
+    <name>Surface</name>
+    <description>Une vaste zone à ciel ouvert qui relie beaucoup d'endroits du monde.</description>
+    <id>OVERGROUND</id>
+  </entry>
+   <entry>
+    <name>Tunnels</name>
+    <description>Construits par les ROUNDITES pour accéder facilement à leurs mines, mais presque abandonnés depuis qu'ils vivent tous sous terre.</description>
+    <id>TUNNEL</id>
+  </entry>
+  <entry>
+    <name>Mine</name>
+    <description>Une grande mine creusée par les ROUNDITES, finalement envahie par les créatures hostiles du coin</description>
+    <id>MINE</id>
+  </entry>
+  <entry>
+    <name>Grotte de magma</name>
+    <description>Chaque jeu en a une, une grotte géante pleine de lave qui ne vous tue pas sur le coup. La STATION DE POMPAGE se cache par ici.</description>
+    <id>MAGMA</id>
+  </entry>
+  <entry>
+    <name>Arbre géant</name>
+    <description>Abrite la mystérieuse troisième faction, les HEXIES, venus là pour fuir la guerre idiote entre les ROUNDITES et les SQUARIANS.</description>
+    <id>TREE</id>
+  </entry>
+  <entry>
+    <name>La Tour</name>
+    <description>Une tour géante qui monte haut dans le ciel. Sa structure n'est sans doute pas sûre, mais étant classée, elle ne peut pas être démolie.</description>
+    <id>TOWER</id>
+  </entry>
+  <entry>
+    <name>Village céleste</name>
+    <description>Un petit village construit dans le ciel par les SQUARIANS pour être le plus loin possible des ROUNDITES. Un peu excessif, mais super cool.</description>
+    <id>SKY</id>
+  </entry>
+  <entry>
+    <name>Village terrestre</name>
+    <description>Un petit village souterrain construit par les ROUNDITES pour être le plus loin possible des SQUARIANS. Ils ont un bain de vapeur chauffé par la lave des TUNNELS DE MAGMA</description>
+    <id>EARTH</id>
+  </entry>
+  <entry>
+    <name>Église</name>
+    <description>Flottant dans le ciel sans raison apparente, une grande église, avec la tombe solitaire de JOHN.</description>
+    <id>CHURCH</id>
+  </entry>
+  <entry>
+    <name>Terres sacrées</name>
+    <description>Cet endroit semble lié à votre progression en niveaux. C'est peut-être la clé pour échapper à vos cauchemars.</description>
+    <id>SACRED</id>
+  </entry>
+  <!--STUFF-->
+  <entry>
+    <name>Gemmes magiques</name>
+    <description>Objet MacGuffin aux pouvoirs mystérieux et d'une valeur incroyable, vu qu'on en trouve partout par terre</description>
+    <id>LevGem</id>
+  </entry>
+    <entry>
+    <name>Gemmes noires</name>
+    <description>Le pouvoir de l'Ombre est contenu dans ces gemmes. En les ramassant, vous drainez son pouvoir.</description>
+    <id>DarkGem</id>
+  </entry>
+  <entry>
+    <name>Gemmes énormes</name>
+    <description>Versions géantes des gemmes normales, formées sur de longues périodes. On ne les trouve pas attachées à des fusées, dans des avions sous-marins, dans des trains ni dans des forts avec des oiseaux géants.</description>
+    <id>LevGemGiant</id>
+  </entry>
+  <entry>
+    <name>Boîtes aux lettres</name>
+    <description>Depuis que la dernière grève postale a détruit le service public du courrier, toutes les boîtes aux lettres servent de points de contrôle et de téléporteurs. Passez de l'une à l'autre avec [DOWN].</description>
+    <id>LevPostbox</id>
+  </entry>
+  <entry>
+    <name>Lave</name>
+    <description>Inflige un tas de dégâts si vous la touchez. Donc ne la touchez pas. Les vrais durs (et dures) marchent dedans comme si ça ne faisait pas mal.</description>
+    <id>LevLava</id>
+  </entry>
+  <entry>
+    <name>Pompe à eau</name>
+    <description>Activez-les avec [DOWN] pour être projeté très haut par un jet d'eau, ou du moins vous le seriez si quelqu'un n'avait pas coupé l'eau au compteur.</description>
+    <id>LevPump</id>
+  </entry>
+  <entry>
+    <name>Verrou</name>
+    <description>Système de verrouillage des TERRES SACRÉES. Il faut 100 gemmes pour l'ouvrir. Dieu sait pourquoi une porte électronique a besoin de 100 gemmes.</description>
+    <id>Lock</id>
+  </entry>
+   <entry>
+    <name>Codex</name>
+    <description>Un grand glossaire et journal des choses trouvées dans le monde. C'est ce que vous lisez en ce moment. Autoréférentiel !</description>
+    <id>Codex</id>
+  </entry>
+  <entry>
+    <name>Conscience du Net</name>
+    <description>Soutenez votre développeur de jeux indépendant local !</description>
+    <id>InternetAwareness</id>
+  </entry>
+</data>

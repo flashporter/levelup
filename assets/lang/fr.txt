@@ -1,0 +1,60 @@
+LevCheckpoint.enable#1	PARTIE SAUVÉE !
+LevCodex.add#2	Ajouté au CODEX : 
+LevCodex.add#3	
+LevCodex.addIndex#1	Ajouté au CODEX : 
+LevCodex.addIndex#2	
+LevHUD.LevHUD#1	Plus une action a un niveau élevé, mieux elle marche
+LevHUD.LevHUD#10	Appuyez sur [DOWN] pour utiliser les objets.
+LevHUD.LevHUD#11	Appuyez sur [DOWN] pour voyager entre les points de contrôle.
+LevHUD.LevHUD#12	Mourir coûte 1 heure de jeu (60 secondes réelles)
+LevHUD.LevHUD#13	Chaque niveau de savoir augmente l'EXP gagnée de 50%
+LevHUD.LevHUD#14	Chaque niveau de sommeil vous garde éveillé 1 heure de plus
+LevHUD.LevHUD#2	Maintenez [A] pour sauter plus haut.
+LevHUD.LevHUD#3	Ramassez des gemmes pour acheter des compétences aux PNJ
+LevHUD.LevHUD#4	Faites une action (COURIR, SAUTER, RAMASSER, SOIGNER) pour la faire monter.
+LevHUD.LevHUD#6	Restez au même endroit pour récupérer de la santé perdue
+LevHUD.LevHUD#7	Restez immobile pour récupérer.
+LevHUD.LevHUD#8	Si vous mourez, vous réapparaissez au dernier point de contrôle touché.
+LevHUD.LevHUD#9	Appuyez sur [DOWN] pour parler aux PNJ.
+LevHUD.startupText#4	JOUR 
+LevHUD.startupText#6	Cherchez des gemmes
+LevHUDCodex.LevHUDCodex#1	CODEX
+LevHUDEvent.m_choice_string#1	Oui / Non
+LevHUDMainMenu.LevHUDMainMenu#1	MENU
+LevHUDMainMenu.LevHUDMainMenu#2	FIN JOUR
+LevHUDMainMenu.LevHUDMainMenu#3	CHARGER
+LevHUDMainMenu.LevHUDMainMenu#4	REJOUER
+LevHUDMainMenu.LevHUDMainMenu#5	    AUTRES \nJEUX
+LevHUDStats.LevHUDStats#1	STATS
+LevHUDStats.updateText#32	Gemmes rouges : \t\t
+LevHUDStats.updateText#34	Gemmes bleues : \t\t
+LevHUDStats.updateText#40	Complétion : \t
+LevHUDStats.updateText#46	Ramassé en un jour : \t\t
+LevHUDStats.updateText#48	Soigné d'un coup : \t\t
+LevHUDStats.updateText#50	Coups d'affilée : \t\t
+LevHUDStats.updateText#52	Plus long vol : \t\t
+LevHUDStats.updateText#54	Meilleure course : \t\t
+LevHUDStats.updateText#56	Coups reçus : \t\t\t\t
+LevHUDStats.updateText#58	Dégâts reçus : \t\t
+LevHUDStats.updateText#60	Morts : \t\t\t
+LevHUDStats.updateText#62	Santé soignée : \t\t\t
+LevHUDStats.updateText#64	Jours écoulés : \t\t
+LevHUDStats.updateText#66	Défaites face au boss : \t\t\t
+LevHUDStats.updateText#68	Victoires sur le boss : \t\t
+LevMedalPopup.LevMedalPopup#4	MÉDAILLE OBTENUE
+LevPlayer.update#1	-60 SECONDES
+port.again	touchez encore pour choisir
+port.back	RETOUR
+port.complete	TERMINÉ
+port.day	JOUR %d
+port.go_on	touchez ou A : continuer
+port.help	Croix : courir      A : sauter      B : menu\nBas : parler, lire, utiliser
+port.help_long	Croix : courir\n\nA : sauter, continuer\n\nB : menu, retour\n\nBas : parler, lire, utiliser
+port.level_collect	COLLECTE
+port.level_fortitude	ENDURANCE
+port.level_healing	SOIN
+port.level_jump	SAUT
+port.level_run	COURSE
+port.loading	CHARGEMENT
+port.menu	MENU
+port.use	UTILISER

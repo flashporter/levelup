@@ -62,7 +62,7 @@ void LevCodex_add(LevCodex *self, const char *param1, bool param2)
 					++self->m_collected;
 				}
 				if (!param2) {
-					LevHUD_addMessage((LevHUD *)self->m_hud, AS3_CAT("Added ", XmlList_toString(Xml_child(_loc4_, "name")), " to CODEX"));
+					LevHUD_addMessage((LevHUD *)self->m_hud, AS3_CAT(NativeText_lang("LevCodex.add#2", "Added "), XmlList_toString(Xml_child(_loc4_, "name")), NativeText_lang("LevCodex.add#3", " to CODEX")));
 				}
 				self->m_per = (((Number)100 / self->m_length) * self->m_collected);
 				LevAchievements_set_stat_codex_items(AS3_NN(LevPlayer *, LevGameState_get_player(((LevGameState *)as3_cast((void *)FlxG_state, &LevGameState_class))))->m_achivements, self->m_collected);
@@ -108,7 +108,7 @@ void LevCodex_addIndex(LevCodex *self, int32_t param1)
 	if (!(any_to_bool(List_get(self->m_index, param1)))) {
 		List_set(self->m_index, param1, any_bool(true));
 		++self->m_collected;
-		LevHUD_addMessage((LevHUD *)self->m_hud, AS3_CAT("Added ", XmlList_toString(Xml_child(((As3Xml *)any_to_obj(List_get(_loc2_, param1))), "name")), " to CODEX"));
+		LevHUD_addMessage((LevHUD *)self->m_hud, AS3_CAT(NativeText_lang("LevCodex.addIndex#1", "Added "), XmlList_toString(Xml_child(((As3Xml *)any_to_obj(List_get(_loc2_, param1))), "name")), NativeText_lang("LevCodex.addIndex#2", " to CODEX")));
 		self->m_per = (((Number)100 / self->m_length) * self->m_collected);
 	}
 }

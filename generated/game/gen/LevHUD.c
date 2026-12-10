@@ -44,29 +44,55 @@ void LevHUD_ctor(LevHUD *self)
 {
 	FlxSprite *_loc1_ = NULL;
 	LevHUDExp *_loc2_ = NULL;
-	uint32_t _i1;
-	As3List *_l1;
-	uint32_t _i2;
-	As3List *_l2;
+	As3List *_t1;
+	const char *_t2;
+	As3List *_t3;
+	const char *_t4;
+	As3List *_t5;
+	const char *_t6;
+	As3List *_t7;
+	const char *_t8;
+	As3List *_t9;
+	const char *_t10;
+	As3List *_t11;
+	const char *_t12;
+	As3List *_t13;
+	const char *_t14;
+	As3List *_t15;
+	const char *_t16;
+	As3List *_t17;
+	const char *_t18;
+	As3List *_t19;
+	const char *_t20;
+	As3List *_t21;
+	const char *_t22;
+	As3List *_t23;
+	const char *_t24;
+	As3List *_t25;
+	const char *_t26;
+	uint32_t _i27;
+	As3List *_l27;
+	uint32_t _i28;
+	As3List *_l28;
 	AS3_STORE_FIELD(As3List *, self, self->m_hint_strings, Vector_make(List_new(), false));
 	AS3_STORE_FIELD(As3List *, self, self->m_hints, List_new());
 	_loc1_ = NULL;
 	_loc2_ = NULL;
 	SUPER(FlxLayer_ctor((FlxLayer *)self));
-	List_set(self->m_hint_strings, 0, any_str("The higher level an action is, the better it works"));
-	List_set(self->m_hint_strings, 1, any_str("Hold [X] to jump higher."));
-	List_set(self->m_hint_strings, 2, any_str("Collect gems to trade with NPC's for skills"));
-	List_set(self->m_hint_strings, 3, any_str("Perform any action (RUN,JUMP,COLLECT,HEAL) to level it."));
+	_t1 = self->m_hint_strings, _t2 = NativeText_lang("LevHUD.LevHUD#1", "The higher level an action is, the better it works"), List_set(_t1, 0, any_str(_t2));
+	_t3 = self->m_hint_strings, _t4 = NativeText_lang("LevHUD.LevHUD#2", "Hold [X] to jump higher."), List_set(_t3, 1, any_str(_t4));
+	_t5 = self->m_hint_strings, _t6 = NativeText_lang("LevHUD.LevHUD#3", "Collect gems to trade with NPC's for skills"), List_set(_t5, 2, any_str(_t6));
+	_t7 = self->m_hint_strings, _t8 = NativeText_lang("LevHUD.LevHUD#4", "Perform any action (RUN,JUMP,COLLECT,HEAL) to level it."), List_set(_t7, 3, any_str(_t8));
 	List_set(self->m_hint_strings, 4, any_str("HINT STRING 4"));
-	List_set(self->m_hint_strings, 5, any_str("You can recover lost health by standing in one spot"));
-	List_set(self->m_hint_strings, 6, any_str("Stand still to recover health."));
-	List_set(self->m_hint_strings, 7, any_str("When you die you re-spawn at the last checkpoint you touched."));
-	List_set(self->m_hint_strings, 8, any_str("Press [DOWN] to talk to NPC's."));
-	List_set(self->m_hint_strings, 9, any_str("Press [DOWN] to interact with objects."));
-	List_set(self->m_hint_strings, 10, any_str("Press [DOWN] to warp between checkpoints."));
-	List_set(self->m_hint_strings, 11, any_str("Dying costs you 1 hour of game time (60 seconds real time)"));
-	List_set(self->m_hint_strings, 12, any_str("Each learning level increases EXP earned by 50%"));
-	List_set(self->m_hint_strings, 13, any_str("Each sleep level increases the time you spend awake by 1 hour"));
+	_t9 = self->m_hint_strings, _t10 = NativeText_lang("LevHUD.LevHUD#6", "You can recover lost health by standing in one spot"), List_set(_t9, 5, any_str(_t10));
+	_t11 = self->m_hint_strings, _t12 = NativeText_lang("LevHUD.LevHUD#7", "Stand still to recover health."), List_set(_t11, 6, any_str(_t12));
+	_t13 = self->m_hint_strings, _t14 = NativeText_lang("LevHUD.LevHUD#8", "When you die you re-spawn at the last checkpoint you touched."), List_set(_t13, 7, any_str(_t14));
+	_t15 = self->m_hint_strings, _t16 = NativeText_lang("LevHUD.LevHUD#9", "Press [DOWN] to talk to NPC's."), List_set(_t15, 8, any_str(_t16));
+	_t17 = self->m_hint_strings, _t18 = NativeText_lang("LevHUD.LevHUD#10", "Press [DOWN] to interact with objects."), List_set(_t17, 9, any_str(_t18));
+	_t19 = self->m_hint_strings, _t20 = NativeText_lang("LevHUD.LevHUD#11", "Press [DOWN] to warp between checkpoints."), List_set(_t19, 10, any_str(_t20));
+	_t21 = self->m_hint_strings, _t22 = NativeText_lang("LevHUD.LevHUD#12", "Dying costs you 1 hour of game time (60 seconds real time)"), List_set(_t21, 11, any_str(_t22));
+	_t23 = self->m_hint_strings, _t24 = NativeText_lang("LevHUD.LevHUD#13", "Each learning level increases EXP earned by 50%"), List_set(_t23, 12, any_str(_t24));
+	_t25 = self->m_hint_strings, _t26 = NativeText_lang("LevHUD.LevHUD#14", "Each sleep level increases the time you spend awake by 1 hour"), List_set(_t25, 13, any_str(_t26));
 	AS3_STORE_FIELD(LevHUDEvent *, self, self->m_hud_events, LevHUDEvent_new());
 	AS3_STORE_FIELD(FlxText *, self, self->m_hud_message, (FlxText *)LevHUDText_new(1, 224, 320, 14, "TEMP MESSAGE", 4294967295u, NULL, 8, "center", 0, false));
 	AS3_STORE_FIELD(As3List *, self, self->m_message_queue, List_new());
@@ -81,10 +107,10 @@ void LevHUD_ctor(LevHUD *self)
 	FlxArray_add((FlxArray *)self->m_hud_health, any_obj(LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_heart_)), 47, 3, true, false, 0, 0, 0)));
 	FlxArray_add((FlxArray *)self->m_hud_health, any_obj(LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_heart_)), 56, 3, true, false, 0, 0, 0)));
 	FlxArray_add((FlxArray *)self->m_hud_health, any_obj(LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_heart_)), 65, 3, true, false, 0, 0, 0)));
-	for (_l1 = any_values(any_obj(self->m_hud_health)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-		if (!list_has_item(_l1, _i1))
+	for (_l27 = any_values(any_obj(self->m_hud_health)), _i27 = 0; _l27 != NULL && _i27 < _l27->length; _i27++) {
+		if (!list_has_item(_l27, _i27))
 			continue;
-		_loc1_ = ((FlxSprite *)List_getObj(_l1, _i1));
+		_loc1_ = ((FlxSprite *)List_getObj(_l27, _i27));
 		FlxLayer_add((FlxLayer *)self, (FlxCore *)_loc1_);
 	}
 	AS3_STORE_FIELD(LevHUDText *, self, self->m_hud_hp, LevHUDText_new(13, 1, 64, 16, "5/20", 4294967295u, NULL, 8, "center", 0, false));
@@ -115,10 +141,10 @@ void LevHUD_ctor(LevHUD *self)
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_hud_message);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_hud_events);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_hud_codex_per);
-	for (_l2 = any_values(any_obj(self->m_exp_icons)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
-		if (!list_has_item(_l2, _i2))
+	for (_l28 = any_values(any_obj(self->m_exp_icons)), _i28 = 0; _l28 != NULL && _i28 < _l28->length; _i28++) {
+		if (!list_has_item(_l28, _i28))
 			continue;
-		_loc2_ = ((LevHUDExp *)List_getObj(_l2, _i2));
+		_loc2_ = ((LevHUDExp *)List_getObj(_l28, _i28));
 		FlxLayer_add((FlxLayer *)self, (FlxCore *)_loc2_);
 	}
 	AS3_NN(FlxText *, self->m_hud_message)->visible = false;
@@ -340,6 +366,8 @@ void LevHUD_showMessage(LevHUD *self, const char *param1)
 void LevHUD_startupText(LevHUD *self, int32_t param1, int32_t param2)
 {
 	const char *_t1;
+	Number _t2;
+	const char *_t3;
 	AS3_SELF(self);
 	AS3_STORE_FIELD(const char *, self, self->m_save_dots, "");
 	if (param2 == 1) {
@@ -347,8 +375,8 @@ void LevHUD_startupText(LevHUD *self, int32_t param1, int32_t param2)
 	} else {
 		AS3_STORE_FIELD(const char *, self, self->m_save_string, "");
 	}
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_start_text_1, (_t1 = AS3_CAT("DAY ", as3_num_str(param1)), LevHUDText_new(360, 100, 320, 32, _t1, 16777215, NULL, 32, "left", 0, false)));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_start_text_2, LevHUDText_new((-20), 140, 200, 32, "Search for gems", 16777215, NULL, 16, "right", 0, false));
+	AS3_STORE_FIELD(LevHUDText *, self, self->m_start_text_1, (_t1 = AS3_CAT(NativeText_lang("LevHUD.startupText#4", "DAY "), as3_num_str(param1)), LevHUDText_new(360, 100, 320, 32, _t1, 16777215, NULL, 32, "left", 0, false)));
+	AS3_STORE_FIELD(LevHUDText *, self, self->m_start_text_2, (_t2 = (-20), _t3 = NativeText_lang("LevHUD.startupText#6", "Search for gems"), LevHUDText_new(_t2, 140, 200, 32, _t3, 16777215, NULL, 16, "right", 0, false)));
 	AS3_STORE_FIELD(LevHUDText *, self, self->m_start_text_3, LevHUDText_new((Number)(((int64_t)160 - 40)), (Number)(((int64_t)200 - 12)), 90, 12, self->m_save_string, 16777215, NULL, 12, "left", 0, false));
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_start_text_1);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_start_text_2);
