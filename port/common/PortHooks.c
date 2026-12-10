@@ -134,11 +134,12 @@ static void loading(BitmapData *dst)
 {
 	ground(dst, false);
 	if (Lev_loading == NULL) { /* the pictures of the makers */
-		text(dst, 0, 60, 320, "D-Pad: run\n\nA: jump, go on\n\nB: menu, back\n\nDown: talk, read, use", 8, WHITE, "center");
+		text(dst, 0, 60, 320, PORT_TEXT("help_long", "D-Pad: run\n\nA: jump, go on\n\nB: menu, back\n\nDown: talk, read, use"), 8, WHITE,
+			"center");
 		return;
 	}
 	if (Lev_loading->playButton == NULL || Lev_loading->animateButton < 200) {
-		text(dst, 0, 90, 320, "LOADING", 16, WHITE, "center");
+		text(dst, 0, 90, 320, PORT_TEXT("loading", "LOADING"), 16, WHITE, "center");
 		return;
 	}
 	const BitmapData *up = Lev_loading->bmp_button_up, *down = Lev_loading->bmp_button_down;
@@ -146,7 +147,9 @@ static void loading(BitmapData *dst)
 	Sprite *b = Lev_loading->playButton;
 	bool lit = PortHooks_touchStage(x, y, w, h, b->x, b->y, w, h);
 	PortHooks_picture(dst, lit ? down : up, x, y, 2, 1);
-	text(dst, 0, 208, 320, "D-Pad: run      A: jump      B: menu\nDown: talk, read, use", 8, WHITE, "center");
+	/* the language of the texts (port/lang): from the next start */
+	PortHooks_languagePicker(dst, 70, 160, 180, 26);
+	text(dst, 0, 208, 320, PORT_TEXT("help", "D-Pad: run      A: jump      B: menu\nDown: talk, read, use"), 8, WHITE, "center");
 }
 
 /* the five levels that rise with what is done, on the board: the letters of the game's HUD, which fill with colour as there
@@ -154,6 +157,8 @@ static void loading(BitmapData *dst)
 static void levels(BitmapData *dst, const LevPlayer *p)
 {
 	static const char *const NAMES[5] = {"RUN", "JUMP", "HEALING", "FORTITUDE", "COLLECT"};
+	static const char *const NAME_IDS[5] = {"port.level_run", "port.level_jump", "port.level_healing", "port.level_fortitude",
+		"port.level_collect"};
 	static BitmapData *letters[5][11];
 	char line[48];
 	for (int i = 0; i < 5; i++) {
@@ -167,7 +172,7 @@ static void levels(BitmapData *dst, const LevPlayer *p)
 		pill(dst, x + 14, y + 1, BOARD_R - 24 - x, 20, PILL, (int)(part * (BOARD_R - 24 - x)));
 		PortHooks_rect(dst, x, y, 22, 22, BLACK);
 		PortHooks_picture(dst, letters[i][f], x + 1, y + 1, 2, 1);
-		PortHooks_text(dst, x + 27, y + 5, 80, NAMES[i], 8, WHITE, "left", NULL);
+		PortHooks_text(dst, x + 27, y + 5, 80, PORT_TEXT_ID(NAME_IDS[i], NAMES[i]), 8, WHITE, "left", NULL);
 		if (level < 5) {
 			snprintf(line, sizeof line, "%d/%d", (int)exp, (int)need);
 			PortHooks_text(dst, x + 84, y + 5, 70, line, 8, WHITE, "right", NULL);
@@ -188,16 +193,16 @@ static void play_screen(BitmapData *dst, const LevGameState *s, const LevPlayer 
 	ground(dst, true);
 	levels(dst, p);
 	text(dst, 8, 204, 110, TextField_get_text(hud->m_hud_time->_tf), 16, s->m_time_left <= 60 ? RED : WHITE, "left");
-	snprintf(line, sizeof line, "DAY %d", (int)p->m_day_age);
+	snprintf(line, sizeof line, PORT_TEXT("day", "DAY %d"), (int)p->m_day_age);
 	text(dst, 8, 224, 100, line, 8, WHITE, "left");
 	PortHooks_picture(dst, gem, 128, 200, 2, 1);
 	text(dst, 162, 206, 60, TextField_get_text(hud->m_hud_gems->_tf), 16, WHITE, "left");
 	text(dst, 220, 204, 92, TextField_get_text(hud->m_hud_codex_per->_tf), 16, WHITE, "right");
-	text(dst, 220, 224, 92, "COMPLETE", 8, WHITE, "right");
+	text(dst, 220, 224, 92, PORT_TEXT("complete", "COMPLETE"), 8, WHITE, "right");
 	if (p->menu && p->m_hasControl && !LevGameState_m_boss_mode) {
-		pad(dst, 222, 10, 94, 62, "#menu", "MENU", "B", KEY_C_CODE);
+		pad(dst, 222, 10, 94, 62, "#menu", PORT_TEXT("menu", "MENU"), "B", KEY_C_CODE);
 	}
-	pad(dst, 222, 80, 94, 62, "#use", "USE", "v", KEY_DOWN_CODE);
+	pad(dst, 222, 80, 94, 62, "#use", PORT_TEXT("use", "USE"), "v", KEY_DOWN_CODE);
 }
 
 /* the menu: a page's place is free while none is open */
@@ -229,7 +234,7 @@ static void menu_screen(BitmapData *dst, const LevPlayer *p, LevHUDMainMenu *m)
 	if (m->m_subNumber < 0) {
 		levels(dst, p);
 		if (m->m_position >= 2) {
-			text(dst, 0, 210, 220, "touch it again to choose", 8, WHITE, "center");
+			text(dst, 0, 210, 220, PORT_TEXT("again", "touch it again to choose"), 8, WHITE, "center");
 		}
 	}
 	if (m->m_subNumber == 1) { /* the codex: the chosen line is the first one; touch a line, or hold below / above for more */
@@ -243,7 +248,7 @@ static void menu_screen(BitmapData *dst, const LevPlayer *p, LevHUDMainMenu *m)
 			}
 		}
 	}
-	pad(dst, 234, 186, 84, 46, "#back", "BACK", "B", KEY_C_CODE);
+	pad(dst, 234, 186, 84, 46, "#back", PORT_TEXT("back", "BACK"), "B", KEY_C_CODE);
 	if (m->m_subNumber == 1) {
 		if (PortHooks_touchArea(0, 0, 34, 110, "#up")) {
 			PortHooks_key(KEY_UP_CODE);
@@ -282,7 +287,7 @@ static void talk_screen(BitmapData *dst, LevHUDEvent *t)
 	if (tap(0, 0, 320, 240, "#talk")) {
 		PortHooks_key(KEY_X_CODE);
 	}
-	text(dst, 0, 212, 320, "touch or A: go on", 8, WHITE, "center");
+	text(dst, 0, 212, 320, PORT_TEXT("go_on", "touch or A: go on"), 8, WHITE, "center");
 }
 
 /* as2c-base: 93c8e46e27f1 */

@@ -1,0 +1,31 @@
+{
+ "why": [
+  "the console's wording of the game's own texts (tools/as2c/lang.py): the game's texts name keyboard keys or the mouse; on the console they name its buttons (port.json keys). ADAPTATION: the console has no keyboard and no mouse.",
+  "data: the X key is A (port.json keys), the arrow keys the D-Pad",
+  "data: the X key is A and the C key B in the dialogue too (port.json keys)",
+  "LevHUD.LevHUD#2: the X key is A (port.json)"
+ ],
+ "data": {
+  "_assets/145_data.Library_events_data.bin": {
+   "data/hints[1]/hint[4]": "!Draw your guns and shoot with the A button."
+  },
+  "_assets/200_com.titch.LevelUp.data.Library_xml_codex.bin": {
+   "data/entry[1]/description[1]": "Use [<] and [>] on the D-Pad to run about. Your ground speed increases as Running levels up",
+   "data/entry[2]/description[1]": "Use the [A] button to pop up into the air. Hold down [A] to jump higher. Maximum height increases as Jumping levels up",
+   "data/entry[30]/description[1]": "Controls the PUMP SPOUTS around the level. Switching it with [DOWN] on the D-Pad will activate them all again. Certainly does not talk, whatever YOU may think.",
+   "data/entry[11]/description[1]": "Hit [A] to jump when taking damage to recover and avoid being stunned. Also can look pretty cool. You get JUMP EXP for this.",
+   "data/entry[12]/description[1]": "Hit [A] while jumping to jump again in the air, defying physics in the process. Double jump is more effective when done at the peak (or zenith if we're being technical) of the jump."
+  },
+  "_assets/201_com.titch.LevelUp.data.Library_xml_events.bin": {
+   "data/scenes[1]/scene[38]/event[1]/speak[12]": "You can now use the water pumps to launch yourself upward using [DOWN] on the D-Pad",
+   "data/scenes[1]/scene[2]/event[1]/speak[18]": "Boy:\"Yes but...I forgot EVERYTHING. My JUMP level has gone back down to zero. It does matter how much I hammer [A] I won't pop up into the air.\"",
+   "data/scenes[1]/scene[2]/event[1]/speak[19]": "Girl:\"No matter how much you press [A]?\"",
+   "data/scenes[1]/scene[2]/event[1]/speak[20]": "Boy:\"Nothing at all. No amount of [A] button is letting me jump\"",
+   "data/scenes[1]/scene[2]/event[1]/speak[21]": "Girl:\"I think the point has been made about the [A] button...\"",
+   "data/scenes[1]/scene[4]/event[1]/speak[13]": "Boy:\"Just pop open your menu with [B] pick out CODEX and hit [A].\""
+  }
+ },
+ "code": {
+  "LevHUD.LevHUD#2": "Hold [A] to jump higher."
+ }
+}
