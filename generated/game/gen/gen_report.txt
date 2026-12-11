@@ -2,7 +2,7 @@ as2c report
 classes written: 491
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 202
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 208
   AbstractShadowService
   Accessibility
   AsyncErrorEvent
@@ -157,6 +157,12 @@ classes not linked (nothing the document classes reach names them; the Flash com
   StyleManager
   StyleManagerImpl
   StyleModuleInfo
+  SwfCharacter
+  SwfClip
+  SwfLive
+  SwfPlace
+  SwfShape
+  SwfTimeline
   System
   SystemIdleMode
   SystemManagerGlobals
@@ -223,5 +229,5 @@ texts by id (port/lang): 171 of 171 named ids are in the code
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 262
-  A B C COLLECT D DELETE E F FORTITUDE GET HEAD HEALING IDLE INTERACT JUMP L LEARNING LOAD LOVE NewgroundsAPI_PublisherID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName OPTIONS POST PUT R RANGE RUN SLASH SLEEP T TOP_LEFT V Void X Z __constructs__ activate active ad_status ad_url alias alpha apply as_version bitmapData block bytesLoaded bytesTotal call camera can_read can_write cancel channel charCodeAt child clear click close cmdarg collected color command command_id connect connectMovie content copy cperiod csmp csp cspinc current_page cvolume damage deactivate dead debug deny_host description dispatchEvent enable enabled enterFrame error_code error_msg event exists extra f fade file fileName file_conditions file_url filename files fine finish fire float folder g getAlltimeScores getScores getThisMonthsScores getThisWeeksScores getThisYearsScores getTodaysScores getYesterdaysScores get_score group_by group_id group_name group_type hurt i icon id id3 idle index indexOf init input insert iterator join keyDown key_conditions keys kill kongregate_api_path length lineNumber loadCustomLink loadMySite loadNewgrounds logCustomEvent lookup_keys lookup_ratings looplen loopstart m main max medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals min mini_screens mouseDown mouseMove mouseUp movie_name movie_url movie_version name newSaveFile note object open overwrite owner params peridx period play playBytes postScore preload press publisher_id push randomize rateSaveFile rating_conditions rating_id ratings remove render request_page_count request_portal_url response round run rvolume sample saveFile save_file_path save_groups save_id score scores screen_text scroll secure seed sendSecureCommand services session_id setPropertyIsEnumerable shoot slash sleep slice slideperiod sort_conditions speed splice split start stats stop stun submit submitArray substr success tag text thumb thumbnail toJSON toLocaleUpperCase toLowerCase toUpperCase total_pages tracker_id tremolowave trigger type unload unloadAndStop unlockMedal untrigger update user user_email user_id user_name val value vibratowave visible volume votes w wait walk wave width writeBytes x xtrace y
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 263
+  A B C COLLECT D DELETE E F FORTITUDE GET HEAD HEALING IDLE INTERACT JUMP L LEARNING LEFT LOAD LOVE NewgroundsAPI_PublisherID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName OPTIONS POST PUT R RANGE RUN SLASH SLEEP T TOP_LEFT V Void X Z __constructs__ activate active ad_status ad_url alias alpha apply as_version bitmapData block bytesLoaded bytesTotal call camera can_read can_write cancel channel charCodeAt child clear click close cmdarg collected color command command_id connect connectMovie content copy cperiod csmp csp cspinc current_page cvolume damage deactivate dead debug deny_host description dispatchEvent enable enabled enterFrame error_code error_msg event exists extra f fade file fileName file_conditions file_url filename files fine finish fire float folder g getAlltimeScores getScores getThisMonthsScores getThisWeeksScores getThisYearsScores getTodaysScores getYesterdaysScores get_score group_by group_id group_name group_type hurt i icon id id3 idle index indexOf init input insert iterator join keyDown key_conditions keys kill kongregate_api_path length lineNumber loadCustomLink loadMySite loadNewgrounds logCustomEvent lookup_keys lookup_ratings looplen loopstart m main max medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals min mini_screens mouseDown mouseMove mouseUp movie_name movie_url movie_version name newSaveFile note object open overwrite owner params peridx period play playBytes postScore preload press publisher_id push randomize rateSaveFile rating_conditions rating_id ratings remove render request_page_count request_portal_url response round run rvolume sample saveFile save_file_path save_groups save_id score scores screen_text scroll secure seed sendSecureCommand services session_id setPropertyIsEnumerable shoot slash sleep slice slideperiod sort_conditions speed splice split start stats stop stun submit submitArray substr success tag text thumb thumbnail toJSON toLocaleUpperCase toLowerCase toUpperCase total_pages tracker_id tremolowave trigger type unload unloadAndStop unlockMedal untrigger update user user_email user_id user_name val value vibratowave visible volume votes w wait walk wave width writeBytes x xtrace y
