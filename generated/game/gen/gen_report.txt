@@ -2,7 +2,7 @@ as2c report
 classes written: 491
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 208
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 209
   AbstractShadowService
   Accessibility
   AsyncErrorEvent
@@ -158,6 +158,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   StyleManagerImpl
   StyleModuleInfo
   SwfCharacter
+  SwfChunk
   SwfClip
   SwfLive
   SwfPlace
