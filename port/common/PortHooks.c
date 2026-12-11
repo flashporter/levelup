@@ -185,7 +185,44 @@ static void levels(BitmapData *dst, const LevPlayer *p)
 	}
 }
 
-static void play_screen(BitmapData *dst, const LevGameState *s, const LevPlayer *p, const LevHUD *hud)
+/* a save of the game's progress (LevGameState.saveGame: LevUpData, data.main) */
+static bool has_save(void)
+{
+	if (!SharedObject_inited) {
+		SharedObject_static_init();
+	}
+	SharedObject *so = SharedObject_getLocal("LevUpData", NULL, false);
+	return so != NULL && dyn_get(so->data, "main").tag > ANY_T_NULL;
+}
+
+/* CONTINUE at the start: the save at once, as the menu's LOAD does (LevHUDMainMenu.openSubMenu 3).
+   ADAPTATION: the game has no way to its save at the start; it always begins at the title, and only its menu loads. */
+static void continue_pad(BitmapData *dst, LevGameState *s, LevPlayer *p)
+{
+	static int saved = -1; /* looked at once: a save written later is the player's own play, not a start */
+	if (saved < 0) {
+		saved = has_save() ? 1 : 0;
+	}
+	if (saved == 0 || s->m_intro_done || !p->m_hasControl || LevGameState_m_boss_mode) {
+		return;
+	}
+	bool lit = PortHooks_touchArea(222, 148, 94, 48, "#continue");
+	pill(dst, 222, 148, 94, 48, lit ? LIT : PILL, 0);
+	const char *word = PORT_TEXT("continue", "CONTINUE");
+	bool big = TextRender_advanceText("system", 16, word) <= 90;
+	PortHooks_text(dst, 222, 148 + (big ? 14 : 19), 94, word, big ? 16 : 8, WHITE, "center", NULL);
+	if (tap(222, 148, 94, 48, "#continue")) {
+		saved = 0;
+		LevGameState_loadGame(s);
+		if (!LevGameState_inited) {
+			LevGameState_static_init();
+		}
+		LevGameState_startTime();
+		LevPlayer_enableControl(p);
+	}
+}
+
+static void play_screen(BitmapData *dst, LevGameState *s, LevPlayer *p, const LevHUD *hud)
 {
 	static BitmapData *gem;
 	char line[48];
@@ -206,6 +243,7 @@ static void play_screen(BitmapData *dst, const LevGameState *s, const LevPlayer 
 		pad(dst, 222, 10, 94, 62, "#menu", PORT_TEXT("menu", "MENU"), "B", KEY_C_CODE);
 	}
 	pad(dst, 222, 80, 94, 62, "#use", PORT_TEXT("use", "USE"), "v", KEY_DOWN_CODE);
+	continue_pad(dst, s, p);
 }
 
 /* the menu: a page's place is free while none is open */
