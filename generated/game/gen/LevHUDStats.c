@@ -65,7 +65,7 @@ void LevHUDStats_ctor(LevHUDStats *self)
 	for (_l1 = any_values(any_obj(self->m_skill_icons)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc1_ = ((FlxSprite *)List_getObj(_l1, _i1));
+		_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		FlxLayer_add((FlxLayer *)self, (FlxCore *)_loc1_);
 		AS3_NN(FlxSprite *, _loc1_)->visible = false;
 	}

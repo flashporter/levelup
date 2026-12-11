@@ -68,9 +68,9 @@ void FlxEmitter_ctor(FlxEmitter *self, Number param1, Number param2, uint32_t pa
 		_loc19_ = 0;
 		while (_loc19_ < AS3_NN(As3List *, ((As3List *)self->_sprites))->length) {
 			if (param18 == NULL) {
-				FlxState_add((FlxState *)FlxG_state, ((FlxCore *)List_getObj(((As3List *)self->_sprites), (int32_t)(_loc19_))));
+				FlxState_add((FlxState *)FlxG_state, AS3_ITEM_TO(FlxCore *, List_get(((As3List *)self->_sprites), (int32_t)(_loc19_)), List_getObj(((As3List *)self->_sprites), (int32_t)(_loc19_)), &FlxCore_class));
 			} else {
-				FlxLayer_add((FlxLayer *)param18, ((FlxCore *)List_getObj(((As3List *)self->_sprites), (int32_t)(_loc19_))));
+				FlxLayer_add((FlxLayer *)param18, AS3_ITEM_TO(FlxCore *, List_get(((As3List *)self->_sprites), (int32_t)(_loc19_)), List_getObj(((As3List *)self->_sprites), (int32_t)(_loc19_)), &FlxCore_class));
 			}
 			_loc19_++;
 		}
@@ -87,7 +87,7 @@ void FlxEmitter_emit(FlxEmitter *self)
 {
 	FlxSprite *_loc1_ = NULL;
 	AS3_SELF(self);
-	_loc1_ = ((FlxSprite *)List_getObj(((As3List *)self->_sprites), (int32_t)(self->_particle)));
+	_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(((As3List *)self->_sprites), (int32_t)(self->_particle)), List_getObj(((As3List *)self->_sprites), (int32_t)(self->_particle)), &FlxSprite_class);
 	AS3_NN(FlxSprite *, _loc1_)->exists = true;
 	AS3_NN(FlxSprite *, _loc1_)->x = (self->x - (AS3_SAR((int32_t)(AS3_NN(FlxSprite *, _loc1_)->width), 1)));
 	if ((int64_t)self->width != (int64_t)0) {

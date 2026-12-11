@@ -90,7 +90,7 @@ NewgroundsAPIRating *NewgroundsAPISaveGroup_getRatingById(NewgroundsAPISaveGroup
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_ratings)->length) {
 		if (any_eq(dyn_get_site(&_dx18, &NewgroundsAPISaveGroup_class, List_get(self->_ratings, (int32_t)(_loc2_)), "id"), any_num(param1))) {
-			return ((NewgroundsAPIRating *)List_getObj(self->_ratings, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(NewgroundsAPIRating *, List_get(self->_ratings, (int32_t)(_loc2_)), List_getObj(self->_ratings, (int32_t)(_loc2_)), &NewgroundsAPIRating_class);
 		}
 		_loc2_++;
 	}
@@ -105,7 +105,7 @@ NewgroundsAPIKey *NewgroundsAPISaveGroup_getKeyByName(NewgroundsAPISaveGroup *se
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_keys)->length) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx19, &NewgroundsAPISaveGroup_class, List_get(self->_keys, (int32_t)(_loc2_)), "name")), param1)) {
-			return ((NewgroundsAPIKey *)List_getObj(self->_keys, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(NewgroundsAPIKey *, List_get(self->_keys, (int32_t)(_loc2_)), List_getObj(self->_keys, (int32_t)(_loc2_)), &NewgroundsAPIKey_class);
 		}
 		_loc2_++;
 	}
@@ -127,7 +127,7 @@ NewgroundsAPIKey *NewgroundsAPISaveGroup_getKeyById(NewgroundsAPISaveGroup *self
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_keys)->length) {
 		if (any_eq(dyn_get_site(&_dx20, &NewgroundsAPISaveGroup_class, List_get(self->_keys, (int32_t)(_loc2_)), "id"), any_num(param1))) {
-			return ((NewgroundsAPIKey *)List_getObj(self->_keys, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(NewgroundsAPIKey *, List_get(self->_keys, (int32_t)(_loc2_)), List_getObj(self->_keys, (int32_t)(_loc2_)), &NewgroundsAPIKey_class);
 		}
 		_loc2_++;
 	}
@@ -169,7 +169,7 @@ NewgroundsAPIRating *NewgroundsAPISaveGroup_getRatingByName(NewgroundsAPISaveGro
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_ratings)->length) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx21, &NewgroundsAPISaveGroup_class, List_get(self->_ratings, (int32_t)(_loc2_)), "name")), param1)) {
-			return ((NewgroundsAPIRating *)List_getObj(self->_ratings, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(NewgroundsAPIRating *, List_get(self->_ratings, (int32_t)(_loc2_)), List_getObj(self->_ratings, (int32_t)(_loc2_)), &NewgroundsAPIRating_class);
 		}
 		_loc2_++;
 	}

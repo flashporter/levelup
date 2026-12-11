@@ -103,7 +103,7 @@ void NewgroundsAPIAd_ctor(NewgroundsAPIAd *self, const char *volatile param1)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try1.error));
+				Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)e;
 				NewgroundsAPIAd_adErrorHandler((NewgroundsAPIAd *)self, NULL);
 			}
@@ -174,7 +174,7 @@ void NewgroundsAPIAd_removeAd(NewgroundsAPIAd *self)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try1.error));
+				Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)e;
 			}
 			else
@@ -194,7 +194,7 @@ void NewgroundsAPIAd_removeAd(NewgroundsAPIAd *self)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try2.error));
+				Error *e = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 				(void)e;
 			}
 			else
@@ -211,7 +211,7 @@ void NewgroundsAPIAd_removeAd(NewgroundsAPIAd *self)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try3.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try3.error));
+				Error *e = AS3_ANY_TO(Error *, _try3.error, &Error_class);
 				(void)e;
 				Loader_unload((Loader *)self->_ad);
 			}

@@ -170,7 +170,7 @@ static void NewgroundsFlxFactory_ImgPlayDown__IFlexDisplayObject_set_scaleY(void
 }
 static AccessibilityProperties *NewgroundsFlxFactory_ImgPlayDown__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void NewgroundsFlxFactory_ImgPlayDown__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {

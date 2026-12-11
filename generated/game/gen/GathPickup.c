@@ -86,7 +86,7 @@ void GathPickup_kill(GathPickup *self)
 	for (_l1 = any_values(any_obj(self->m_gibs)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc1_ = ((GathPickupMote *)List_getObj(_l1, _i1));
+		_loc1_ = AS3_ITEM_TO(GathPickupMote *, List_get(_l1, _i1), List_getObj(_l1, _i1), &GathPickupMote_class);
 		AS3_NN(GathPickupMote *, _loc1_)->x = self->x;
 		AS3_NN(GathPickupMote *, _loc1_)->y = self->y;
 		GathPickupMote_reset((GathPickupMote *)_loc1_);

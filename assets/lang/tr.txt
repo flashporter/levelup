@@ -171,7 +171,10 @@ LevelUp.LevelUp#3	Hiçbir şey
 LevelUp.LevelUp#4	Hareket
 port.again	seçmek için yine dokun
 port.back	GERİ
+port.choice_no	hayır
+port.choice_yes	evet
 port.complete	TAMAM
+port.continue	DEVAM ET
 port.day	GÜN %d
 port.go_on	dokun ya da A: devam
 port.help	Yön: koş      A: zıpla      B: menü\nAşağı: konuş, oku, kullan

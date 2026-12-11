@@ -122,7 +122,7 @@ void NewgroundsFlxFactory_ctor(NewgroundsFlxFactory *self)
 	}
 	AS3_NN(Bitmap *, _loc2_)->scaleX = (AS3_NN(Bitmap *, _loc2_)->scaleY = 2);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->Buffer, (DisplayObject *)_loc2_);
-	AS3_STORE_FIELD(Bitmap *, self, self->bmpBar, ((Bitmap *)any_to_obj(as3_newv(self->ImgBar, 0, NULL))));
+	AS3_STORE_FIELD(Bitmap *, self, self->bmpBar, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgBar, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->bmpBar)->scaleX = (AS3_NN(Bitmap *, self->bmpBar)->scaleY = 2);
 	AS3_NN(Bitmap *, self->bmpBar)->x = (self->advert_x + ((Number)((280 - V_DisplayObject_get_width(self->bmpBar))) / 2));
 	AS3_NN(Bitmap *, self->bmpBar)->y = (Number)(((int64_t)self->advert_y + 374));
@@ -130,7 +130,7 @@ void NewgroundsFlxFactory_ctor(NewgroundsFlxFactory *self)
 	AS3_STORE_FIELD(As3List *, self, self->bits, List_new());
 	_loc3_ = 0;
 	while ((int64_t)_loc3_ < (int64_t)11) {
-		_loc1_ = ((Bitmap *)any_to_obj(as3_newv(self->ImgBit, 0, NULL)));
+		_loc1_ = AS3_ANY_TO(Bitmap *, as3_newv(self->ImgBit, 0, NULL), &Bitmap_class);
 		AS3_NN(Bitmap *, _loc1_)->visible = false;
 		AS3_NN(Bitmap *, _loc1_)->x = (AS3_NN(Bitmap *, self->bmpBar)->x + ((Number)_loc3_ * 18));
 		AS3_NN(Bitmap *, _loc1_)->y = AS3_NN(Bitmap *, self->bmpBar)->y;
@@ -208,7 +208,7 @@ void NewgroundsFlxFactory_onEnterFrame(NewgroundsFlxFactory *self, Event *param1
 		for (_l1 = self->bits, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			_loc4_ = ((Bitmap *)List_getObj(_l1, _i1));
+			_loc4_ = AS3_ITEM_TO(Bitmap *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Bitmap_class);
 			AS3_NN(Bitmap *, _loc4_)->visible = true;
 		}
 		AS3_STORE_FIELD(Sprite *, self, self->playButton, Sprite_new());

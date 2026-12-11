@@ -160,7 +160,7 @@ void FlxGame_setCursor(FlxGame *self, const void *param1)
 	if (self->_cursor != NULL) {
 		DisplayObjectContainer_removeChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_cursor);
 	}
-	AS3_STORE_FIELD(Bitmap *, self, self->_cursor, AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, ((DisplayObject *)any_to_obj(as3_newv(param1, 0, NULL)))), Bitmap));
+	AS3_STORE_FIELD(Bitmap *, self, self->_cursor, AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, AS3_ANY_TO(DisplayObject *, as3_newv(param1, 0, NULL), &DisplayObject_class)), Bitmap));
 }
 
 void FlxGame_help(FlxGame *self, const char *param1, const char *param2, const char *param3, const char *param4)
@@ -430,7 +430,7 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 				List_push(AS3_NN(As3List *, ((As3List *)self->_f)), any_obj(AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)FlxLogoPixel_new(_loc9_, AS3_INT((_loc8_ + ((Number)_loc7_ * 2))), _loc7_, 2, self->_fc)), FlxLogoPixel)));
 				List_push(AS3_NN(As3List *, ((As3List *)self->_f)), any_obj(AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)FlxLogoPixel_new((int32_t)(uint32_t)(((int64_t)_loc9_ + _loc7_)), AS3_INT((_loc8_ + ((Number)_loc7_ * 2))), _loc7_, 3, self->_fc)), FlxLogoPixel)));
 				List_push(AS3_NN(As3List *, ((As3List *)self->_f)), any_obj(AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)FlxLogoPixel_new(_loc9_, AS3_INT((_loc8_ + ((Number)_loc7_ * 3))), _loc7_, 4, self->_fc)), FlxLogoPixel)));
-				AS3_STORE_FIELD(Bitmap *, self, self->_poweredBy, ((Bitmap *)any_to_obj(as3_newv(self->ImgPoweredBy, 0, NULL))));
+				AS3_STORE_FIELD(Bitmap *, self, self->_poweredBy, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgPoweredBy, 0, NULL), &Bitmap_class));
 				AS3_NN(Bitmap *, self->_poweredBy)->scaleX = (Number)(_loc6_);
 				AS3_NN(Bitmap *, self->_poweredBy)->scaleY = (Number)(_loc6_);
 				AS3_NN(Bitmap *, self->_poweredBy)->x = (((Number)((Number)FlxG_width * self->_z) / 2) - ((Number)(V_DisplayObject_get_width(self->_poweredBy)) / 2));
@@ -459,7 +459,7 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 				DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_poweredBy);
 				_loc2_ = 0;
 				while (_loc2_ < AS3_NN(As3List *, ((As3List *)self->_f))->length) {
-					DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, ((DisplayObject *)List_getObj(((As3List *)self->_f), (int32_t)(_loc2_))));
+					DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, AS3_ITEM_TO(DisplayObject *, List_get(((As3List *)self->_f), (int32_t)(_loc2_)), List_getObj(((As3List *)self->_f), (int32_t)(_loc2_)), &DisplayObject_class));
 					_loc2_++;
 				}
 				FlxArray_clear((FlxArray *)self->_f);
@@ -556,28 +556,28 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 		TextField_set_text(_loc11_, "GAME PAUSED");
 		AS3_NN(TextField *, _loc11_)->y = 7;
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, (DisplayObject *)_loc11_);
-		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, ((DisplayObject *)any_to_obj(as3_newv(self->ImgKeyX, 0, NULL)))), Bitmap);
+		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, AS3_ANY_TO(DisplayObject *, as3_newv(self->ImgKeyX, 0, NULL), &DisplayObject_class)), Bitmap);
 		AS3_NN(Bitmap *, _loc12_)->x = 4;
 		AS3_NN(Bitmap *, _loc12_)->y = 36;
-		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, ((DisplayObject *)any_to_obj(as3_newv(self->ImgKeyC, 0, NULL)))), Bitmap);
+		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, AS3_ANY_TO(DisplayObject *, as3_newv(self->ImgKeyC, 0, NULL), &DisplayObject_class)), Bitmap);
 		AS3_NN(Bitmap *, _loc12_)->x = 4;
 		AS3_NN(Bitmap *, _loc12_)->y = (Number)(((int64_t)36 + 14));
-		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, ((DisplayObject *)any_to_obj(as3_newv(self->ImgKeyMouse, 0, NULL)))), Bitmap);
+		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, AS3_ANY_TO(DisplayObject *, as3_newv(self->ImgKeyMouse, 0, NULL), &DisplayObject_class)), Bitmap);
 		AS3_NN(Bitmap *, _loc12_)->x = 4;
 		AS3_NN(Bitmap *, _loc12_)->y = (Number)(((int64_t)((int64_t)36 + 14) + 14));
-		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, ((DisplayObject *)any_to_obj(as3_newv(self->ImgKeysArrows, 0, NULL)))), Bitmap);
+		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, AS3_ANY_TO(DisplayObject *, as3_newv(self->ImgKeysArrows, 0, NULL), &DisplayObject_class)), Bitmap);
 		AS3_NN(Bitmap *, _loc12_)->x = 4;
 		AS3_NN(Bitmap *, _loc12_)->y = (Number)(((int64_t)((int64_t)((int64_t)36 + 14) + 14) + 14));
-		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, ((DisplayObject *)any_to_obj(as3_newv(self->ImgKeyMinus, 0, NULL)))), Bitmap);
+		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, AS3_ANY_TO(DisplayObject *, as3_newv(self->ImgKeyMinus, 0, NULL), &DisplayObject_class)), Bitmap);
 		AS3_NN(Bitmap *, _loc12_)->x = 84;
 		AS3_NN(Bitmap *, _loc12_)->y = 36;
-		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, ((DisplayObject *)any_to_obj(as3_newv(self->ImgKeyPlus, 0, NULL)))), Bitmap);
+		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, AS3_ANY_TO(DisplayObject *, as3_newv(self->ImgKeyPlus, 0, NULL), &DisplayObject_class)), Bitmap);
 		AS3_NN(Bitmap *, _loc12_)->x = 84;
 		AS3_NN(Bitmap *, _loc12_)->y = (Number)(((int64_t)36 + 14));
-		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, ((DisplayObject *)any_to_obj(as3_newv(self->ImgKey0, 0, NULL)))), Bitmap);
+		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, AS3_ANY_TO(DisplayObject *, as3_newv(self->ImgKey0, 0, NULL), &DisplayObject_class)), Bitmap);
 		AS3_NN(Bitmap *, _loc12_)->x = 84;
 		AS3_NN(Bitmap *, _loc12_)->y = (Number)(((int64_t)((int64_t)36 + 14) + 14));
-		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, ((DisplayObject *)any_to_obj(as3_newv(self->ImgKey1, 0, NULL)))), Bitmap);
+		_loc12_ = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focusPopup, AS3_ANY_TO(DisplayObject *, as3_newv(self->ImgKey1, 0, NULL), &DisplayObject_class)), Bitmap);
 		AS3_NN(Bitmap *, _loc12_)->x = 84;
 		AS3_NN(Bitmap *, _loc12_)->y = (Number)(((int64_t)((int64_t)((int64_t)36 + 14) + 14) + 14));
 		_loc11_ = TextField_new();
@@ -657,7 +657,7 @@ void FlxGame_onEnterFrame(FlxGame *self, Event *param1)
 		V_EventDispatcher_addEventListener(DisplayObject_get_stage((DisplayObject *)self), Event_DEACTIVATE, any_fn(self, (void *)FlxGame_onFocusLost), false, 0, false);
 		V_EventDispatcher_addEventListener(DisplayObject_get_stage((DisplayObject *)self), Event_ACTIVATE, any_fn(self, (void *)FlxGame_onFocus), false, 0, false);
 		if (self->_frame != NULL) {
-			_loc15_ = ((Bitmap *)any_to_obj(as3_newv(self->_frame, 0, NULL)));
+			_loc15_ = AS3_ANY_TO(Bitmap *, as3_newv(self->_frame, 0, NULL), &Bitmap_class);
 			AS3_NN(Bitmap *, _loc15_)->scaleX = (Number)(self->_z);
 			AS3_NN(Bitmap *, _loc15_)->scaleY = (Number)(self->_z);
 			DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)_loc15_);
@@ -680,7 +680,7 @@ void FlxGame_switchState(FlxGame *self, const void *param1)
 		DisplayObjectContainer_removeChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_cursor);
 		AS3_STORE_FIELD(Bitmap *, self, self->_cursor, NULL);
 	}
-	_loc2_ = ((FlxState *)any_to_obj(as3_newv(param1, 0, NULL)));
+	_loc2_ = AS3_ANY_TO(FlxState *, as3_newv(param1, 0, NULL), &FlxState_class);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)_loc2_);
 	if (self->_curState != NULL) {
 		DisplayObjectContainer_swapChildren((DisplayObjectContainer *)self->_buffer, (DisplayObject *)_loc2_, (DisplayObject *)self->_curState);

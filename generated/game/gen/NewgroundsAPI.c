@@ -352,7 +352,7 @@ NewgroundsAPIMedal *NewgroundsAPI_getMedalByName(const char *param1)
 	for (_l1 = NewgroundsAPI__medals, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = ((NewgroundsAPIMedal *)List_getObj(_l1, _i1));
+		_loc2_ = AS3_ITEM_TO(NewgroundsAPIMedal *, List_get(_l1, _i1), List_getObj(_l1, _i1), &NewgroundsAPIMedal_class);
 		if (as3_streq(NewgroundsAPIMedal_get_name(_loc2_), param1)) {
 			return _loc2_;
 		}
@@ -384,7 +384,7 @@ Any NewgroundsAPI_loadLocal(const char *volatile param1)
 			if (!(any_to_bool(dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_sharedObjects, any_str(save_id))))) {
 				_t2 = NewgroundsAPI_sharedObjects, _t3 = save_id, _t4 = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(AS3_CAT("ng_ap_secure_", NewgroundsAPI_movie_id, "_", save_id), NULL, false)), dyn_index_set_in(&NewgroundsAPI_class, _t2, any_str(_t3), any_obj(_t4));
 			}
-			sharedObj = ((SharedObject *)any_to_obj(dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_sharedObjects, any_str(save_id))));
+			sharedObj = AS3_ANY_TO(SharedObject *, dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_sharedObjects, any_str(save_id)), &SharedObject_class);
 			if (((sharedObj != NULL) && any_to_bool(AS3_NN(SharedObject *, sharedObj)->data)) && any_to_bool(dyn_index_in(&NewgroundsAPI_class, AS3_NN(SharedObject *, sharedObj)->data, any_str(save_id)))) {
 				{ Any _ret = NewgroundsAPI_decodeData(any_coerce_str(dyn_index_in(&NewgroundsAPI_class, AS3_NN(SharedObject *, sharedObj)->data, any_str(save_id))));
 				as3_try_leave();
@@ -396,7 +396,7 @@ Any NewgroundsAPI_loadLocal(const char *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			NewgroundsAPI_sendWarning(AS3_CAT("loadLocal ERROR: ", as3_obj_str(e)), NULL);
 			return any_obj(NULL);
@@ -539,7 +539,7 @@ NewgroundsAPISaveGroup *NewgroundsAPI_getSaveGroupById(uint32_t param1)
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, NewgroundsAPI__saveGroups)->length) {
 		if (any_eq(dyn_get_site(&_dx17, &NewgroundsAPI_class, List_get(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), "id"), any_num(param1))) {
-			return ((NewgroundsAPISaveGroup *)List_getObj(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(NewgroundsAPISaveGroup *, List_get(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), List_getObj(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), &NewgroundsAPISaveGroup_class);
 		}
 		_loc2_++;
 	}
@@ -878,7 +878,7 @@ NewgroundsAPIMedal *NewgroundsAPI_getMedalById(uint32_t param1)
 	for (_l1 = NewgroundsAPI__medals, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = ((NewgroundsAPIMedal *)List_getObj(_l1, _i1));
+		_loc2_ = AS3_ITEM_TO(NewgroundsAPIMedal *, List_get(_l1, _i1), List_getObj(_l1, _i1), &NewgroundsAPIMedal_class);
 		if (NewgroundsAPIMedal_get_id(_loc2_) == param1) {
 			return _loc2_;
 		}
@@ -1126,13 +1126,13 @@ void NewgroundsAPI_saveLocal(const char *volatile param1, Any volatile param2, u
 			if (!(any_to_bool(dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_sharedObjects, any_str(save_id))))) {
 				_t2 = NewgroundsAPI_sharedObjects, _t3 = save_id, _t4 = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(AS3_CAT("ng_ap_secure_", NewgroundsAPI_movie_id, "_", save_id), NULL, false)), dyn_index_set_in(&NewgroundsAPI_class, _t2, any_str(_t3), any_obj(_t4));
 			}
-			sharedObj = ((SharedObject *)any_to_obj(dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_sharedObjects, any_str(save_id))));
+			sharedObj = AS3_ANY_TO(SharedObject *, dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_sharedObjects, any_str(save_id)), &SharedObject_class);
 			_t5 = AS3_NN(SharedObject *, sharedObj)->data, _t6 = save_id, _t7 = NewgroundsAPI_encodeData(save_data), dyn_index_set_in(&NewgroundsAPI_class, _t5, any_str(_t6), any_str(_t7));
 			SharedObject_flush((SharedObject *)sharedObj, 0);
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			NewgroundsAPI_sendWarning(AS3_CAT("saveLocal ERROR: ", as3_obj_str(e)), NULL);
 		}
@@ -1340,7 +1340,7 @@ void NewgroundsAPI_doEvent(Any param1)
 		dyn_callv_site(&_dx124, &NewgroundsAPI_class, dyn_get_site(&_dx123, &NewgroundsAPI_class, param1, "owner"), "dispatchEvent", 1, (Any[]){any_obj(NewgroundsAPIEvent_new(NewgroundsAPIEvent_QUERY_COMPLETE, dyn_bool_site(&_dx125, &NewgroundsAPI_class, param1, "success"), any_obj(_loc7_)))});
 		break;
 	case 8:
-		_loc13_ = ((NewgroundsAPISaveFile *)any_to_obj(dyn_get_site(&_dx126, &NewgroundsAPI_class, param1, "owner")));
+		_loc13_ = AS3_ANY_TO(NewgroundsAPISaveFile *, dyn_get_site(&_dx126, &NewgroundsAPI_class, param1, "owner"), &NewgroundsAPISaveFile_class);
 		if (dyn_bool_site(&_dx127, &NewgroundsAPI_class, param1, "success")) {
 			NewgroundsAPISaveFile_setRating((NewgroundsAPISaveFile *)_loc13_, dyn_get_site(&_dx128, &NewgroundsAPI_class, param1, "rating_id"), any_to_num(dyn_get_site(&_dx129, &NewgroundsAPI_class, param1, "votes")), any_to_num(dyn_get_site(&_dx130, &NewgroundsAPI_class, param1, "score")));
 		}
@@ -1373,7 +1373,7 @@ NewgroundsAPISaveGroup *NewgroundsAPI_getSaveGroupByName(const char *param1)
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, NewgroundsAPI__saveGroups)->length) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx145, &NewgroundsAPI_class, List_get(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), "name")), param1)) {
-			return ((NewgroundsAPISaveGroup *)List_getObj(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(NewgroundsAPISaveGroup *, List_get(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), List_getObj(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), &NewgroundsAPISaveGroup_class);
 		}
 		_loc2_++;
 	}

@@ -164,7 +164,7 @@ void NewgroundsURLLoader_close(NewgroundsURLLoader *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 		}
 		else
@@ -200,7 +200,7 @@ As3Bytes *NewgroundsURLLoader_buildMultipartData(NewgroundsURLLoader *self, cons
 		for (_l2 = any_values(any_obj(self->_files)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
-			_loc4_ = ((com_newgrounds_File *)List_getObj(_l2, _i2));
+			_loc4_ = AS3_ITEM_TO(com_newgrounds_File *, List_get(_l2, _i2), List_getObj(_l2, _i2), &com_newgrounds_File_class);
 			As3Bytes_writeUTFBytes(_loc2_, AS3_CAT(param1, NewgroundsURLLoader_CRLF));
 			As3Bytes_writeUTFBytes(_loc2_, AS3_CAT("Content-Disposition: form-data; name=\"Filename\"", NewgroundsURLLoader_CRLF));
 			As3Bytes_writeUTFBytes(_loc2_, NewgroundsURLLoader_CRLF);
@@ -302,7 +302,7 @@ void NewgroundsURLLoader_load(NewgroundsURLLoader *self, const char *volatile pa
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-				Error *error = ((Error *)any_to_obj(_try2.error));
+				Error *error = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 				(void)error;
 				event = SecurityErrorEvent_new(SecurityErrorEvent_SECURITY_ERROR, false, false, AS3_NN(Error *, error)->message, 0);
 				NewgroundsURLLoader_onSecurityError((NewgroundsURLLoader *)self, event);

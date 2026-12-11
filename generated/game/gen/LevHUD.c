@@ -110,7 +110,7 @@ void LevHUD_ctor(LevHUD *self)
 	for (_l27 = any_values(any_obj(self->m_hud_health)), _i27 = 0; _l27 != NULL && _i27 < _l27->length; _i27++) {
 		if (!list_has_item(_l27, _i27))
 			continue;
-		_loc1_ = ((FlxSprite *)List_getObj(_l27, _i27));
+		_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(_l27, _i27), List_getObj(_l27, _i27), &FlxSprite_class);
 		FlxLayer_add((FlxLayer *)self, (FlxCore *)_loc1_);
 	}
 	AS3_STORE_FIELD(LevHUDText *, self, self->m_hud_hp, LevHUDText_new(13, 1, 64, 16, "5/20", 4294967295u, NULL, 8, "center", 0, false));
@@ -144,7 +144,7 @@ void LevHUD_ctor(LevHUD *self)
 	for (_l28 = any_values(any_obj(self->m_exp_icons)), _i28 = 0; _l28 != NULL && _i28 < _l28->length; _i28++) {
 		if (!list_has_item(_l28, _i28))
 			continue;
-		_loc2_ = ((LevHUDExp *)List_getObj(_l28, _i28));
+		_loc2_ = AS3_ITEM_TO(LevHUDExp *, List_get(_l28, _i28), List_getObj(_l28, _i28), &LevHUDExp_class);
 		FlxLayer_add((FlxLayer *)self, (FlxCore *)_loc2_);
 	}
 	AS3_NN(FlxText *, self->m_hud_message)->visible = false;
@@ -421,7 +421,7 @@ void LevHUD_set_boss_mode(LevHUD *self, bool param1)
 	for (_l1 = any_values(any_obj(self->m_exp_icons)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = ((LevHUDExp *)List_getObj(_l1, _i1));
+		_loc2_ = AS3_ITEM_TO(LevHUDExp *, List_get(_l1, _i1), List_getObj(_l1, _i1), &LevHUDExp_class);
 		AS3_NN(LevHUDExp *, _loc2_)->visible = !param1;
 	}
 }

@@ -60,7 +60,7 @@ void LevHUDMainMenu_ctor(LevHUDMainMenu *self)
 			continue;
 		_loc3_ = List_get(_l6, _i6);
 		_loc1_ = AS3_CAT(_loc1_, AS3_CAT(LevHUDMenu_get_name(((LevHUDMenu *)any_cast(_loc3_, &LevHUDMenu_class))), "\n"));
-		FlxLayer_add((FlxLayer *)self, ((FlxCore *)any_to_obj(_loc3_)));
+		FlxLayer_add((FlxLayer *)self, AS3_ANY_TO(FlxCore *, _loc3_, &FlxCore_class));
 	}
 	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_bg, LevHUDSprite_new(NULL, self->X, self->Y, false, false, AS3_UINT(self->WIDTH), AS3_UINT(self->HEIGHT), 2281714551u));
 	AS3_STORE_FIELD(LevHUDText *, self, self->m_choice_string, LevHUDText_new((Number)(((int64_t)self->X + 1)), (Number)(((int64_t)self->Y + 1)), (uint32_t)(((int64_t)self->WIDTH - 1)), (uint32_t)(((int64_t)self->HEIGHT - 1)), _loc1_, 16777215, NULL, 16, "left", 0, true));

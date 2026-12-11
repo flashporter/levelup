@@ -41,7 +41,7 @@ FlxCore *FlxArray_getNonexist(FlxArray *self)
 			return NULL;
 		}
 	}
-	return ((FlxCore *)List_getObj(((As3List *)self), (int32_t)(_loc1_)));
+	return AS3_ITEM_TO(FlxCore *, List_get(((As3List *)self), (int32_t)(_loc1_)), List_getObj(((As3List *)self), (int32_t)(_loc1_)), &FlxCore_class);
 	return NULL;
 }
 

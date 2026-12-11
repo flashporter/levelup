@@ -193,7 +193,7 @@ void FlxSprite_play(FlxSprite *self, const char *param1, bool param2)
 	while (_loc3_ < AS3_NN(As3List *, ((As3List *)self->_animations))->length) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx1, &FlxSprite_class, List_get(((As3List *)self->_animations), (int32_t)(_loc3_)), "name")), param1)) {
 			self->finished = false;
-			AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, ((FlxAnim *)List_getObj(((As3List *)self->_animations), (int32_t)(_loc3_))));
+			AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, AS3_ITEM_TO(FlxAnim *, List_get(((As3List *)self->_animations), (int32_t)(_loc3_)), List_getObj(((As3List *)self->_animations), (int32_t)(_loc3_)), &FlxAnim_class));
 			FlxSprite_calcFrame((FlxSprite *)self);
 			return;
 		}

@@ -170,7 +170,7 @@ static void Library_img_panel1__IFlexDisplayObject_set_scaleY(void *self, Number
 }
 static AccessibilityProperties *Library_img_panel1__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void Library_img_panel1__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {

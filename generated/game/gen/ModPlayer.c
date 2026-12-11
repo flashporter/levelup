@@ -240,7 +240,7 @@ void ModPlayer_playBytes(ModPlayer *self, As3Bytes *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *_loc_e_ = ((Error *)any_to_obj(_try1.error));
+			Error *_loc_e_ = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)_loc_e_;
 			_loc3_ = _loc_e_;
 			if (AS3_AS((void *)_loc3_, Error) != NULL) {
@@ -268,7 +268,7 @@ void ModPlayer_playBytes(ModPlayer *self, As3Bytes *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-			Error *_loc_e_ = ((Error *)any_to_obj(_try2.error));
+			Error *_loc_e_ = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 			(void)_loc_e_;
 			_loc3_ = _loc_e_;
 			if (AS3_AS((void *)_loc3_, Error) != NULL) {
@@ -314,7 +314,7 @@ void ModPlayer_play(ModPlayer *self, const char *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *_loc_e_ = ((Error *)any_to_obj(_try1.error));
+			Error *_loc_e_ = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)_loc_e_;
 			_loc4_ = _loc_e_;
 			if (AS3_AS((void *)_loc4_, Error) != NULL) {
@@ -579,7 +579,7 @@ void ModPlayer_genWaveform(ModPlayer *self, Any param1)
 	_loc4_ = 0;
 	self->corder = 0;
 	self->cpat = AS3_INT(any_to_num(List_get(self->order, self->corder)));
-	AS3_STORE_FIELD(Pattern *, self, self->cpattern, ((Pattern *)List_getObj(self->pat, self->cpat)));
+	AS3_STORE_FIELD(Pattern *, self, self->cpattern, AS3_ITEM_TO(Pattern *, List_get(self->pat, self->cpat), List_getObj(self->pat, self->cpat), &Pattern_class));
 	AS3_STORE_FIELD(As3List *, self, self->states, List_new());
 	self->rowspermin = 500;
 	self->ticksperrow = 6;
@@ -672,7 +672,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 							break;
 						}
 						self->cpat = AS3_INT(any_to_num(List_get(self->order, self->corder)));
-						AS3_STORE_FIELD(Pattern *, self, self->cpattern, ((Pattern *)List_getObj(self->pat, self->cpat)));
+						AS3_STORE_FIELD(Pattern *, self, self->cpattern, AS3_ITEM_TO(Pattern *, List_get(self->pat, self->cpat), List_getObj(self->pat, self->cpat), &Pattern_class));
 						self->breakpatonrow = false;
 						self->delaypattern = 0;
 					}
@@ -686,9 +686,9 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 		_loc7_ = self->chancount;
 		while (_loc6_ < _loc7_) {
 			_loc8_ = _loc6_++;
-			_loc3_ = ((ChanState *)List_getObj(self->states, _loc8_));
+			_loc3_ = AS3_ITEM_TO(ChanState *, List_get(self->states, _loc8_), List_getObj(self->states, _loc8_), &ChanState_class);
 			if (self->checkrow) {
-				_loc9_ = ((Note *)any_to_obj(dyn_index_in(NULL, dyn_get_site(&_dx43, NULL, List_get(AS3_NN(Pattern *, self->cpattern)->channel, _loc8_), "note"), any_num(self->crow))));
+				_loc9_ = AS3_ANY_TO(Note *, dyn_index_in(NULL, dyn_get_site(&_dx43, NULL, List_get(AS3_NN(Pattern *, self->cpattern)->channel, _loc8_), "note"), any_num(self->crow)), &Note_class);
 				AS3_NN(ChanState *, _loc3_)->arpeggio = false;
 				AS3_NN(ChanState *, _loc3_)->delaynote = false;
 				AS3_NN(ChanState *, _loc3_)->retriggersample = false;
@@ -813,7 +813,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 								self->corder = (int32_t)(uint32_t)(((int64_t)(int32_t)(AS3_NN(As3List *, self->order)->length) - 1));
 								self->crow = 63;
 								self->cpat = AS3_INT(any_to_num(List_get(self->order, self->corder)));
-								AS3_STORE_FIELD(Pattern *, self, self->cpattern, ((Pattern *)List_getObj(self->pat, self->cpat)));
+								AS3_STORE_FIELD(Pattern *, self, self->cpattern, AS3_ITEM_TO(Pattern *, List_get(self->pat, self->cpat), List_getObj(self->pat, self->cpat), &Pattern_class));
 							} else {
 								self->crow = 0;
 							}

@@ -170,7 +170,7 @@ static void data_Library_img_hud_pointer__IFlexDisplayObject_set_scaleY(void *se
 }
 static AccessibilityProperties *data_Library_img_hud_pointer__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void data_Library_img_hud_pointer__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {

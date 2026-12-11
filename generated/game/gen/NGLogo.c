@@ -62,7 +62,7 @@ void NGLogo_ctor(NGLogo *self)
 	int32_t _loc1_ = 0;
 	AS3_STORE_FIELD(const void *, self, self->logo, &NGLogo_logo_class);
 	AS3_STORE_FIELD(const void *, self, self->sound, &NGLogo_sound_class);
-	AS3_STORE_FIELD(Sound *, self, self->sound_channel, ((Sound *)any_to_obj(as3_newv(self->sound, 0, NULL))));
+	AS3_STORE_FIELD(Sound *, self, self->sound_channel, AS3_ANY_TO(Sound *, as3_newv(self->sound, 0, NULL), &Sound_class));
 	AS3_STORE_FIELD(As3List *, self, self->f_blocks, List_ofNums(_table2, 37));
 	_loc2_ = false;
 	_loc3_ = 0;

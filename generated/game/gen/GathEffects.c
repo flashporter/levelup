@@ -55,7 +55,7 @@ void GathEffects_update(GathEffects *self)
 			(AS3_NN(FlxSprite *, self->m_new_drop)->velocity)->y = ((Math_random() * 30) + 270);
 			(AS3_NN(FlxSprite *, self->m_new_drop)->scrollFactor)->x = ((AS3_NN(FlxSprite *, self->m_new_drop)->scrollFactor)->y = 0);
 			List_unshift(AS3_NN(As3List *, ((As3List *)self->m_drops)), any_obj(self->m_new_drop));
-			FlxLayer_add((FlxLayer *)self, ((FlxCore *)List_getObj(((As3List *)self->m_drops), 0)));
+			FlxLayer_add((FlxLayer *)self, AS3_ITEM_TO(FlxCore *, List_get(((As3List *)self->m_drops), 0), List_getObj(((As3List *)self->m_drops), 0), &FlxCore_class));
 			if ((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_drops))->length) > (int64_t)200) {
 				V_FlxCore_kill(((FlxSprite *)any_cast(List_pop(AS3_NN(As3List *, ((As3List *)self->m_drops))), &FlxSprite_class)));
 			}

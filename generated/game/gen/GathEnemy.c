@@ -152,7 +152,7 @@ void GathEnemy_kill(GathEnemy *self)
 	for (_l1 = any_values(any_obj(self->m_spoils)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc1_ = ((GathPickup *)List_getObj(_l1, _i1));
+		_loc1_ = AS3_ITEM_TO(GathPickup *, List_get(_l1, _i1), List_getObj(_l1, _i1), &GathPickup_class);
 		AS3_NN(GathPickup *, _loc1_)->x = GathSprite_get_x_center((GathSprite *)self);
 		AS3_NN(GathPickup *, _loc1_)->y = GathSprite_get_y_center((GathSprite *)self);
 		GathPickup_spawn((GathPickup *)_loc1_);

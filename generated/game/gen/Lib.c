@@ -100,7 +100,7 @@ MovieClip *Lib_attach(const char *param1)
 {
 	Any _loc2_ = ANY_UNDEF;
 	_loc2_ = any_classref((const void *)as3_getDefinitionByName(param1));
-	return ((MovieClip *)any_to_obj(as3_newv(any_to_classref(_loc2_), 0, NULL)));
+	return AS3_ANY_TO(MovieClip *, as3_newv(any_to_classref(_loc2_), 0, NULL), &MovieClip_class);
 	return NULL;
 }
 

@@ -170,7 +170,7 @@ static void NewgroundsFlxFactory_ImgBar__IFlexDisplayObject_set_scaleY(void *sel
 }
 static AccessibilityProperties *NewgroundsFlxFactory_ImgBar__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void NewgroundsFlxFactory_ImgBar__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {

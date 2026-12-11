@@ -207,7 +207,7 @@ void LevEventManager_event_emote(LevEventManager *self, const char *param1, cons
 	LevEntity *_loc4_ = NULL;
 	AS3_SELF(self);
 	_loc3_ = LevEmote_new();
-	_loc4_ = ((LevEntity *)any_to_obj(dyn_index_in(&LevEventManager_class, LevEventManager_entity_index, any_str(param1))));
+	_loc4_ = AS3_ANY_TO(LevEntity *, dyn_index_in(&LevEventManager_class, LevEventManager_entity_index, any_str(param1)), &LevEntity_class);
 	FlxSprite_play((FlxSprite *)_loc3_, param2, false);
 	AS3_NN(LevEmote *, _loc3_)->x = (AS3_NN(LevEntity *, _loc4_)->x - (AS3_NN(LevEntity *, _loc4_)->offset)->x);
 	AS3_NN(LevEmote *, _loc3_)->y = (AS3_NN(LevEntity *, _loc4_)->y - 16);
@@ -417,7 +417,7 @@ void LevEventManager_update(LevEventManager *self)
 LevEvent *LevEventManager_get_script(LevEventManager *self)
 {
 	AS3_SELF(self);
-	return ((LevEvent *)List_getObj(self->m_data_stack, 0));
+	return AS3_ITEM_TO(LevEvent *, List_get(self->m_data_stack, 0), List_getObj(self->m_data_stack, 0), &LevEvent_class);
 	return NULL;
 }
 
@@ -461,7 +461,7 @@ void LevEventManager_event_emit(LevEventManager *self, const char *param1, uint3
 	FlxSprite *_loc16_ = NULL;
 	FlxEmitter *_loc17_ = NULL;
 	AS3_SELF(self);
-	_loc16_ = ((FlxSprite *)any_to_obj(dyn_index_in(&LevEventManager_class, LevEventManager_entity_index, any_str(param1))));
+	_loc16_ = AS3_ANY_TO(FlxSprite *, dyn_index_in(&LevEventManager_class, LevEventManager_entity_index, any_str(param1)), &FlxSprite_class);
 	_loc17_ = FlxEmitter_new(AS3_NN(FlxSprite *, _loc16_)->x, AS3_NN(FlxSprite *, _loc16_)->y, param2, param3, NULL, param4, param5, param6, param7, param8, param9, param10, param11, param12, any_to_classref(dyn_index_in(&LevEventManager_class, any_class(&Library_class), any_str(param13))), param14, param15, NULL);
 }
 

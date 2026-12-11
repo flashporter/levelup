@@ -86,7 +86,7 @@ void GathGameState_spawnPickups(GathGameState *self, FlxArray *param1)
 	for (_l1 = any_values(any_obj(param1)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = ((GathPickup *)List_getObj(_l1, _i1));
+		_loc2_ = AS3_ITEM_TO(GathPickup *, List_get(_l1, _i1), List_getObj(_l1, _i1), &GathPickup_class);
 		FlxLayer_add((FlxLayer *)self->layer_main, (FlxCore *)_loc2_);
 		FlxArray_add((FlxArray *)self->m_pickups, any_obj(_loc2_));
 	}
@@ -109,7 +109,7 @@ GathEnemy *GathGameState_getTarget(GathGameState *self)
 	for (_l1 = any_values(any_obj(self->m_enemies)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc4_ = ((GathSprite *)List_getObj(_l1, _i1));
+		_loc4_ = AS3_ITEM_TO(GathSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &GathSprite_class);
 		if (!(AS3_NN(GathSprite *, _loc4_)->dead)) {
 			_loc3_ = (((Number)(((int64_t)(GathSprite_get_x_center((GathSprite *)self->m_player)) - (GathSprite_get_x_center(_loc4_)))) * (((int64_t)(GathSprite_get_x_center((GathSprite *)self->m_player)) - (GathSprite_get_x_center(_loc4_))))) + (((Number)(((int64_t)(GathSprite_get_y_center((GathSprite *)self->m_player)) - (GathSprite_get_y_center(_loc4_)))) * (((int64_t)(GathSprite_get_y_center((GathSprite *)self->m_player)) - (GathSprite_get_y_center(_loc4_))))) * 5));
 			if ((_loc3_ < GathPlayer_get_max_distance(GathGameState_get_player(self))) && (_loc1_ > _loc3_)) {
@@ -330,7 +330,7 @@ void GathGameState_addEnemies(GathGameState *self)
 	for (_l3 = any_values(any_obj(self->m_enemies)), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 		if (!list_has_item(_l3, _i3))
 			continue;
-		_loc2_ = ((FlxSprite *)List_getObj(_l3, _i3));
+		_loc2_ = AS3_ITEM_TO(FlxSprite *, List_get(_l3, _i3), List_getObj(_l3, _i3), &FlxSprite_class);
 		FlxLayer_add((FlxLayer *)self->layer_main, (FlxCore *)_loc2_);
 	}
 }
@@ -345,7 +345,7 @@ void GathGameState_spawnProjectile(GathGameState *self, FlxArray *param1)
 	for (_l1 = any_values(any_obj(param1)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = ((GathShot *)List_getObj(_l1, _i1));
+		_loc2_ = AS3_ITEM_TO(GathShot *, List_get(_l1, _i1), List_getObj(_l1, _i1), &GathShot_class);
 		FlxLayer_add((FlxLayer *)self->layer_main, (FlxCore *)_loc2_);
 		FlxArray_add((FlxArray *)self->m_hazards, any_obj(_loc2_));
 	}
@@ -375,13 +375,13 @@ void GathGameState_update(GathGameState *self)
 	for (_l1 = any_values(any_obj(self->m_pickups)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc1_ = ((FlxSprite *)List_getObj(_l1, _i1));
+		_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		V_FlxCore_collide(self->m_collision, _loc1_);
 	}
 	for (_l2 = any_values(any_obj(self->m_hazards)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		_loc1_ = ((FlxSprite *)List_getObj(_l2, _i2));
+		_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 		V_FlxCore_collide(self->m_collision, _loc1_);
 	}
 	if (self->m_check_move && (((AS3_INT(((Number)(AS3_NN(GathPlayer *, GathGameState_get_player(self))->x) / 16)) != self->m_p_square_x) || (AS3_INT(((Number)(AS3_NN(GathPlayer *, GathGameState_get_player(self))->y) / 16)) != self->m_p_square_y)))) {
@@ -475,7 +475,7 @@ void GathGameState_addNPCs(GathGameState *self)
 	for (_l4 = any_values(any_obj(self->m_npcs)), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 		if (!list_has_item(_l4, _i4))
 			continue;
-		_loc1_ = ((FlxSprite *)List_getObj(_l4, _i4));
+		_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(_l4, _i4), List_getObj(_l4, _i4), &FlxSprite_class);
 		FlxLayer_add((FlxLayer *)self->m_layer_bg, (FlxCore *)_loc1_);
 	}
 }
@@ -500,7 +500,7 @@ void GathGameState_addExits(GathGameState *self)
 	for (_l2 = any_values(any_obj(self->m_exits)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		_loc2_ = ((FlxSprite *)List_getObj(_l2, _i2));
+		_loc2_ = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 		FlxLayer_add((FlxLayer *)self->layer_main, (FlxCore *)_loc2_);
 	}
 }
@@ -537,7 +537,7 @@ void GathGameState_addTriggers(GathGameState *self)
 	for (_l2 = any_values(any_obj(self->m_triggers)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		_loc2_ = ((FlxSprite *)List_getObj(_l2, _i2));
+		_loc2_ = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 		FlxLayer_add((FlxLayer *)self->m_layer_bg, (FlxCore *)_loc2_);
 	}
 }
@@ -553,7 +553,7 @@ void GathGameState_untrigger(GathGameState *self)
 	for (_l1 = any_values(any_obj(self->m_triggers)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc1_ = ((GathTrigger *)List_getObj(_l1, _i1));
+		_loc1_ = AS3_ITEM_TO(GathTrigger *, List_get(_l1, _i1), List_getObj(_l1, _i1), &GathTrigger_class);
 		GathTrigger_reset((GathTrigger *)_loc1_);
 	}
 	self->m_check_move = false;

@@ -78,7 +78,7 @@ void LevComp_ctor(LevComp *self, int32_t param1, int32_t param2)
 	for (_l1 = any_values(any_obj(self->m_mini_screens)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc3_ = ((FlxSprite *)List_getObj(_l1, _i1));
+		_loc3_ = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		AS3_NN(FlxSprite *, _loc3_)->angle = (-6);
 		(AS3_NN(FlxSprite *, _loc3_)->scale)->x = 0;
 	}
@@ -103,7 +103,7 @@ void LevComp_update(LevComp *self)
 		_loc2_ = AS3_INT(((Number)(any_to_num(List_get(self->m_level_data, self->m_screen_id))) / 5));
 		if (self->m_screen_id <= 4) {
 			V_FlxText_setText(self->m_percentage, AS3_CAT("C:/> \n>Memrest.exe \n>RJHFC Check \n", self->m_anim_dots), true);
-			_loc1_ = ((FlxSprite *)List_getObj(((As3List *)self->m_mini_screens), self->m_screen_id));
+			_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(((As3List *)self->m_mini_screens), self->m_screen_id), List_getObj(((As3List *)self->m_mini_screens), self->m_screen_id), &FlxSprite_class);
 			if ((AS3_NN(FlxSprite *, _loc1_)->scale)->x < ((Number)(any_to_num(List_get(self->m_level_data, self->m_screen_id))) / 5)) {
 				(AS3_NN(FlxSprite *, _loc1_)->scale)->x += 0.025;
 			} else {
@@ -166,7 +166,7 @@ void LevComp_resetBars(LevComp *self)
 	for (_l1 = any_values(any_obj(self->m_mini_screens)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc1_ = ((FlxSprite *)List_getObj(_l1, _i1));
+		_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
 		(AS3_NN(FlxSprite *, _loc1_)->scale)->x = 0;
 	}
 }

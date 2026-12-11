@@ -76,7 +76,7 @@ void GathHUD_shiftMessageUp(GathHUD *self)
 	for (_l1 = any_values(any_obj(self->m_message_objects)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc1_ = ((FlxText *)List_getObj(_l1, _i1));
+		_loc1_ = AS3_ITEM_TO(FlxText *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxText_class);
 		--AS3_NN(FlxText *, _loc1_)->y;
 	}
 }
@@ -191,7 +191,7 @@ void GathHUD_update(GathHUD *self)
 		for (_l1 = any_values(any_obj(self->m_message_objects)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			_loc5_ = ((FlxText *)List_getObj(_l1, _i1));
+			_loc5_ = AS3_ITEM_TO(FlxText *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxText_class);
 			--AS3_NN(FlxText *, _loc5_)->y;
 		}
 	}

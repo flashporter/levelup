@@ -201,7 +201,7 @@ void GathEventManager_event_emote(GathEventManager *self, const char *param1, co
 	GathSprite *_loc4_ = NULL;
 	AS3_SELF(self);
 	_loc3_ = GathEmote_new();
-	_loc4_ = ((GathSprite *)any_to_obj(dyn_index_in(&GathEventManager_class, GathEventManager_entity_index, any_str(param1))));
+	_loc4_ = AS3_ANY_TO(GathSprite *, dyn_index_in(&GathEventManager_class, GathEventManager_entity_index, any_str(param1)), &GathSprite_class);
 	FlxSprite_play((FlxSprite *)_loc3_, param2, false);
 	AS3_NN(GathEmote *, _loc3_)->x = AS3_NN(GathSprite *, _loc4_)->x;
 	AS3_NN(GathEmote *, _loc3_)->y = (AS3_NN(GathSprite *, _loc4_)->y - 16);
@@ -406,7 +406,7 @@ void GathEventManager_update(GathEventManager *self)
 GathEvent *GathEventManager_get_script(GathEventManager *self)
 {
 	AS3_SELF(self);
-	return ((GathEvent *)List_getObj(self->m_data_stack, 0));
+	return AS3_ITEM_TO(GathEvent *, List_get(self->m_data_stack, 0), List_getObj(self->m_data_stack, 0), &GathEvent_class);
 	return NULL;
 }
 
