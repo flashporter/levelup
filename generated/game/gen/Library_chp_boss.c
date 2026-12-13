@@ -50,6 +50,7 @@ static const GameVT Library_chp_boss_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Library_chp_boss_gcRefs[] = {
 	{(uint16_t)offsetof(Library_chp_boss, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_chp_boss, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_chp_boss, _cacheBd), 0},
-	{(uint16_t)offsetof(Library_chp_boss, _cacheM), 0},
 	{(uint16_t)offsetof(Library_chp_boss, _ct), 0},
 	{(uint16_t)offsetof(Library_chp_boss, bitmapData), 0},
 	{(uint16_t)offsetof(Library_chp_boss, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Library_chp_boss_class = {
 	"Library_chp_boss", &BitmapAsset_class, (void *(*)(void))Library_chp_boss_new,
 	.gvt = &Library_chp_boss_gvt,
 	.gcRefs = Library_chp_boss_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Library_chp_boss *Library_chp_boss_new(void)

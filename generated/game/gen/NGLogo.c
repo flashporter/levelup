@@ -27,6 +27,7 @@ static const GameVT NGLogo_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -50,7 +51,6 @@ static const As3GcRef NGLogo_gcRefs[] = {
 	{(uint16_t)offsetof(NGLogo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NGLogo, scale9Grid), 0},
 	{(uint16_t)offsetof(NGLogo, _cacheBd), 0},
-	{(uint16_t)offsetof(NGLogo, _cacheM), 0},
 	{(uint16_t)offsetof(NGLogo, _ct), 0},
 	{(uint16_t)offsetof(NGLogo, focusRect), 1},
 	{(uint16_t)offsetof(NGLogo, contextMenu), 1},
@@ -77,7 +77,7 @@ const As3Class NGLogo_class = {
 	"NGLogo", &MovieClip_class, (void *(*)(void))NGLogo_new,
 	.gvt = &NGLogo_gvt,
 	.gcRefs = NGLogo_gcRefs,
-	.gcRefCount = 37,
+	.gcRefCount = 36,
 };
 
 NGLogo *NGLogo_new(void)

@@ -50,6 +50,7 @@ static const GameVT Library_char_main_gun_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Library_char_main_gun_gcRefs[] = {
 	{(uint16_t)offsetof(Library_char_main_gun, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_char_main_gun, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_char_main_gun, _cacheBd), 0},
-	{(uint16_t)offsetof(Library_char_main_gun, _cacheM), 0},
 	{(uint16_t)offsetof(Library_char_main_gun, _ct), 0},
 	{(uint16_t)offsetof(Library_char_main_gun, bitmapData), 0},
 	{(uint16_t)offsetof(Library_char_main_gun, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Library_char_main_gun_class = {
 	"Library_char_main_gun", &BitmapAsset_class, (void *(*)(void))Library_char_main_gun_new,
 	.gvt = &Library_char_main_gun_gvt,
 	.gcRefs = Library_char_main_gun_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Library_char_main_gun *Library_char_main_gun_new(void)

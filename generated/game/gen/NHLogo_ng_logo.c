@@ -50,6 +50,7 @@ static const GameVT NHLogo_ng_logo_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef NHLogo_ng_logo_gcRefs[] = {
 	{(uint16_t)offsetof(NHLogo_ng_logo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NHLogo_ng_logo, scale9Grid), 0},
 	{(uint16_t)offsetof(NHLogo_ng_logo, _cacheBd), 0},
-	{(uint16_t)offsetof(NHLogo_ng_logo, _cacheM), 0},
 	{(uint16_t)offsetof(NHLogo_ng_logo, _ct), 0},
 	{(uint16_t)offsetof(NHLogo_ng_logo, bitmapData), 0},
 	{(uint16_t)offsetof(NHLogo_ng_logo, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class NHLogo_ng_logo_class = {
 	"NHLogo_ng_logo", &BitmapAsset_class, (void *(*)(void))NHLogo_ng_logo_new,
 	.gvt = &NHLogo_ng_logo_gvt,
 	.gcRefs = NHLogo_ng_logo_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 NHLogo_ng_logo *NHLogo_ng_logo_new(void)

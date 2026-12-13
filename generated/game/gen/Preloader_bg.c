@@ -50,6 +50,7 @@ static const GameVT Preloader_bg_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Preloader_bg_gcRefs[] = {
 	{(uint16_t)offsetof(Preloader_bg, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Preloader_bg, scale9Grid), 0},
 	{(uint16_t)offsetof(Preloader_bg, _cacheBd), 0},
-	{(uint16_t)offsetof(Preloader_bg, _cacheM), 0},
 	{(uint16_t)offsetof(Preloader_bg, _ct), 0},
 	{(uint16_t)offsetof(Preloader_bg, bitmapData), 0},
 	{(uint16_t)offsetof(Preloader_bg, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Preloader_bg_class = {
 	"Preloader_bg", &BitmapAsset_class, (void *(*)(void))Preloader_bg_new,
 	.gvt = &Preloader_bg_gvt,
 	.gcRefs = Preloader_bg_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Preloader_bg *Preloader_bg_new(void)

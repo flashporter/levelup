@@ -22,6 +22,7 @@ static const GameVT FlxSplashState_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -44,7 +45,6 @@ static const As3GcRef FlxSplashState_gcRefs[] = {
 	{(uint16_t)offsetof(FlxSplashState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxSplashState, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxSplashState, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxSplashState, _cacheM), 0},
 	{(uint16_t)offsetof(FlxSplashState, _ct), 0},
 	{(uint16_t)offsetof(FlxSplashState, focusRect), 1},
 	{(uint16_t)offsetof(FlxSplashState, contextMenu), 1},
@@ -60,7 +60,7 @@ const As3Class FlxSplashState_class = {
 	"FlxSplashState", &FlxState_class, (void *(*)(void))FlxSplashState_new,
 	.gvt = &FlxSplashState_gvt,
 	.gcRefs = FlxSplashState_gcRefs,
-	.gcRefCount = 25,
+	.gcRefCount = 24,
 };
 
 FlxSplashState *FlxSplashState_new(void)

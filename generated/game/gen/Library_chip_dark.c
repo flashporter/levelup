@@ -50,6 +50,7 @@ static const GameVT Library_chip_dark_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Library_chip_dark_gcRefs[] = {
 	{(uint16_t)offsetof(Library_chip_dark, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_chip_dark, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_chip_dark, _cacheBd), 0},
-	{(uint16_t)offsetof(Library_chip_dark, _cacheM), 0},
 	{(uint16_t)offsetof(Library_chip_dark, _ct), 0},
 	{(uint16_t)offsetof(Library_chip_dark, bitmapData), 0},
 	{(uint16_t)offsetof(Library_chip_dark, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Library_chip_dark_class = {
 	"Library_chip_dark", &BitmapAsset_class, (void *(*)(void))Library_chip_dark_new,
 	.gvt = &Library_chip_dark_gvt,
 	.gcRefs = Library_chip_dark_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Library_chip_dark *Library_chip_dark_new(void)

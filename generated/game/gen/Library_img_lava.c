@@ -50,6 +50,7 @@ static const GameVT Library_img_lava_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Library_img_lava_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_lava, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_lava, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_lava, _cacheBd), 0},
-	{(uint16_t)offsetof(Library_img_lava, _cacheM), 0},
 	{(uint16_t)offsetof(Library_img_lava, _ct), 0},
 	{(uint16_t)offsetof(Library_img_lava, bitmapData), 0},
 	{(uint16_t)offsetof(Library_img_lava, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Library_img_lava_class = {
 	"Library_img_lava", &BitmapAsset_class, (void *(*)(void))Library_img_lava_new,
 	.gvt = &Library_img_lava_gvt,
 	.gcRefs = Library_img_lava_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Library_img_lava *Library_img_lava_new(void)

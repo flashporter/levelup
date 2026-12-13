@@ -21,6 +21,7 @@ static const GameVT NGLinker_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,7 +44,6 @@ static const As3GcRef NGLinker_gcRefs[] = {
 	{(uint16_t)offsetof(NGLinker, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NGLinker, scale9Grid), 0},
 	{(uint16_t)offsetof(NGLinker, _cacheBd), 0},
-	{(uint16_t)offsetof(NGLinker, _cacheM), 0},
 	{(uint16_t)offsetof(NGLinker, _ct), 0},
 	{(uint16_t)offsetof(NGLinker, focusRect), 1},
 	{(uint16_t)offsetof(NGLinker, contextMenu), 1},
@@ -57,7 +57,7 @@ const As3Class NGLinker_class = {
 	"NGLinker", &Sprite_class, (void *(*)(void))NGLinker_new,
 	.gvt = &NGLinker_gvt,
 	.gcRefs = NGLinker_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 22,
 };
 
 NGLinker *NGLinker_new(void)

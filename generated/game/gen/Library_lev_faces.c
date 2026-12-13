@@ -50,6 +50,7 @@ static const GameVT Library_lev_faces_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Library_lev_faces_gcRefs[] = {
 	{(uint16_t)offsetof(Library_lev_faces, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_lev_faces, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_lev_faces, _cacheBd), 0},
-	{(uint16_t)offsetof(Library_lev_faces, _cacheM), 0},
 	{(uint16_t)offsetof(Library_lev_faces, _ct), 0},
 	{(uint16_t)offsetof(Library_lev_faces, bitmapData), 0},
 	{(uint16_t)offsetof(Library_lev_faces, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Library_lev_faces_class = {
 	"Library_lev_faces", &BitmapAsset_class, (void *(*)(void))Library_lev_faces_new,
 	.gvt = &Library_lev_faces_gvt,
 	.gcRefs = Library_lev_faces_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Library_lev_faces *Library_lev_faces_new(void)

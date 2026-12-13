@@ -50,6 +50,7 @@ static const GameVT Library_MED_RACE_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Library_MED_RACE_gcRefs[] = {
 	{(uint16_t)offsetof(Library_MED_RACE, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_MED_RACE, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_MED_RACE, _cacheBd), 0},
-	{(uint16_t)offsetof(Library_MED_RACE, _cacheM), 0},
 	{(uint16_t)offsetof(Library_MED_RACE, _ct), 0},
 	{(uint16_t)offsetof(Library_MED_RACE, bitmapData), 0},
 	{(uint16_t)offsetof(Library_MED_RACE, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Library_MED_RACE_class = {
 	"Library_MED_RACE", &BitmapAsset_class, (void *(*)(void))Library_MED_RACE_new,
 	.gvt = &Library_MED_RACE_gvt,
 	.gcRefs = Library_MED_RACE_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Library_MED_RACE *Library_MED_RACE_new(void)

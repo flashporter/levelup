@@ -57,6 +57,8 @@ const As3Class NewgroundsAPISaveGroupQuery_class = {
 
 NewgroundsAPISaveGroupQuery *NewgroundsAPISaveGroupQuery_new(NewgroundsAPISaveGroup *param1)
 {
+	if (!NewgroundsAPISaveGroupQuery_inited)
+		NewgroundsAPISaveGroupQuery_static_init();
 	NewgroundsAPISaveGroupQuery *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsAPISaveGroupQuery_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -336,6 +338,11 @@ NewgroundsAPISaveGroup *NewgroundsAPISaveGroupQuery_get_group(NewgroundsAPISaveG
 	return NULL;
 }
 
+bool NewgroundsAPISaveGroupQuery_inited;
 void NewgroundsAPISaveGroupQuery_static_init(void)
 {
+	if (NewgroundsAPISaveGroupQuery_inited)
+		return;
+	NewgroundsAPISaveGroupQuery_inited = true;
+	EventDispatcher_static_init();
 }

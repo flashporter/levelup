@@ -50,6 +50,7 @@ static const GameVT NGLogo_logo_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef NGLogo_logo_gcRefs[] = {
 	{(uint16_t)offsetof(NGLogo_logo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NGLogo_logo, scale9Grid), 0},
 	{(uint16_t)offsetof(NGLogo_logo, _cacheBd), 0},
-	{(uint16_t)offsetof(NGLogo_logo, _cacheM), 0},
 	{(uint16_t)offsetof(NGLogo_logo, _ct), 0},
 	{(uint16_t)offsetof(NGLogo_logo, bitmapData), 0},
 	{(uint16_t)offsetof(NGLogo_logo, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class NGLogo_logo_class = {
 	"NGLogo_logo", &BitmapAsset_class, (void *(*)(void))NGLogo_logo_new,
 	.gvt = &NGLogo_logo_gvt,
 	.gcRefs = NGLogo_logo_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 NGLogo_logo *NGLogo_logo_new(void)

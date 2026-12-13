@@ -50,6 +50,7 @@ static const GameVT Library_hud_codex_images_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Library_hud_codex_images_gcRefs[] = {
 	{(uint16_t)offsetof(Library_hud_codex_images, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_hud_codex_images, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_hud_codex_images, _cacheBd), 0},
-	{(uint16_t)offsetof(Library_hud_codex_images, _cacheM), 0},
 	{(uint16_t)offsetof(Library_hud_codex_images, _ct), 0},
 	{(uint16_t)offsetof(Library_hud_codex_images, bitmapData), 0},
 	{(uint16_t)offsetof(Library_hud_codex_images, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Library_hud_codex_images_class = {
 	"Library_hud_codex_images", &BitmapAsset_class, (void *(*)(void))Library_hud_codex_images_new,
 	.gvt = &Library_hud_codex_images_gvt,
 	.gcRefs = Library_hud_codex_images_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Library_hud_codex_images *Library_hud_codex_images_new(void)

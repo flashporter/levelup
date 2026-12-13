@@ -365,5 +365,6 @@ void NewgroundsURLLoader_static_init(void)
 	if (NewgroundsURLLoader_inited)
 		return;
 	NewgroundsURLLoader_inited = true;
+	EventDispatcher_static_init();
 	NewgroundsURLLoader__loaders = Dict_new();
 }

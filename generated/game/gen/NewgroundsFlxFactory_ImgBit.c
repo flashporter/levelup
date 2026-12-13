@@ -50,6 +50,7 @@ static const GameVT NewgroundsFlxFactory_ImgBit_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef NewgroundsFlxFactory_ImgBit_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBit, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBit, scale9Grid), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBit, _cacheBd), 0},
-	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBit, _cacheM), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBit, _ct), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBit, bitmapData), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBit, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class NewgroundsFlxFactory_ImgBit_class = {
 	"NewgroundsFlxFactory_ImgBit", &BitmapAsset_class, (void *(*)(void))NewgroundsFlxFactory_ImgBit_new,
 	.gvt = &NewgroundsFlxFactory_ImgBit_gvt,
 	.gcRefs = NewgroundsFlxFactory_ImgBit_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 NewgroundsFlxFactory_ImgBit *NewgroundsFlxFactory_ImgBit_new(void)

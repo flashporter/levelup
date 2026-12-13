@@ -50,6 +50,7 @@ static const GameVT data_Library_img_emote_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef data_Library_img_emote_gcRefs[] = {
 	{(uint16_t)offsetof(data_Library_img_emote, accessibilityProperties), 1},
 	{(uint16_t)offsetof(data_Library_img_emote, scale9Grid), 0},
 	{(uint16_t)offsetof(data_Library_img_emote, _cacheBd), 0},
-	{(uint16_t)offsetof(data_Library_img_emote, _cacheM), 0},
 	{(uint16_t)offsetof(data_Library_img_emote, _ct), 0},
 	{(uint16_t)offsetof(data_Library_img_emote, bitmapData), 0},
 	{(uint16_t)offsetof(data_Library_img_emote, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class data_Library_img_emote_class = {
 	"Library_img_emote", &BitmapAsset_class, (void *(*)(void))data_Library_img_emote_new,
 	.gvt = &data_Library_img_emote_gvt,
 	.gcRefs = data_Library_img_emote_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 data_Library_img_emote *data_Library_img_emote_new(void)

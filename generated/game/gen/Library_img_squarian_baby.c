@@ -50,6 +50,7 @@ static const GameVT Library_img_squarian_baby_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Library_img_squarian_baby_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_squarian_baby, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_squarian_baby, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_squarian_baby, _cacheBd), 0},
-	{(uint16_t)offsetof(Library_img_squarian_baby, _cacheM), 0},
 	{(uint16_t)offsetof(Library_img_squarian_baby, _ct), 0},
 	{(uint16_t)offsetof(Library_img_squarian_baby, bitmapData), 0},
 	{(uint16_t)offsetof(Library_img_squarian_baby, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Library_img_squarian_baby_class = {
 	"Library_img_squarian_baby", &BitmapAsset_class, (void *(*)(void))Library_img_squarian_baby_new,
 	.gvt = &Library_img_squarian_baby_gvt,
 	.gcRefs = Library_img_squarian_baby_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Library_img_squarian_baby *Library_img_squarian_baby_new(void)

@@ -23,6 +23,7 @@ static const GameVT NewgroundsFlxFactory_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -46,7 +47,6 @@ static const As3GcRef NewgroundsFlxFactory_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsFlxFactory, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, scale9Grid), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _cacheBd), 0},
-	{(uint16_t)offsetof(NewgroundsFlxFactory, _cacheM), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _ct), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, focusRect), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, contextMenu), 1},
@@ -85,7 +85,7 @@ const As3Class NewgroundsFlxFactory_class = {
 	"NewgroundsFlxFactory", &MovieClip_class, (void *(*)(void))NewgroundsFlxFactory_new,
 	.gvt = &NewgroundsFlxFactory_gvt,
 	.gcRefs = NewgroundsFlxFactory_gcRefs,
-	.gcRefCount = 49,
+	.gcRefCount = 48,
 };
 
 NewgroundsFlxFactory *NewgroundsFlxFactory_new(void)

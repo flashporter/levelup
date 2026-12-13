@@ -21,6 +21,7 @@ static const GameVT NHLogo_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -44,7 +45,6 @@ static const As3GcRef NHLogo_gcRefs[] = {
 	{(uint16_t)offsetof(NHLogo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NHLogo, scale9Grid), 0},
 	{(uint16_t)offsetof(NHLogo, _cacheBd), 0},
-	{(uint16_t)offsetof(NHLogo, _cacheM), 0},
 	{(uint16_t)offsetof(NHLogo, _ct), 0},
 	{(uint16_t)offsetof(NHLogo, focusRect), 1},
 	{(uint16_t)offsetof(NHLogo, contextMenu), 1},
@@ -70,7 +70,7 @@ const As3Class NHLogo_class = {
 	"NHLogo", &MovieClip_class, (void *(*)(void))NHLogo_new,
 	.gvt = &NHLogo_gvt,
 	.gcRefs = NHLogo_gcRefs,
-	.gcRefCount = 36,
+	.gcRefCount = 35,
 };
 
 NHLogo *NHLogo_new(void)

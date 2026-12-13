@@ -50,6 +50,7 @@ static const GameVT Library_img_panel7_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Library_img_panel7_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_panel7, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_panel7, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_panel7, _cacheBd), 0},
-	{(uint16_t)offsetof(Library_img_panel7, _cacheM), 0},
 	{(uint16_t)offsetof(Library_img_panel7, _ct), 0},
 	{(uint16_t)offsetof(Library_img_panel7, bitmapData), 0},
 	{(uint16_t)offsetof(Library_img_panel7, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Library_img_panel7_class = {
 	"Library_img_panel7", &BitmapAsset_class, (void *(*)(void))Library_img_panel7_new,
 	.gvt = &Library_img_panel7_gvt,
 	.gcRefs = Library_img_panel7_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Library_img_panel7 *Library_img_panel7_new(void)

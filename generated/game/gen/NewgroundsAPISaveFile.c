@@ -46,6 +46,8 @@ const As3Class NewgroundsAPISaveFile_class = {
 
 NewgroundsAPISaveFile *NewgroundsAPISaveFile_new(NewgroundsAPISaveGroup *param1)
 {
+	if (!NewgroundsAPISaveFile_inited)
+		NewgroundsAPISaveFile_static_init();
 	NewgroundsAPISaveFile *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsAPISaveFile_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -342,6 +344,11 @@ void NewgroundsAPISaveFile_onContentsLoaded(NewgroundsAPISaveFile *self, Event *
 	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)NewgroundsAPIEvent_new(NewgroundsAPIEvent_FILE_LOADED, true, NewgroundsAPISaveFile_get_contents(self)));
 }
 
+bool NewgroundsAPISaveFile_inited;
 void NewgroundsAPISaveFile_static_init(void)
 {
+	if (NewgroundsAPISaveFile_inited)
+		return;
+	NewgroundsAPISaveFile_inited = true;
+	EventDispatcher_static_init();
 }

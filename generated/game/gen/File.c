@@ -236,5 +236,6 @@ void File_static_init(void)
 	if (File_inited)
 		return;
 	File_inited = true;
+	FileReference_static_init();
 	File_made = any_obj(Dict_new());
 }

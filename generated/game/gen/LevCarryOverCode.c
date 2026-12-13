@@ -21,6 +21,7 @@ static const GameVT LevCarryOverCode_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)TextField_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,7 +44,6 @@ static const As3GcRef LevCarryOverCode_gcRefs[] = {
 	{(uint16_t)offsetof(LevCarryOverCode, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LevCarryOverCode, scale9Grid), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _cacheBd), 0},
-	{(uint16_t)offsetof(LevCarryOverCode, _cacheM), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _ct), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, focusRect), 1},
 	{(uint16_t)offsetof(LevCarryOverCode, contextMenu), 1},
@@ -62,7 +62,7 @@ const As3Class LevCarryOverCode_class = {
 	"LevCarryOverCode", &TextField_class, NULL,
 	.gvt = &LevCarryOverCode_gvt,
 	.gcRefs = LevCarryOverCode_gcRefs,
-	.gcRefCount = 28,
+	.gcRefCount = 27,
 };
 
 LevCarryOverCode *LevCarryOverCode_new(const char *param1)

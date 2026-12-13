@@ -25,6 +25,7 @@ static const GameVT GathGameState_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -47,7 +48,6 @@ static const As3GcRef GathGameState_gcRefs[] = {
 	{(uint16_t)offsetof(GathGameState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(GathGameState, scale9Grid), 0},
 	{(uint16_t)offsetof(GathGameState, _cacheBd), 0},
-	{(uint16_t)offsetof(GathGameState, _cacheM), 0},
 	{(uint16_t)offsetof(GathGameState, _ct), 0},
 	{(uint16_t)offsetof(GathGameState, focusRect), 1},
 	{(uint16_t)offsetof(GathGameState, contextMenu), 1},
@@ -80,7 +80,7 @@ const As3Class GathGameState_class = {
 	"GathGameState", &FlxState_class, (void *(*)(void))GathGameState_new,
 	.gvt = &GathGameState_gvt,
 	.gcRefs = GathGameState_gcRefs,
-	.gcRefCount = 42,
+	.gcRefCount = 41,
 };
 
 GathGameState *GathGameState_new(void)

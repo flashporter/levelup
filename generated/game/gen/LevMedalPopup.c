@@ -21,6 +21,7 @@ static const GameVT LevMedalPopup_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,7 +44,6 @@ static const As3GcRef LevMedalPopup_gcRefs[] = {
 	{(uint16_t)offsetof(LevMedalPopup, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LevMedalPopup, scale9Grid), 0},
 	{(uint16_t)offsetof(LevMedalPopup, _cacheBd), 0},
-	{(uint16_t)offsetof(LevMedalPopup, _cacheM), 0},
 	{(uint16_t)offsetof(LevMedalPopup, _ct), 0},
 	{(uint16_t)offsetof(LevMedalPopup, focusRect), 1},
 	{(uint16_t)offsetof(LevMedalPopup, contextMenu), 1},
@@ -56,7 +56,7 @@ const As3Class LevMedalPopup_class = {
 	"LevMedalPopup", &Sprite_class, NULL,
 	.gvt = &LevMedalPopup_gvt,
 	.gcRefs = LevMedalPopup_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 21,
 };
 
 LevMedalPopup *LevMedalPopup_new(const char *param1, const char *param2, const char *param3, Number param4)

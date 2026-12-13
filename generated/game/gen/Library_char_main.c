@@ -50,6 +50,7 @@ static const GameVT Library_char_main_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Library_char_main_gcRefs[] = {
 	{(uint16_t)offsetof(Library_char_main, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_char_main, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_char_main, _cacheBd), 0},
-	{(uint16_t)offsetof(Library_char_main, _cacheM), 0},
 	{(uint16_t)offsetof(Library_char_main, _ct), 0},
 	{(uint16_t)offsetof(Library_char_main, bitmapData), 0},
 	{(uint16_t)offsetof(Library_char_main, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Library_char_main_class = {
 	"Library_char_main", &BitmapAsset_class, (void *(*)(void))Library_char_main_new,
 	.gvt = &Library_char_main_gvt,
 	.gcRefs = Library_char_main_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Library_char_main *Library_char_main_new(void)

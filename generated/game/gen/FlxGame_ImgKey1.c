@@ -50,6 +50,7 @@ static const GameVT FlxGame_ImgKey1_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef FlxGame_ImgKey1_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_ImgKey1, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxGame_ImgKey1, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKey1, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxGame_ImgKey1, _cacheM), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKey1, _ct), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKey1, bitmapData), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKey1, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class FlxGame_ImgKey1_class = {
 	"FlxGame_ImgKey1", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgKey1_new,
 	.gvt = &FlxGame_ImgKey1_gvt,
 	.gcRefs = FlxGame_ImgKey1_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 FlxGame_ImgKey1 *FlxGame_ImgKey1_new(void)

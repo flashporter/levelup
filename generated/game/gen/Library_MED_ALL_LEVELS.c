@@ -50,6 +50,7 @@ static const GameVT Library_MED_ALL_LEVELS_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Library_MED_ALL_LEVELS_gcRefs[] = {
 	{(uint16_t)offsetof(Library_MED_ALL_LEVELS, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_MED_ALL_LEVELS, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_LEVELS, _cacheBd), 0},
-	{(uint16_t)offsetof(Library_MED_ALL_LEVELS, _cacheM), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_LEVELS, _ct), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_LEVELS, bitmapData), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_LEVELS, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Library_MED_ALL_LEVELS_class = {
 	"Library_MED_ALL_LEVELS", &BitmapAsset_class, (void *(*)(void))Library_MED_ALL_LEVELS_new,
 	.gvt = &Library_MED_ALL_LEVELS_gvt,
 	.gcRefs = Library_MED_ALL_LEVELS_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Library_MED_ALL_LEVELS *Library_MED_ALL_LEVELS_new(void)

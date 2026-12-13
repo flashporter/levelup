@@ -50,6 +50,7 @@ static const GameVT Library_img_squarian_wide_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Library_img_squarian_wide_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_squarian_wide, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_squarian_wide, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_squarian_wide, _cacheBd), 0},
-	{(uint16_t)offsetof(Library_img_squarian_wide, _cacheM), 0},
 	{(uint16_t)offsetof(Library_img_squarian_wide, _ct), 0},
 	{(uint16_t)offsetof(Library_img_squarian_wide, bitmapData), 0},
 	{(uint16_t)offsetof(Library_img_squarian_wide, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Library_img_squarian_wide_class = {
 	"Library_img_squarian_wide", &BitmapAsset_class, (void *(*)(void))Library_img_squarian_wide_new,
 	.gvt = &Library_img_squarian_wide_gvt,
 	.gcRefs = Library_img_squarian_wide_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Library_img_squarian_wide *Library_img_squarian_wide_new(void)

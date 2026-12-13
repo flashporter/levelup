@@ -50,6 +50,7 @@ static const GameVT Library_img_hud_health_big_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Library_img_hud_health_big_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_hud_health_big, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_hud_health_big, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_hud_health_big, _cacheBd), 0},
-	{(uint16_t)offsetof(Library_img_hud_health_big, _cacheM), 0},
 	{(uint16_t)offsetof(Library_img_hud_health_big, _ct), 0},
 	{(uint16_t)offsetof(Library_img_hud_health_big, bitmapData), 0},
 	{(uint16_t)offsetof(Library_img_hud_health_big, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Library_img_hud_health_big_class = {
 	"Library_img_hud_health_big", &BitmapAsset_class, (void *(*)(void))Library_img_hud_health_big_new,
 	.gvt = &Library_img_hud_health_big_gvt,
 	.gcRefs = Library_img_hud_health_big_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Library_img_hud_health_big *Library_img_hud_health_big_new(void)

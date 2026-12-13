@@ -50,6 +50,7 @@ static const GameVT NGLinker_imgData_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef NGLinker_imgData_gcRefs[] = {
 	{(uint16_t)offsetof(NGLinker_imgData, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NGLinker_imgData, scale9Grid), 0},
 	{(uint16_t)offsetof(NGLinker_imgData, _cacheBd), 0},
-	{(uint16_t)offsetof(NGLinker_imgData, _cacheM), 0},
 	{(uint16_t)offsetof(NGLinker_imgData, _ct), 0},
 	{(uint16_t)offsetof(NGLinker_imgData, bitmapData), 0},
 	{(uint16_t)offsetof(NGLinker_imgData, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class NGLinker_imgData_class = {
 	"NGLinker_imgData", &BitmapAsset_class, (void *(*)(void))NGLinker_imgData_new,
 	.gvt = &NGLinker_imgData_gvt,
 	.gcRefs = NGLinker_imgData_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 NGLinker_imgData *NGLinker_imgData_new(void)

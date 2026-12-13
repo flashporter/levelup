@@ -50,6 +50,7 @@ static const GameVT NewgroundsFlxFactory_ImgPlayDown_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef NewgroundsFlxFactory_ImgPlayDown_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, scale9Grid), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _cacheBd), 0},
-	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _cacheM), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _ct), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, bitmapData), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class NewgroundsFlxFactory_ImgPlayDown_class = {
 	"NewgroundsFlxFactory_ImgPlayDown", &BitmapAsset_class, (void *(*)(void))NewgroundsFlxFactory_ImgPlayDown_new,
 	.gvt = &NewgroundsFlxFactory_ImgPlayDown_gvt,
 	.gcRefs = NewgroundsFlxFactory_ImgPlayDown_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 NewgroundsFlxFactory_ImgPlayDown *NewgroundsFlxFactory_ImgPlayDown_new(void)

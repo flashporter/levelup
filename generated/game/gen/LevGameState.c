@@ -40,6 +40,7 @@ static const GameVT LevGameState_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -62,7 +63,6 @@ static const As3GcRef LevGameState_gcRefs[] = {
 	{(uint16_t)offsetof(LevGameState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LevGameState, scale9Grid), 0},
 	{(uint16_t)offsetof(LevGameState, _cacheBd), 0},
-	{(uint16_t)offsetof(LevGameState, _cacheM), 0},
 	{(uint16_t)offsetof(LevGameState, _ct), 0},
 	{(uint16_t)offsetof(LevGameState, focusRect), 1},
 	{(uint16_t)offsetof(LevGameState, contextMenu), 1},
@@ -106,7 +106,7 @@ const As3Class LevGameState_class = {
 	"LevGameState", &FlxState_class, (void *(*)(void))LevGameState_new,
 	.gvt = &LevGameState_gvt,
 	.gcRefs = LevGameState_gcRefs,
-	.gcRefCount = 53,
+	.gcRefCount = 52,
 };
 
 LevGameState *LevGameState_new(void)
