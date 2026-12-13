@@ -12,16 +12,25 @@ static const GameVT Library_snd_amb_rain_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_amb_rain_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_amb_rain, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_amb_rain, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_amb_rain, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_amb_rain, url), 0},
+	{(uint16_t)offsetof(Library_snd_amb_rain, id3), 1},
+};
 const As3Class Library_snd_amb_rain_class = {
 	"Library_snd_amb_rain", &SoundAsset_class, (void *(*)(void))Library_snd_amb_rain_new,
 	.gvt = &Library_snd_amb_rain_gvt,
+	.gcRefs = Library_snd_amb_rain_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_amb_rain *Library_snd_amb_rain_new(void)
 {
 	if (!Library_snd_amb_rain_inited)
 		Library_snd_amb_rain_static_init();
-	Library_snd_amb_rain *self = as3_alloc_obj(sizeof *self);
+	Library_snd_amb_rain *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_amb_rain_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

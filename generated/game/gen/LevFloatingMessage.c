@@ -13,14 +13,22 @@ static const GameVT LevFloatingMessage_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxText_setText = (void *)FlxText_setText,
 };
+static const As3GcRef LevFloatingMessage_gcRefs[] = {
+	{(uint16_t)offsetof(LevFloatingMessage, scrollFactor), 0},
+	{(uint16_t)offsetof(LevFloatingMessage, _tf), 0},
+	{(uint16_t)offsetof(LevFloatingMessage, _mtx), 0},
+	{(uint16_t)offsetof(LevFloatingMessage, m_target), 0},
+};
 const As3Class LevFloatingMessage_class = {
 	"LevFloatingMessage", &FlxText_class, NULL,
 	.gvt = &LevFloatingMessage_gvt,
+	.gcRefs = LevFloatingMessage_gcRefs,
+	.gcRefCount = 4,
 };
 
 LevFloatingMessage *LevFloatingMessage_new(const char *param1, FlxSprite *param2, const char *param3, int32_t param4, int32_t param5)
 {
-	LevFloatingMessage *self = as3_alloc_obj(sizeof *self);
+	LevFloatingMessage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevFloatingMessage_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

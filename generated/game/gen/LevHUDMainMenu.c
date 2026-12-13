@@ -13,14 +13,26 @@ static const GameVT LevHUDMainMenu_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.LevHUDMenu_open = (void *)LevHUDMenu_open,
 };
+static const As3GcRef LevHUDMainMenu_gcRefs[] = {
+	{(uint16_t)offsetof(LevHUDMainMenu, scrollFactor), 0},
+	{(uint16_t)offsetof(LevHUDMainMenu, _children), 0},
+	{(uint16_t)offsetof(LevHUDMainMenu, m_name), 0},
+	{(uint16_t)offsetof(LevHUDMainMenu, m_more_icon), 0},
+	{(uint16_t)offsetof(LevHUDMainMenu, m_bg), 0},
+	{(uint16_t)offsetof(LevHUDMainMenu, m_choice_string), 0},
+	{(uint16_t)offsetof(LevHUDMainMenu, m_sub_menus), 0},
+	{(uint16_t)offsetof(LevHUDMainMenu, m_choice_pointer), 0},
+};
 const As3Class LevHUDMainMenu_class = {
 	"LevHUDMainMenu", &LevHUDMenu_class, (void *(*)(void))LevHUDMainMenu_new,
 	.gvt = &LevHUDMainMenu_gvt,
+	.gcRefs = LevHUDMainMenu_gcRefs,
+	.gcRefCount = 8,
 };
 
 LevHUDMainMenu *LevHUDMainMenu_new(void)
 {
-	LevHUDMainMenu *self = as3_alloc_obj(sizeof *self);
+	LevHUDMainMenu *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevHUDMainMenu_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

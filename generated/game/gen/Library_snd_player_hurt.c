@@ -12,16 +12,25 @@ static const GameVT Library_snd_player_hurt_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_player_hurt_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_player_hurt, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_player_hurt, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_player_hurt, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_player_hurt, url), 0},
+	{(uint16_t)offsetof(Library_snd_player_hurt, id3), 1},
+};
 const As3Class Library_snd_player_hurt_class = {
 	"Library_snd_player_hurt", &SoundAsset_class, (void *(*)(void))Library_snd_player_hurt_new,
 	.gvt = &Library_snd_player_hurt_gvt,
+	.gcRefs = Library_snd_player_hurt_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_player_hurt *Library_snd_player_hurt_new(void)
 {
 	if (!Library_snd_player_hurt_inited)
 		Library_snd_player_hurt_static_init();
-	Library_snd_player_hurt *self = as3_alloc_obj(sizeof *self);
+	Library_snd_player_hurt *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_player_hurt_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

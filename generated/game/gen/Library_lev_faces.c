@@ -43,6 +43,8 @@ static const GameVT Library_lev_faces_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_lev_faces_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_lev_faces_gcRefs[] = {
+	{(uint16_t)offsetof(Library_lev_faces, _listeners), 1},
+	{(uint16_t)offsetof(Library_lev_faces, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_lev_faces, name), 0},
+	{(uint16_t)offsetof(Library_lev_faces, _mask), 0},
+	{(uint16_t)offsetof(Library_lev_faces, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_lev_faces, _parent), 0},
+	{(uint16_t)offsetof(Library_lev_faces, loadedBy), 0},
+	{(uint16_t)offsetof(Library_lev_faces, blendMode), 0},
+	{(uint16_t)offsetof(Library_lev_faces, filters), 0},
+	{(uint16_t)offsetof(Library_lev_faces, scrollRect), 0},
+	{(uint16_t)offsetof(Library_lev_faces, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_lev_faces, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_lev_faces, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_lev_faces, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_lev_faces, _cacheM), 0},
+	{(uint16_t)offsetof(Library_lev_faces, _ct), 0},
+	{(uint16_t)offsetof(Library_lev_faces, bitmapData), 0},
+	{(uint16_t)offsetof(Library_lev_faces, pixelSnapping), 0},
+};
 const As3Class Library_lev_faces_class = {
 	"Library_lev_faces", &BitmapAsset_class, (void *(*)(void))Library_lev_faces_new,
 	.gvt = &Library_lev_faces_gvt,
+	.gcRefs = Library_lev_faces_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_lev_faces *Library_lev_faces_new(void)
 {
 	if (!Library_lev_faces_inited)
 		Library_lev_faces_static_init();
-	Library_lev_faces *self = as3_alloc_obj(sizeof *self);
+	Library_lev_faces *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_lev_faces_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

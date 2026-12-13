@@ -43,6 +43,8 @@ static const GameVT NewgroundsFlxFactory_ImgBar_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT NewgroundsFlxFactory_ImgBar_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef NewgroundsFlxFactory_ImgBar_gcRefs[] = {
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, _listeners), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, name), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, _mask), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, _maskOwner), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, _parent), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, loadedBy), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, blendMode), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, filters), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, scrollRect), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, opaqueBackground), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, accessibilityProperties), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, scale9Grid), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, _cacheBd), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, _cacheM), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, _ct), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, bitmapData), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgBar, pixelSnapping), 0},
+};
 const As3Class NewgroundsFlxFactory_ImgBar_class = {
 	"NewgroundsFlxFactory_ImgBar", &BitmapAsset_class, (void *(*)(void))NewgroundsFlxFactory_ImgBar_new,
 	.gvt = &NewgroundsFlxFactory_ImgBar_gvt,
+	.gcRefs = NewgroundsFlxFactory_ImgBar_gcRefs,
+	.gcRefCount = 18,
 };
 
 NewgroundsFlxFactory_ImgBar *NewgroundsFlxFactory_ImgBar_new(void)
 {
 	if (!NewgroundsFlxFactory_ImgBar_inited)
 		NewgroundsFlxFactory_ImgBar_static_init();
-	NewgroundsFlxFactory_ImgBar *self = as3_alloc_obj(sizeof *self);
+	NewgroundsFlxFactory_ImgBar *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsFlxFactory_ImgBar_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -43,6 +43,8 @@ static const GameVT Library_img_panel8_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_img_panel8_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_img_panel8_gcRefs[] = {
+	{(uint16_t)offsetof(Library_img_panel8, _listeners), 1},
+	{(uint16_t)offsetof(Library_img_panel8, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_img_panel8, name), 0},
+	{(uint16_t)offsetof(Library_img_panel8, _mask), 0},
+	{(uint16_t)offsetof(Library_img_panel8, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_img_panel8, _parent), 0},
+	{(uint16_t)offsetof(Library_img_panel8, loadedBy), 0},
+	{(uint16_t)offsetof(Library_img_panel8, blendMode), 0},
+	{(uint16_t)offsetof(Library_img_panel8, filters), 0},
+	{(uint16_t)offsetof(Library_img_panel8, scrollRect), 0},
+	{(uint16_t)offsetof(Library_img_panel8, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_img_panel8, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_img_panel8, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_panel8, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_img_panel8, _cacheM), 0},
+	{(uint16_t)offsetof(Library_img_panel8, _ct), 0},
+	{(uint16_t)offsetof(Library_img_panel8, bitmapData), 0},
+	{(uint16_t)offsetof(Library_img_panel8, pixelSnapping), 0},
+};
 const As3Class Library_img_panel8_class = {
 	"Library_img_panel8", &BitmapAsset_class, (void *(*)(void))Library_img_panel8_new,
 	.gvt = &Library_img_panel8_gvt,
+	.gcRefs = Library_img_panel8_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_img_panel8 *Library_img_panel8_new(void)
 {
 	if (!Library_img_panel8_inited)
 		Library_img_panel8_static_init();
-	Library_img_panel8 *self = as3_alloc_obj(sizeof *self);
+	Library_img_panel8 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_img_panel8_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

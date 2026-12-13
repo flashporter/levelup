@@ -12,16 +12,25 @@ static const GameVT Library_snd_boss_swing_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_boss_swing_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_boss_swing, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_boss_swing, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_boss_swing, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_boss_swing, url), 0},
+	{(uint16_t)offsetof(Library_snd_boss_swing, id3), 1},
+};
 const As3Class Library_snd_boss_swing_class = {
 	"Library_snd_boss_swing", &SoundAsset_class, (void *(*)(void))Library_snd_boss_swing_new,
 	.gvt = &Library_snd_boss_swing_gvt,
+	.gcRefs = Library_snd_boss_swing_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_boss_swing *Library_snd_boss_swing_new(void)
 {
 	if (!Library_snd_boss_swing_inited)
 		Library_snd_boss_swing_static_init();
-	Library_snd_boss_swing *self = as3_alloc_obj(sizeof *self);
+	Library_snd_boss_swing *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_boss_swing_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

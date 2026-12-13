@@ -14,14 +14,34 @@ static const GameVT GathExit_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.GathTrigger_trigger = (void *)GathExit_trigger,
 };
+static const As3GcRef GathExit_gcRefs[] = {
+	{(uint16_t)offsetof(GathExit, scrollFactor), 0},
+	{(uint16_t)offsetof(GathExit, acceleration), 0},
+	{(uint16_t)offsetof(GathExit, _animations), 0},
+	{(uint16_t)offsetof(GathExit, offset), 0},
+	{(uint16_t)offsetof(GathExit, _callback), 1},
+	{(uint16_t)offsetof(GathExit, _curAnim), 0},
+	{(uint16_t)offsetof(GathExit, drag), 0},
+	{(uint16_t)offsetof(GathExit, _pZero), 0},
+	{(uint16_t)offsetof(GathExit, pixels), 0},
+	{(uint16_t)offsetof(GathExit, scale), 0},
+	{(uint16_t)offsetof(GathExit, _pixels), 0},
+	{(uint16_t)offsetof(GathExit, velocity), 0},
+	{(uint16_t)offsetof(GathExit, maxVelocity), 0},
+	{(uint16_t)offsetof(GathExit, _p), 0},
+	{(uint16_t)offsetof(GathExit, _r), 0},
+	{(uint16_t)offsetof(GathExit, m_scene_id), 0},
+};
 const As3Class GathExit_class = {
 	"GathExit", &GathTrigger_class, NULL,
 	.gvt = &GathExit_gvt,
+	.gcRefs = GathExit_gcRefs,
+	.gcRefCount = 16,
 };
 
 GathExit *GathExit_new(int32_t param1, int32_t param2, int32_t param3)
 {
-	GathExit *self = as3_alloc_obj(sizeof *self);
+	GathExit *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathExit_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

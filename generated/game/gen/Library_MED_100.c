@@ -43,6 +43,8 @@ static const GameVT Library_MED_100_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_MED_100_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_MED_100_gcRefs[] = {
+	{(uint16_t)offsetof(Library_MED_100, _listeners), 1},
+	{(uint16_t)offsetof(Library_MED_100, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_MED_100, name), 0},
+	{(uint16_t)offsetof(Library_MED_100, _mask), 0},
+	{(uint16_t)offsetof(Library_MED_100, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_MED_100, _parent), 0},
+	{(uint16_t)offsetof(Library_MED_100, loadedBy), 0},
+	{(uint16_t)offsetof(Library_MED_100, blendMode), 0},
+	{(uint16_t)offsetof(Library_MED_100, filters), 0},
+	{(uint16_t)offsetof(Library_MED_100, scrollRect), 0},
+	{(uint16_t)offsetof(Library_MED_100, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_MED_100, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_MED_100, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_MED_100, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_MED_100, _cacheM), 0},
+	{(uint16_t)offsetof(Library_MED_100, _ct), 0},
+	{(uint16_t)offsetof(Library_MED_100, bitmapData), 0},
+	{(uint16_t)offsetof(Library_MED_100, pixelSnapping), 0},
+};
 const As3Class Library_MED_100_class = {
 	"Library_MED_100", &BitmapAsset_class, (void *(*)(void))Library_MED_100_new,
 	.gvt = &Library_MED_100_gvt,
+	.gcRefs = Library_MED_100_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_MED_100 *Library_MED_100_new(void)
 {
 	if (!Library_MED_100_inited)
 		Library_MED_100_static_init();
-	Library_MED_100 *self = as3_alloc_obj(sizeof *self);
+	Library_MED_100 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_MED_100_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

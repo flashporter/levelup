@@ -12,16 +12,25 @@ static const GameVT Library_snd_check_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_check_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_check, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_check, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_check, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_check, url), 0},
+	{(uint16_t)offsetof(Library_snd_check, id3), 1},
+};
 const As3Class Library_snd_check_class = {
 	"Library_snd_check", &SoundAsset_class, (void *(*)(void))Library_snd_check_new,
 	.gvt = &Library_snd_check_gvt,
+	.gcRefs = Library_snd_check_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_check *Library_snd_check_new(void)
 {
 	if (!Library_snd_check_inited)
 		Library_snd_check_static_init();
-	Library_snd_check *self = as3_alloc_obj(sizeof *self);
+	Library_snd_check *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_check_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

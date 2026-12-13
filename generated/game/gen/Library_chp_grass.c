@@ -43,6 +43,8 @@ static const GameVT Library_chp_grass_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_chp_grass_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_chp_grass_gcRefs[] = {
+	{(uint16_t)offsetof(Library_chp_grass, _listeners), 1},
+	{(uint16_t)offsetof(Library_chp_grass, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_chp_grass, name), 0},
+	{(uint16_t)offsetof(Library_chp_grass, _mask), 0},
+	{(uint16_t)offsetof(Library_chp_grass, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_chp_grass, _parent), 0},
+	{(uint16_t)offsetof(Library_chp_grass, loadedBy), 0},
+	{(uint16_t)offsetof(Library_chp_grass, blendMode), 0},
+	{(uint16_t)offsetof(Library_chp_grass, filters), 0},
+	{(uint16_t)offsetof(Library_chp_grass, scrollRect), 0},
+	{(uint16_t)offsetof(Library_chp_grass, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_chp_grass, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_chp_grass, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_chp_grass, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_chp_grass, _cacheM), 0},
+	{(uint16_t)offsetof(Library_chp_grass, _ct), 0},
+	{(uint16_t)offsetof(Library_chp_grass, bitmapData), 0},
+	{(uint16_t)offsetof(Library_chp_grass, pixelSnapping), 0},
+};
 const As3Class Library_chp_grass_class = {
 	"Library_chp_grass", &BitmapAsset_class, (void *(*)(void))Library_chp_grass_new,
 	.gvt = &Library_chp_grass_gvt,
+	.gcRefs = Library_chp_grass_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_chp_grass *Library_chp_grass_new(void)
 {
 	if (!Library_chp_grass_inited)
 		Library_chp_grass_static_init();
-	Library_chp_grass *self = as3_alloc_obj(sizeof *self);
+	Library_chp_grass *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_chp_grass_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

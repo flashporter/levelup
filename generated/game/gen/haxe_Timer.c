@@ -20,13 +20,19 @@ struct haxe_Timer_delay_env {
 static void haxe_Timer_fn3(haxe_Timer_delay_env *_penv);
 static Any haxe_Timer_fn3_thunk(void *_penv, int argc, const Any *argv);
 
+static const As3GcRef haxe_Timer_gcRefs[] = {
+	{(uint16_t)offsetof(haxe_Timer, run), 1},
+	{(uint16_t)offsetof(haxe_Timer, id), 1},
+};
 const As3Class haxe_Timer_class = {
 	"Timer", NULL, NULL,
+	.gcRefs = haxe_Timer_gcRefs,
+	.gcRefCount = 2,
 };
 
 haxe_Timer *haxe_Timer_new(int32_t param1)
 {
-	haxe_Timer *self = as3_alloc_obj(sizeof *self);
+	haxe_Timer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &haxe_Timer_class;
 	AS3_STORE_WB_ANY(self->run, ANY_NULL);
 	AS3_STORE_WB_ANY(self->id, ANY_NULL);

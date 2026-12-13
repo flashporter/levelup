@@ -15,14 +15,34 @@ static const GameVT GathHUD_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef GathHUD_gcRefs[] = {
+	{(uint16_t)offsetof(GathHUD, scrollFactor), 0},
+	{(uint16_t)offsetof(GathHUD, _children), 0},
+	{(uint16_t)offsetof(GathHUD, m_message_objects), 0},
+	{(uint16_t)offsetof(GathHUD, m_karma_bg), 0},
+	{(uint16_t)offsetof(GathHUD, m_message_queue), 0},
+	{(uint16_t)offsetof(GathHUD, events), 0},
+	{(uint16_t)offsetof(GathHUD, cs_txt1), 0},
+	{(uint16_t)offsetof(GathHUD, cs_txt2), 0},
+	{(uint16_t)offsetof(GathHUD, m_level), 0},
+	{(uint16_t)offsetof(GathHUD, m_gath_title), 0},
+	{(uint16_t)offsetof(GathHUD, m_callback), 1},
+	{(uint16_t)offsetof(GathHUD, m_hint_strings), 0},
+	{(uint16_t)offsetof(GathHUD, cs_bg), 0},
+	{(uint16_t)offsetof(GathHUD, m_message_text), 0},
+	{(uint16_t)offsetof(GathHUD, m_karma_bar), 0},
+	{(uint16_t)offsetof(GathHUD, m_hp_bar), 0},
+};
 const As3Class GathHUD_class = {
 	"GathHUD", &FlxLayer_class, (void *(*)(void))GathHUD_new,
 	.gvt = &GathHUD_gvt,
+	.gcRefs = GathHUD_gcRefs,
+	.gcRefCount = 16,
 };
 
 GathHUD *GathHUD_new(void)
 {
-	GathHUD *self = as3_alloc_obj(sizeof *self);
+	GathHUD *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathHUD_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

@@ -28,13 +28,21 @@ uint32_t NewgroundsAPISaveGroup_TYPE_PRIVATE = 1;
 uint32_t NewgroundsAPISaveGroup_TYPE_PUBLIC = 2;
 uint32_t NewgroundsAPISaveGroup_TYPE_MODERATED = 3;
 
+static const As3GcRef NewgroundsAPISaveGroup_gcRefs[] = {
+	{(uint16_t)offsetof(NewgroundsAPISaveGroup, _keys), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveGroup, _name), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveGroup, _ratings), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveGroup, _files), 0},
+};
 const As3Class NewgroundsAPISaveGroup_class = {
 	"NewgroundsAPISaveGroup", NULL, NULL,
+	.gcRefs = NewgroundsAPISaveGroup_gcRefs,
+	.gcRefCount = 4,
 };
 
 NewgroundsAPISaveGroup *NewgroundsAPISaveGroup_new(uint32_t param1, const char *param2, uint32_t param3)
 {
-	NewgroundsAPISaveGroup *self = as3_alloc_obj(sizeof *self);
+	NewgroundsAPISaveGroup *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsAPISaveGroup_class;
 	NewgroundsAPISaveGroup_ctor(self, param1, param2, param3);
 	return self;

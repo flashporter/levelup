@@ -14,14 +14,33 @@ static const GameVT LevLava_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevEnemy_hit = (void *)LevEnemy_hit,
 };
+static const As3GcRef LevLava_gcRefs[] = {
+	{(uint16_t)offsetof(LevLava, scrollFactor), 0},
+	{(uint16_t)offsetof(LevLava, acceleration), 0},
+	{(uint16_t)offsetof(LevLava, _animations), 0},
+	{(uint16_t)offsetof(LevLava, offset), 0},
+	{(uint16_t)offsetof(LevLava, _callback), 1},
+	{(uint16_t)offsetof(LevLava, _curAnim), 0},
+	{(uint16_t)offsetof(LevLava, drag), 0},
+	{(uint16_t)offsetof(LevLava, _pZero), 0},
+	{(uint16_t)offsetof(LevLava, pixels), 0},
+	{(uint16_t)offsetof(LevLava, scale), 0},
+	{(uint16_t)offsetof(LevLava, _pixels), 0},
+	{(uint16_t)offsetof(LevLava, velocity), 0},
+	{(uint16_t)offsetof(LevLava, maxVelocity), 0},
+	{(uint16_t)offsetof(LevLava, _p), 0},
+	{(uint16_t)offsetof(LevLava, _r), 0},
+};
 const As3Class LevLava_class = {
 	"LevLava", &LevEnemy_class, NULL,
 	.gvt = &LevLava_gvt,
+	.gcRefs = LevLava_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevLava *LevLava_new(int32_t param1, int32_t param2)
 {
-	LevLava *self = as3_alloc_obj(sizeof *self);
+	LevLava *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevLava_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

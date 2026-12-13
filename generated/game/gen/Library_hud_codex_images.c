@@ -43,6 +43,8 @@ static const GameVT Library_hud_codex_images_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_hud_codex_images_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_hud_codex_images_gcRefs[] = {
+	{(uint16_t)offsetof(Library_hud_codex_images, _listeners), 1},
+	{(uint16_t)offsetof(Library_hud_codex_images, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_hud_codex_images, name), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, _mask), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, _parent), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, loadedBy), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, blendMode), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, filters), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, scrollRect), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_hud_codex_images, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_hud_codex_images, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, _cacheM), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, _ct), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, bitmapData), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, pixelSnapping), 0},
+};
 const As3Class Library_hud_codex_images_class = {
 	"Library_hud_codex_images", &BitmapAsset_class, (void *(*)(void))Library_hud_codex_images_new,
 	.gvt = &Library_hud_codex_images_gvt,
+	.gcRefs = Library_hud_codex_images_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_hud_codex_images *Library_hud_codex_images_new(void)
 {
 	if (!Library_hud_codex_images_inited)
 		Library_hud_codex_images_static_init();
-	Library_hud_codex_images *self = as3_alloc_obj(sizeof *self);
+	Library_hud_codex_images *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_hud_codex_images_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

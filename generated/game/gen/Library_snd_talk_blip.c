@@ -12,16 +12,25 @@ static const GameVT Library_snd_talk_blip_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_talk_blip_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_talk_blip, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_talk_blip, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_talk_blip, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_talk_blip, url), 0},
+	{(uint16_t)offsetof(Library_snd_talk_blip, id3), 1},
+};
 const As3Class Library_snd_talk_blip_class = {
 	"Library_snd_talk_blip", &SoundAsset_class, (void *(*)(void))Library_snd_talk_blip_new,
 	.gvt = &Library_snd_talk_blip_gvt,
+	.gcRefs = Library_snd_talk_blip_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_talk_blip *Library_snd_talk_blip_new(void)
 {
 	if (!Library_snd_talk_blip_inited)
 		Library_snd_talk_blip_static_init();
-	Library_snd_talk_blip *self = as3_alloc_obj(sizeof *self);
+	Library_snd_talk_blip *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_talk_blip_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

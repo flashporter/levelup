@@ -15,14 +15,36 @@ static const GameVT GathNPC_gvt = {
 	.GathSprite_anim_callback = (void *)GathSprite_anim_callback,
 	.GathSprite_triggerAnim = (void *)GathSprite_triggerAnim,
 };
+static const As3GcRef GathNPC_gcRefs[] = {
+	{(uint16_t)offsetof(GathNPC, scrollFactor), 0},
+	{(uint16_t)offsetof(GathNPC, acceleration), 0},
+	{(uint16_t)offsetof(GathNPC, _animations), 0},
+	{(uint16_t)offsetof(GathNPC, offset), 0},
+	{(uint16_t)offsetof(GathNPC, _callback), 1},
+	{(uint16_t)offsetof(GathNPC, _curAnim), 0},
+	{(uint16_t)offsetof(GathNPC, drag), 0},
+	{(uint16_t)offsetof(GathNPC, _pZero), 0},
+	{(uint16_t)offsetof(GathNPC, pixels), 0},
+	{(uint16_t)offsetof(GathNPC, scale), 0},
+	{(uint16_t)offsetof(GathNPC, _pixels), 0},
+	{(uint16_t)offsetof(GathNPC, velocity), 0},
+	{(uint16_t)offsetof(GathNPC, maxVelocity), 0},
+	{(uint16_t)offsetof(GathNPC, _p), 0},
+	{(uint16_t)offsetof(GathNPC, _r), 0},
+	{(uint16_t)offsetof(GathNPC, m_scene_id), 0},
+	{(uint16_t)offsetof(GathNPC, m_id), 0},
+	{(uint16_t)offsetof(GathNPC, m_finished_callback), 1},
+};
 const As3Class GathNPC_class = {
 	"GathNPC", &GathSprite_class, NULL,
 	.gvt = &GathNPC_gvt,
+	.gcRefs = GathNPC_gcRefs,
+	.gcRefCount = 18,
 };
 
 GathNPC *GathNPC_new(const char *param1, int32_t param2, int32_t param3, int32_t param4, int32_t param5, As3List *param6, int32_t param7, int32_t param8, bool param9)
 {
-	GathNPC *self = as3_alloc_obj(sizeof *self);
+	GathNPC *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathNPC_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

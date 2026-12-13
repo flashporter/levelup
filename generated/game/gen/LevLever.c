@@ -16,14 +16,36 @@ static const GameVT LevLever_gvt = {
 	.LevEntity_setEvent = (void *)LevEntity_setEvent,
 	.LevSprite_trigger = (void *)LevSprite_trigger,
 };
+static const As3GcRef LevLever_gcRefs[] = {
+	{(uint16_t)offsetof(LevLever, scrollFactor), 0},
+	{(uint16_t)offsetof(LevLever, acceleration), 0},
+	{(uint16_t)offsetof(LevLever, _animations), 0},
+	{(uint16_t)offsetof(LevLever, offset), 0},
+	{(uint16_t)offsetof(LevLever, _callback), 1},
+	{(uint16_t)offsetof(LevLever, _curAnim), 0},
+	{(uint16_t)offsetof(LevLever, drag), 0},
+	{(uint16_t)offsetof(LevLever, _pZero), 0},
+	{(uint16_t)offsetof(LevLever, pixels), 0},
+	{(uint16_t)offsetof(LevLever, scale), 0},
+	{(uint16_t)offsetof(LevLever, _pixels), 0},
+	{(uint16_t)offsetof(LevLever, velocity), 0},
+	{(uint16_t)offsetof(LevLever, maxVelocity), 0},
+	{(uint16_t)offsetof(LevLever, _p), 0},
+	{(uint16_t)offsetof(LevLever, _r), 0},
+	{(uint16_t)offsetof(LevLever, m_name), 0},
+	{(uint16_t)offsetof(LevLever, m_scene_id), 0},
+	{(uint16_t)offsetof(LevLever, m_id), 0},
+};
 const As3Class LevLever_class = {
 	"LevLever", &LevNPC_class, NULL,
 	.gvt = &LevLever_gvt,
+	.gcRefs = LevLever_gcRefs,
+	.gcRefCount = 18,
 };
 
 LevLever *LevLever_new(int32_t param1, int32_t param2)
 {
-	LevLever *self = as3_alloc_obj(sizeof *self);
+	LevLever *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevLever_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

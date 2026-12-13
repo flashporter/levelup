@@ -12,14 +12,22 @@ static const GameVT GathEffects_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef GathEffects_gcRefs[] = {
+	{(uint16_t)offsetof(GathEffects, scrollFactor), 0},
+	{(uint16_t)offsetof(GathEffects, _children), 0},
+	{(uint16_t)offsetof(GathEffects, m_new_drop), 0},
+	{(uint16_t)offsetof(GathEffects, m_drops), 0},
+};
 const As3Class GathEffects_class = {
 	"GathEffects", &FlxLayer_class, (void *(*)(void))GathEffects_new,
 	.gvt = &GathEffects_gvt,
+	.gcRefs = GathEffects_gcRefs,
+	.gcRefCount = 4,
 };
 
 GathEffects *GathEffects_new(void)
 {
-	GathEffects *self = as3_alloc_obj(sizeof *self);
+	GathEffects *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathEffects_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

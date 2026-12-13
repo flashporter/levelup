@@ -43,6 +43,8 @@ static const GameVT Library_chip_dark_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_chip_dark_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_chip_dark_gcRefs[] = {
+	{(uint16_t)offsetof(Library_chip_dark, _listeners), 1},
+	{(uint16_t)offsetof(Library_chip_dark, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_chip_dark, name), 0},
+	{(uint16_t)offsetof(Library_chip_dark, _mask), 0},
+	{(uint16_t)offsetof(Library_chip_dark, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_chip_dark, _parent), 0},
+	{(uint16_t)offsetof(Library_chip_dark, loadedBy), 0},
+	{(uint16_t)offsetof(Library_chip_dark, blendMode), 0},
+	{(uint16_t)offsetof(Library_chip_dark, filters), 0},
+	{(uint16_t)offsetof(Library_chip_dark, scrollRect), 0},
+	{(uint16_t)offsetof(Library_chip_dark, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_chip_dark, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_chip_dark, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_chip_dark, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_chip_dark, _cacheM), 0},
+	{(uint16_t)offsetof(Library_chip_dark, _ct), 0},
+	{(uint16_t)offsetof(Library_chip_dark, bitmapData), 0},
+	{(uint16_t)offsetof(Library_chip_dark, pixelSnapping), 0},
+};
 const As3Class Library_chip_dark_class = {
 	"Library_chip_dark", &BitmapAsset_class, (void *(*)(void))Library_chip_dark_new,
 	.gvt = &Library_chip_dark_gvt,
+	.gcRefs = Library_chip_dark_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_chip_dark *Library_chip_dark_new(void)
 {
 	if (!Library_chip_dark_inited)
 		Library_chip_dark_static_init();
-	Library_chip_dark *self = as3_alloc_obj(sizeof *self);
+	Library_chip_dark *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_chip_dark_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

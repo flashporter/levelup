@@ -13,14 +13,33 @@ static const GameVT LevTitle_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef LevTitle_gcRefs[] = {
+	{(uint16_t)offsetof(LevTitle, scrollFactor), 0},
+	{(uint16_t)offsetof(LevTitle, acceleration), 0},
+	{(uint16_t)offsetof(LevTitle, _animations), 0},
+	{(uint16_t)offsetof(LevTitle, offset), 0},
+	{(uint16_t)offsetof(LevTitle, _callback), 1},
+	{(uint16_t)offsetof(LevTitle, _curAnim), 0},
+	{(uint16_t)offsetof(LevTitle, drag), 0},
+	{(uint16_t)offsetof(LevTitle, _pZero), 0},
+	{(uint16_t)offsetof(LevTitle, pixels), 0},
+	{(uint16_t)offsetof(LevTitle, scale), 0},
+	{(uint16_t)offsetof(LevTitle, _pixels), 0},
+	{(uint16_t)offsetof(LevTitle, velocity), 0},
+	{(uint16_t)offsetof(LevTitle, maxVelocity), 0},
+	{(uint16_t)offsetof(LevTitle, _p), 0},
+	{(uint16_t)offsetof(LevTitle, _r), 0},
+};
 const As3Class LevTitle_class = {
 	"LevTitle", &FlxSprite_class, (void *(*)(void))LevTitle_new,
 	.gvt = &LevTitle_gvt,
+	.gcRefs = LevTitle_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevTitle *LevTitle_new(void)
 {
-	LevTitle *self = as3_alloc_obj(sizeof *self);
+	LevTitle *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevTitle_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

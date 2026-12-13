@@ -33,6 +33,8 @@ static const GameVT LevGameState_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -45,16 +47,73 @@ static const GameVT LevGameState_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef LevGameState_gcRefs[] = {
+	{(uint16_t)offsetof(LevGameState, _listeners), 1},
+	{(uint16_t)offsetof(LevGameState, _dispatchTarget), 1},
+	{(uint16_t)offsetof(LevGameState, name), 0},
+	{(uint16_t)offsetof(LevGameState, _mask), 0},
+	{(uint16_t)offsetof(LevGameState, _maskOwner), 0},
+	{(uint16_t)offsetof(LevGameState, _parent), 0},
+	{(uint16_t)offsetof(LevGameState, loadedBy), 0},
+	{(uint16_t)offsetof(LevGameState, blendMode), 0},
+	{(uint16_t)offsetof(LevGameState, filters), 0},
+	{(uint16_t)offsetof(LevGameState, scrollRect), 0},
+	{(uint16_t)offsetof(LevGameState, opaqueBackground), 1},
+	{(uint16_t)offsetof(LevGameState, accessibilityProperties), 1},
+	{(uint16_t)offsetof(LevGameState, scale9Grid), 0},
+	{(uint16_t)offsetof(LevGameState, _cacheBd), 0},
+	{(uint16_t)offsetof(LevGameState, _cacheM), 0},
+	{(uint16_t)offsetof(LevGameState, _ct), 0},
+	{(uint16_t)offsetof(LevGameState, focusRect), 1},
+	{(uint16_t)offsetof(LevGameState, contextMenu), 1},
+	{(uint16_t)offsetof(LevGameState, _children), 0},
+	{(uint16_t)offsetof(LevGameState, hitArea), 0},
+	{(uint16_t)offsetof(LevGameState, soundTransform), 1},
+	{(uint16_t)offsetof(LevGameState, _graphics), 0},
+	{(uint16_t)offsetof(LevGameState, _layer), 0},
+	{(uint16_t)offsetof(LevGameState, bg_effects), 0},
+	{(uint16_t)offsetof(LevGameState, m_over_tilemap), 0},
+	{(uint16_t)offsetof(LevGameState, m_checkpoints), 0},
+	{(uint16_t)offsetof(LevGameState, m_tilemap), 0},
+	{(uint16_t)offsetof(LevGameState, m_boyfriend), 0},
+	{(uint16_t)offsetof(LevGameState, m_boss_array), 0},
+	{(uint16_t)offsetof(LevGameState, camera), 0},
+	{(uint16_t)offsetof(LevGameState, m_layer_game), 0},
+	{(uint16_t)offsetof(LevGameState, time_left), 0},
+	{(uint16_t)offsetof(LevGameState, m_door), 0},
+	{(uint16_t)offsetof(LevGameState, m_npcs), 0},
+	{(uint16_t)offsetof(LevGameState, m_enemies), 0},
+	{(uint16_t)offsetof(LevGameState, m_race), 0},
+	{(uint16_t)offsetof(LevGameState, m_bg1_tilemap), 0},
+	{(uint16_t)offsetof(LevGameState, m_bg2_tilemap), 0},
+	{(uint16_t)offsetof(LevGameState, m_hints), 0},
+	{(uint16_t)offsetof(LevGameState, m_par_tilemap), 0},
+	{(uint16_t)offsetof(LevGameState, m_layer_bg), 0},
+	{(uint16_t)offsetof(LevGameState, m_race_start), 0},
+	{(uint16_t)offsetof(LevGameState, m_img_title), 0},
+	{(uint16_t)offsetof(LevGameState, m_layer_chip), 0},
+	{(uint16_t)offsetof(LevGameState, m_gems), 0},
+	{(uint16_t)offsetof(LevGameState, m_layer_hud), 0},
+	{(uint16_t)offsetof(LevGameState, m_boulders), 0},
+	{(uint16_t)offsetof(LevGameState, m_pumps), 0},
+	{(uint16_t)offsetof(LevGameState, m_layer_effects), 0},
+	{(uint16_t)offsetof(LevGameState, m_event_manager), 0},
+	{(uint16_t)offsetof(LevGameState, m_race_finish), 0},
+	{(uint16_t)offsetof(LevGameState, m_player), 0},
+	{(uint16_t)offsetof(LevGameState, m_boss), 0},
+};
 const As3Class LevGameState_class = {
 	"LevGameState", &FlxState_class, (void *(*)(void))LevGameState_new,
 	.gvt = &LevGameState_gvt,
+	.gcRefs = LevGameState_gcRefs,
+	.gcRefCount = 53,
 };
 
 LevGameState *LevGameState_new(void)
 {
 	if (!LevGameState_inited)
 		LevGameState_static_init();
-	LevGameState *self = as3_alloc_obj(sizeof *self);
+	LevGameState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevGameState_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

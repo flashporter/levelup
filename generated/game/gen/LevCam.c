@@ -27,14 +27,23 @@ static const GameVT LevCam_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef LevCam_gcRefs[] = {
+	{(uint16_t)offsetof(LevCam, scrollFactor), 0},
+	{(uint16_t)offsetof(LevCam, m_old_lead), 0},
+	{(uint16_t)offsetof(LevCam, m_nodes), 0},
+	{(uint16_t)offsetof(LevCam, m_old_min), 0},
+	{(uint16_t)offsetof(LevCam, m_old_max), 0},
+};
 const As3Class LevCam_class = {
 	"LevCam", &FlxCore_class, (void *(*)(void))LevCam_new,
 	.gvt = &LevCam_gvt,
+	.gcRefs = LevCam_gcRefs,
+	.gcRefCount = 5,
 };
 
 LevCam *LevCam_new(void)
 {
-	LevCam *self = as3_alloc_obj(sizeof *self);
+	LevCam *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevCam_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

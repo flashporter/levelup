@@ -43,6 +43,8 @@ static const GameVT Library_img_par_respawn_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_img_par_respawn_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_img_par_respawn_gcRefs[] = {
+	{(uint16_t)offsetof(Library_img_par_respawn, _listeners), 1},
+	{(uint16_t)offsetof(Library_img_par_respawn, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_img_par_respawn, name), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, _mask), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, _parent), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, loadedBy), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, blendMode), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, filters), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, scrollRect), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_img_par_respawn, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_img_par_respawn, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, _cacheM), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, _ct), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, bitmapData), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, pixelSnapping), 0},
+};
 const As3Class Library_img_par_respawn_class = {
 	"Library_img_par_respawn", &BitmapAsset_class, (void *(*)(void))Library_img_par_respawn_new,
 	.gvt = &Library_img_par_respawn_gvt,
+	.gcRefs = Library_img_par_respawn_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_img_par_respawn *Library_img_par_respawn_new(void)
 {
 	if (!Library_img_par_respawn_inited)
 		Library_img_par_respawn_static_init();
-	Library_img_par_respawn *self = as3_alloc_obj(sizeof *self);
+	Library_img_par_respawn *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_img_par_respawn_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

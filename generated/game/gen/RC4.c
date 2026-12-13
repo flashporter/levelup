@@ -6,13 +6,15 @@ As3List *RC4_mykey;
 
 const As3Class RC4_class = {
 	"RC4", NULL, (void *(*)(void))RC4_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 RC4 *RC4_new(void)
 {
 	if (!RC4_inited)
 		RC4_static_init();
-	RC4 *self = as3_alloc_obj(sizeof *self);
+	RC4 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &RC4_class;
 	RC4_ctor(self);
 	return self;

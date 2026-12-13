@@ -12,16 +12,25 @@ static const GameVT Library_snd_level_up_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_level_up_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_level_up, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_level_up, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_level_up, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_level_up, url), 0},
+	{(uint16_t)offsetof(Library_snd_level_up, id3), 1},
+};
 const As3Class Library_snd_level_up_class = {
 	"Library_snd_level_up", &SoundAsset_class, (void *(*)(void))Library_snd_level_up_new,
 	.gvt = &Library_snd_level_up_gvt,
+	.gcRefs = Library_snd_level_up_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_level_up *Library_snd_level_up_new(void)
 {
 	if (!Library_snd_level_up_inited)
 		Library_snd_level_up_static_init();
-	Library_snd_level_up *self = as3_alloc_obj(sizeof *self);
+	Library_snd_level_up *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_level_up_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

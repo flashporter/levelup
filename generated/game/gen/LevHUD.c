@@ -15,14 +15,49 @@ static const GameVT LevHUD_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef LevHUD_gcRefs[] = {
+	{(uint16_t)offsetof(LevHUD, scrollFactor), 0},
+	{(uint16_t)offsetof(LevHUD, _children), 0},
+	{(uint16_t)offsetof(LevHUD, m_save_dots), 0},
+	{(uint16_t)offsetof(LevHUD, m_hud_exp), 0},
+	{(uint16_t)offsetof(LevHUD, m_message_queue), 0},
+	{(uint16_t)offsetof(LevHUD, m_hud_codex), 0},
+	{(uint16_t)offsetof(LevHUD, cs_bg), 0},
+	{(uint16_t)offsetof(LevHUD, m_boss_hp_bg), 0},
+	{(uint16_t)offsetof(LevHUD, m_hud_bg), 0},
+	{(uint16_t)offsetof(LevHUD, m_exp_icons), 0},
+	{(uint16_t)offsetof(LevHUD, m_hud_time), 0},
+	{(uint16_t)offsetof(LevHUD, m_boss_hp_bar), 0},
+	{(uint16_t)offsetof(LevHUD, m_start_text_1), 0},
+	{(uint16_t)offsetof(LevHUD, m_start_text_2), 0},
+	{(uint16_t)offsetof(LevHUD, m_start_text_3), 0},
+	{(uint16_t)offsetof(LevHUD, cs_txt2), 0},
+	{(uint16_t)offsetof(LevHUD, m_hud_health), 0},
+	{(uint16_t)offsetof(LevHUD, cs_txt1), 0},
+	{(uint16_t)offsetof(LevHUD, m_hud_menu), 0},
+	{(uint16_t)offsetof(LevHUD, m_save_string), 0},
+	{(uint16_t)offsetof(LevHUD, m_boss_hp_bar_bg), 0},
+	{(uint16_t)offsetof(LevHUD, m_callback), 1},
+	{(uint16_t)offsetof(LevHUD, m_boss_hp_overlay), 0},
+	{(uint16_t)offsetof(LevHUD, m_hint_strings), 0},
+	{(uint16_t)offsetof(LevHUD, m_hud_hp), 0},
+	{(uint16_t)offsetof(LevHUD, m_hud_gems), 0},
+	{(uint16_t)offsetof(LevHUD, m_hud_message), 0},
+	{(uint16_t)offsetof(LevHUD, m_hud_codex_per), 0},
+	{(uint16_t)offsetof(LevHUD, m_hud_events), 0},
+	{(uint16_t)offsetof(LevHUD, m_message_text), 0},
+	{(uint16_t)offsetof(LevHUD, m_hints), 0},
+};
 const As3Class LevHUD_class = {
 	"LevHUD", &FlxLayer_class, (void *(*)(void))LevHUD_new,
 	.gvt = &LevHUD_gvt,
+	.gcRefs = LevHUD_gcRefs,
+	.gcRefCount = 31,
 };
 
 LevHUD *LevHUD_new(void)
 {
-	LevHUD *self = as3_alloc_obj(sizeof *self);
+	LevHUD *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevHUD_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

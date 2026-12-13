@@ -14,14 +14,33 @@ static const GameVT LevPatrolEnemy_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevEnemy_hit = (void *)LevEnemy_hit,
 };
+static const As3GcRef LevPatrolEnemy_gcRefs[] = {
+	{(uint16_t)offsetof(LevPatrolEnemy, scrollFactor), 0},
+	{(uint16_t)offsetof(LevPatrolEnemy, acceleration), 0},
+	{(uint16_t)offsetof(LevPatrolEnemy, _animations), 0},
+	{(uint16_t)offsetof(LevPatrolEnemy, offset), 0},
+	{(uint16_t)offsetof(LevPatrolEnemy, _callback), 1},
+	{(uint16_t)offsetof(LevPatrolEnemy, _curAnim), 0},
+	{(uint16_t)offsetof(LevPatrolEnemy, drag), 0},
+	{(uint16_t)offsetof(LevPatrolEnemy, _pZero), 0},
+	{(uint16_t)offsetof(LevPatrolEnemy, pixels), 0},
+	{(uint16_t)offsetof(LevPatrolEnemy, scale), 0},
+	{(uint16_t)offsetof(LevPatrolEnemy, _pixels), 0},
+	{(uint16_t)offsetof(LevPatrolEnemy, velocity), 0},
+	{(uint16_t)offsetof(LevPatrolEnemy, maxVelocity), 0},
+	{(uint16_t)offsetof(LevPatrolEnemy, _p), 0},
+	{(uint16_t)offsetof(LevPatrolEnemy, _r), 0},
+};
 const As3Class LevPatrolEnemy_class = {
 	"LevPatrolEnemy", &LevEnemy_class, NULL,
 	.gvt = &LevPatrolEnemy_gvt,
+	.gcRefs = LevPatrolEnemy_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevPatrolEnemy *LevPatrolEnemy_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7, uint32_t param8)
 {
-	LevPatrolEnemy *self = as3_alloc_obj(sizeof *self);
+	LevPatrolEnemy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevPatrolEnemy_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

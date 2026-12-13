@@ -16,11 +16,13 @@ int32_t JSONTokenType_NUMBER = 11;
 
 const As3Class JSONTokenType_class = {
 	"JSONTokenType", NULL, (void *(*)(void))JSONTokenType_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 JSONTokenType *JSONTokenType_new(void)
 {
-	JSONTokenType *self = as3_alloc_obj(sizeof *self);
+	JSONTokenType *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &JSONTokenType_class;
 	JSONTokenType_ctor(self);
 	return self;

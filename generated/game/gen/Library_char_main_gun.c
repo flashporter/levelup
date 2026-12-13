@@ -43,6 +43,8 @@ static const GameVT Library_char_main_gun_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_char_main_gun_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_char_main_gun_gcRefs[] = {
+	{(uint16_t)offsetof(Library_char_main_gun, _listeners), 1},
+	{(uint16_t)offsetof(Library_char_main_gun, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_char_main_gun, name), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, _mask), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, _parent), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, loadedBy), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, blendMode), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, filters), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, scrollRect), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_char_main_gun, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_char_main_gun, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, _cacheM), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, _ct), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, bitmapData), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, pixelSnapping), 0},
+};
 const As3Class Library_char_main_gun_class = {
 	"Library_char_main_gun", &BitmapAsset_class, (void *(*)(void))Library_char_main_gun_new,
 	.gvt = &Library_char_main_gun_gvt,
+	.gcRefs = Library_char_main_gun_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_char_main_gun *Library_char_main_gun_new(void)
 {
 	if (!Library_char_main_gun_inited)
 		Library_char_main_gun_static_init();
-	Library_char_main_gun *self = as3_alloc_obj(sizeof *self);
+	Library_char_main_gun *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_char_main_gun_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

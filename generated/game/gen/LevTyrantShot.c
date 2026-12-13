@@ -14,14 +14,33 @@ static const GameVT LevTyrantShot_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevEnemy_hit = (void *)LevEnemy_hit,
 };
+static const As3GcRef LevTyrantShot_gcRefs[] = {
+	{(uint16_t)offsetof(LevTyrantShot, scrollFactor), 0},
+	{(uint16_t)offsetof(LevTyrantShot, acceleration), 0},
+	{(uint16_t)offsetof(LevTyrantShot, _animations), 0},
+	{(uint16_t)offsetof(LevTyrantShot, offset), 0},
+	{(uint16_t)offsetof(LevTyrantShot, _callback), 1},
+	{(uint16_t)offsetof(LevTyrantShot, _curAnim), 0},
+	{(uint16_t)offsetof(LevTyrantShot, drag), 0},
+	{(uint16_t)offsetof(LevTyrantShot, _pZero), 0},
+	{(uint16_t)offsetof(LevTyrantShot, pixels), 0},
+	{(uint16_t)offsetof(LevTyrantShot, scale), 0},
+	{(uint16_t)offsetof(LevTyrantShot, _pixels), 0},
+	{(uint16_t)offsetof(LevTyrantShot, velocity), 0},
+	{(uint16_t)offsetof(LevTyrantShot, maxVelocity), 0},
+	{(uint16_t)offsetof(LevTyrantShot, _p), 0},
+	{(uint16_t)offsetof(LevTyrantShot, _r), 0},
+};
 const As3Class LevTyrantShot_class = {
 	"LevTyrantShot", &LevEnemy_class, NULL,
 	.gvt = &LevTyrantShot_gvt,
+	.gcRefs = LevTyrantShot_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevTyrantShot *LevTyrantShot_new(int32_t param1, int32_t param2, Number param3)
 {
-	LevTyrantShot *self = as3_alloc_obj(sizeof *self);
+	LevTyrantShot *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevTyrantShot_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

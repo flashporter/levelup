@@ -5,11 +5,13 @@ MovieClip *Lib_current;
 
 const As3Class Lib_class = {
 	"Lib", NULL, (void *(*)(void))Lib_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Lib *Lib_new(void)
 {
-	Lib *self = as3_alloc_obj(sizeof *self);
+	Lib *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Lib_class;
 	Lib_ctor(self);
 	return self;

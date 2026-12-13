@@ -12,16 +12,25 @@ static const GameVT Library_snd_tick_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_tick_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_tick, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_tick, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_tick, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_tick, url), 0},
+	{(uint16_t)offsetof(Library_snd_tick, id3), 1},
+};
 const As3Class Library_snd_tick_class = {
 	"Library_snd_tick", &SoundAsset_class, (void *(*)(void))Library_snd_tick_new,
 	.gvt = &Library_snd_tick_gvt,
+	.gcRefs = Library_snd_tick_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_tick *Library_snd_tick_new(void)
 {
 	if (!Library_snd_tick_inited)
 		Library_snd_tick_static_init();
-	Library_snd_tick *self = as3_alloc_obj(sizeof *self);
+	Library_snd_tick *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_tick_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

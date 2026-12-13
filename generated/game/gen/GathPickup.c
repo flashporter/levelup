@@ -15,14 +15,37 @@ static const GameVT GathPickup_gvt = {
 	.GathSprite_anim_callback = (void *)GathSprite_anim_callback,
 	.GathSprite_triggerAnim = (void *)GathSprite_triggerAnim,
 };
+static const As3GcRef GathPickup_gcRefs[] = {
+	{(uint16_t)offsetof(GathPickup, scrollFactor), 0},
+	{(uint16_t)offsetof(GathPickup, acceleration), 0},
+	{(uint16_t)offsetof(GathPickup, _animations), 0},
+	{(uint16_t)offsetof(GathPickup, offset), 0},
+	{(uint16_t)offsetof(GathPickup, _callback), 1},
+	{(uint16_t)offsetof(GathPickup, _curAnim), 0},
+	{(uint16_t)offsetof(GathPickup, drag), 0},
+	{(uint16_t)offsetof(GathPickup, _pZero), 0},
+	{(uint16_t)offsetof(GathPickup, pixels), 0},
+	{(uint16_t)offsetof(GathPickup, scale), 0},
+	{(uint16_t)offsetof(GathPickup, _pixels), 0},
+	{(uint16_t)offsetof(GathPickup, velocity), 0},
+	{(uint16_t)offsetof(GathPickup, maxVelocity), 0},
+	{(uint16_t)offsetof(GathPickup, _p), 0},
+	{(uint16_t)offsetof(GathPickup, _r), 0},
+	{(uint16_t)offsetof(GathPickup, m_scene_id), 0},
+	{(uint16_t)offsetof(GathPickup, m_id), 0},
+	{(uint16_t)offsetof(GathPickup, m_finished_callback), 1},
+	{(uint16_t)offsetof(GathPickup, m_gibs), 0},
+};
 const As3Class GathPickup_class = {
 	"GathPickup", &GathSprite_class, NULL,
 	.gvt = &GathPickup_gvt,
+	.gcRefs = GathPickup_gcRefs,
+	.gcRefCount = 19,
 };
 
 GathPickup *GathPickup_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7)
 {
-	GathPickup *self = as3_alloc_obj(sizeof *self);
+	GathPickup *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathPickup_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

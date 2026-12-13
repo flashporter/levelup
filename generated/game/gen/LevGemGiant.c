@@ -17,14 +17,36 @@ static const GameVT LevGemGiant_gvt = {
 	.LevGem_respawn = (void *)LevGemGiant_respawn,
 	.LevGem_get_isDragged = (void *)LevGemGiant_get_isDragged,
 };
+static const As3GcRef LevGemGiant_gcRefs[] = {
+	{(uint16_t)offsetof(LevGemGiant, scrollFactor), 0},
+	{(uint16_t)offsetof(LevGemGiant, acceleration), 0},
+	{(uint16_t)offsetof(LevGemGiant, _animations), 0},
+	{(uint16_t)offsetof(LevGemGiant, offset), 0},
+	{(uint16_t)offsetof(LevGemGiant, _callback), 1},
+	{(uint16_t)offsetof(LevGemGiant, _curAnim), 0},
+	{(uint16_t)offsetof(LevGemGiant, drag), 0},
+	{(uint16_t)offsetof(LevGemGiant, _pZero), 0},
+	{(uint16_t)offsetof(LevGemGiant, pixels), 0},
+	{(uint16_t)offsetof(LevGemGiant, scale), 0},
+	{(uint16_t)offsetof(LevGemGiant, _pixels), 0},
+	{(uint16_t)offsetof(LevGemGiant, velocity), 0},
+	{(uint16_t)offsetof(LevGemGiant, maxVelocity), 0},
+	{(uint16_t)offsetof(LevGemGiant, _p), 0},
+	{(uint16_t)offsetof(LevGemGiant, _r), 0},
+	{(uint16_t)offsetof(LevGemGiant, m_name), 0},
+	{(uint16_t)offsetof(LevGemGiant, drag_targ), 0},
+	{(uint16_t)offsetof(LevGemGiant, _gibs), 0},
+};
 const As3Class LevGemGiant_class = {
 	"LevGemGiant", &LevGem_class, NULL,
 	.gvt = &LevGemGiant_gvt,
+	.gcRefs = LevGemGiant_gcRefs,
+	.gcRefCount = 18,
 };
 
 LevGemGiant *LevGemGiant_new(int32_t param1, int32_t param2)
 {
-	LevGemGiant *self = as3_alloc_obj(sizeof *self);
+	LevGemGiant *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevGemGiant_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

@@ -43,6 +43,8 @@ static const GameVT FlxGame_ImgKeysArrows_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxGame_ImgKeysArrows_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxGame_ImgKeysArrows_gcRefs[] = {
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, _listeners), 1},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, name), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, _mask), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, _parent), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, loadedBy), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, blendMode), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, filters), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, scrollRect), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, _cacheM), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, _ct), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, bitmapData), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeysArrows, pixelSnapping), 0},
+};
 const As3Class FlxGame_ImgKeysArrows_class = {
 	"FlxGame_ImgKeysArrows", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgKeysArrows_new,
 	.gvt = &FlxGame_ImgKeysArrows_gvt,
+	.gcRefs = FlxGame_ImgKeysArrows_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxGame_ImgKeysArrows *FlxGame_ImgKeysArrows_new(void)
 {
 	if (!FlxGame_ImgKeysArrows_inited)
 		FlxGame_ImgKeysArrows_static_init();
-	FlxGame_ImgKeysArrows *self = as3_alloc_obj(sizeof *self);
+	FlxGame_ImgKeysArrows *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxGame_ImgKeysArrows_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

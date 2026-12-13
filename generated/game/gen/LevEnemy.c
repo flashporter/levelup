@@ -14,14 +14,33 @@ static const GameVT LevEnemy_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevEnemy_hit = (void *)LevEnemy_hit,
 };
+static const As3GcRef LevEnemy_gcRefs[] = {
+	{(uint16_t)offsetof(LevEnemy, scrollFactor), 0},
+	{(uint16_t)offsetof(LevEnemy, acceleration), 0},
+	{(uint16_t)offsetof(LevEnemy, _animations), 0},
+	{(uint16_t)offsetof(LevEnemy, offset), 0},
+	{(uint16_t)offsetof(LevEnemy, _callback), 1},
+	{(uint16_t)offsetof(LevEnemy, _curAnim), 0},
+	{(uint16_t)offsetof(LevEnemy, drag), 0},
+	{(uint16_t)offsetof(LevEnemy, _pZero), 0},
+	{(uint16_t)offsetof(LevEnemy, pixels), 0},
+	{(uint16_t)offsetof(LevEnemy, scale), 0},
+	{(uint16_t)offsetof(LevEnemy, _pixels), 0},
+	{(uint16_t)offsetof(LevEnemy, velocity), 0},
+	{(uint16_t)offsetof(LevEnemy, maxVelocity), 0},
+	{(uint16_t)offsetof(LevEnemy, _p), 0},
+	{(uint16_t)offsetof(LevEnemy, _r), 0},
+};
 const As3Class LevEnemy_class = {
 	"LevEnemy", &FlxSprite_class, NULL,
 	.gvt = &LevEnemy_gvt,
+	.gcRefs = LevEnemy_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevEnemy *LevEnemy_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7, uint32_t param8)
 {
-	LevEnemy *self = as3_alloc_obj(sizeof *self);
+	LevEnemy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevEnemy_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

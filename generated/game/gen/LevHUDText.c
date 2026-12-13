@@ -13,14 +13,22 @@ static const GameVT LevHUDText_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxText_setText = (void *)LevHUDText_setText,
 };
+static const As3GcRef LevHUDText_gcRefs[] = {
+	{(uint16_t)offsetof(LevHUDText, scrollFactor), 0},
+	{(uint16_t)offsetof(LevHUDText, _tf), 0},
+	{(uint16_t)offsetof(LevHUDText, _mtx), 0},
+	{(uint16_t)offsetof(LevHUDText, m_shadow_effect), 0},
+};
 const As3Class LevHUDText_class = {
 	"LevHUDText", &FlxText_class, NULL,
 	.gvt = &LevHUDText_gvt,
+	.gcRefs = LevHUDText_gcRefs,
+	.gcRefCount = 4,
 };
 
 LevHUDText *LevHUDText_new(Number param1, Number param2, uint32_t param3, uint32_t param4, const char *param5, uint32_t param6, const char *param7, uint32_t param8, const char *param9, Number param10, bool param11)
 {
-	LevHUDText *self = as3_alloc_obj(sizeof *self);
+	LevHUDText *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevHUDText_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

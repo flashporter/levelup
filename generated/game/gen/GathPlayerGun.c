@@ -16,14 +16,35 @@ static const GameVT GathPlayerGun_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef GathPlayerGun_gcRefs[] = {
+	{(uint16_t)offsetof(GathPlayerGun, scrollFactor), 0},
+	{(uint16_t)offsetof(GathPlayerGun, acceleration), 0},
+	{(uint16_t)offsetof(GathPlayerGun, _animations), 0},
+	{(uint16_t)offsetof(GathPlayerGun, offset), 0},
+	{(uint16_t)offsetof(GathPlayerGun, _callback), 1},
+	{(uint16_t)offsetof(GathPlayerGun, _curAnim), 0},
+	{(uint16_t)offsetof(GathPlayerGun, drag), 0},
+	{(uint16_t)offsetof(GathPlayerGun, _pZero), 0},
+	{(uint16_t)offsetof(GathPlayerGun, pixels), 0},
+	{(uint16_t)offsetof(GathPlayerGun, scale), 0},
+	{(uint16_t)offsetof(GathPlayerGun, _pixels), 0},
+	{(uint16_t)offsetof(GathPlayerGun, velocity), 0},
+	{(uint16_t)offsetof(GathPlayerGun, maxVelocity), 0},
+	{(uint16_t)offsetof(GathPlayerGun, _p), 0},
+	{(uint16_t)offsetof(GathPlayerGun, _r), 0},
+	{(uint16_t)offsetof(GathPlayerGun, SF_DAMAGE), 0},
+	{(uint16_t)offsetof(GathPlayerGun, SF_DISTANCE), 0},
+};
 const As3Class GathPlayerGun_class = {
 	"GathPlayerGun", &FlxSprite_class, (void *(*)(void))GathPlayerGun_new,
 	.gvt = &GathPlayerGun_gvt,
+	.gcRefs = GathPlayerGun_gcRefs,
+	.gcRefCount = 17,
 };
 
 GathPlayerGun *GathPlayerGun_new(void)
 {
-	GathPlayerGun *self = as3_alloc_obj(sizeof *self);
+	GathPlayerGun *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathPlayerGun_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

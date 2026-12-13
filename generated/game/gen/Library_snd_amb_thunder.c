@@ -12,16 +12,25 @@ static const GameVT Library_snd_amb_thunder_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_amb_thunder_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_amb_thunder, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_amb_thunder, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_amb_thunder, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_amb_thunder, url), 0},
+	{(uint16_t)offsetof(Library_snd_amb_thunder, id3), 1},
+};
 const As3Class Library_snd_amb_thunder_class = {
 	"Library_snd_amb_thunder", &SoundAsset_class, (void *(*)(void))Library_snd_amb_thunder_new,
 	.gvt = &Library_snd_amb_thunder_gvt,
+	.gcRefs = Library_snd_amb_thunder_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_amb_thunder *Library_snd_amb_thunder_new(void)
 {
 	if (!Library_snd_amb_thunder_inited)
 		Library_snd_amb_thunder_static_init();
-	Library_snd_amb_thunder *self = as3_alloc_obj(sizeof *self);
+	Library_snd_amb_thunder *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_amb_thunder_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

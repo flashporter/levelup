@@ -43,6 +43,8 @@ static const GameVT data_Library_img_emote_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT data_Library_img_emote_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef data_Library_img_emote_gcRefs[] = {
+	{(uint16_t)offsetof(data_Library_img_emote, _listeners), 1},
+	{(uint16_t)offsetof(data_Library_img_emote, _dispatchTarget), 1},
+	{(uint16_t)offsetof(data_Library_img_emote, name), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, _mask), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, _maskOwner), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, _parent), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, loadedBy), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, blendMode), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, filters), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, scrollRect), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, opaqueBackground), 1},
+	{(uint16_t)offsetof(data_Library_img_emote, accessibilityProperties), 1},
+	{(uint16_t)offsetof(data_Library_img_emote, scale9Grid), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, _cacheBd), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, _cacheM), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, _ct), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, bitmapData), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, pixelSnapping), 0},
+};
 const As3Class data_Library_img_emote_class = {
 	"Library_img_emote", &BitmapAsset_class, (void *(*)(void))data_Library_img_emote_new,
 	.gvt = &data_Library_img_emote_gvt,
+	.gcRefs = data_Library_img_emote_gcRefs,
+	.gcRefCount = 18,
 };
 
 data_Library_img_emote *data_Library_img_emote_new(void)
 {
 	if (!data_Library_img_emote_inited)
 		data_Library_img_emote_static_init();
-	data_Library_img_emote *self = as3_alloc_obj(sizeof *self);
+	data_Library_img_emote *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &data_Library_img_emote_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

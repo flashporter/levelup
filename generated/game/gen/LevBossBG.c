@@ -12,14 +12,24 @@ static const GameVT LevBossBG_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef LevBossBG_gcRefs[] = {
+	{(uint16_t)offsetof(LevBossBG, scrollFactor), 0},
+	{(uint16_t)offsetof(LevBossBG, _children), 0},
+	{(uint16_t)offsetof(LevBossBG, m_objects), 0},
+	{(uint16_t)offsetof(LevBossBG, m_colours), 0},
+	{(uint16_t)offsetof(LevBossBG, m_words), 0},
+	{(uint16_t)offsetof(LevBossBG, m_size), 0},
+};
 const As3Class LevBossBG_class = {
 	"LevBossBG", &FlxLayer_class, (void *(*)(void))LevBossBG_new,
 	.gvt = &LevBossBG_gvt,
+	.gcRefs = LevBossBG_gcRefs,
+	.gcRefCount = 6,
 };
 
 LevBossBG *LevBossBG_new(void)
 {
-	LevBossBG *self = as3_alloc_obj(sizeof *self);
+	LevBossBG *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevBossBG_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

@@ -43,6 +43,8 @@ static const GameVT Library_MED_ALL_HUGE_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_MED_ALL_HUGE_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_MED_ALL_HUGE_gcRefs[] = {
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, _listeners), 1},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, name), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, _mask), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, _parent), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, loadedBy), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, blendMode), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, filters), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, scrollRect), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, _cacheM), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, _ct), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, bitmapData), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_HUGE, pixelSnapping), 0},
+};
 const As3Class Library_MED_ALL_HUGE_class = {
 	"Library_MED_ALL_HUGE", &BitmapAsset_class, (void *(*)(void))Library_MED_ALL_HUGE_new,
 	.gvt = &Library_MED_ALL_HUGE_gvt,
+	.gcRefs = Library_MED_ALL_HUGE_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_MED_ALL_HUGE *Library_MED_ALL_HUGE_new(void)
 {
 	if (!Library_MED_ALL_HUGE_inited)
 		Library_MED_ALL_HUGE_static_init();
-	Library_MED_ALL_HUGE *self = as3_alloc_obj(sizeof *self);
+	Library_MED_ALL_HUGE *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_MED_ALL_HUGE_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

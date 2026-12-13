@@ -53,13 +53,15 @@ const void *data_Library_events_data;
 
 const As3Class data_Library_class = {
 	"Library", NULL, (void *(*)(void))data_Library_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 data_Library *data_Library_new(void)
 {
 	if (!data_Library_inited)
 		data_Library_static_init();
-	data_Library *self = as3_alloc_obj(sizeof *self);
+	data_Library *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &data_Library_class;
 	data_Library_ctor(self);
 	return self;

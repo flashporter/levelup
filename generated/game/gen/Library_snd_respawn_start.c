@@ -12,16 +12,25 @@ static const GameVT Library_snd_respawn_start_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_respawn_start_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_respawn_start, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_respawn_start, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_respawn_start, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_respawn_start, url), 0},
+	{(uint16_t)offsetof(Library_snd_respawn_start, id3), 1},
+};
 const As3Class Library_snd_respawn_start_class = {
 	"Library_snd_respawn_start", &SoundAsset_class, (void *(*)(void))Library_snd_respawn_start_new,
 	.gvt = &Library_snd_respawn_start_gvt,
+	.gcRefs = Library_snd_respawn_start_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_respawn_start *Library_snd_respawn_start_new(void)
 {
 	if (!Library_snd_respawn_start_inited)
 		Library_snd_respawn_start_static_init();
-	Library_snd_respawn_start *self = as3_alloc_obj(sizeof *self);
+	Library_snd_respawn_start *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_respawn_start_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

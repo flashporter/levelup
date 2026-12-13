@@ -20,6 +20,8 @@ static const GameVT NGLogo_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -32,16 +34,57 @@ static const GameVT NGLogo_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef NGLogo_gcRefs[] = {
+	{(uint16_t)offsetof(NGLogo, _dyn), 0},
+	{(uint16_t)offsetof(NGLogo, _listeners), 1},
+	{(uint16_t)offsetof(NGLogo, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NGLogo, name), 0},
+	{(uint16_t)offsetof(NGLogo, _mask), 0},
+	{(uint16_t)offsetof(NGLogo, _maskOwner), 0},
+	{(uint16_t)offsetof(NGLogo, _parent), 0},
+	{(uint16_t)offsetof(NGLogo, loadedBy), 0},
+	{(uint16_t)offsetof(NGLogo, blendMode), 0},
+	{(uint16_t)offsetof(NGLogo, filters), 0},
+	{(uint16_t)offsetof(NGLogo, scrollRect), 0},
+	{(uint16_t)offsetof(NGLogo, opaqueBackground), 1},
+	{(uint16_t)offsetof(NGLogo, accessibilityProperties), 1},
+	{(uint16_t)offsetof(NGLogo, scale9Grid), 0},
+	{(uint16_t)offsetof(NGLogo, _cacheBd), 0},
+	{(uint16_t)offsetof(NGLogo, _cacheM), 0},
+	{(uint16_t)offsetof(NGLogo, _ct), 0},
+	{(uint16_t)offsetof(NGLogo, focusRect), 1},
+	{(uint16_t)offsetof(NGLogo, contextMenu), 1},
+	{(uint16_t)offsetof(NGLogo, _children), 0},
+	{(uint16_t)offsetof(NGLogo, hitArea), 0},
+	{(uint16_t)offsetof(NGLogo, soundTransform), 1},
+	{(uint16_t)offsetof(NGLogo, _graphics), 0},
+	{(uint16_t)offsetof(NGLogo, _swfShow), 1},
+	{(uint16_t)offsetof(NGLogo, _swfDraw), 1},
+	{(uint16_t)offsetof(NGLogo, _labelNames), 0},
+	{(uint16_t)offsetof(NGLogo, _labelFrames), 0},
+	{(uint16_t)offsetof(NGLogo, _scripts), 1},
+	{(uint16_t)offsetof(NGLogo, currentScene), 1},
+	{(uint16_t)offsetof(NGLogo, scenes), 0},
+	{(uint16_t)offsetof(NGLogo, logo), 0},
+	{(uint16_t)offsetof(NGLogo, sound), 0},
+	{(uint16_t)offsetof(NGLogo, sound_channel), 0},
+	{(uint16_t)offsetof(NGLogo, m_blocks), 0},
+	{(uint16_t)offsetof(NGLogo, m_fading_blocks), 0},
+	{(uint16_t)offsetof(NGLogo, m_logo), 0},
+	{(uint16_t)offsetof(NGLogo, f_blocks), 0},
+};
 const As3Class NGLogo_class = {
 	"NGLogo", &MovieClip_class, (void *(*)(void))NGLogo_new,
 	.gvt = &NGLogo_gvt,
+	.gcRefs = NGLogo_gcRefs,
+	.gcRefCount = 37,
 };
 
 NGLogo *NGLogo_new(void)
 {
 	if (!NGLogo_inited)
 		NGLogo_static_init();
-	NGLogo *self = as3_alloc_obj(sizeof *self);
+	NGLogo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NGLogo_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

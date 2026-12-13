@@ -1,13 +1,19 @@
 /* com/newgrounds/BaseN.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef BaseN_gcRefs[] = {
+	{(uint16_t)offsetof(BaseN, _hashVal), 0},
+	{(uint16_t)offsetof(BaseN, _hashIndex), 0},
+};
 const As3Class BaseN_class = {
 	"BaseN", NULL, NULL,
+	.gcRefs = BaseN_gcRefs,
+	.gcRefCount = 2,
 };
 
 BaseN *BaseN_new(const char *param1)
 {
-	BaseN *self = as3_alloc_obj(sizeof *self);
+	BaseN *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BaseN_class;
 	self->_base = NAN;
 	BaseN_ctor(self, param1);

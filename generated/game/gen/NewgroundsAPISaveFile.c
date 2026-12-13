@@ -24,14 +24,29 @@ static const GameVT NewgroundsAPISaveFile_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef NewgroundsAPISaveFile_gcRefs[] = {
+	{(uint16_t)offsetof(NewgroundsAPISaveFile, _listeners), 1},
+	{(uint16_t)offsetof(NewgroundsAPISaveFile, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NewgroundsAPISaveFile, _group), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveFile, _thumbnailUrl), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveFile, _keys), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveFile, _fileUrl), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveFile, _filename), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveFile, _ratings), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveFile, _contents), 1},
+	{(uint16_t)offsetof(NewgroundsAPISaveFile, _thumbnail), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveFile, _description), 0},
+};
 const As3Class NewgroundsAPISaveFile_class = {
 	"NewgroundsAPISaveFile", &EventDispatcher_class, NULL,
 	.gvt = &NewgroundsAPISaveFile_gvt,
+	.gcRefs = NewgroundsAPISaveFile_gcRefs,
+	.gcRefCount = 11,
 };
 
 NewgroundsAPISaveFile *NewgroundsAPISaveFile_new(NewgroundsAPISaveGroup *param1)
 {
-	NewgroundsAPISaveFile *self = as3_alloc_obj(sizeof *self);
+	NewgroundsAPISaveFile *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsAPISaveFile_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	NewgroundsAPISaveFile_ctor(self, param1);

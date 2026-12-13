@@ -13,14 +13,33 @@ static const GameVT LevHUDExp_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef LevHUDExp_gcRefs[] = {
+	{(uint16_t)offsetof(LevHUDExp, scrollFactor), 0},
+	{(uint16_t)offsetof(LevHUDExp, acceleration), 0},
+	{(uint16_t)offsetof(LevHUDExp, _animations), 0},
+	{(uint16_t)offsetof(LevHUDExp, offset), 0},
+	{(uint16_t)offsetof(LevHUDExp, _callback), 1},
+	{(uint16_t)offsetof(LevHUDExp, _curAnim), 0},
+	{(uint16_t)offsetof(LevHUDExp, drag), 0},
+	{(uint16_t)offsetof(LevHUDExp, _pZero), 0},
+	{(uint16_t)offsetof(LevHUDExp, pixels), 0},
+	{(uint16_t)offsetof(LevHUDExp, scale), 0},
+	{(uint16_t)offsetof(LevHUDExp, _pixels), 0},
+	{(uint16_t)offsetof(LevHUDExp, velocity), 0},
+	{(uint16_t)offsetof(LevHUDExp, maxVelocity), 0},
+	{(uint16_t)offsetof(LevHUDExp, _p), 0},
+	{(uint16_t)offsetof(LevHUDExp, _r), 0},
+};
 const As3Class LevHUDExp_class = {
 	"LevHUDExp", &FlxSprite_class, NULL,
 	.gvt = &LevHUDExp_gvt,
+	.gcRefs = LevHUDExp_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevHUDExp *LevHUDExp_new(int32_t param1)
 {
-	LevHUDExp *self = as3_alloc_obj(sizeof *self);
+	LevHUDExp *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevHUDExp_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

@@ -18,6 +18,8 @@ static const GameVT GathGameState_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -30,16 +32,62 @@ static const GameVT GathGameState_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef GathGameState_gcRefs[] = {
+	{(uint16_t)offsetof(GathGameState, _listeners), 1},
+	{(uint16_t)offsetof(GathGameState, _dispatchTarget), 1},
+	{(uint16_t)offsetof(GathGameState, name), 0},
+	{(uint16_t)offsetof(GathGameState, _mask), 0},
+	{(uint16_t)offsetof(GathGameState, _maskOwner), 0},
+	{(uint16_t)offsetof(GathGameState, _parent), 0},
+	{(uint16_t)offsetof(GathGameState, loadedBy), 0},
+	{(uint16_t)offsetof(GathGameState, blendMode), 0},
+	{(uint16_t)offsetof(GathGameState, filters), 0},
+	{(uint16_t)offsetof(GathGameState, scrollRect), 0},
+	{(uint16_t)offsetof(GathGameState, opaqueBackground), 1},
+	{(uint16_t)offsetof(GathGameState, accessibilityProperties), 1},
+	{(uint16_t)offsetof(GathGameState, scale9Grid), 0},
+	{(uint16_t)offsetof(GathGameState, _cacheBd), 0},
+	{(uint16_t)offsetof(GathGameState, _cacheM), 0},
+	{(uint16_t)offsetof(GathGameState, _ct), 0},
+	{(uint16_t)offsetof(GathGameState, focusRect), 1},
+	{(uint16_t)offsetof(GathGameState, contextMenu), 1},
+	{(uint16_t)offsetof(GathGameState, _children), 0},
+	{(uint16_t)offsetof(GathGameState, hitArea), 0},
+	{(uint16_t)offsetof(GathGameState, soundTransform), 1},
+	{(uint16_t)offsetof(GathGameState, _graphics), 0},
+	{(uint16_t)offsetof(GathGameState, _layer), 0},
+	{(uint16_t)offsetof(GathGameState, maplist), 0},
+	{(uint16_t)offsetof(GathGameState, m_lst), 0},
+	{(uint16_t)offsetof(GathGameState, m_layer_bg), 0},
+	{(uint16_t)offsetof(GathGameState, m_layer_over), 0},
+	{(uint16_t)offsetof(GathGameState, layer_effects), 0},
+	{(uint16_t)offsetof(GathGameState, m_layer_npc), 0},
+	{(uint16_t)offsetof(GathGameState, m_pickups), 0},
+	{(uint16_t)offsetof(GathGameState, m_layer_hud), 0},
+	{(uint16_t)offsetof(GathGameState, m_exits), 0},
+	{(uint16_t)offsetof(GathGameState, m_npcs), 0},
+	{(uint16_t)offsetof(GathGameState, Event_Manager), 0},
+	{(uint16_t)offsetof(GathGameState, m_triggers), 0},
+	{(uint16_t)offsetof(GathGameState, m_hazards), 0},
+	{(uint16_t)offsetof(GathGameState, m_enemies), 0},
+	{(uint16_t)offsetof(GathGameState, m_tilemaps), 0},
+	{(uint16_t)offsetof(GathGameState, m_collision), 0},
+	{(uint16_t)offsetof(GathGameState, m_layer_par), 0},
+	{(uint16_t)offsetof(GathGameState, layer_main), 0},
+	{(uint16_t)offsetof(GathGameState, m_player), 0},
+};
 const As3Class GathGameState_class = {
 	"GathGameState", &FlxState_class, (void *(*)(void))GathGameState_new,
 	.gvt = &GathGameState_gvt,
+	.gcRefs = GathGameState_gcRefs,
+	.gcRefCount = 42,
 };
 
 GathGameState *GathGameState_new(void)
 {
 	if (!GathGameState_inited)
 		GathGameState_static_init();
-	GathGameState *self = as3_alloc_obj(sizeof *self);
+	GathGameState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathGameState_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

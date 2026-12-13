@@ -1,13 +1,18 @@
 /* com/newgrounds/NewgroundsAPIRating.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef NewgroundsAPIRating_gcRefs[] = {
+	{(uint16_t)offsetof(NewgroundsAPIRating, _name), 0},
+};
 const As3Class NewgroundsAPIRating_class = {
 	"NewgroundsAPIRating", NULL, NULL,
+	.gcRefs = NewgroundsAPIRating_gcRefs,
+	.gcRefCount = 1,
 };
 
 NewgroundsAPIRating *NewgroundsAPIRating_new(uint32_t param1, const char *param2, bool param3, Number param4, Number param5)
 {
-	NewgroundsAPIRating *self = as3_alloc_obj(sizeof *self);
+	NewgroundsAPIRating *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsAPIRating_class;
 	self->_maxValue = NAN;
 	self->_minValue = NAN;

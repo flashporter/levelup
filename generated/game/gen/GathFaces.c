@@ -15,14 +15,33 @@ static const GameVT GathFaces_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef GathFaces_gcRefs[] = {
+	{(uint16_t)offsetof(GathFaces, scrollFactor), 0},
+	{(uint16_t)offsetof(GathFaces, acceleration), 0},
+	{(uint16_t)offsetof(GathFaces, _animations), 0},
+	{(uint16_t)offsetof(GathFaces, offset), 0},
+	{(uint16_t)offsetof(GathFaces, _callback), 1},
+	{(uint16_t)offsetof(GathFaces, _curAnim), 0},
+	{(uint16_t)offsetof(GathFaces, drag), 0},
+	{(uint16_t)offsetof(GathFaces, _pZero), 0},
+	{(uint16_t)offsetof(GathFaces, pixels), 0},
+	{(uint16_t)offsetof(GathFaces, scale), 0},
+	{(uint16_t)offsetof(GathFaces, _pixels), 0},
+	{(uint16_t)offsetof(GathFaces, velocity), 0},
+	{(uint16_t)offsetof(GathFaces, maxVelocity), 0},
+	{(uint16_t)offsetof(GathFaces, _p), 0},
+	{(uint16_t)offsetof(GathFaces, _r), 0},
+};
 const As3Class GathFaces_class = {
 	"GathFaces", &GathHUDSprite_class, (void *(*)(void))GathFaces_new,
 	.gvt = &GathFaces_gvt,
+	.gcRefs = GathFaces_gcRefs,
+	.gcRefCount = 15,
 };
 
 GathFaces *GathFaces_new(void)
 {
-	GathFaces *self = as3_alloc_obj(sizeof *self);
+	GathFaces *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathFaces_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

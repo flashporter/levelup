@@ -21,14 +21,23 @@ const char *NewgroundsAPIEvent_VOTE_COMPLETE = "voteComplete";
 static const GameVT NewgroundsAPIEvent_gvt = {
 	.Event_clone = (void *)Event_clone,
 };
+static const As3GcRef NewgroundsAPIEvent_gcRefs[] = {
+	{(uint16_t)offsetof(NewgroundsAPIEvent, type), 0},
+	{(uint16_t)offsetof(NewgroundsAPIEvent, target), 1},
+	{(uint16_t)offsetof(NewgroundsAPIEvent, currentTarget), 1},
+	{(uint16_t)offsetof(NewgroundsAPIEvent, _target), 1},
+	{(uint16_t)offsetof(NewgroundsAPIEvent, _data), 1},
+};
 const As3Class NewgroundsAPIEvent_class = {
 	"NewgroundsAPIEvent", &Event_class, NULL,
 	.gvt = &NewgroundsAPIEvent_gvt,
+	.gcRefs = NewgroundsAPIEvent_gcRefs,
+	.gcRefCount = 5,
 };
 
 NewgroundsAPIEvent *NewgroundsAPIEvent_new(const char *param1, bool param2, Any param3)
 {
-	NewgroundsAPIEvent *self = as3_alloc_obj(sizeof *self);
+	NewgroundsAPIEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsAPIEvent_class;
 	Event_fields((Event *)self);
 	NewgroundsAPIEvent_ctor(self, param1, param2, param3);

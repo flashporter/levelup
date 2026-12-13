@@ -14,14 +14,33 @@ static const GameVT LevWasp_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevEnemy_hit = (void *)LevEnemy_hit,
 };
+static const As3GcRef LevWasp_gcRefs[] = {
+	{(uint16_t)offsetof(LevWasp, scrollFactor), 0},
+	{(uint16_t)offsetof(LevWasp, acceleration), 0},
+	{(uint16_t)offsetof(LevWasp, _animations), 0},
+	{(uint16_t)offsetof(LevWasp, offset), 0},
+	{(uint16_t)offsetof(LevWasp, _callback), 1},
+	{(uint16_t)offsetof(LevWasp, _curAnim), 0},
+	{(uint16_t)offsetof(LevWasp, drag), 0},
+	{(uint16_t)offsetof(LevWasp, _pZero), 0},
+	{(uint16_t)offsetof(LevWasp, pixels), 0},
+	{(uint16_t)offsetof(LevWasp, scale), 0},
+	{(uint16_t)offsetof(LevWasp, _pixels), 0},
+	{(uint16_t)offsetof(LevWasp, velocity), 0},
+	{(uint16_t)offsetof(LevWasp, maxVelocity), 0},
+	{(uint16_t)offsetof(LevWasp, _p), 0},
+	{(uint16_t)offsetof(LevWasp, _r), 0},
+};
 const As3Class LevWasp_class = {
 	"LevWasp", &LevPatrolEnemy_class, NULL,
 	.gvt = &LevWasp_gvt,
+	.gcRefs = LevWasp_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevWasp *LevWasp_new(int32_t param1, int32_t param2)
 {
-	LevWasp *self = as3_alloc_obj(sizeof *self);
+	LevWasp *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevWasp_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

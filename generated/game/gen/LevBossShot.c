@@ -14,14 +14,33 @@ static const GameVT LevBossShot_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevEnemy_hit = (void *)LevEnemy_hit,
 };
+static const As3GcRef LevBossShot_gcRefs[] = {
+	{(uint16_t)offsetof(LevBossShot, scrollFactor), 0},
+	{(uint16_t)offsetof(LevBossShot, acceleration), 0},
+	{(uint16_t)offsetof(LevBossShot, _animations), 0},
+	{(uint16_t)offsetof(LevBossShot, offset), 0},
+	{(uint16_t)offsetof(LevBossShot, _callback), 1},
+	{(uint16_t)offsetof(LevBossShot, _curAnim), 0},
+	{(uint16_t)offsetof(LevBossShot, drag), 0},
+	{(uint16_t)offsetof(LevBossShot, _pZero), 0},
+	{(uint16_t)offsetof(LevBossShot, pixels), 0},
+	{(uint16_t)offsetof(LevBossShot, scale), 0},
+	{(uint16_t)offsetof(LevBossShot, _pixels), 0},
+	{(uint16_t)offsetof(LevBossShot, velocity), 0},
+	{(uint16_t)offsetof(LevBossShot, maxVelocity), 0},
+	{(uint16_t)offsetof(LevBossShot, _p), 0},
+	{(uint16_t)offsetof(LevBossShot, _r), 0},
+};
 const As3Class LevBossShot_class = {
 	"LevBossShot", &LevEnemy_class, NULL,
 	.gvt = &LevBossShot_gvt,
+	.gcRefs = LevBossShot_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevBossShot *LevBossShot_new(int32_t param1, int32_t param2, Number param3)
 {
-	LevBossShot *self = as3_alloc_obj(sizeof *self);
+	LevBossShot *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevBossShot_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

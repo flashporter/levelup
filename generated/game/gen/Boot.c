@@ -89,6 +89,8 @@ static const GameVT Boot_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -101,16 +103,50 @@ static const GameVT Boot_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Boot_gcRefs[] = {
+	{(uint16_t)offsetof(Boot, _dyn), 0},
+	{(uint16_t)offsetof(Boot, _listeners), 1},
+	{(uint16_t)offsetof(Boot, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Boot, name), 0},
+	{(uint16_t)offsetof(Boot, _mask), 0},
+	{(uint16_t)offsetof(Boot, _maskOwner), 0},
+	{(uint16_t)offsetof(Boot, _parent), 0},
+	{(uint16_t)offsetof(Boot, loadedBy), 0},
+	{(uint16_t)offsetof(Boot, blendMode), 0},
+	{(uint16_t)offsetof(Boot, filters), 0},
+	{(uint16_t)offsetof(Boot, scrollRect), 0},
+	{(uint16_t)offsetof(Boot, opaqueBackground), 1},
+	{(uint16_t)offsetof(Boot, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Boot, scale9Grid), 0},
+	{(uint16_t)offsetof(Boot, _cacheBd), 0},
+	{(uint16_t)offsetof(Boot, _cacheM), 0},
+	{(uint16_t)offsetof(Boot, _ct), 0},
+	{(uint16_t)offsetof(Boot, focusRect), 1},
+	{(uint16_t)offsetof(Boot, contextMenu), 1},
+	{(uint16_t)offsetof(Boot, _children), 0},
+	{(uint16_t)offsetof(Boot, hitArea), 0},
+	{(uint16_t)offsetof(Boot, soundTransform), 1},
+	{(uint16_t)offsetof(Boot, _graphics), 0},
+	{(uint16_t)offsetof(Boot, _swfShow), 1},
+	{(uint16_t)offsetof(Boot, _swfDraw), 1},
+	{(uint16_t)offsetof(Boot, _labelNames), 0},
+	{(uint16_t)offsetof(Boot, _labelFrames), 0},
+	{(uint16_t)offsetof(Boot, _scripts), 1},
+	{(uint16_t)offsetof(Boot, currentScene), 1},
+	{(uint16_t)offsetof(Boot, scenes), 0},
+};
 const As3Class Boot_class = {
 	"Boot", &MovieClip_class, NULL,
 	.gvt = &Boot_gvt,
+	.gcRefs = Boot_gcRefs,
+	.gcRefCount = 30,
 };
 
 Boot *Boot_new(MovieClip *param1)
 {
 	if (!Boot_inited)
 		Boot_static_init();
-	Boot *self = as3_alloc_obj(sizeof *self);
+	Boot *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Boot_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

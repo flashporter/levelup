@@ -13,14 +13,33 @@ static const GameVT GathPickupMote_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef GathPickupMote_gcRefs[] = {
+	{(uint16_t)offsetof(GathPickupMote, scrollFactor), 0},
+	{(uint16_t)offsetof(GathPickupMote, acceleration), 0},
+	{(uint16_t)offsetof(GathPickupMote, _animations), 0},
+	{(uint16_t)offsetof(GathPickupMote, offset), 0},
+	{(uint16_t)offsetof(GathPickupMote, _callback), 1},
+	{(uint16_t)offsetof(GathPickupMote, _curAnim), 0},
+	{(uint16_t)offsetof(GathPickupMote, drag), 0},
+	{(uint16_t)offsetof(GathPickupMote, _pZero), 0},
+	{(uint16_t)offsetof(GathPickupMote, pixels), 0},
+	{(uint16_t)offsetof(GathPickupMote, scale), 0},
+	{(uint16_t)offsetof(GathPickupMote, _pixels), 0},
+	{(uint16_t)offsetof(GathPickupMote, velocity), 0},
+	{(uint16_t)offsetof(GathPickupMote, maxVelocity), 0},
+	{(uint16_t)offsetof(GathPickupMote, _p), 0},
+	{(uint16_t)offsetof(GathPickupMote, _r), 0},
+};
 const As3Class GathPickupMote_class = {
 	"GathPickupMote", &FlxSprite_class, (void *(*)(void))GathPickupMote_new,
 	.gvt = &GathPickupMote_gvt,
+	.gcRefs = GathPickupMote_gcRefs,
+	.gcRefCount = 15,
 };
 
 GathPickupMote *GathPickupMote_new(void)
 {
-	GathPickupMote *self = as3_alloc_obj(sizeof *self);
+	GathPickupMote *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathPickupMote_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

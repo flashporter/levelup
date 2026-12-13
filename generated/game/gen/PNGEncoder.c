@@ -6,11 +6,13 @@ bool PNGEncoder_crcTableComputed = false;
 
 const As3Class PNGEncoder_class = {
 	"PNGEncoder", NULL, (void *(*)(void))PNGEncoder_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 PNGEncoder *PNGEncoder_new(void)
 {
-	PNGEncoder *self = as3_alloc_obj(sizeof *self);
+	PNGEncoder *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PNGEncoder_class;
 	PNGEncoder_ctor(self);
 	return self;

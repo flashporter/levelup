@@ -43,6 +43,8 @@ static const GameVT Library_img_spring_pump_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_img_spring_pump_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_img_spring_pump_gcRefs[] = {
+	{(uint16_t)offsetof(Library_img_spring_pump, _listeners), 1},
+	{(uint16_t)offsetof(Library_img_spring_pump, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_img_spring_pump, name), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, _mask), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, _parent), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, loadedBy), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, blendMode), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, filters), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, scrollRect), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_img_spring_pump, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_img_spring_pump, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, _cacheM), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, _ct), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, bitmapData), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, pixelSnapping), 0},
+};
 const As3Class Library_img_spring_pump_class = {
 	"Library_img_spring_pump", &BitmapAsset_class, (void *(*)(void))Library_img_spring_pump_new,
 	.gvt = &Library_img_spring_pump_gvt,
+	.gcRefs = Library_img_spring_pump_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_img_spring_pump *Library_img_spring_pump_new(void)
 {
 	if (!Library_img_spring_pump_inited)
 		Library_img_spring_pump_static_init();
-	Library_img_spring_pump *self = as3_alloc_obj(sizeof *self);
+	Library_img_spring_pump *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_img_spring_pump_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

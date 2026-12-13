@@ -15,14 +15,36 @@ static const GameVT GathNPCMentor_gvt = {
 	.GathSprite_anim_callback = (void *)GathSprite_anim_callback,
 	.GathSprite_triggerAnim = (void *)GathSprite_triggerAnim,
 };
+static const As3GcRef GathNPCMentor_gcRefs[] = {
+	{(uint16_t)offsetof(GathNPCMentor, scrollFactor), 0},
+	{(uint16_t)offsetof(GathNPCMentor, acceleration), 0},
+	{(uint16_t)offsetof(GathNPCMentor, _animations), 0},
+	{(uint16_t)offsetof(GathNPCMentor, offset), 0},
+	{(uint16_t)offsetof(GathNPCMentor, _callback), 1},
+	{(uint16_t)offsetof(GathNPCMentor, _curAnim), 0},
+	{(uint16_t)offsetof(GathNPCMentor, drag), 0},
+	{(uint16_t)offsetof(GathNPCMentor, _pZero), 0},
+	{(uint16_t)offsetof(GathNPCMentor, pixels), 0},
+	{(uint16_t)offsetof(GathNPCMentor, scale), 0},
+	{(uint16_t)offsetof(GathNPCMentor, _pixels), 0},
+	{(uint16_t)offsetof(GathNPCMentor, velocity), 0},
+	{(uint16_t)offsetof(GathNPCMentor, maxVelocity), 0},
+	{(uint16_t)offsetof(GathNPCMentor, _p), 0},
+	{(uint16_t)offsetof(GathNPCMentor, _r), 0},
+	{(uint16_t)offsetof(GathNPCMentor, m_scene_id), 0},
+	{(uint16_t)offsetof(GathNPCMentor, m_id), 0},
+	{(uint16_t)offsetof(GathNPCMentor, m_finished_callback), 1},
+};
 const As3Class GathNPCMentor_class = {
 	"GathNPCMentor", &GathNPC_class, NULL,
 	.gvt = &GathNPCMentor_gvt,
+	.gcRefs = GathNPCMentor_gcRefs,
+	.gcRefCount = 18,
 };
 
 GathNPCMentor *GathNPCMentor_new(int32_t param1, int32_t param2)
 {
-	GathNPCMentor *self = as3_alloc_obj(sizeof *self);
+	GathNPCMentor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathNPCMentor_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

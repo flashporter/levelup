@@ -43,6 +43,8 @@ static const GameVT Library_MED_ALL_CHECK_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_MED_ALL_CHECK_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_MED_ALL_CHECK_gcRefs[] = {
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, _listeners), 1},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, name), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, _mask), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, _parent), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, loadedBy), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, blendMode), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, filters), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, scrollRect), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, _cacheM), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, _ct), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, bitmapData), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, pixelSnapping), 0},
+};
 const As3Class Library_MED_ALL_CHECK_class = {
 	"Library_MED_ALL_CHECK", &BitmapAsset_class, (void *(*)(void))Library_MED_ALL_CHECK_new,
 	.gvt = &Library_MED_ALL_CHECK_gvt,
+	.gcRefs = Library_MED_ALL_CHECK_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_MED_ALL_CHECK *Library_MED_ALL_CHECK_new(void)
 {
 	if (!Library_MED_ALL_CHECK_inited)
 		Library_MED_ALL_CHECK_static_init();
-	Library_MED_ALL_CHECK *self = as3_alloc_obj(sizeof *self);
+	Library_MED_ALL_CHECK *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_MED_ALL_CHECK_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

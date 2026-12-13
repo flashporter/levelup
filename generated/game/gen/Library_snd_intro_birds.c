@@ -12,16 +12,25 @@ static const GameVT Library_snd_intro_birds_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_intro_birds_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_intro_birds, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_intro_birds, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_intro_birds, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_intro_birds, url), 0},
+	{(uint16_t)offsetof(Library_snd_intro_birds, id3), 1},
+};
 const As3Class Library_snd_intro_birds_class = {
 	"Library_snd_intro_birds", &SoundAsset_class, (void *(*)(void))Library_snd_intro_birds_new,
 	.gvt = &Library_snd_intro_birds_gvt,
+	.gcRefs = Library_snd_intro_birds_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_intro_birds *Library_snd_intro_birds_new(void)
 {
 	if (!Library_snd_intro_birds_inited)
 		Library_snd_intro_birds_static_init();
-	Library_snd_intro_birds *self = as3_alloc_obj(sizeof *self);
+	Library_snd_intro_birds *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_intro_birds_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

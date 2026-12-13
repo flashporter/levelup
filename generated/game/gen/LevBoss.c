@@ -13,14 +13,39 @@ static const GameVT LevBoss_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)LevBoss_hurt,
 };
+static const As3GcRef LevBoss_gcRefs[] = {
+	{(uint16_t)offsetof(LevBoss, scrollFactor), 0},
+	{(uint16_t)offsetof(LevBoss, acceleration), 0},
+	{(uint16_t)offsetof(LevBoss, _animations), 0},
+	{(uint16_t)offsetof(LevBoss, offset), 0},
+	{(uint16_t)offsetof(LevBoss, _callback), 1},
+	{(uint16_t)offsetof(LevBoss, _curAnim), 0},
+	{(uint16_t)offsetof(LevBoss, drag), 0},
+	{(uint16_t)offsetof(LevBoss, _pZero), 0},
+	{(uint16_t)offsetof(LevBoss, pixels), 0},
+	{(uint16_t)offsetof(LevBoss, scale), 0},
+	{(uint16_t)offsetof(LevBoss, _pixels), 0},
+	{(uint16_t)offsetof(LevBoss, velocity), 0},
+	{(uint16_t)offsetof(LevBoss, maxVelocity), 0},
+	{(uint16_t)offsetof(LevBoss, _p), 0},
+	{(uint16_t)offsetof(LevBoss, _r), 0},
+	{(uint16_t)offsetof(LevBoss, _gibs), 0},
+	{(uint16_t)offsetof(LevBoss, m_target), 0},
+	{(uint16_t)offsetof(LevBoss, m_phase_timer), 0},
+	{(uint16_t)offsetof(LevBoss, m_level), 0},
+	{(uint16_t)offsetof(LevBoss, m_exp), 0},
+	{(uint16_t)offsetof(LevBoss, m_spell_queue), 0},
+};
 const As3Class LevBoss_class = {
 	"LevBoss", &FlxSprite_class, NULL,
 	.gvt = &LevBoss_gvt,
+	.gcRefs = LevBoss_gcRefs,
+	.gcRefCount = 21,
 };
 
 LevBoss *LevBoss_new(LevPlayer *param1)
 {
-	LevBoss *self = as3_alloc_obj(sizeof *self);
+	LevBoss *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevBoss_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

@@ -3,11 +3,13 @@
 
 const As3Class LevCamNode_class = {
 	"LevCamNode", NULL, NULL,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 LevCamNode *LevCamNode_new(Number param1, Number param2, Number param3, Number param4)
 {
-	LevCamNode *self = as3_alloc_obj(sizeof *self);
+	LevCamNode *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevCamNode_class;
 	self->m_lerp_x = 0;
 	self->m_lerp_y = 0;

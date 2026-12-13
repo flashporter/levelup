@@ -43,6 +43,8 @@ static const GameVT NGLinker_imgData_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT NGLinker_imgData_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef NGLinker_imgData_gcRefs[] = {
+	{(uint16_t)offsetof(NGLinker_imgData, _listeners), 1},
+	{(uint16_t)offsetof(NGLinker_imgData, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NGLinker_imgData, name), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, _mask), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, _maskOwner), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, _parent), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, loadedBy), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, blendMode), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, filters), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, scrollRect), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, opaqueBackground), 1},
+	{(uint16_t)offsetof(NGLinker_imgData, accessibilityProperties), 1},
+	{(uint16_t)offsetof(NGLinker_imgData, scale9Grid), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, _cacheBd), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, _cacheM), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, _ct), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, bitmapData), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, pixelSnapping), 0},
+};
 const As3Class NGLinker_imgData_class = {
 	"NGLinker_imgData", &BitmapAsset_class, (void *(*)(void))NGLinker_imgData_new,
 	.gvt = &NGLinker_imgData_gvt,
+	.gcRefs = NGLinker_imgData_gcRefs,
+	.gcRefCount = 18,
 };
 
 NGLinker_imgData *NGLinker_imgData_new(void)
 {
 	if (!NGLinker_imgData_inited)
 		NGLinker_imgData_static_init();
-	NGLinker_imgData *self = as3_alloc_obj(sizeof *self);
+	NGLinker_imgData *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NGLinker_imgData_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

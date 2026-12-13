@@ -14,14 +14,33 @@ static const GameVT LevSpiker_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevEnemy_hit = (void *)LevEnemy_hit,
 };
+static const As3GcRef LevSpiker_gcRefs[] = {
+	{(uint16_t)offsetof(LevSpiker, scrollFactor), 0},
+	{(uint16_t)offsetof(LevSpiker, acceleration), 0},
+	{(uint16_t)offsetof(LevSpiker, _animations), 0},
+	{(uint16_t)offsetof(LevSpiker, offset), 0},
+	{(uint16_t)offsetof(LevSpiker, _callback), 1},
+	{(uint16_t)offsetof(LevSpiker, _curAnim), 0},
+	{(uint16_t)offsetof(LevSpiker, drag), 0},
+	{(uint16_t)offsetof(LevSpiker, _pZero), 0},
+	{(uint16_t)offsetof(LevSpiker, pixels), 0},
+	{(uint16_t)offsetof(LevSpiker, scale), 0},
+	{(uint16_t)offsetof(LevSpiker, _pixels), 0},
+	{(uint16_t)offsetof(LevSpiker, velocity), 0},
+	{(uint16_t)offsetof(LevSpiker, maxVelocity), 0},
+	{(uint16_t)offsetof(LevSpiker, _p), 0},
+	{(uint16_t)offsetof(LevSpiker, _r), 0},
+};
 const As3Class LevSpiker_class = {
 	"LevSpiker", &LevEnemy_class, NULL,
 	.gvt = &LevSpiker_gvt,
+	.gcRefs = LevSpiker_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevSpiker *LevSpiker_new(int32_t param1, int32_t param2)
 {
-	LevSpiker *self = as3_alloc_obj(sizeof *self);
+	LevSpiker *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevSpiker_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

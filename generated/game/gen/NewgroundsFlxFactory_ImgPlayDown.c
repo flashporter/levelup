@@ -43,6 +43,8 @@ static const GameVT NewgroundsFlxFactory_ImgPlayDown_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT NewgroundsFlxFactory_ImgPlayDown_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef NewgroundsFlxFactory_ImgPlayDown_gcRefs[] = {
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _listeners), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, name), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _mask), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _maskOwner), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _parent), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, loadedBy), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, blendMode), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, filters), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, scrollRect), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, opaqueBackground), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, accessibilityProperties), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, scale9Grid), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _cacheBd), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _cacheM), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _ct), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, bitmapData), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, pixelSnapping), 0},
+};
 const As3Class NewgroundsFlxFactory_ImgPlayDown_class = {
 	"NewgroundsFlxFactory_ImgPlayDown", &BitmapAsset_class, (void *(*)(void))NewgroundsFlxFactory_ImgPlayDown_new,
 	.gvt = &NewgroundsFlxFactory_ImgPlayDown_gvt,
+	.gcRefs = NewgroundsFlxFactory_ImgPlayDown_gcRefs,
+	.gcRefCount = 18,
 };
 
 NewgroundsFlxFactory_ImgPlayDown *NewgroundsFlxFactory_ImgPlayDown_new(void)
 {
 	if (!NewgroundsFlxFactory_ImgPlayDown_inited)
 		NewgroundsFlxFactory_ImgPlayDown_static_init();
-	NewgroundsFlxFactory_ImgPlayDown *self = as3_alloc_obj(sizeof *self);
+	NewgroundsFlxFactory_ImgPlayDown *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsFlxFactory_ImgPlayDown_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

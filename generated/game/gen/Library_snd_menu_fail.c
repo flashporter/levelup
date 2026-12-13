@@ -12,16 +12,25 @@ static const GameVT Library_snd_menu_fail_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_menu_fail_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_menu_fail, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_menu_fail, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_menu_fail, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_menu_fail, url), 0},
+	{(uint16_t)offsetof(Library_snd_menu_fail, id3), 1},
+};
 const As3Class Library_snd_menu_fail_class = {
 	"Library_snd_menu_fail", &SoundAsset_class, (void *(*)(void))Library_snd_menu_fail_new,
 	.gvt = &Library_snd_menu_fail_gvt,
+	.gcRefs = Library_snd_menu_fail_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_menu_fail *Library_snd_menu_fail_new(void)
 {
 	if (!Library_snd_menu_fail_inited)
 		Library_snd_menu_fail_static_init();
-	Library_snd_menu_fail *self = as3_alloc_obj(sizeof *self);
+	Library_snd_menu_fail *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_menu_fail_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

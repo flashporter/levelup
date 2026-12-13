@@ -12,14 +12,24 @@ static const GameVT FlxTilemap_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxTilemap_collide,
 };
+static const As3GcRef FlxTilemap_gcRefs[] = {
+	{(uint16_t)offsetof(FlxTilemap, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxTilemap, _data), 0},
+	{(uint16_t)offsetof(FlxTilemap, _pixels), 0},
+	{(uint16_t)offsetof(FlxTilemap, _rects), 0},
+	{(uint16_t)offsetof(FlxTilemap, _p), 0},
+	{(uint16_t)offsetof(FlxTilemap, _block), 0},
+};
 const As3Class FlxTilemap_class = {
 	"FlxTilemap", &FlxCore_class, NULL,
 	.gvt = &FlxTilemap_gvt,
+	.gcRefs = FlxTilemap_gcRefs,
+	.gcRefCount = 6,
 };
 
 FlxTilemap *FlxTilemap_new(const char *param1, const void *param2, uint32_t param3, uint32_t param4)
 {
-	FlxTilemap *self = as3_alloc_obj(sizeof *self);
+	FlxTilemap *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxTilemap_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

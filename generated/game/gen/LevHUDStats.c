@@ -13,14 +13,30 @@ static const GameVT LevHUDStats_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.LevHUDMenu_open = (void *)LevHUDStats_open,
 };
+static const As3GcRef LevHUDStats_gcRefs[] = {
+	{(uint16_t)offsetof(LevHUDStats, scrollFactor), 0},
+	{(uint16_t)offsetof(LevHUDStats, _children), 0},
+	{(uint16_t)offsetof(LevHUDStats, m_name), 0},
+	{(uint16_t)offsetof(LevHUDStats, m_bg), 0},
+	{(uint16_t)offsetof(LevHUDStats, m_skill_icons), 0},
+	{(uint16_t)offsetof(LevHUDStats, m_text_col1), 0},
+	{(uint16_t)offsetof(LevHUDStats, m_text_col2), 0},
+	{(uint16_t)offsetof(LevHUDStats, m_text_col3), 0},
+	{(uint16_t)offsetof(LevHUDStats, m_text_col4), 0},
+	{(uint16_t)offsetof(LevHUDStats, m_text_col5), 0},
+	{(uint16_t)offsetof(LevHUDStats, m_text_col0), 0},
+	{(uint16_t)offsetof(LevHUDStats, m_face_pic), 0},
+};
 const As3Class LevHUDStats_class = {
 	"LevHUDStats", &LevHUDMenu_class, (void *(*)(void))LevHUDStats_new,
 	.gvt = &LevHUDStats_gvt,
+	.gcRefs = LevHUDStats_gcRefs,
+	.gcRefCount = 12,
 };
 
 LevHUDStats *LevHUDStats_new(void)
 {
-	LevHUDStats *self = as3_alloc_obj(sizeof *self);
+	LevHUDStats *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevHUDStats_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

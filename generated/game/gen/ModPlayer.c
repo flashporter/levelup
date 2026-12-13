@@ -161,13 +161,30 @@ static const Number _table4[64] = {
 	(-255), (-253), (-250), (-244), (-235), (-224), (-212), (-197), (-180), (-161), (-141), (-120), (-97), (-74), (-49), (-24),
 };
 
+static const As3GcRef ModPlayer_gcRefs[] = {
+	{(uint16_t)offsetof(ModPlayer, wave), 0},
+	{(uint16_t)offsetof(ModPlayer, tmr), 0},
+	{(uint16_t)offsetof(ModPlayer, states), 0},
+	{(uint16_t)offsetof(ModPlayer, smp), 0},
+	{(uint16_t)offsetof(ModPlayer, sinewave), 0},
+	{(uint16_t)offsetof(ModPlayer, periods), 0},
+	{(uint16_t)offsetof(ModPlayer, pat), 0},
+	{(uint16_t)offsetof(ModPlayer, order), 0},
+	{(uint16_t)offsetof(ModPlayer, onProgress), 1},
+	{(uint16_t)offsetof(ModPlayer, onFinish), 1},
+	{(uint16_t)offsetof(ModPlayer, notsupflag), 0},
+	{(uint16_t)offsetof(ModPlayer, ldr), 0},
+	{(uint16_t)offsetof(ModPlayer, cpattern), 0},
+};
 const As3Class ModPlayer_class = {
 	"ModPlayer", NULL, (void *(*)(void))ModPlayer_new,
+	.gcRefs = ModPlayer_gcRefs,
+	.gcRefCount = 13,
 };
 
 ModPlayer *ModPlayer_new(void)
 {
-	ModPlayer *self = as3_alloc_obj(sizeof *self);
+	ModPlayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ModPlayer_class;
 	AS3_STORE_WB_ANY(self->onFinish, ANY_NULL);
 	ModPlayer_ctor(self);

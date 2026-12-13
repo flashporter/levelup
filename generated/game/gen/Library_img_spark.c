@@ -43,6 +43,8 @@ static const GameVT Library_img_spark_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_img_spark_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_img_spark_gcRefs[] = {
+	{(uint16_t)offsetof(Library_img_spark, _listeners), 1},
+	{(uint16_t)offsetof(Library_img_spark, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_img_spark, name), 0},
+	{(uint16_t)offsetof(Library_img_spark, _mask), 0},
+	{(uint16_t)offsetof(Library_img_spark, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_img_spark, _parent), 0},
+	{(uint16_t)offsetof(Library_img_spark, loadedBy), 0},
+	{(uint16_t)offsetof(Library_img_spark, blendMode), 0},
+	{(uint16_t)offsetof(Library_img_spark, filters), 0},
+	{(uint16_t)offsetof(Library_img_spark, scrollRect), 0},
+	{(uint16_t)offsetof(Library_img_spark, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_img_spark, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_img_spark, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_spark, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_img_spark, _cacheM), 0},
+	{(uint16_t)offsetof(Library_img_spark, _ct), 0},
+	{(uint16_t)offsetof(Library_img_spark, bitmapData), 0},
+	{(uint16_t)offsetof(Library_img_spark, pixelSnapping), 0},
+};
 const As3Class Library_img_spark_class = {
 	"Library_img_spark", &BitmapAsset_class, (void *(*)(void))Library_img_spark_new,
 	.gvt = &Library_img_spark_gvt,
+	.gcRefs = Library_img_spark_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_img_spark *Library_img_spark_new(void)
 {
 	if (!Library_img_spark_inited)
 		Library_img_spark_static_init();
-	Library_img_spark *self = as3_alloc_obj(sizeof *self);
+	Library_img_spark *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_img_spark_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

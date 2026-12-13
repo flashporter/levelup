@@ -11,15 +11,23 @@ static As3DynSite _dx6; /* a dynamic access's site */
 BitmapData *NewgroundsAPIMedal_DEFAULT_ICON;
 As3List *NewgroundsAPIMedal_DIFFICULT_NAMES;
 
+static const As3GcRef NewgroundsAPIMedal_gcRefs[] = {
+	{(uint16_t)offsetof(NewgroundsAPIMedal, _iconLoader), 0},
+	{(uint16_t)offsetof(NewgroundsAPIMedal, _icon), 0},
+	{(uint16_t)offsetof(NewgroundsAPIMedal, _iconUrl), 0},
+	{(uint16_t)offsetof(NewgroundsAPIMedal, _name), 0},
+};
 const As3Class NewgroundsAPIMedal_class = {
 	"NewgroundsAPIMedal", NULL, NULL,
+	.gcRefs = NewgroundsAPIMedal_gcRefs,
+	.gcRefCount = 4,
 };
 
 NewgroundsAPIMedal *NewgroundsAPIMedal_new(uint32_t param1, const char *param2, uint32_t param3, uint32_t param4, bool param5, const char *param6)
 {
 	if (!NewgroundsAPIMedal_inited)
 		NewgroundsAPIMedal_static_init();
-	NewgroundsAPIMedal *self = as3_alloc_obj(sizeof *self);
+	NewgroundsAPIMedal *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsAPIMedal_class;
 	self->_unlocked = false;
 	NewgroundsAPIMedal_ctor(self, param1, param2, param3, param4, param5, param6);

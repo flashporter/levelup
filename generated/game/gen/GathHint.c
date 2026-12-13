@@ -16,14 +16,36 @@ static const GameVT GathHint_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.GathTrigger_trigger = (void *)GathHint_trigger,
 };
+static const As3GcRef GathHint_gcRefs[] = {
+	{(uint16_t)offsetof(GathHint, scrollFactor), 0},
+	{(uint16_t)offsetof(GathHint, acceleration), 0},
+	{(uint16_t)offsetof(GathHint, _animations), 0},
+	{(uint16_t)offsetof(GathHint, offset), 0},
+	{(uint16_t)offsetof(GathHint, _callback), 1},
+	{(uint16_t)offsetof(GathHint, _curAnim), 0},
+	{(uint16_t)offsetof(GathHint, drag), 0},
+	{(uint16_t)offsetof(GathHint, _pZero), 0},
+	{(uint16_t)offsetof(GathHint, pixels), 0},
+	{(uint16_t)offsetof(GathHint, scale), 0},
+	{(uint16_t)offsetof(GathHint, _pixels), 0},
+	{(uint16_t)offsetof(GathHint, velocity), 0},
+	{(uint16_t)offsetof(GathHint, maxVelocity), 0},
+	{(uint16_t)offsetof(GathHint, _p), 0},
+	{(uint16_t)offsetof(GathHint, _r), 0},
+	{(uint16_t)offsetof(GathHint, m_scene_id), 0},
+	{(uint16_t)offsetof(GathHint, m_hint_text), 0},
+	{(uint16_t)offsetof(GathHint, m_hint), 0},
+};
 const As3Class GathHint_class = {
 	"GathHint", &GathTrigger_class, NULL,
 	.gvt = &GathHint_gvt,
+	.gcRefs = GathHint_gcRefs,
+	.gcRefCount = 18,
 };
 
 GathHint *GathHint_new(int32_t param1, int32_t param2, int32_t param3)
 {
-	GathHint *self = as3_alloc_obj(sizeof *self);
+	GathHint *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathHint_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

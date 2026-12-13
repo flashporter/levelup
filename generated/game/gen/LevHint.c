@@ -13,14 +13,33 @@ static const GameVT LevHint_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef LevHint_gcRefs[] = {
+	{(uint16_t)offsetof(LevHint, scrollFactor), 0},
+	{(uint16_t)offsetof(LevHint, acceleration), 0},
+	{(uint16_t)offsetof(LevHint, _animations), 0},
+	{(uint16_t)offsetof(LevHint, offset), 0},
+	{(uint16_t)offsetof(LevHint, _callback), 1},
+	{(uint16_t)offsetof(LevHint, _curAnim), 0},
+	{(uint16_t)offsetof(LevHint, drag), 0},
+	{(uint16_t)offsetof(LevHint, _pZero), 0},
+	{(uint16_t)offsetof(LevHint, pixels), 0},
+	{(uint16_t)offsetof(LevHint, scale), 0},
+	{(uint16_t)offsetof(LevHint, _pixels), 0},
+	{(uint16_t)offsetof(LevHint, velocity), 0},
+	{(uint16_t)offsetof(LevHint, maxVelocity), 0},
+	{(uint16_t)offsetof(LevHint, _p), 0},
+	{(uint16_t)offsetof(LevHint, _r), 0},
+};
 const As3Class LevHint_class = {
 	"LevHint", &FlxSprite_class, NULL,
 	.gvt = &LevHint_gvt,
+	.gcRefs = LevHint_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevHint *LevHint_new(int32_t param1, int32_t param2, int32_t param3)
 {
-	LevHint *self = as3_alloc_obj(sizeof *self);
+	LevHint *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevHint_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

@@ -43,6 +43,8 @@ static const GameVT Library_effect_mote_pickup_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_effect_mote_pickup_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_effect_mote_pickup_gcRefs[] = {
+	{(uint16_t)offsetof(Library_effect_mote_pickup, _listeners), 1},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, name), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, _mask), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, _parent), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, loadedBy), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, blendMode), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, filters), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, scrollRect), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, _cacheM), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, _ct), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, bitmapData), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, pixelSnapping), 0},
+};
 const As3Class Library_effect_mote_pickup_class = {
 	"Library_effect_mote_pickup", &BitmapAsset_class, (void *(*)(void))Library_effect_mote_pickup_new,
 	.gvt = &Library_effect_mote_pickup_gvt,
+	.gcRefs = Library_effect_mote_pickup_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_effect_mote_pickup *Library_effect_mote_pickup_new(void)
 {
 	if (!Library_effect_mote_pickup_inited)
 		Library_effect_mote_pickup_static_init();
-	Library_effect_mote_pickup *self = as3_alloc_obj(sizeof *self);
+	Library_effect_mote_pickup *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_effect_mote_pickup_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

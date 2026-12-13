@@ -21,14 +21,40 @@ static const GameVT GathPlayer_gvt = {
 	.GathSprite_anim_callback = (void *)GathPlayer_anim_callback,
 	.GathSprite_triggerAnim = (void *)GathSprite_triggerAnim,
 };
+static const As3GcRef GathPlayer_gcRefs[] = {
+	{(uint16_t)offsetof(GathPlayer, scrollFactor), 0},
+	{(uint16_t)offsetof(GathPlayer, acceleration), 0},
+	{(uint16_t)offsetof(GathPlayer, _animations), 0},
+	{(uint16_t)offsetof(GathPlayer, offset), 0},
+	{(uint16_t)offsetof(GathPlayer, _callback), 1},
+	{(uint16_t)offsetof(GathPlayer, _curAnim), 0},
+	{(uint16_t)offsetof(GathPlayer, drag), 0},
+	{(uint16_t)offsetof(GathPlayer, _pZero), 0},
+	{(uint16_t)offsetof(GathPlayer, pixels), 0},
+	{(uint16_t)offsetof(GathPlayer, scale), 0},
+	{(uint16_t)offsetof(GathPlayer, _pixels), 0},
+	{(uint16_t)offsetof(GathPlayer, velocity), 0},
+	{(uint16_t)offsetof(GathPlayer, maxVelocity), 0},
+	{(uint16_t)offsetof(GathPlayer, _p), 0},
+	{(uint16_t)offsetof(GathPlayer, _r), 0},
+	{(uint16_t)offsetof(GathPlayer, m_scene_id), 0},
+	{(uint16_t)offsetof(GathPlayer, m_id), 0},
+	{(uint16_t)offsetof(GathPlayer, m_finished_callback), 1},
+	{(uint16_t)offsetof(GathPlayer, grabPoint), 0},
+	{(uint16_t)offsetof(GathPlayer, m_targ), 0},
+	{(uint16_t)offsetof(GathPlayer, m_gun), 0},
+	{(uint16_t)offsetof(GathPlayer, hud), 0},
+};
 const As3Class GathPlayer_class = {
 	"GathPlayer", &GathSprite_class, NULL,
 	.gvt = &GathPlayer_gvt,
+	.gcRefs = GathPlayer_gcRefs,
+	.gcRefCount = 22,
 };
 
 GathPlayer *GathPlayer_new(GathHUD *param1)
 {
-	GathPlayer *self = as3_alloc_obj(sizeof *self);
+	GathPlayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathPlayer_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

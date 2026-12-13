@@ -1,13 +1,20 @@
 /* com/adobe/serialization/json/JSONDecoder.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef JSONDecoder_gcRefs[] = {
+	{(uint16_t)offsetof(JSONDecoder, value), 1},
+	{(uint16_t)offsetof(JSONDecoder, tokenizer), 0},
+	{(uint16_t)offsetof(JSONDecoder, token), 0},
+};
 const As3Class JSONDecoder_class = {
 	"JSONDecoder", NULL, NULL,
+	.gcRefs = JSONDecoder_gcRefs,
+	.gcRefCount = 3,
 };
 
 JSONDecoder *JSONDecoder_new(const char *param1)
 {
-	JSONDecoder *self = as3_alloc_obj(sizeof *self);
+	JSONDecoder *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &JSONDecoder_class;
 	JSONDecoder_ctor(self, param1);
 	return self;

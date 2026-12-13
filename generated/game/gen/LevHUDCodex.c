@@ -13,14 +13,27 @@ static const GameVT LevHUDCodex_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.LevHUDMenu_open = (void *)LevHUDCodex_open,
 };
+static const As3GcRef LevHUDCodex_gcRefs[] = {
+	{(uint16_t)offsetof(LevHUDCodex, scrollFactor), 0},
+	{(uint16_t)offsetof(LevHUDCodex, _children), 0},
+	{(uint16_t)offsetof(LevHUDCodex, m_name), 0},
+	{(uint16_t)offsetof(LevHUDCodex, m_text_bg), 0},
+	{(uint16_t)offsetof(LevHUDCodex, m_list_string), 0},
+	{(uint16_t)offsetof(LevHUDCodex, m_text_string), 0},
+	{(uint16_t)offsetof(LevHUDCodex, m_picture), 0},
+	{(uint16_t)offsetof(LevHUDCodex, m_list_bg), 0},
+	{(uint16_t)offsetof(LevHUDCodex, m_picture_bg), 0},
+};
 const As3Class LevHUDCodex_class = {
 	"LevHUDCodex", &LevHUDMenu_class, (void *(*)(void))LevHUDCodex_new,
 	.gvt = &LevHUDCodex_gvt,
+	.gcRefs = LevHUDCodex_gcRefs,
+	.gcRefCount = 9,
 };
 
 LevHUDCodex *LevHUDCodex_new(void)
 {
-	LevHUDCodex *self = as3_alloc_obj(sizeof *self);
+	LevHUDCodex *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevHUDCodex_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

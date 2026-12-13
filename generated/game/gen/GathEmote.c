@@ -13,14 +13,33 @@ static const GameVT GathEmote_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef GathEmote_gcRefs[] = {
+	{(uint16_t)offsetof(GathEmote, scrollFactor), 0},
+	{(uint16_t)offsetof(GathEmote, acceleration), 0},
+	{(uint16_t)offsetof(GathEmote, _animations), 0},
+	{(uint16_t)offsetof(GathEmote, offset), 0},
+	{(uint16_t)offsetof(GathEmote, _callback), 1},
+	{(uint16_t)offsetof(GathEmote, _curAnim), 0},
+	{(uint16_t)offsetof(GathEmote, drag), 0},
+	{(uint16_t)offsetof(GathEmote, _pZero), 0},
+	{(uint16_t)offsetof(GathEmote, pixels), 0},
+	{(uint16_t)offsetof(GathEmote, scale), 0},
+	{(uint16_t)offsetof(GathEmote, _pixels), 0},
+	{(uint16_t)offsetof(GathEmote, velocity), 0},
+	{(uint16_t)offsetof(GathEmote, maxVelocity), 0},
+	{(uint16_t)offsetof(GathEmote, _p), 0},
+	{(uint16_t)offsetof(GathEmote, _r), 0},
+};
 const As3Class GathEmote_class = {
 	"GathEmote", &FlxSprite_class, (void *(*)(void))GathEmote_new,
 	.gvt = &GathEmote_gvt,
+	.gcRefs = GathEmote_gcRefs,
+	.gcRefCount = 15,
 };
 
 GathEmote *GathEmote_new(void)
 {
-	GathEmote *self = as3_alloc_obj(sizeof *self);
+	GathEmote *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathEmote_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

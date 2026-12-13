@@ -31,14 +31,41 @@ static const GameVT LevAchievements_gvt = {
 	.LevEntity_setEvent = (void *)LevEntity_setEvent,
 	.LevSprite_trigger = (void *)LevSprite_trigger,
 };
+static const As3GcRef LevAchievements_gcRefs[] = {
+	{(uint16_t)offsetof(LevAchievements, scrollFactor), 0},
+	{(uint16_t)offsetof(LevAchievements, acceleration), 0},
+	{(uint16_t)offsetof(LevAchievements, _animations), 0},
+	{(uint16_t)offsetof(LevAchievements, offset), 0},
+	{(uint16_t)offsetof(LevAchievements, _callback), 1},
+	{(uint16_t)offsetof(LevAchievements, _curAnim), 0},
+	{(uint16_t)offsetof(LevAchievements, drag), 0},
+	{(uint16_t)offsetof(LevAchievements, _pZero), 0},
+	{(uint16_t)offsetof(LevAchievements, pixels), 0},
+	{(uint16_t)offsetof(LevAchievements, scale), 0},
+	{(uint16_t)offsetof(LevAchievements, _pixels), 0},
+	{(uint16_t)offsetof(LevAchievements, velocity), 0},
+	{(uint16_t)offsetof(LevAchievements, maxVelocity), 0},
+	{(uint16_t)offsetof(LevAchievements, _p), 0},
+	{(uint16_t)offsetof(LevAchievements, _r), 0},
+	{(uint16_t)offsetof(LevAchievements, m_name), 0},
+	{(uint16_t)offsetof(LevAchievements, m_scene_id), 0},
+	{(uint16_t)offsetof(LevAchievements, m_id), 0},
+	{(uint16_t)offsetof(LevAchievements, m_portal_descriptions), 0},
+	{(uint16_t)offsetof(LevAchievements, portal_data), 0},
+	{(uint16_t)offsetof(LevAchievements, m_portal_strings), 0},
+	{(uint16_t)offsetof(LevAchievements, m_portal_titles), 0},
+	{(uint16_t)offsetof(LevAchievements, portal_save), 0},
+};
 const As3Class LevAchievements_class = {
 	"LevAchievements", &LevEntity_class, (void *(*)(void))LevAchievements_new,
 	.gvt = &LevAchievements_gvt,
+	.gcRefs = LevAchievements_gcRefs,
+	.gcRefCount = 23,
 };
 
 LevAchievements *LevAchievements_new(void)
 {
-	LevAchievements *self = as3_alloc_obj(sizeof *self);
+	LevAchievements *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevAchievements_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

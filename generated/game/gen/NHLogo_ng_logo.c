@@ -43,6 +43,8 @@ static const GameVT NHLogo_ng_logo_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT NHLogo_ng_logo_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef NHLogo_ng_logo_gcRefs[] = {
+	{(uint16_t)offsetof(NHLogo_ng_logo, _listeners), 1},
+	{(uint16_t)offsetof(NHLogo_ng_logo, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NHLogo_ng_logo, name), 0},
+	{(uint16_t)offsetof(NHLogo_ng_logo, _mask), 0},
+	{(uint16_t)offsetof(NHLogo_ng_logo, _maskOwner), 0},
+	{(uint16_t)offsetof(NHLogo_ng_logo, _parent), 0},
+	{(uint16_t)offsetof(NHLogo_ng_logo, loadedBy), 0},
+	{(uint16_t)offsetof(NHLogo_ng_logo, blendMode), 0},
+	{(uint16_t)offsetof(NHLogo_ng_logo, filters), 0},
+	{(uint16_t)offsetof(NHLogo_ng_logo, scrollRect), 0},
+	{(uint16_t)offsetof(NHLogo_ng_logo, opaqueBackground), 1},
+	{(uint16_t)offsetof(NHLogo_ng_logo, accessibilityProperties), 1},
+	{(uint16_t)offsetof(NHLogo_ng_logo, scale9Grid), 0},
+	{(uint16_t)offsetof(NHLogo_ng_logo, _cacheBd), 0},
+	{(uint16_t)offsetof(NHLogo_ng_logo, _cacheM), 0},
+	{(uint16_t)offsetof(NHLogo_ng_logo, _ct), 0},
+	{(uint16_t)offsetof(NHLogo_ng_logo, bitmapData), 0},
+	{(uint16_t)offsetof(NHLogo_ng_logo, pixelSnapping), 0},
+};
 const As3Class NHLogo_ng_logo_class = {
 	"NHLogo_ng_logo", &BitmapAsset_class, (void *(*)(void))NHLogo_ng_logo_new,
 	.gvt = &NHLogo_ng_logo_gvt,
+	.gcRefs = NHLogo_ng_logo_gcRefs,
+	.gcRefCount = 18,
 };
 
 NHLogo_ng_logo *NHLogo_ng_logo_new(void)
 {
 	if (!NHLogo_ng_logo_inited)
 		NHLogo_ng_logo_static_init();
-	NHLogo_ng_logo *self = as3_alloc_obj(sizeof *self);
+	NHLogo_ng_logo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NHLogo_ng_logo_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

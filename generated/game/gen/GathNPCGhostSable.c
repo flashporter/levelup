@@ -15,14 +15,36 @@ static const GameVT GathNPCGhostSable_gvt = {
 	.GathSprite_anim_callback = (void *)GathSprite_anim_callback,
 	.GathSprite_triggerAnim = (void *)GathNPCGhostSable_triggerAnim,
 };
+static const As3GcRef GathNPCGhostSable_gcRefs[] = {
+	{(uint16_t)offsetof(GathNPCGhostSable, scrollFactor), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, acceleration), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, _animations), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, offset), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, _callback), 1},
+	{(uint16_t)offsetof(GathNPCGhostSable, _curAnim), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, drag), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, _pZero), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, pixels), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, scale), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, _pixels), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, velocity), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, maxVelocity), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, _p), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, _r), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, m_scene_id), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, m_id), 0},
+	{(uint16_t)offsetof(GathNPCGhostSable, m_finished_callback), 1},
+};
 const As3Class GathNPCGhostSable_class = {
 	"GathNPCGhostSable", &GathNPC_class, NULL,
 	.gvt = &GathNPCGhostSable_gvt,
+	.gcRefs = GathNPCGhostSable_gcRefs,
+	.gcRefCount = 18,
 };
 
 GathNPCGhostSable *GathNPCGhostSable_new(int32_t param1, int32_t param2)
 {
-	GathNPCGhostSable *self = as3_alloc_obj(sizeof *self);
+	GathNPCGhostSable *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathNPCGhostSable_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

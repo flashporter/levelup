@@ -1,13 +1,22 @@
 /* flash/system/LoaderContext.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef LoaderContext_gcRefs[] = {
+	{(uint16_t)offsetof(LoaderContext, applicationDomain), 0},
+	{(uint16_t)offsetof(LoaderContext, securityDomain), 1},
+	{(uint16_t)offsetof(LoaderContext, parameters), 1},
+	{(uint16_t)offsetof(LoaderContext, requestedContentParent), 1},
+	{(uint16_t)offsetof(LoaderContext, imageDecodingPolicy), 0},
+};
 const As3Class LoaderContext_class = {
 	"LoaderContext", NULL, NULL,
+	.gcRefs = LoaderContext_gcRefs,
+	.gcRefCount = 5,
 };
 
 LoaderContext *LoaderContext_new(bool checkPolicyFile, ApplicationDomain *applicationDomain, Any securityDomain)
 {
-	LoaderContext *self = as3_alloc_obj(sizeof *self);
+	LoaderContext *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LoaderContext_class;
 	LoaderContext_fields((LoaderContext *)self);
 	LoaderContext_ctor(self, checkPolicyFile, applicationDomain, securityDomain);

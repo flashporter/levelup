@@ -13,14 +13,21 @@ static const GameVT LevHUDMenu_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.LevHUDMenu_open = (void *)LevHUDMenu_open,
 };
+static const As3GcRef LevHUDMenu_gcRefs[] = {
+	{(uint16_t)offsetof(LevHUDMenu, scrollFactor), 0},
+	{(uint16_t)offsetof(LevHUDMenu, _children), 0},
+	{(uint16_t)offsetof(LevHUDMenu, m_name), 0},
+};
 const As3Class LevHUDMenu_class = {
 	"LevHUDMenu", &FlxLayer_class, NULL,
 	.gvt = &LevHUDMenu_gvt,
+	.gcRefs = LevHUDMenu_gcRefs,
+	.gcRefCount = 3,
 };
 
 LevHUDMenu *LevHUDMenu_new(const char *param1)
 {
-	LevHUDMenu *self = as3_alloc_obj(sizeof *self);
+	LevHUDMenu *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevHUDMenu_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

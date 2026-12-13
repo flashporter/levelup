@@ -13,14 +13,21 @@ static const GameVT FlxText_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxText_setText = (void *)FlxText_setText,
 };
+static const As3GcRef FlxText_gcRefs[] = {
+	{(uint16_t)offsetof(FlxText, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxText, _tf), 0},
+	{(uint16_t)offsetof(FlxText, _mtx), 0},
+};
 const As3Class FlxText_class = {
 	"FlxText", &FlxCore_class, NULL,
 	.gvt = &FlxText_gvt,
+	.gcRefs = FlxText_gcRefs,
+	.gcRefCount = 3,
 };
 
 FlxText *FlxText_new(Number param1, Number param2, uint32_t param3, uint32_t param4, const char *param5, uint32_t param6, const char *param7, uint32_t param8, const char *param9, Number param10)
 {
-	FlxText *self = as3_alloc_obj(sizeof *self);
+	FlxText *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxText_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

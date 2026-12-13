@@ -13,14 +13,33 @@ static const GameVT LevParGem_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef LevParGem_gcRefs[] = {
+	{(uint16_t)offsetof(LevParGem, scrollFactor), 0},
+	{(uint16_t)offsetof(LevParGem, acceleration), 0},
+	{(uint16_t)offsetof(LevParGem, _animations), 0},
+	{(uint16_t)offsetof(LevParGem, offset), 0},
+	{(uint16_t)offsetof(LevParGem, _callback), 1},
+	{(uint16_t)offsetof(LevParGem, _curAnim), 0},
+	{(uint16_t)offsetof(LevParGem, drag), 0},
+	{(uint16_t)offsetof(LevParGem, _pZero), 0},
+	{(uint16_t)offsetof(LevParGem, pixels), 0},
+	{(uint16_t)offsetof(LevParGem, scale), 0},
+	{(uint16_t)offsetof(LevParGem, _pixels), 0},
+	{(uint16_t)offsetof(LevParGem, velocity), 0},
+	{(uint16_t)offsetof(LevParGem, maxVelocity), 0},
+	{(uint16_t)offsetof(LevParGem, _p), 0},
+	{(uint16_t)offsetof(LevParGem, _r), 0},
+};
 const As3Class LevParGem_class = {
 	"LevParGem", &FlxSprite_class, NULL,
 	.gvt = &LevParGem_gvt,
+	.gcRefs = LevParGem_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevParGem *LevParGem_new(Number param1, Number param2)
 {
-	LevParGem *self = as3_alloc_obj(sizeof *self);
+	LevParGem *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevParGem_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

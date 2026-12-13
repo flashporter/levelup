@@ -13,14 +13,34 @@ static const GameVT LevCheckpoint_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef LevCheckpoint_gcRefs[] = {
+	{(uint16_t)offsetof(LevCheckpoint, scrollFactor), 0},
+	{(uint16_t)offsetof(LevCheckpoint, acceleration), 0},
+	{(uint16_t)offsetof(LevCheckpoint, _animations), 0},
+	{(uint16_t)offsetof(LevCheckpoint, offset), 0},
+	{(uint16_t)offsetof(LevCheckpoint, _callback), 1},
+	{(uint16_t)offsetof(LevCheckpoint, _curAnim), 0},
+	{(uint16_t)offsetof(LevCheckpoint, drag), 0},
+	{(uint16_t)offsetof(LevCheckpoint, _pZero), 0},
+	{(uint16_t)offsetof(LevCheckpoint, pixels), 0},
+	{(uint16_t)offsetof(LevCheckpoint, scale), 0},
+	{(uint16_t)offsetof(LevCheckpoint, _pixels), 0},
+	{(uint16_t)offsetof(LevCheckpoint, velocity), 0},
+	{(uint16_t)offsetof(LevCheckpoint, maxVelocity), 0},
+	{(uint16_t)offsetof(LevCheckpoint, _p), 0},
+	{(uint16_t)offsetof(LevCheckpoint, _r), 0},
+	{(uint16_t)offsetof(LevCheckpoint, m_touched_effect), 0},
+};
 const As3Class LevCheckpoint_class = {
 	"LevCheckpoint", &FlxSprite_class, NULL,
 	.gvt = &LevCheckpoint_gvt,
+	.gcRefs = LevCheckpoint_gcRefs,
+	.gcRefCount = 16,
 };
 
 LevCheckpoint *LevCheckpoint_new(int32_t param1, int32_t param2)
 {
-	LevCheckpoint *self = as3_alloc_obj(sizeof *self);
+	LevCheckpoint *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevCheckpoint_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

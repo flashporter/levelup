@@ -20,14 +20,36 @@ static const GameVT LevGem_gvt = {
 	.LevGem_respawn = (void *)LevGem_respawn,
 	.LevGem_get_isDragged = (void *)LevGem_get_isDragged,
 };
+static const As3GcRef LevGem_gcRefs[] = {
+	{(uint16_t)offsetof(LevGem, scrollFactor), 0},
+	{(uint16_t)offsetof(LevGem, acceleration), 0},
+	{(uint16_t)offsetof(LevGem, _animations), 0},
+	{(uint16_t)offsetof(LevGem, offset), 0},
+	{(uint16_t)offsetof(LevGem, _callback), 1},
+	{(uint16_t)offsetof(LevGem, _curAnim), 0},
+	{(uint16_t)offsetof(LevGem, drag), 0},
+	{(uint16_t)offsetof(LevGem, _pZero), 0},
+	{(uint16_t)offsetof(LevGem, pixels), 0},
+	{(uint16_t)offsetof(LevGem, scale), 0},
+	{(uint16_t)offsetof(LevGem, _pixels), 0},
+	{(uint16_t)offsetof(LevGem, velocity), 0},
+	{(uint16_t)offsetof(LevGem, maxVelocity), 0},
+	{(uint16_t)offsetof(LevGem, _p), 0},
+	{(uint16_t)offsetof(LevGem, _r), 0},
+	{(uint16_t)offsetof(LevGem, m_name), 0},
+	{(uint16_t)offsetof(LevGem, drag_targ), 0},
+	{(uint16_t)offsetof(LevGem, _gibs), 0},
+};
 const As3Class LevGem_class = {
 	"LevGem", &LevSprite_class, NULL,
 	.gvt = &LevGem_gvt,
+	.gcRefs = LevGem_gcRefs,
+	.gcRefCount = 18,
 };
 
 LevGem *LevGem_new(const void *param1, int32_t param2, int32_t param3)
 {
-	LevGem *self = as3_alloc_obj(sizeof *self);
+	LevGem *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevGem_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

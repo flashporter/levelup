@@ -43,6 +43,8 @@ static const GameVT Library_img_npc_Child_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_img_npc_Child_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_img_npc_Child_gcRefs[] = {
+	{(uint16_t)offsetof(Library_img_npc_Child, _listeners), 1},
+	{(uint16_t)offsetof(Library_img_npc_Child, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_img_npc_Child, name), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, _mask), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, _parent), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, loadedBy), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, blendMode), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, filters), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, scrollRect), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_img_npc_Child, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_img_npc_Child, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, _cacheM), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, _ct), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, bitmapData), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, pixelSnapping), 0},
+};
 const As3Class Library_img_npc_Child_class = {
 	"Library_img_npc_Child", &BitmapAsset_class, (void *(*)(void))Library_img_npc_Child_new,
 	.gvt = &Library_img_npc_Child_gvt,
+	.gcRefs = Library_img_npc_Child_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_img_npc_Child *Library_img_npc_Child_new(void)
 {
 	if (!Library_img_npc_Child_inited)
 		Library_img_npc_Child_static_init();
-	Library_img_npc_Child *self = as3_alloc_obj(sizeof *self);
+	Library_img_npc_Child *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_img_npc_Child_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -13,14 +13,22 @@ static const GameVT GathHUDText_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxText_setText = (void *)GathHUDText_setText,
 };
+static const As3GcRef GathHUDText_gcRefs[] = {
+	{(uint16_t)offsetof(GathHUDText, scrollFactor), 0},
+	{(uint16_t)offsetof(GathHUDText, _tf), 0},
+	{(uint16_t)offsetof(GathHUDText, _mtx), 0},
+	{(uint16_t)offsetof(GathHUDText, m_shadow_effect), 0},
+};
 const As3Class GathHUDText_class = {
 	"GathHUDText", &FlxText_class, NULL,
 	.gvt = &GathHUDText_gvt,
+	.gcRefs = GathHUDText_gcRefs,
+	.gcRefCount = 4,
 };
 
 GathHUDText *GathHUDText_new(Number param1, Number param2, uint32_t param3, uint32_t param4, const char *param5, uint32_t param6, const char *param7, uint32_t param8, const char *param9, Number param10, bool param11)
 {
-	GathHUDText *self = as3_alloc_obj(sizeof *self);
+	GathHUDText *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathHUDText_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

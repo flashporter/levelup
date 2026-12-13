@@ -12,16 +12,25 @@ static const GameVT Library_snd_boss_shoot_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_boss_shoot_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_boss_shoot, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_boss_shoot, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_boss_shoot, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_boss_shoot, url), 0},
+	{(uint16_t)offsetof(Library_snd_boss_shoot, id3), 1},
+};
 const As3Class Library_snd_boss_shoot_class = {
 	"Library_snd_boss_shoot", &SoundAsset_class, (void *(*)(void))Library_snd_boss_shoot_new,
 	.gvt = &Library_snd_boss_shoot_gvt,
+	.gcRefs = Library_snd_boss_shoot_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_boss_shoot *Library_snd_boss_shoot_new(void)
 {
 	if (!Library_snd_boss_shoot_inited)
 		Library_snd_boss_shoot_static_init();
-	Library_snd_boss_shoot *self = as3_alloc_obj(sizeof *self);
+	Library_snd_boss_shoot *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_boss_shoot_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

@@ -9,11 +9,13 @@ const char *MouseCursor_IBEAM = "ibeam";
 
 const As3Class MouseCursor_class = {
 	"MouseCursor", NULL, (void *(*)(void))MouseCursor_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 MouseCursor *MouseCursor_new(void)
 {
-	MouseCursor *self = as3_alloc_obj(sizeof *self);
+	MouseCursor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MouseCursor_class;
 	MouseCursor_fields((MouseCursor *)self);
 	MouseCursor_ctor(self);

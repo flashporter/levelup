@@ -5,11 +5,13 @@ const char *IntUtil_hexChars = "0123456789abcdef";
 
 const As3Class IntUtil_class = {
 	"IntUtil", NULL, (void *(*)(void))IntUtil_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 IntUtil *IntUtil_new(void)
 {
-	IntUtil *self = as3_alloc_obj(sizeof *self);
+	IntUtil *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &IntUtil_class;
 	IntUtil_ctor(self);
 	return self;

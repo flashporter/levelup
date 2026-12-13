@@ -13,14 +13,33 @@ static const GameVT GathExplosion_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef GathExplosion_gcRefs[] = {
+	{(uint16_t)offsetof(GathExplosion, scrollFactor), 0},
+	{(uint16_t)offsetof(GathExplosion, acceleration), 0},
+	{(uint16_t)offsetof(GathExplosion, _animations), 0},
+	{(uint16_t)offsetof(GathExplosion, offset), 0},
+	{(uint16_t)offsetof(GathExplosion, _callback), 1},
+	{(uint16_t)offsetof(GathExplosion, _curAnim), 0},
+	{(uint16_t)offsetof(GathExplosion, drag), 0},
+	{(uint16_t)offsetof(GathExplosion, _pZero), 0},
+	{(uint16_t)offsetof(GathExplosion, pixels), 0},
+	{(uint16_t)offsetof(GathExplosion, scale), 0},
+	{(uint16_t)offsetof(GathExplosion, _pixels), 0},
+	{(uint16_t)offsetof(GathExplosion, velocity), 0},
+	{(uint16_t)offsetof(GathExplosion, maxVelocity), 0},
+	{(uint16_t)offsetof(GathExplosion, _p), 0},
+	{(uint16_t)offsetof(GathExplosion, _r), 0},
+};
 const As3Class GathExplosion_class = {
 	"GathExplosion", &FlxSprite_class, NULL,
 	.gvt = &GathExplosion_gvt,
+	.gcRefs = GathExplosion_gcRefs,
+	.gcRefCount = 15,
 };
 
 GathExplosion *GathExplosion_new(Number param1, Number param2)
 {
-	GathExplosion *self = as3_alloc_obj(sizeof *self);
+	GathExplosion *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathExplosion_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

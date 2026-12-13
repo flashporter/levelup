@@ -16,14 +16,40 @@ static const GameVT LevComp_gvt = {
 	.LevEntity_setEvent = (void *)LevEntity_setEvent,
 	.LevSprite_trigger = (void *)LevSprite_trigger,
 };
+static const As3GcRef LevComp_gcRefs[] = {
+	{(uint16_t)offsetof(LevComp, scrollFactor), 0},
+	{(uint16_t)offsetof(LevComp, acceleration), 0},
+	{(uint16_t)offsetof(LevComp, _animations), 0},
+	{(uint16_t)offsetof(LevComp, offset), 0},
+	{(uint16_t)offsetof(LevComp, _callback), 1},
+	{(uint16_t)offsetof(LevComp, _curAnim), 0},
+	{(uint16_t)offsetof(LevComp, drag), 0},
+	{(uint16_t)offsetof(LevComp, _pZero), 0},
+	{(uint16_t)offsetof(LevComp, pixels), 0},
+	{(uint16_t)offsetof(LevComp, scale), 0},
+	{(uint16_t)offsetof(LevComp, _pixels), 0},
+	{(uint16_t)offsetof(LevComp, velocity), 0},
+	{(uint16_t)offsetof(LevComp, maxVelocity), 0},
+	{(uint16_t)offsetof(LevComp, _p), 0},
+	{(uint16_t)offsetof(LevComp, _r), 0},
+	{(uint16_t)offsetof(LevComp, m_name), 0},
+	{(uint16_t)offsetof(LevComp, m_scene_id), 0},
+	{(uint16_t)offsetof(LevComp, m_id), 0},
+	{(uint16_t)offsetof(LevComp, m_level_data), 0},
+	{(uint16_t)offsetof(LevComp, m_anim_dots), 0},
+	{(uint16_t)offsetof(LevComp, m_percentage), 0},
+	{(uint16_t)offsetof(LevComp, m_mini_screens), 0},
+};
 const As3Class LevComp_class = {
 	"LevComp", &LevNPC_class, NULL,
 	.gvt = &LevComp_gvt,
+	.gcRefs = LevComp_gcRefs,
+	.gcRefCount = 22,
 };
 
 LevComp *LevComp_new(int32_t param1, int32_t param2)
 {
-	LevComp *self = as3_alloc_obj(sizeof *self);
+	LevComp *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevComp_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

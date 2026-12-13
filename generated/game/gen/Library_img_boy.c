@@ -43,6 +43,8 @@ static const GameVT Library_img_boy_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_img_boy_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_img_boy_gcRefs[] = {
+	{(uint16_t)offsetof(Library_img_boy, _listeners), 1},
+	{(uint16_t)offsetof(Library_img_boy, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_img_boy, name), 0},
+	{(uint16_t)offsetof(Library_img_boy, _mask), 0},
+	{(uint16_t)offsetof(Library_img_boy, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_img_boy, _parent), 0},
+	{(uint16_t)offsetof(Library_img_boy, loadedBy), 0},
+	{(uint16_t)offsetof(Library_img_boy, blendMode), 0},
+	{(uint16_t)offsetof(Library_img_boy, filters), 0},
+	{(uint16_t)offsetof(Library_img_boy, scrollRect), 0},
+	{(uint16_t)offsetof(Library_img_boy, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_img_boy, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_img_boy, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_boy, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_img_boy, _cacheM), 0},
+	{(uint16_t)offsetof(Library_img_boy, _ct), 0},
+	{(uint16_t)offsetof(Library_img_boy, bitmapData), 0},
+	{(uint16_t)offsetof(Library_img_boy, pixelSnapping), 0},
+};
 const As3Class Library_img_boy_class = {
 	"Library_img_boy", &BitmapAsset_class, (void *(*)(void))Library_img_boy_new,
 	.gvt = &Library_img_boy_gvt,
+	.gcRefs = Library_img_boy_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_img_boy *Library_img_boy_new(void)
 {
 	if (!Library_img_boy_inited)
 		Library_img_boy_static_init();
-	Library_img_boy *self = as3_alloc_obj(sizeof *self);
+	Library_img_boy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_img_boy_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

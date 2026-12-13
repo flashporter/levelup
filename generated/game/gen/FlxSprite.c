@@ -18,14 +18,33 @@ static const GameVT FlxSprite_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef FlxSprite_gcRefs[] = {
+	{(uint16_t)offsetof(FlxSprite, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxSprite, acceleration), 0},
+	{(uint16_t)offsetof(FlxSprite, _animations), 0},
+	{(uint16_t)offsetof(FlxSprite, offset), 0},
+	{(uint16_t)offsetof(FlxSprite, _callback), 1},
+	{(uint16_t)offsetof(FlxSprite, _curAnim), 0},
+	{(uint16_t)offsetof(FlxSprite, drag), 0},
+	{(uint16_t)offsetof(FlxSprite, _pZero), 0},
+	{(uint16_t)offsetof(FlxSprite, pixels), 0},
+	{(uint16_t)offsetof(FlxSprite, scale), 0},
+	{(uint16_t)offsetof(FlxSprite, _pixels), 0},
+	{(uint16_t)offsetof(FlxSprite, velocity), 0},
+	{(uint16_t)offsetof(FlxSprite, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxSprite, _p), 0},
+	{(uint16_t)offsetof(FlxSprite, _r), 0},
+};
 const As3Class FlxSprite_class = {
 	"FlxSprite", &FlxCore_class, NULL,
 	.gvt = &FlxSprite_gvt,
+	.gcRefs = FlxSprite_gcRefs,
+	.gcRefCount = 15,
 };
 
 FlxSprite *FlxSprite_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7, uint32_t param8)
 {
-	FlxSprite *self = as3_alloc_obj(sizeof *self);
+	FlxSprite *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxSprite_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

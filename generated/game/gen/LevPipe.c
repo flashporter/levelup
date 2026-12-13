@@ -16,14 +16,36 @@ static const GameVT LevPipe_gvt = {
 	.LevEntity_setEvent = (void *)LevEntity_setEvent,
 	.LevSprite_trigger = (void *)LevSprite_trigger,
 };
+static const As3GcRef LevPipe_gcRefs[] = {
+	{(uint16_t)offsetof(LevPipe, scrollFactor), 0},
+	{(uint16_t)offsetof(LevPipe, acceleration), 0},
+	{(uint16_t)offsetof(LevPipe, _animations), 0},
+	{(uint16_t)offsetof(LevPipe, offset), 0},
+	{(uint16_t)offsetof(LevPipe, _callback), 1},
+	{(uint16_t)offsetof(LevPipe, _curAnim), 0},
+	{(uint16_t)offsetof(LevPipe, drag), 0},
+	{(uint16_t)offsetof(LevPipe, _pZero), 0},
+	{(uint16_t)offsetof(LevPipe, pixels), 0},
+	{(uint16_t)offsetof(LevPipe, scale), 0},
+	{(uint16_t)offsetof(LevPipe, _pixels), 0},
+	{(uint16_t)offsetof(LevPipe, velocity), 0},
+	{(uint16_t)offsetof(LevPipe, maxVelocity), 0},
+	{(uint16_t)offsetof(LevPipe, _p), 0},
+	{(uint16_t)offsetof(LevPipe, _r), 0},
+	{(uint16_t)offsetof(LevPipe, m_name), 0},
+	{(uint16_t)offsetof(LevPipe, m_scene_id), 0},
+	{(uint16_t)offsetof(LevPipe, m_id), 0},
+};
 const As3Class LevPipe_class = {
 	"LevPipe", &LevEntity_class, NULL,
 	.gvt = &LevPipe_gvt,
+	.gcRefs = LevPipe_gcRefs,
+	.gcRefCount = 18,
 };
 
 LevPipe *LevPipe_new(int32_t param1, int32_t param2)
 {
-	LevPipe *self = as3_alloc_obj(sizeof *self);
+	LevPipe *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevPipe_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

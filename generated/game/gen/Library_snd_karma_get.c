@@ -12,16 +12,25 @@ static const GameVT Library_snd_karma_get_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_karma_get_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_karma_get, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_karma_get, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_karma_get, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_karma_get, url), 0},
+	{(uint16_t)offsetof(Library_snd_karma_get, id3), 1},
+};
 const As3Class Library_snd_karma_get_class = {
 	"Library_snd_karma_get", &SoundAsset_class, (void *(*)(void))Library_snd_karma_get_new,
 	.gvt = &Library_snd_karma_get_gvt,
+	.gcRefs = Library_snd_karma_get_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_karma_get *Library_snd_karma_get_new(void)
 {
 	if (!Library_snd_karma_get_inited)
 		Library_snd_karma_get_static_init();
-	Library_snd_karma_get *self = as3_alloc_obj(sizeof *self);
+	Library_snd_karma_get *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_karma_get_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

@@ -12,16 +12,25 @@ static const GameVT Library_snd_boss_hurt_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_boss_hurt_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_boss_hurt, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_boss_hurt, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_boss_hurt, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_boss_hurt, url), 0},
+	{(uint16_t)offsetof(Library_snd_boss_hurt, id3), 1},
+};
 const As3Class Library_snd_boss_hurt_class = {
 	"Library_snd_boss_hurt", &SoundAsset_class, (void *(*)(void))Library_snd_boss_hurt_new,
 	.gvt = &Library_snd_boss_hurt_gvt,
+	.gcRefs = Library_snd_boss_hurt_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_boss_hurt *Library_snd_boss_hurt_new(void)
 {
 	if (!Library_snd_boss_hurt_inited)
 		Library_snd_boss_hurt_static_init();
-	Library_snd_boss_hurt *self = as3_alloc_obj(sizeof *self);
+	Library_snd_boss_hurt *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_boss_hurt_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

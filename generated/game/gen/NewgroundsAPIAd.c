@@ -20,6 +20,8 @@ static const GameVT NewgroundsAPIAd_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -32,16 +34,45 @@ static const GameVT NewgroundsAPIAd_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef NewgroundsAPIAd_gcRefs[] = {
+	{(uint16_t)offsetof(NewgroundsAPIAd, _listeners), 1},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NewgroundsAPIAd, name), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _mask), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _maskOwner), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _parent), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, loadedBy), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, blendMode), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, filters), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, scrollRect), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, opaqueBackground), 1},
+	{(uint16_t)offsetof(NewgroundsAPIAd, accessibilityProperties), 1},
+	{(uint16_t)offsetof(NewgroundsAPIAd, scale9Grid), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _cacheBd), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _cacheM), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _ct), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, focusRect), 1},
+	{(uint16_t)offsetof(NewgroundsAPIAd, contextMenu), 1},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _children), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, hitArea), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, soundTransform), 1},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _graphics), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _adURLLoader), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _ad), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, NewgroundsAPIAd___mask), 0},
+};
 const As3Class NewgroundsAPIAd_class = {
 	"NewgroundsAPIAd", &Sprite_class, NULL,
 	.gvt = &NewgroundsAPIAd_gvt,
+	.gcRefs = NewgroundsAPIAd_gcRefs,
+	.gcRefCount = 25,
 };
 
 NewgroundsAPIAd *NewgroundsAPIAd_new(const char *param1)
 {
 	if (!NewgroundsAPIAd_inited)
 		NewgroundsAPIAd_static_init();
-	NewgroundsAPIAd *self = as3_alloc_obj(sizeof *self);
+	NewgroundsAPIAd *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsAPIAd_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

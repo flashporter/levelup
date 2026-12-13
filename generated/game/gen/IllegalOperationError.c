@@ -1,13 +1,20 @@
 /* flash/errors/IllegalOperationError.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef IllegalOperationError_gcRefs[] = {
+	{(uint16_t)offsetof(IllegalOperationError, _dyn), 0},
+	{(uint16_t)offsetof(IllegalOperationError, message), 0},
+	{(uint16_t)offsetof(IllegalOperationError, name), 0},
+};
 const As3Class IllegalOperationError_class = {
 	"IllegalOperationError", &Error_class, NULL,
+	.gcRefs = IllegalOperationError_gcRefs,
+	.gcRefCount = 3,
 };
 
 IllegalOperationError *IllegalOperationError_new(const char *message, int32_t id)
 {
-	IllegalOperationError *self = as3_alloc_obj(sizeof *self);
+	IllegalOperationError *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &IllegalOperationError_class;
 	Error_fields((Error *)self);
 	IllegalOperationError_fields((IllegalOperationError *)self);

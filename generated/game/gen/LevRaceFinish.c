@@ -14,14 +14,34 @@ static const GameVT LevRaceFinish_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevSprite_trigger = (void *)LevRaceFinish_trigger,
 };
+static const As3GcRef LevRaceFinish_gcRefs[] = {
+	{(uint16_t)offsetof(LevRaceFinish, scrollFactor), 0},
+	{(uint16_t)offsetof(LevRaceFinish, acceleration), 0},
+	{(uint16_t)offsetof(LevRaceFinish, _animations), 0},
+	{(uint16_t)offsetof(LevRaceFinish, offset), 0},
+	{(uint16_t)offsetof(LevRaceFinish, _callback), 1},
+	{(uint16_t)offsetof(LevRaceFinish, _curAnim), 0},
+	{(uint16_t)offsetof(LevRaceFinish, drag), 0},
+	{(uint16_t)offsetof(LevRaceFinish, _pZero), 0},
+	{(uint16_t)offsetof(LevRaceFinish, pixels), 0},
+	{(uint16_t)offsetof(LevRaceFinish, scale), 0},
+	{(uint16_t)offsetof(LevRaceFinish, _pixels), 0},
+	{(uint16_t)offsetof(LevRaceFinish, velocity), 0},
+	{(uint16_t)offsetof(LevRaceFinish, maxVelocity), 0},
+	{(uint16_t)offsetof(LevRaceFinish, _p), 0},
+	{(uint16_t)offsetof(LevRaceFinish, _r), 0},
+	{(uint16_t)offsetof(LevRaceFinish, m_name), 0},
+};
 const As3Class LevRaceFinish_class = {
 	"LevRaceFinish", &LevSprite_class, NULL,
 	.gvt = &LevRaceFinish_gvt,
+	.gcRefs = LevRaceFinish_gcRefs,
+	.gcRefCount = 16,
 };
 
 LevRaceFinish *LevRaceFinish_new(int32_t param1, int32_t param2)
 {
-	LevRaceFinish *self = as3_alloc_obj(sizeof *self);
+	LevRaceFinish *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevRaceFinish_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

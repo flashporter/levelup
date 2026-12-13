@@ -15,15 +15,22 @@ As3List *NewgroundsAPIError_always_caps;
 Any NewgroundsAPIError_error_codes = {.tag = ANY_T_NULL};
 Any NewgroundsAPIError_error_names = {.tag = ANY_T_NULL};
 
+static const As3GcRef NewgroundsAPIError_gcRefs[] = {
+	{(uint16_t)offsetof(NewgroundsAPIError, alias), 0},
+	{(uint16_t)offsetof(NewgroundsAPIError, message), 0},
+	{(uint16_t)offsetof(NewgroundsAPIError, name), 0},
+};
 const As3Class NewgroundsAPIError_class = {
 	"NewgroundsAPIError", NULL, NULL,
+	.gcRefs = NewgroundsAPIError_gcRefs,
+	.gcRefCount = 3,
 };
 
 NewgroundsAPIError *NewgroundsAPIError_new(Any param1, const char *param2)
 {
 	if (!NewgroundsAPIError_inited)
 		NewgroundsAPIError_static_init();
-	NewgroundsAPIError *self = as3_alloc_obj(sizeof *self);
+	NewgroundsAPIError *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsAPIError_class;
 	self->code = 0;
 	NewgroundsAPIError_ctor(self, param1, param2);

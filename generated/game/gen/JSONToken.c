@@ -1,13 +1,18 @@
 /* com/adobe/serialization/json/JSONToken.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef JSONToken_gcRefs[] = {
+	{(uint16_t)offsetof(JSONToken, _value), 1},
+};
 const As3Class JSONToken_class = {
 	"JSONToken", NULL, NULL,
+	.gcRefs = JSONToken_gcRefs,
+	.gcRefCount = 1,
 };
 
 JSONToken *JSONToken_new(int32_t param1, Any param2)
 {
-	JSONToken *self = as3_alloc_obj(sizeof *self);
+	JSONToken *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &JSONToken_class;
 	AS3_STORE_WB_ANY(self->_value, ANY_NULL);
 	JSONToken_ctor(self, param1, param2);

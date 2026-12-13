@@ -12,16 +12,25 @@ static const GameVT Library_snd_jump_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_jump_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_jump, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_jump, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_jump, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_jump, url), 0},
+	{(uint16_t)offsetof(Library_snd_jump, id3), 1},
+};
 const As3Class Library_snd_jump_class = {
 	"Library_snd_jump", &SoundAsset_class, (void *(*)(void))Library_snd_jump_new,
 	.gvt = &Library_snd_jump_gvt,
+	.gcRefs = Library_snd_jump_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_jump *Library_snd_jump_new(void)
 {
 	if (!Library_snd_jump_inited)
 		Library_snd_jump_static_init();
-	Library_snd_jump *self = as3_alloc_obj(sizeof *self);
+	Library_snd_jump *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_jump_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

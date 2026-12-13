@@ -12,16 +12,25 @@ static const GameVT Library_snd_race_finish_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_race_finish_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_race_finish, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_race_finish, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_race_finish, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_race_finish, url), 0},
+	{(uint16_t)offsetof(Library_snd_race_finish, id3), 1},
+};
 const As3Class Library_snd_race_finish_class = {
 	"Library_snd_race_finish", &SoundAsset_class, (void *(*)(void))Library_snd_race_finish_new,
 	.gvt = &Library_snd_race_finish_gvt,
+	.gcRefs = Library_snd_race_finish_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_race_finish *Library_snd_race_finish_new(void)
 {
 	if (!Library_snd_race_finish_inited)
 		Library_snd_race_finish_static_init();
-	Library_snd_race_finish *self = as3_alloc_obj(sizeof *self);
+	Library_snd_race_finish *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_race_finish_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

@@ -12,14 +12,27 @@ static const GameVT GathTilemap_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)GathTilemap_collide,
 };
+static const As3GcRef GathTilemap_gcRefs[] = {
+	{(uint16_t)offsetof(GathTilemap, scrollFactor), 0},
+	{(uint16_t)offsetof(GathTilemap, _data), 0},
+	{(uint16_t)offsetof(GathTilemap, _pixels), 0},
+	{(uint16_t)offsetof(GathTilemap, _block), 0},
+	{(uint16_t)offsetof(GathTilemap, _rects), 0},
+	{(uint16_t)offsetof(GathTilemap, floor_), 1},
+	{(uint16_t)offsetof(GathTilemap, round_), 1},
+	{(uint16_t)offsetof(GathTilemap, _p), 0},
+	{(uint16_t)offsetof(GathTilemap, abs_), 1},
+};
 const As3Class GathTilemap_class = {
 	"GathTilemap", &FlxCore_class, NULL,
 	.gvt = &GathTilemap_gvt,
+	.gcRefs = GathTilemap_gcRefs,
+	.gcRefCount = 9,
 };
 
 GathTilemap *GathTilemap_new(const char *param1, const void *param2, int32_t param3, uint32_t param4, uint32_t param5)
 {
-	GathTilemap *self = as3_alloc_obj(sizeof *self);
+	GathTilemap *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathTilemap_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

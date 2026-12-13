@@ -12,14 +12,21 @@ static const GameVT LevCodex_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef LevCodex_gcRefs[] = {
+	{(uint16_t)offsetof(LevCodex, scrollFactor), 0},
+	{(uint16_t)offsetof(LevCodex, m_index), 0},
+	{(uint16_t)offsetof(LevCodex, m_hud), 0},
+};
 const As3Class LevCodex_class = {
 	"LevCodex", &FlxCore_class, NULL,
 	.gvt = &LevCodex_gvt,
+	.gcRefs = LevCodex_gcRefs,
+	.gcRefCount = 3,
 };
 
 LevCodex *LevCodex_new(LevHUD *param1)
 {
-	LevCodex *self = as3_alloc_obj(sizeof *self);
+	LevCodex *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevCodex_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;
@@ -134,7 +141,7 @@ const char *LevCodex_getList(LevCodex *self, int32_t param1, int32_t param2)
 		} else if (any_to_bool(List_get(self->m_index, _loc4_))) {
 			_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, AS3_CAT(as3_num_str(((int64_t)_loc4_ + 1)), ". ", XmlList_toString(Xml_child(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_codex_data()), "*", _loc4_), "name"))));
 		} else if (_loc4_ < self->m_length) {
-			_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, AS3_CAT(as3_num_str(((int64_t)_loc4_ + 1)), ". ", "??????"));
+			_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, AS3_CAT(as3_num_str(((int64_t)_loc4_ + 1)), ". ", "?\??\??\?"));
 		}
 		_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, "\n");
 		_loc4_++;

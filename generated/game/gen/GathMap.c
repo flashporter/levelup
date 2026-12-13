@@ -1,13 +1,21 @@
 /* com/titch/GatherUpDemo/maps/GathMap.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef GathMap_gcRefs[] = {
+	{(uint16_t)offsetof(GathMap, m_chipset), 0},
+	{(uint16_t)offsetof(GathMap, m_music), 0},
+	{(uint16_t)offsetof(GathMap, m_tilemap), 0},
+	{(uint16_t)offsetof(GathMap, m_name), 0},
+};
 const As3Class GathMap_class = {
 	"GathMap", NULL, NULL,
+	.gcRefs = GathMap_gcRefs,
+	.gcRefCount = 4,
 };
 
 GathMap *GathMap_new(const void *param1, const void *param2, const char *param3, const void *param4)
 {
-	GathMap *self = as3_alloc_obj(sizeof *self);
+	GathMap *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathMap_class;
 	GathMap_ctor(self, param1, param2, param3, param4);
 	return self;

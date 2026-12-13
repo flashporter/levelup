@@ -14,14 +14,33 @@ static const GameVT LevWorm_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevEnemy_hit = (void *)LevEnemy_hit,
 };
+static const As3GcRef LevWorm_gcRefs[] = {
+	{(uint16_t)offsetof(LevWorm, scrollFactor), 0},
+	{(uint16_t)offsetof(LevWorm, acceleration), 0},
+	{(uint16_t)offsetof(LevWorm, _animations), 0},
+	{(uint16_t)offsetof(LevWorm, offset), 0},
+	{(uint16_t)offsetof(LevWorm, _callback), 1},
+	{(uint16_t)offsetof(LevWorm, _curAnim), 0},
+	{(uint16_t)offsetof(LevWorm, drag), 0},
+	{(uint16_t)offsetof(LevWorm, _pZero), 0},
+	{(uint16_t)offsetof(LevWorm, pixels), 0},
+	{(uint16_t)offsetof(LevWorm, scale), 0},
+	{(uint16_t)offsetof(LevWorm, _pixels), 0},
+	{(uint16_t)offsetof(LevWorm, velocity), 0},
+	{(uint16_t)offsetof(LevWorm, maxVelocity), 0},
+	{(uint16_t)offsetof(LevWorm, _p), 0},
+	{(uint16_t)offsetof(LevWorm, _r), 0},
+};
 const As3Class LevWorm_class = {
 	"LevWorm", &LevEnemy_class, NULL,
 	.gvt = &LevWorm_gvt,
+	.gcRefs = LevWorm_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevWorm *LevWorm_new(int32_t param1, int32_t param2)
 {
-	LevWorm *self = as3_alloc_obj(sizeof *self);
+	LevWorm *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevWorm_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

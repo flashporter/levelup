@@ -12,14 +12,30 @@ static const GameVT GathHUDEvent_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef GathHUDEvent_gcRefs[] = {
+	{(uint16_t)offsetof(GathHUDEvent, scrollFactor), 0},
+	{(uint16_t)offsetof(GathHUDEvent, _children), 0},
+	{(uint16_t)offsetof(GathHUDEvent, m_choice_string), 0},
+	{(uint16_t)offsetof(GathHUDEvent, m_string), 0},
+	{(uint16_t)offsetof(GathHUDEvent, m_choice_pointer), 0},
+	{(uint16_t)offsetof(GathHUDEvent, m_choice_text), 0},
+	{(uint16_t)offsetof(GathHUDEvent, m_face_pic), 0},
+	{(uint16_t)offsetof(GathHUDEvent, m_choice_bg), 0},
+	{(uint16_t)offsetof(GathHUDEvent, m_bg), 0},
+	{(uint16_t)offsetof(GathHUDEvent, m_manager), 0},
+	{(uint16_t)offsetof(GathHUDEvent, m_next_indicator), 0},
+	{(uint16_t)offsetof(GathHUDEvent, m_text), 0},
+};
 const As3Class GathHUDEvent_class = {
 	"GathHUDEvent", &FlxLayer_class, NULL,
 	.gvt = &GathHUDEvent_gvt,
+	.gcRefs = GathHUDEvent_gcRefs,
+	.gcRefCount = 12,
 };
 
 GathHUDEvent *GathHUDEvent_new(GathEventManager *param1)
 {
-	GathHUDEvent *self = as3_alloc_obj(sizeof *self);
+	GathHUDEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathHUDEvent_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

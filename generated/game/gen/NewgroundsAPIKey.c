@@ -6,13 +6,18 @@ uint32_t NewgroundsAPIKey_TYPE_INTEGER = 2;
 uint32_t NewgroundsAPIKey_TYPE_STRING = 3;
 uint32_t NewgroundsAPIKey_TYPE_BOOLEAN = 4;
 
+static const As3GcRef NewgroundsAPIKey_gcRefs[] = {
+	{(uint16_t)offsetof(NewgroundsAPIKey, _name), 0},
+};
 const As3Class NewgroundsAPIKey_class = {
 	"NewgroundsAPIKey", NULL, NULL,
+	.gcRefs = NewgroundsAPIKey_gcRefs,
+	.gcRefCount = 1,
 };
 
 NewgroundsAPIKey *NewgroundsAPIKey_new(uint32_t param1, const char *param2, uint32_t param3)
 {
-	NewgroundsAPIKey *self = as3_alloc_obj(sizeof *self);
+	NewgroundsAPIKey *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsAPIKey_class;
 	NewgroundsAPIKey_ctor(self, param1, param2, param3);
 	return self;

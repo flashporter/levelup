@@ -22,6 +22,8 @@ static const GameVT LevMusic_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -34,16 +36,46 @@ static const GameVT LevMusic_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef LevMusic_gcRefs[] = {
+	{(uint16_t)offsetof(LevMusic, _listeners), 1},
+	{(uint16_t)offsetof(LevMusic, _dispatchTarget), 1},
+	{(uint16_t)offsetof(LevMusic, name), 0},
+	{(uint16_t)offsetof(LevMusic, _mask), 0},
+	{(uint16_t)offsetof(LevMusic, _maskOwner), 0},
+	{(uint16_t)offsetof(LevMusic, _parent), 0},
+	{(uint16_t)offsetof(LevMusic, loadedBy), 0},
+	{(uint16_t)offsetof(LevMusic, blendMode), 0},
+	{(uint16_t)offsetof(LevMusic, filters), 0},
+	{(uint16_t)offsetof(LevMusic, scrollRect), 0},
+	{(uint16_t)offsetof(LevMusic, opaqueBackground), 1},
+	{(uint16_t)offsetof(LevMusic, accessibilityProperties), 1},
+	{(uint16_t)offsetof(LevMusic, scale9Grid), 0},
+	{(uint16_t)offsetof(LevMusic, _cacheBd), 0},
+	{(uint16_t)offsetof(LevMusic, _cacheM), 0},
+	{(uint16_t)offsetof(LevMusic, _ct), 0},
+	{(uint16_t)offsetof(LevMusic, focusRect), 1},
+	{(uint16_t)offsetof(LevMusic, contextMenu), 1},
+	{(uint16_t)offsetof(LevMusic, _children), 0},
+	{(uint16_t)offsetof(LevMusic, hitArea), 0},
+	{(uint16_t)offsetof(LevMusic, soundTransform), 1},
+	{(uint16_t)offsetof(LevMusic, _graphics), 0},
+	{(uint16_t)offsetof(LevMusic, mp), 0},
+	{(uint16_t)offsetof(LevMusic, haxebooter), 0},
+	{(uint16_t)offsetof(LevMusic, loaded_music), 0},
+	{(uint16_t)offsetof(LevMusic, m_old_song), 0},
+};
 const As3Class LevMusic_class = {
 	"LevMusic", &Sprite_class, (void *(*)(void))LevMusic_new,
 	.gvt = &LevMusic_gvt,
+	.gcRefs = LevMusic_gcRefs,
+	.gcRefCount = 26,
 };
 
 LevMusic *LevMusic_new(void)
 {
 	if (!LevMusic_inited)
 		LevMusic_static_init();
-	LevMusic *self = as3_alloc_obj(sizeof *self);
+	LevMusic *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevMusic_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

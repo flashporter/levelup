@@ -12,16 +12,25 @@ static const GameVT Library_snd_death_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_death_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_death, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_death, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_death, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_death, url), 0},
+	{(uint16_t)offsetof(Library_snd_death, id3), 1},
+};
 const As3Class Library_snd_death_class = {
 	"Library_snd_death", &SoundAsset_class, (void *(*)(void))Library_snd_death_new,
 	.gvt = &Library_snd_death_gvt,
+	.gcRefs = Library_snd_death_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_death *Library_snd_death_new(void)
 {
 	if (!Library_snd_death_inited)
 		Library_snd_death_static_init();
-	Library_snd_death *self = as3_alloc_obj(sizeof *self);
+	Library_snd_death *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_death_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

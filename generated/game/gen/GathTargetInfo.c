@@ -12,14 +12,23 @@ static const GameVT GathTargetInfo_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef GathTargetInfo_gcRefs[] = {
+	{(uint16_t)offsetof(GathTargetInfo, scrollFactor), 0},
+	{(uint16_t)offsetof(GathTargetInfo, m_owner), 0},
+	{(uint16_t)offsetof(GathTargetInfo, m_health_bar), 0},
+	{(uint16_t)offsetof(GathTargetInfo, m_health_outline), 0},
+	{(uint16_t)offsetof(GathTargetInfo, m_hit_chance), 0},
+};
 const As3Class GathTargetInfo_class = {
 	"GathTargetInfo", &FlxCore_class, NULL,
 	.gvt = &GathTargetInfo_gvt,
+	.gcRefs = GathTargetInfo_gcRefs,
+	.gcRefCount = 5,
 };
 
 GathTargetInfo *GathTargetInfo_new(GathEnemy *param1)
 {
-	GathTargetInfo *self = as3_alloc_obj(sizeof *self);
+	GathTargetInfo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathTargetInfo_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

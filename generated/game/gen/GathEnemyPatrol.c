@@ -20,14 +20,39 @@ static const GameVT GathEnemyPatrol_gvt = {
 	.GathSprite_anim_callback = (void *)GathSprite_anim_callback,
 	.GathSprite_triggerAnim = (void *)GathSprite_triggerAnim,
 };
+static const As3GcRef GathEnemyPatrol_gcRefs[] = {
+	{(uint16_t)offsetof(GathEnemyPatrol, scrollFactor), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, acceleration), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, _animations), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, offset), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, _callback), 1},
+	{(uint16_t)offsetof(GathEnemyPatrol, _curAnim), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, drag), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, _pZero), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, pixels), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, scale), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, _pixels), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, velocity), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, maxVelocity), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, _p), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, _r), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, m_scene_id), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, m_id), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, m_finished_callback), 1},
+	{(uint16_t)offsetof(GathEnemyPatrol, level), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, m_spoils), 0},
+	{(uint16_t)offsetof(GathEnemyPatrol, m_info), 0},
+};
 const As3Class GathEnemyPatrol_class = {
 	"GathEnemyPatrol", &GathEnemy_class, NULL,
 	.gvt = &GathEnemyPatrol_gvt,
+	.gcRefs = GathEnemyPatrol_gcRefs,
+	.gcRefCount = 21,
 };
 
 GathEnemyPatrol *GathEnemyPatrol_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7)
 {
-	GathEnemyPatrol *self = as3_alloc_obj(sizeof *self);
+	GathEnemyPatrol *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathEnemyPatrol_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

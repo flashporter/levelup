@@ -186,13 +186,15 @@ Any NewgroundsAPI_period_aliases = {.tag = ANY_T_NULL};
 
 const As3Class NewgroundsAPI_class = {
 	"NewgroundsAPI", NULL, (void *(*)(void))NewgroundsAPI_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 NewgroundsAPI *NewgroundsAPI_new(void)
 {
 	if (!NewgroundsAPI_inited)
 		NewgroundsAPI_static_init();
-	NewgroundsAPI *self = as3_alloc_obj(sizeof *self);
+	NewgroundsAPI *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsAPI_class;
 	NewgroundsAPI_ctor(self);
 	return self;

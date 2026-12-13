@@ -43,6 +43,8 @@ static const GameVT Library_img_squarian_wide_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_img_squarian_wide_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_img_squarian_wide_gcRefs[] = {
+	{(uint16_t)offsetof(Library_img_squarian_wide, _listeners), 1},
+	{(uint16_t)offsetof(Library_img_squarian_wide, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_img_squarian_wide, name), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, _mask), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, _parent), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, loadedBy), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, blendMode), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, filters), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, scrollRect), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_img_squarian_wide, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_img_squarian_wide, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, _cacheM), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, _ct), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, bitmapData), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, pixelSnapping), 0},
+};
 const As3Class Library_img_squarian_wide_class = {
 	"Library_img_squarian_wide", &BitmapAsset_class, (void *(*)(void))Library_img_squarian_wide_new,
 	.gvt = &Library_img_squarian_wide_gvt,
+	.gcRefs = Library_img_squarian_wide_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_img_squarian_wide *Library_img_squarian_wide_new(void)
 {
 	if (!Library_img_squarian_wide_inited)
 		Library_img_squarian_wide_static_init();
-	Library_img_squarian_wide *self = as3_alloc_obj(sizeof *self);
+	Library_img_squarian_wide *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_img_squarian_wide_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

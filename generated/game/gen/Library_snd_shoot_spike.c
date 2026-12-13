@@ -12,16 +12,25 @@ static const GameVT Library_snd_shoot_spike_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_shoot_spike_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_shoot_spike, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_shoot_spike, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_shoot_spike, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_shoot_spike, url), 0},
+	{(uint16_t)offsetof(Library_snd_shoot_spike, id3), 1},
+};
 const As3Class Library_snd_shoot_spike_class = {
 	"Library_snd_shoot_spike", &SoundAsset_class, (void *(*)(void))Library_snd_shoot_spike_new,
 	.gvt = &Library_snd_shoot_spike_gvt,
+	.gcRefs = Library_snd_shoot_spike_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_shoot_spike *Library_snd_shoot_spike_new(void)
 {
 	if (!Library_snd_shoot_spike_inited)
 		Library_snd_shoot_spike_static_init();
-	Library_snd_shoot_spike *self = as3_alloc_obj(sizeof *self);
+	Library_snd_shoot_spike *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_shoot_spike_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

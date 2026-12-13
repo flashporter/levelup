@@ -43,6 +43,8 @@ static const GameVT Library_MED_RACE_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_MED_RACE_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_MED_RACE_gcRefs[] = {
+	{(uint16_t)offsetof(Library_MED_RACE, _listeners), 1},
+	{(uint16_t)offsetof(Library_MED_RACE, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_MED_RACE, name), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, _mask), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, _parent), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, loadedBy), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, blendMode), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, filters), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, scrollRect), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_MED_RACE, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_MED_RACE, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, _cacheM), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, _ct), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, bitmapData), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, pixelSnapping), 0},
+};
 const As3Class Library_MED_RACE_class = {
 	"Library_MED_RACE", &BitmapAsset_class, (void *(*)(void))Library_MED_RACE_new,
 	.gvt = &Library_MED_RACE_gvt,
+	.gcRefs = Library_MED_RACE_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_MED_RACE *Library_MED_RACE_new(void)
 {
 	if (!Library_MED_RACE_inited)
 		Library_MED_RACE_static_init();
-	Library_MED_RACE *self = as3_alloc_obj(sizeof *self);
+	Library_MED_RACE *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_MED_RACE_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

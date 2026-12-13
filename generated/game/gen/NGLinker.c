@@ -14,6 +14,8 @@ static const GameVT NGLinker_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -26,16 +28,43 @@ static const GameVT NGLinker_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef NGLinker_gcRefs[] = {
+	{(uint16_t)offsetof(NGLinker, _listeners), 1},
+	{(uint16_t)offsetof(NGLinker, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NGLinker, name), 0},
+	{(uint16_t)offsetof(NGLinker, _mask), 0},
+	{(uint16_t)offsetof(NGLinker, _maskOwner), 0},
+	{(uint16_t)offsetof(NGLinker, _parent), 0},
+	{(uint16_t)offsetof(NGLinker, loadedBy), 0},
+	{(uint16_t)offsetof(NGLinker, blendMode), 0},
+	{(uint16_t)offsetof(NGLinker, filters), 0},
+	{(uint16_t)offsetof(NGLinker, scrollRect), 0},
+	{(uint16_t)offsetof(NGLinker, opaqueBackground), 1},
+	{(uint16_t)offsetof(NGLinker, accessibilityProperties), 1},
+	{(uint16_t)offsetof(NGLinker, scale9Grid), 0},
+	{(uint16_t)offsetof(NGLinker, _cacheBd), 0},
+	{(uint16_t)offsetof(NGLinker, _cacheM), 0},
+	{(uint16_t)offsetof(NGLinker, _ct), 0},
+	{(uint16_t)offsetof(NGLinker, focusRect), 1},
+	{(uint16_t)offsetof(NGLinker, contextMenu), 1},
+	{(uint16_t)offsetof(NGLinker, _children), 0},
+	{(uint16_t)offsetof(NGLinker, hitArea), 0},
+	{(uint16_t)offsetof(NGLinker, soundTransform), 1},
+	{(uint16_t)offsetof(NGLinker, _graphics), 0},
+	{(uint16_t)offsetof(NGLinker, imgData), 0},
+};
 const As3Class NGLinker_class = {
 	"NGLinker", &Sprite_class, (void *(*)(void))NGLinker_new,
 	.gvt = &NGLinker_gvt,
+	.gcRefs = NGLinker_gcRefs,
+	.gcRefCount = 23,
 };
 
 NGLinker *NGLinker_new(void)
 {
 	if (!NGLinker_inited)
 		NGLinker_static_init();
-	NGLinker *self = as3_alloc_obj(sizeof *self);
+	NGLinker *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NGLinker_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

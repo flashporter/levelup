@@ -16,14 +16,50 @@ static const GameVT LevPlayer_gvt = {
 	.LevEntity_setEvent = (void *)LevEntity_setEvent,
 	.LevSprite_trigger = (void *)LevSprite_trigger,
 };
+static const As3GcRef LevPlayer_gcRefs[] = {
+	{(uint16_t)offsetof(LevPlayer, scrollFactor), 0},
+	{(uint16_t)offsetof(LevPlayer, acceleration), 0},
+	{(uint16_t)offsetof(LevPlayer, _animations), 0},
+	{(uint16_t)offsetof(LevPlayer, offset), 0},
+	{(uint16_t)offsetof(LevPlayer, _callback), 1},
+	{(uint16_t)offsetof(LevPlayer, _curAnim), 0},
+	{(uint16_t)offsetof(LevPlayer, drag), 0},
+	{(uint16_t)offsetof(LevPlayer, _pZero), 0},
+	{(uint16_t)offsetof(LevPlayer, pixels), 0},
+	{(uint16_t)offsetof(LevPlayer, scale), 0},
+	{(uint16_t)offsetof(LevPlayer, _pixels), 0},
+	{(uint16_t)offsetof(LevPlayer, velocity), 0},
+	{(uint16_t)offsetof(LevPlayer, maxVelocity), 0},
+	{(uint16_t)offsetof(LevPlayer, _p), 0},
+	{(uint16_t)offsetof(LevPlayer, _r), 0},
+	{(uint16_t)offsetof(LevPlayer, m_name), 0},
+	{(uint16_t)offsetof(LevPlayer, m_scene_id), 0},
+	{(uint16_t)offsetof(LevPlayer, m_id), 0},
+	{(uint16_t)offsetof(LevPlayer, codex), 0},
+	{(uint16_t)offsetof(LevPlayer, m_death_effect), 0},
+	{(uint16_t)offsetof(LevPlayer, m_respawn_sprites), 0},
+	{(uint16_t)offsetof(LevPlayer, m_title_mid), 0},
+	{(uint16_t)offsetof(LevPlayer, m_code), 0},
+	{(uint16_t)offsetof(LevPlayer, radar_object), 0},
+	{(uint16_t)offsetof(LevPlayer, m_respawn_effect), 0},
+	{(uint16_t)offsetof(LevPlayer, m_achivements), 0},
+	{(uint16_t)offsetof(LevPlayer, m_title_start), 0},
+	{(uint16_t)offsetof(LevPlayer, hud), 0},
+	{(uint16_t)offsetof(LevPlayer, m_title_end), 0},
+	{(uint16_t)offsetof(LevPlayer, m_level), 0},
+	{(uint16_t)offsetof(LevPlayer, m_exp), 0},
+	{(uint16_t)offsetof(LevPlayer, m_level_messages), 0},
+};
 const As3Class LevPlayer_class = {
 	"LevPlayer", &LevEntity_class, (void *(*)(void))LevPlayer_new,
 	.gvt = &LevPlayer_gvt,
+	.gcRefs = LevPlayer_gcRefs,
+	.gcRefCount = 32,
 };
 
 LevPlayer *LevPlayer_new(void)
 {
-	LevPlayer *self = as3_alloc_obj(sizeof *self);
+	LevPlayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevPlayer_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

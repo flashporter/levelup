@@ -43,6 +43,8 @@ static const GameVT Library_img_fireball_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_img_fireball_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_img_fireball_gcRefs[] = {
+	{(uint16_t)offsetof(Library_img_fireball, _listeners), 1},
+	{(uint16_t)offsetof(Library_img_fireball, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_img_fireball, name), 0},
+	{(uint16_t)offsetof(Library_img_fireball, _mask), 0},
+	{(uint16_t)offsetof(Library_img_fireball, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_img_fireball, _parent), 0},
+	{(uint16_t)offsetof(Library_img_fireball, loadedBy), 0},
+	{(uint16_t)offsetof(Library_img_fireball, blendMode), 0},
+	{(uint16_t)offsetof(Library_img_fireball, filters), 0},
+	{(uint16_t)offsetof(Library_img_fireball, scrollRect), 0},
+	{(uint16_t)offsetof(Library_img_fireball, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_img_fireball, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_img_fireball, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_fireball, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_img_fireball, _cacheM), 0},
+	{(uint16_t)offsetof(Library_img_fireball, _ct), 0},
+	{(uint16_t)offsetof(Library_img_fireball, bitmapData), 0},
+	{(uint16_t)offsetof(Library_img_fireball, pixelSnapping), 0},
+};
 const As3Class Library_img_fireball_class = {
 	"Library_img_fireball", &BitmapAsset_class, (void *(*)(void))Library_img_fireball_new,
 	.gvt = &Library_img_fireball_gvt,
+	.gcRefs = Library_img_fireball_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_img_fireball *Library_img_fireball_new(void)
 {
 	if (!Library_img_fireball_inited)
 		Library_img_fireball_static_init();
-	Library_img_fireball *self = as3_alloc_obj(sizeof *self);
+	Library_img_fireball *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_img_fireball_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

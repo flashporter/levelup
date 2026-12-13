@@ -15,14 +15,33 @@ static const GameVT LevFaces_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef LevFaces_gcRefs[] = {
+	{(uint16_t)offsetof(LevFaces, scrollFactor), 0},
+	{(uint16_t)offsetof(LevFaces, acceleration), 0},
+	{(uint16_t)offsetof(LevFaces, _animations), 0},
+	{(uint16_t)offsetof(LevFaces, offset), 0},
+	{(uint16_t)offsetof(LevFaces, _callback), 1},
+	{(uint16_t)offsetof(LevFaces, _curAnim), 0},
+	{(uint16_t)offsetof(LevFaces, drag), 0},
+	{(uint16_t)offsetof(LevFaces, _pZero), 0},
+	{(uint16_t)offsetof(LevFaces, pixels), 0},
+	{(uint16_t)offsetof(LevFaces, scale), 0},
+	{(uint16_t)offsetof(LevFaces, _pixels), 0},
+	{(uint16_t)offsetof(LevFaces, velocity), 0},
+	{(uint16_t)offsetof(LevFaces, maxVelocity), 0},
+	{(uint16_t)offsetof(LevFaces, _p), 0},
+	{(uint16_t)offsetof(LevFaces, _r), 0},
+};
 const As3Class LevFaces_class = {
 	"LevFaces", &LevHUDSprite_class, (void *(*)(void))LevFaces_new,
 	.gvt = &LevFaces_gvt,
+	.gcRefs = LevFaces_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevFaces *LevFaces_new(void)
 {
-	LevFaces *self = as3_alloc_obj(sizeof *self);
+	LevFaces *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevFaces_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

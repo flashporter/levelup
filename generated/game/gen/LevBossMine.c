@@ -14,14 +14,33 @@ static const GameVT LevBossMine_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevEnemy_hit = (void *)LevBossMine_hit,
 };
+static const As3GcRef LevBossMine_gcRefs[] = {
+	{(uint16_t)offsetof(LevBossMine, scrollFactor), 0},
+	{(uint16_t)offsetof(LevBossMine, acceleration), 0},
+	{(uint16_t)offsetof(LevBossMine, _animations), 0},
+	{(uint16_t)offsetof(LevBossMine, offset), 0},
+	{(uint16_t)offsetof(LevBossMine, _callback), 1},
+	{(uint16_t)offsetof(LevBossMine, _curAnim), 0},
+	{(uint16_t)offsetof(LevBossMine, drag), 0},
+	{(uint16_t)offsetof(LevBossMine, _pZero), 0},
+	{(uint16_t)offsetof(LevBossMine, pixels), 0},
+	{(uint16_t)offsetof(LevBossMine, scale), 0},
+	{(uint16_t)offsetof(LevBossMine, _pixels), 0},
+	{(uint16_t)offsetof(LevBossMine, velocity), 0},
+	{(uint16_t)offsetof(LevBossMine, maxVelocity), 0},
+	{(uint16_t)offsetof(LevBossMine, _p), 0},
+	{(uint16_t)offsetof(LevBossMine, _r), 0},
+};
 const As3Class LevBossMine_class = {
 	"LevBossMine", &LevEnemy_class, NULL,
 	.gvt = &LevBossMine_gvt,
+	.gcRefs = LevBossMine_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevBossMine *LevBossMine_new(int32_t param1, int32_t param2)
 {
-	LevBossMine *self = as3_alloc_obj(sizeof *self);
+	LevBossMine *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevBossMine_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

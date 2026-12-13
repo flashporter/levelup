@@ -36,14 +36,28 @@ static const GameVT NewgroundsAPISaveGroupQuery_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef NewgroundsAPISaveGroupQuery_gcRefs[] = {
+	{(uint16_t)offsetof(NewgroundsAPISaveGroupQuery, _listeners), 1},
+	{(uint16_t)offsetof(NewgroundsAPISaveGroupQuery, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NewgroundsAPISaveGroupQuery, _group), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveGroupQuery, _fileConditions), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveGroupQuery, _ratingConditions), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveGroupQuery, _sortConditions), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveGroupQuery, _lookupRatings), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveGroupQuery, _lookupKeys), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveGroupQuery, _groupBy), 0},
+	{(uint16_t)offsetof(NewgroundsAPISaveGroupQuery, _keyConditions), 0},
+};
 const As3Class NewgroundsAPISaveGroupQuery_class = {
 	"NewgroundsAPISaveGroupQuery", &EventDispatcher_class, NULL,
 	.gvt = &NewgroundsAPISaveGroupQuery_gvt,
+	.gcRefs = NewgroundsAPISaveGroupQuery_gcRefs,
+	.gcRefCount = 10,
 };
 
 NewgroundsAPISaveGroupQuery *NewgroundsAPISaveGroupQuery_new(NewgroundsAPISaveGroup *param1)
 {
-	NewgroundsAPISaveGroupQuery *self = as3_alloc_obj(sizeof *self);
+	NewgroundsAPISaveGroupQuery *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsAPISaveGroupQuery_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	NewgroundsAPISaveGroupQuery_ctor(self, param1);

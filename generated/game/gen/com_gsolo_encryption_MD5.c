@@ -10,11 +10,13 @@ const char *com_gsolo_encryption_MD5_b64pad = "";
 
 const As3Class com_gsolo_encryption_MD5_class = {
 	"MD5", NULL, (void *(*)(void))com_gsolo_encryption_MD5_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 com_gsolo_encryption_MD5 *com_gsolo_encryption_MD5_new(void)
 {
-	com_gsolo_encryption_MD5 *self = as3_alloc_obj(sizeof *self);
+	com_gsolo_encryption_MD5 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &com_gsolo_encryption_MD5_class;
 	com_gsolo_encryption_MD5_ctor(self);
 	return self;

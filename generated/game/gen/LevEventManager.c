@@ -19,14 +19,24 @@ static const GameVT LevEventManager_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef LevEventManager_gcRefs[] = {
+	{(uint16_t)offsetof(LevEventManager, scrollFactor), 0},
+	{(uint16_t)offsetof(LevEventManager, image_object), 0},
+	{(uint16_t)offsetof(LevEventManager, m_event_data), 0},
+	{(uint16_t)offsetof(LevEventManager, m_data_stack), 0},
+	{(uint16_t)offsetof(LevEventManager, m_callback), 1},
+	{(uint16_t)offsetof(LevEventManager, m_scene_name), 0},
+};
 const As3Class LevEventManager_class = {
 	"LevEventManager", &FlxCore_class, NULL,
 	.gvt = &LevEventManager_gvt,
+	.gcRefs = LevEventManager_gcRefs,
+	.gcRefCount = 6,
 };
 
 LevEventManager *LevEventManager_new(As3List *param1, Any param2)
 {
-	LevEventManager *self = as3_alloc_obj(sizeof *self);
+	LevEventManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevEventManager_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

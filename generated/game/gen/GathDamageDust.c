@@ -13,14 +13,33 @@ static const GameVT GathDamageDust_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef GathDamageDust_gcRefs[] = {
+	{(uint16_t)offsetof(GathDamageDust, scrollFactor), 0},
+	{(uint16_t)offsetof(GathDamageDust, acceleration), 0},
+	{(uint16_t)offsetof(GathDamageDust, _animations), 0},
+	{(uint16_t)offsetof(GathDamageDust, offset), 0},
+	{(uint16_t)offsetof(GathDamageDust, _callback), 1},
+	{(uint16_t)offsetof(GathDamageDust, _curAnim), 0},
+	{(uint16_t)offsetof(GathDamageDust, drag), 0},
+	{(uint16_t)offsetof(GathDamageDust, _pZero), 0},
+	{(uint16_t)offsetof(GathDamageDust, pixels), 0},
+	{(uint16_t)offsetof(GathDamageDust, scale), 0},
+	{(uint16_t)offsetof(GathDamageDust, _pixels), 0},
+	{(uint16_t)offsetof(GathDamageDust, velocity), 0},
+	{(uint16_t)offsetof(GathDamageDust, maxVelocity), 0},
+	{(uint16_t)offsetof(GathDamageDust, _p), 0},
+	{(uint16_t)offsetof(GathDamageDust, _r), 0},
+};
 const As3Class GathDamageDust_class = {
 	"GathDamageDust", &FlxSprite_class, NULL,
 	.gvt = &GathDamageDust_gvt,
+	.gcRefs = GathDamageDust_gcRefs,
+	.gcRefCount = 15,
 };
 
 GathDamageDust *GathDamageDust_new(int32_t param1, int32_t param2, Number param3, Number param4)
 {
-	GathDamageDust *self = as3_alloc_obj(sizeof *self);
+	GathDamageDust *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathDamageDust_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

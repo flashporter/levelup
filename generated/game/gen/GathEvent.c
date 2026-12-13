@@ -12,14 +12,20 @@ static const GameVT GathEvent_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef GathEvent_gcRefs[] = {
+	{(uint16_t)offsetof(GathEvent, scrollFactor), 0},
+	{(uint16_t)offsetof(GathEvent, m_script), 0},
+};
 const As3Class GathEvent_class = {
 	"GathEvent", &FlxCore_class, NULL,
 	.gvt = &GathEvent_gvt,
+	.gcRefs = GathEvent_gcRefs,
+	.gcRefCount = 2,
 };
 
 GathEvent *GathEvent_new(As3List *param1)
 {
-	GathEvent *self = as3_alloc_obj(sizeof *self);
+	GathEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathEvent_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

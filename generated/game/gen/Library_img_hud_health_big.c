@@ -43,6 +43,8 @@ static const GameVT Library_img_hud_health_big_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_img_hud_health_big_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_img_hud_health_big_gcRefs[] = {
+	{(uint16_t)offsetof(Library_img_hud_health_big, _listeners), 1},
+	{(uint16_t)offsetof(Library_img_hud_health_big, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_img_hud_health_big, name), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, _mask), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, _parent), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, loadedBy), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, blendMode), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, filters), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, scrollRect), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_img_hud_health_big, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_img_hud_health_big, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, _cacheM), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, _ct), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, bitmapData), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, pixelSnapping), 0},
+};
 const As3Class Library_img_hud_health_big_class = {
 	"Library_img_hud_health_big", &BitmapAsset_class, (void *(*)(void))Library_img_hud_health_big_new,
 	.gvt = &Library_img_hud_health_big_gvt,
+	.gcRefs = Library_img_hud_health_big_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_img_hud_health_big *Library_img_hud_health_big_new(void)
 {
 	if (!Library_img_hud_health_big_inited)
 		Library_img_hud_health_big_static_init();
-	Library_img_hud_health_big *self = as3_alloc_obj(sizeof *self);
+	Library_img_hud_health_big *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_img_hud_health_big_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

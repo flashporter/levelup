@@ -16,14 +16,36 @@ static const GameVT LevBoyfriend_gvt = {
 	.LevEntity_setEvent = (void *)LevEntity_setEvent,
 	.LevSprite_trigger = (void *)LevSprite_trigger,
 };
+static const As3GcRef LevBoyfriend_gcRefs[] = {
+	{(uint16_t)offsetof(LevBoyfriend, scrollFactor), 0},
+	{(uint16_t)offsetof(LevBoyfriend, acceleration), 0},
+	{(uint16_t)offsetof(LevBoyfriend, _animations), 0},
+	{(uint16_t)offsetof(LevBoyfriend, offset), 0},
+	{(uint16_t)offsetof(LevBoyfriend, _callback), 1},
+	{(uint16_t)offsetof(LevBoyfriend, _curAnim), 0},
+	{(uint16_t)offsetof(LevBoyfriend, drag), 0},
+	{(uint16_t)offsetof(LevBoyfriend, _pZero), 0},
+	{(uint16_t)offsetof(LevBoyfriend, pixels), 0},
+	{(uint16_t)offsetof(LevBoyfriend, scale), 0},
+	{(uint16_t)offsetof(LevBoyfriend, _pixels), 0},
+	{(uint16_t)offsetof(LevBoyfriend, velocity), 0},
+	{(uint16_t)offsetof(LevBoyfriend, maxVelocity), 0},
+	{(uint16_t)offsetof(LevBoyfriend, _p), 0},
+	{(uint16_t)offsetof(LevBoyfriend, _r), 0},
+	{(uint16_t)offsetof(LevBoyfriend, m_name), 0},
+	{(uint16_t)offsetof(LevBoyfriend, m_scene_id), 0},
+	{(uint16_t)offsetof(LevBoyfriend, m_id), 0},
+};
 const As3Class LevBoyfriend_class = {
 	"LevBoyfriend", &LevNPC_class, NULL,
 	.gvt = &LevBoyfriend_gvt,
+	.gcRefs = LevBoyfriend_gcRefs,
+	.gcRefCount = 18,
 };
 
 LevBoyfriend *LevBoyfriend_new(int32_t param1, int32_t param2)
 {
-	LevBoyfriend *self = as3_alloc_obj(sizeof *self);
+	LevBoyfriend *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevBoyfriend_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

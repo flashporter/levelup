@@ -14,14 +14,35 @@ static const GameVT LevBoulder_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevEnemy_hit = (void *)LevEnemy_hit,
 };
+static const As3GcRef LevBoulder_gcRefs[] = {
+	{(uint16_t)offsetof(LevBoulder, scrollFactor), 0},
+	{(uint16_t)offsetof(LevBoulder, acceleration), 0},
+	{(uint16_t)offsetof(LevBoulder, _animations), 0},
+	{(uint16_t)offsetof(LevBoulder, offset), 0},
+	{(uint16_t)offsetof(LevBoulder, _callback), 1},
+	{(uint16_t)offsetof(LevBoulder, _curAnim), 0},
+	{(uint16_t)offsetof(LevBoulder, drag), 0},
+	{(uint16_t)offsetof(LevBoulder, _pZero), 0},
+	{(uint16_t)offsetof(LevBoulder, pixels), 0},
+	{(uint16_t)offsetof(LevBoulder, scale), 0},
+	{(uint16_t)offsetof(LevBoulder, _pixels), 0},
+	{(uint16_t)offsetof(LevBoulder, velocity), 0},
+	{(uint16_t)offsetof(LevBoulder, maxVelocity), 0},
+	{(uint16_t)offsetof(LevBoulder, _p), 0},
+	{(uint16_t)offsetof(LevBoulder, _r), 0},
+	{(uint16_t)offsetof(LevBoulder, m_shadow), 0},
+	{(uint16_t)offsetof(LevBoulder, m_shrapnel), 0},
+};
 const As3Class LevBoulder_class = {
 	"LevBoulder", &LevEnemy_class, NULL,
 	.gvt = &LevBoulder_gvt,
+	.gcRefs = LevBoulder_gcRefs,
+	.gcRefCount = 17,
 };
 
 LevBoulder *LevBoulder_new(int32_t param1, int32_t param2)
 {
-	LevBoulder *self = as3_alloc_obj(sizeof *self);
+	LevBoulder *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevBoulder_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

@@ -16,6 +16,8 @@ static const GameVT NewgroundsFlxFactory_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -28,16 +30,69 @@ static const GameVT NewgroundsFlxFactory_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef NewgroundsFlxFactory_gcRefs[] = {
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _dyn), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _listeners), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, name), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _mask), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _maskOwner), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _parent), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, loadedBy), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, blendMode), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, filters), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, scrollRect), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, opaqueBackground), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, accessibilityProperties), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, scale9Grid), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _cacheBd), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _cacheM), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _ct), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, focusRect), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, contextMenu), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _children), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, hitArea), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, soundTransform), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _graphics), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _swfShow), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _swfDraw), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _labelNames), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _labelFrames), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _scripts), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, currentScene), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, scenes), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, bits), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, playButton), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, bmp_button_up), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, className), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, background), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, ImgBG), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, myURL), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, ImgPlayDown), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, ng_encryption), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, bmpBar), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, advert), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, version), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, ng_id), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, ImgBit), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, bmp_button_down), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, Buffer), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, ImgBar), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, ImgPlayUp), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, ImgText), 0},
+};
 const As3Class NewgroundsFlxFactory_class = {
 	"NewgroundsFlxFactory", &MovieClip_class, (void *(*)(void))NewgroundsFlxFactory_new,
 	.gvt = &NewgroundsFlxFactory_gvt,
+	.gcRefs = NewgroundsFlxFactory_gcRefs,
+	.gcRefCount = 49,
 };
 
 NewgroundsFlxFactory *NewgroundsFlxFactory_new(void)
 {
 	if (!NewgroundsFlxFactory_inited)
 		NewgroundsFlxFactory_static_init();
-	NewgroundsFlxFactory *self = as3_alloc_obj(sizeof *self);
+	NewgroundsFlxFactory *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsFlxFactory_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

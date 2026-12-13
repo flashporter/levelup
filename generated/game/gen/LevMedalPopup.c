@@ -14,6 +14,8 @@ static const GameVT LevMedalPopup_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -26,16 +28,42 @@ static const GameVT LevMedalPopup_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef LevMedalPopup_gcRefs[] = {
+	{(uint16_t)offsetof(LevMedalPopup, _listeners), 1},
+	{(uint16_t)offsetof(LevMedalPopup, _dispatchTarget), 1},
+	{(uint16_t)offsetof(LevMedalPopup, name), 0},
+	{(uint16_t)offsetof(LevMedalPopup, _mask), 0},
+	{(uint16_t)offsetof(LevMedalPopup, _maskOwner), 0},
+	{(uint16_t)offsetof(LevMedalPopup, _parent), 0},
+	{(uint16_t)offsetof(LevMedalPopup, loadedBy), 0},
+	{(uint16_t)offsetof(LevMedalPopup, blendMode), 0},
+	{(uint16_t)offsetof(LevMedalPopup, filters), 0},
+	{(uint16_t)offsetof(LevMedalPopup, scrollRect), 0},
+	{(uint16_t)offsetof(LevMedalPopup, opaqueBackground), 1},
+	{(uint16_t)offsetof(LevMedalPopup, accessibilityProperties), 1},
+	{(uint16_t)offsetof(LevMedalPopup, scale9Grid), 0},
+	{(uint16_t)offsetof(LevMedalPopup, _cacheBd), 0},
+	{(uint16_t)offsetof(LevMedalPopup, _cacheM), 0},
+	{(uint16_t)offsetof(LevMedalPopup, _ct), 0},
+	{(uint16_t)offsetof(LevMedalPopup, focusRect), 1},
+	{(uint16_t)offsetof(LevMedalPopup, contextMenu), 1},
+	{(uint16_t)offsetof(LevMedalPopup, _children), 0},
+	{(uint16_t)offsetof(LevMedalPopup, hitArea), 0},
+	{(uint16_t)offsetof(LevMedalPopup, soundTransform), 1},
+	{(uint16_t)offsetof(LevMedalPopup, _graphics), 0},
+};
 const As3Class LevMedalPopup_class = {
 	"LevMedalPopup", &Sprite_class, NULL,
 	.gvt = &LevMedalPopup_gvt,
+	.gcRefs = LevMedalPopup_gcRefs,
+	.gcRefCount = 22,
 };
 
 LevMedalPopup *LevMedalPopup_new(const char *param1, const char *param2, const char *param3, Number param4)
 {
 	if (!LevMedalPopup_inited)
 		LevMedalPopup_static_init();
-	LevMedalPopup *self = as3_alloc_obj(sizeof *self);
+	LevMedalPopup *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevMedalPopup_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

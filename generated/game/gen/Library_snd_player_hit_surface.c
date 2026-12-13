@@ -12,16 +12,25 @@ static const GameVT Library_snd_player_hit_surface_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_player_hit_surface_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_player_hit_surface, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_player_hit_surface, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_player_hit_surface, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_player_hit_surface, url), 0},
+	{(uint16_t)offsetof(Library_snd_player_hit_surface, id3), 1},
+};
 const As3Class Library_snd_player_hit_surface_class = {
 	"Library_snd_player_hit_surface", &SoundAsset_class, (void *(*)(void))Library_snd_player_hit_surface_new,
 	.gvt = &Library_snd_player_hit_surface_gvt,
+	.gcRefs = Library_snd_player_hit_surface_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_player_hit_surface *Library_snd_player_hit_surface_new(void)
 {
 	if (!Library_snd_player_hit_surface_inited)
 		Library_snd_player_hit_surface_static_init();
-	Library_snd_player_hit_surface *self = as3_alloc_obj(sizeof *self);
+	Library_snd_player_hit_surface *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_player_hit_surface_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

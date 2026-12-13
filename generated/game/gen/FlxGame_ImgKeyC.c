@@ -43,6 +43,8 @@ static const GameVT FlxGame_ImgKeyC_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxGame_ImgKeyC_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxGame_ImgKeyC_gcRefs[] = {
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, _listeners), 1},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, name), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, _mask), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, _parent), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, loadedBy), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, blendMode), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, filters), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, scrollRect), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, _cacheM), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, _ct), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, bitmapData), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyC, pixelSnapping), 0},
+};
 const As3Class FlxGame_ImgKeyC_class = {
 	"FlxGame_ImgKeyC", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgKeyC_new,
 	.gvt = &FlxGame_ImgKeyC_gvt,
+	.gcRefs = FlxGame_ImgKeyC_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxGame_ImgKeyC *FlxGame_ImgKeyC_new(void)
 {
 	if (!FlxGame_ImgKeyC_inited)
 		FlxGame_ImgKeyC_static_init();
-	FlxGame_ImgKeyC *self = as3_alloc_obj(sizeof *self);
+	FlxGame_ImgKeyC *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxGame_ImgKeyC_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

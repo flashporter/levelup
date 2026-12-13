@@ -16,14 +16,36 @@ static const GameVT LevLock_gvt = {
 	.LevEntity_setEvent = (void *)LevLock_setEvent,
 	.LevSprite_trigger = (void *)LevSprite_trigger,
 };
+static const As3GcRef LevLock_gcRefs[] = {
+	{(uint16_t)offsetof(LevLock, scrollFactor), 0},
+	{(uint16_t)offsetof(LevLock, acceleration), 0},
+	{(uint16_t)offsetof(LevLock, _animations), 0},
+	{(uint16_t)offsetof(LevLock, offset), 0},
+	{(uint16_t)offsetof(LevLock, _callback), 1},
+	{(uint16_t)offsetof(LevLock, _curAnim), 0},
+	{(uint16_t)offsetof(LevLock, drag), 0},
+	{(uint16_t)offsetof(LevLock, _pZero), 0},
+	{(uint16_t)offsetof(LevLock, pixels), 0},
+	{(uint16_t)offsetof(LevLock, scale), 0},
+	{(uint16_t)offsetof(LevLock, _pixels), 0},
+	{(uint16_t)offsetof(LevLock, velocity), 0},
+	{(uint16_t)offsetof(LevLock, maxVelocity), 0},
+	{(uint16_t)offsetof(LevLock, _p), 0},
+	{(uint16_t)offsetof(LevLock, _r), 0},
+	{(uint16_t)offsetof(LevLock, m_name), 0},
+	{(uint16_t)offsetof(LevLock, m_scene_id), 0},
+	{(uint16_t)offsetof(LevLock, m_id), 0},
+};
 const As3Class LevLock_class = {
 	"LevLock", &LevNPC_class, NULL,
 	.gvt = &LevLock_gvt,
+	.gcRefs = LevLock_gcRefs,
+	.gcRefCount = 18,
 };
 
 LevLock *LevLock_new(int32_t param1, int32_t param2)
 {
-	LevLock *self = as3_alloc_obj(sizeof *self);
+	LevLock *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevLock_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

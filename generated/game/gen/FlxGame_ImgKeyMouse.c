@@ -43,6 +43,8 @@ static const GameVT FlxGame_ImgKeyMouse_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxGame_ImgKeyMouse_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxGame_ImgKeyMouse_gcRefs[] = {
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _listeners), 1},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, name), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _mask), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _parent), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, loadedBy), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, blendMode), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, filters), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, scrollRect), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _cacheM), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _ct), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, bitmapData), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, pixelSnapping), 0},
+};
 const As3Class FlxGame_ImgKeyMouse_class = {
 	"FlxGame_ImgKeyMouse", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgKeyMouse_new,
 	.gvt = &FlxGame_ImgKeyMouse_gvt,
+	.gcRefs = FlxGame_ImgKeyMouse_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxGame_ImgKeyMouse *FlxGame_ImgKeyMouse_new(void)
 {
 	if (!FlxGame_ImgKeyMouse_inited)
 		FlxGame_ImgKeyMouse_static_init();
-	FlxGame_ImgKeyMouse *self = as3_alloc_obj(sizeof *self);
+	FlxGame_ImgKeyMouse *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxGame_ImgKeyMouse_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

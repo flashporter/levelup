@@ -15,14 +15,36 @@ static const GameVT GathSprite_gvt = {
 	.GathSprite_anim_callback = (void *)GathSprite_anim_callback,
 	.GathSprite_triggerAnim = (void *)GathSprite_triggerAnim,
 };
+static const As3GcRef GathSprite_gcRefs[] = {
+	{(uint16_t)offsetof(GathSprite, scrollFactor), 0},
+	{(uint16_t)offsetof(GathSprite, acceleration), 0},
+	{(uint16_t)offsetof(GathSprite, _animations), 0},
+	{(uint16_t)offsetof(GathSprite, offset), 0},
+	{(uint16_t)offsetof(GathSprite, _callback), 1},
+	{(uint16_t)offsetof(GathSprite, _curAnim), 0},
+	{(uint16_t)offsetof(GathSprite, drag), 0},
+	{(uint16_t)offsetof(GathSprite, _pZero), 0},
+	{(uint16_t)offsetof(GathSprite, pixels), 0},
+	{(uint16_t)offsetof(GathSprite, scale), 0},
+	{(uint16_t)offsetof(GathSprite, _pixels), 0},
+	{(uint16_t)offsetof(GathSprite, velocity), 0},
+	{(uint16_t)offsetof(GathSprite, maxVelocity), 0},
+	{(uint16_t)offsetof(GathSprite, _p), 0},
+	{(uint16_t)offsetof(GathSprite, _r), 0},
+	{(uint16_t)offsetof(GathSprite, m_scene_id), 0},
+	{(uint16_t)offsetof(GathSprite, m_id), 0},
+	{(uint16_t)offsetof(GathSprite, m_finished_callback), 1},
+};
 const As3Class GathSprite_class = {
 	"GathSprite", &FlxSprite_class, NULL,
 	.gvt = &GathSprite_gvt,
+	.gcRefs = GathSprite_gcRefs,
+	.gcRefCount = 18,
 };
 
 GathSprite *GathSprite_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7, const char *param8)
 {
-	GathSprite *self = as3_alloc_obj(sizeof *self);
+	GathSprite *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathSprite_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

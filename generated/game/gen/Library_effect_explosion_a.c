@@ -43,6 +43,8 @@ static const GameVT Library_effect_explosion_a_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_effect_explosion_a_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_effect_explosion_a_gcRefs[] = {
+	{(uint16_t)offsetof(Library_effect_explosion_a, _listeners), 1},
+	{(uint16_t)offsetof(Library_effect_explosion_a, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_effect_explosion_a, name), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, _mask), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, _parent), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, loadedBy), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, blendMode), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, filters), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, scrollRect), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_effect_explosion_a, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_effect_explosion_a, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, _cacheM), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, _ct), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, bitmapData), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, pixelSnapping), 0},
+};
 const As3Class Library_effect_explosion_a_class = {
 	"Library_effect_explosion_a", &BitmapAsset_class, (void *(*)(void))Library_effect_explosion_a_new,
 	.gvt = &Library_effect_explosion_a_gvt,
+	.gcRefs = Library_effect_explosion_a_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_effect_explosion_a *Library_effect_explosion_a_new(void)
 {
 	if (!Library_effect_explosion_a_inited)
 		Library_effect_explosion_a_static_init();
-	Library_effect_explosion_a *self = as3_alloc_obj(sizeof *self);
+	Library_effect_explosion_a *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_effect_explosion_a_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

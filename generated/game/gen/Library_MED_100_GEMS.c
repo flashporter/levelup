@@ -43,6 +43,8 @@ static const GameVT Library_MED_100_GEMS_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_MED_100_GEMS_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_MED_100_GEMS_gcRefs[] = {
+	{(uint16_t)offsetof(Library_MED_100_GEMS, _listeners), 1},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, name), 0},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, _mask), 0},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, _parent), 0},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, loadedBy), 0},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, blendMode), 0},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, filters), 0},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, scrollRect), 0},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, _cacheM), 0},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, _ct), 0},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, bitmapData), 0},
+	{(uint16_t)offsetof(Library_MED_100_GEMS, pixelSnapping), 0},
+};
 const As3Class Library_MED_100_GEMS_class = {
 	"Library_MED_100_GEMS", &BitmapAsset_class, (void *(*)(void))Library_MED_100_GEMS_new,
 	.gvt = &Library_MED_100_GEMS_gvt,
+	.gcRefs = Library_MED_100_GEMS_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_MED_100_GEMS *Library_MED_100_GEMS_new(void)
 {
 	if (!Library_MED_100_GEMS_inited)
 		Library_MED_100_GEMS_static_init();
-	Library_MED_100_GEMS *self = as3_alloc_obj(sizeof *self);
+	Library_MED_100_GEMS *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_MED_100_GEMS_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

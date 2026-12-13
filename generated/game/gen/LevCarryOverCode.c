@@ -14,6 +14,8 @@ static const GameVT LevCarryOverCode_gvt = {
 	.DisplayObject_set_width = (void *)TextField_set_width,
 	.DisplayObject_get_height = (void *)TextField_get_height,
 	.DisplayObject_set_height = (void *)TextField_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -26,16 +28,48 @@ static const GameVT LevCarryOverCode_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef LevCarryOverCode_gcRefs[] = {
+	{(uint16_t)offsetof(LevCarryOverCode, _listeners), 1},
+	{(uint16_t)offsetof(LevCarryOverCode, _dispatchTarget), 1},
+	{(uint16_t)offsetof(LevCarryOverCode, name), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _mask), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _maskOwner), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _parent), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, loadedBy), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, blendMode), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, filters), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, scrollRect), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, opaqueBackground), 1},
+	{(uint16_t)offsetof(LevCarryOverCode, accessibilityProperties), 1},
+	{(uint16_t)offsetof(LevCarryOverCode, scale9Grid), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _cacheBd), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _cacheM), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _ct), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, focusRect), 1},
+	{(uint16_t)offsetof(LevCarryOverCode, contextMenu), 1},
+	{(uint16_t)offsetof(LevCarryOverCode, antiAliasType), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, gridFitType), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, type), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, restrict_), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, styleSheet), 1},
+	{(uint16_t)offsetof(LevCarryOverCode, _text), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _format), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _default), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _autoSize), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _lines), 0},
+};
 const As3Class LevCarryOverCode_class = {
 	"LevCarryOverCode", &TextField_class, NULL,
 	.gvt = &LevCarryOverCode_gvt,
+	.gcRefs = LevCarryOverCode_gcRefs,
+	.gcRefCount = 28,
 };
 
 LevCarryOverCode *LevCarryOverCode_new(const char *param1)
 {
 	if (!LevCarryOverCode_inited)
 		LevCarryOverCode_static_init();
-	LevCarryOverCode *self = as3_alloc_obj(sizeof *self);
+	LevCarryOverCode *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevCarryOverCode_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

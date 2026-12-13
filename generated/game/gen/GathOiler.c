@@ -16,14 +16,39 @@ static const GameVT GathOiler_gvt = {
 	.GathSprite_anim_callback = (void *)GathOiler_anim_callback,
 	.GathSprite_triggerAnim = (void *)GathSprite_triggerAnim,
 };
+static const As3GcRef GathOiler_gcRefs[] = {
+	{(uint16_t)offsetof(GathOiler, scrollFactor), 0},
+	{(uint16_t)offsetof(GathOiler, acceleration), 0},
+	{(uint16_t)offsetof(GathOiler, _animations), 0},
+	{(uint16_t)offsetof(GathOiler, offset), 0},
+	{(uint16_t)offsetof(GathOiler, _callback), 1},
+	{(uint16_t)offsetof(GathOiler, _curAnim), 0},
+	{(uint16_t)offsetof(GathOiler, drag), 0},
+	{(uint16_t)offsetof(GathOiler, _pZero), 0},
+	{(uint16_t)offsetof(GathOiler, pixels), 0},
+	{(uint16_t)offsetof(GathOiler, scale), 0},
+	{(uint16_t)offsetof(GathOiler, _pixels), 0},
+	{(uint16_t)offsetof(GathOiler, velocity), 0},
+	{(uint16_t)offsetof(GathOiler, maxVelocity), 0},
+	{(uint16_t)offsetof(GathOiler, _p), 0},
+	{(uint16_t)offsetof(GathOiler, _r), 0},
+	{(uint16_t)offsetof(GathOiler, m_scene_id), 0},
+	{(uint16_t)offsetof(GathOiler, m_id), 0},
+	{(uint16_t)offsetof(GathOiler, m_finished_callback), 1},
+	{(uint16_t)offsetof(GathOiler, level), 0},
+	{(uint16_t)offsetof(GathOiler, m_spoils), 0},
+	{(uint16_t)offsetof(GathOiler, m_info), 0},
+};
 const As3Class GathOiler_class = {
 	"GathOiler", &GathEnemyPatrol_class, NULL,
 	.gvt = &GathOiler_gvt,
+	.gcRefs = GathOiler_gcRefs,
+	.gcRefCount = 21,
 };
 
 GathOiler *GathOiler_new(int32_t param1, int32_t param2)
 {
-	GathOiler *self = as3_alloc_obj(sizeof *self);
+	GathOiler *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathOiler_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

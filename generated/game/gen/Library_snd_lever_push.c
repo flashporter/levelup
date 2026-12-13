@@ -12,16 +12,25 @@ static const GameVT Library_snd_lever_push_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_lever_push_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_lever_push, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_lever_push, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_lever_push, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_lever_push, url), 0},
+	{(uint16_t)offsetof(Library_snd_lever_push, id3), 1},
+};
 const As3Class Library_snd_lever_push_class = {
 	"Library_snd_lever_push", &SoundAsset_class, (void *(*)(void))Library_snd_lever_push_new,
 	.gvt = &Library_snd_lever_push_gvt,
+	.gcRefs = Library_snd_lever_push_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_lever_push *Library_snd_lever_push_new(void)
 {
 	if (!Library_snd_lever_push_inited)
 		Library_snd_lever_push_static_init();
-	Library_snd_lever_push *self = as3_alloc_obj(sizeof *self);
+	Library_snd_lever_push *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_lever_push_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

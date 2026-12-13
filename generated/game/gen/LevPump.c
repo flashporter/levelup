@@ -13,14 +13,34 @@ static const GameVT LevPump_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef LevPump_gcRefs[] = {
+	{(uint16_t)offsetof(LevPump, scrollFactor), 0},
+	{(uint16_t)offsetof(LevPump, acceleration), 0},
+	{(uint16_t)offsetof(LevPump, _animations), 0},
+	{(uint16_t)offsetof(LevPump, offset), 0},
+	{(uint16_t)offsetof(LevPump, _callback), 1},
+	{(uint16_t)offsetof(LevPump, _curAnim), 0},
+	{(uint16_t)offsetof(LevPump, drag), 0},
+	{(uint16_t)offsetof(LevPump, _pZero), 0},
+	{(uint16_t)offsetof(LevPump, pixels), 0},
+	{(uint16_t)offsetof(LevPump, scale), 0},
+	{(uint16_t)offsetof(LevPump, _pixels), 0},
+	{(uint16_t)offsetof(LevPump, velocity), 0},
+	{(uint16_t)offsetof(LevPump, maxVelocity), 0},
+	{(uint16_t)offsetof(LevPump, _p), 0},
+	{(uint16_t)offsetof(LevPump, _r), 0},
+	{(uint16_t)offsetof(LevPump, m_base), 0},
+};
 const As3Class LevPump_class = {
 	"LevPump", &FlxSprite_class, NULL,
 	.gvt = &LevPump_gvt,
+	.gcRefs = LevPump_gcRefs,
+	.gcRefCount = 16,
 };
 
 LevPump *LevPump_new(int32_t param1, int32_t param2)
 {
-	LevPump *self = as3_alloc_obj(sizeof *self);
+	LevPump *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevPump_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

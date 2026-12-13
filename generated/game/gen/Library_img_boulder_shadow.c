@@ -43,6 +43,8 @@ static const GameVT Library_img_boulder_shadow_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_img_boulder_shadow_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_img_boulder_shadow_gcRefs[] = {
+	{(uint16_t)offsetof(Library_img_boulder_shadow, _listeners), 1},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, name), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, _mask), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, _parent), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, loadedBy), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, blendMode), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, filters), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, scrollRect), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, _cacheM), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, _ct), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, bitmapData), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, pixelSnapping), 0},
+};
 const As3Class Library_img_boulder_shadow_class = {
 	"Library_img_boulder_shadow", &BitmapAsset_class, (void *(*)(void))Library_img_boulder_shadow_new,
 	.gvt = &Library_img_boulder_shadow_gvt,
+	.gcRefs = Library_img_boulder_shadow_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_img_boulder_shadow *Library_img_boulder_shadow_new(void)
 {
 	if (!Library_img_boulder_shadow_inited)
 		Library_img_boulder_shadow_static_init();
-	Library_img_boulder_shadow *self = as3_alloc_obj(sizeof *self);
+	Library_img_boulder_shadow *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_img_boulder_shadow_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

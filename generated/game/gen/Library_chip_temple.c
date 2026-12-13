@@ -43,6 +43,8 @@ static const GameVT Library_chip_temple_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_chip_temple_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_chip_temple_gcRefs[] = {
+	{(uint16_t)offsetof(Library_chip_temple, _listeners), 1},
+	{(uint16_t)offsetof(Library_chip_temple, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_chip_temple, name), 0},
+	{(uint16_t)offsetof(Library_chip_temple, _mask), 0},
+	{(uint16_t)offsetof(Library_chip_temple, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_chip_temple, _parent), 0},
+	{(uint16_t)offsetof(Library_chip_temple, loadedBy), 0},
+	{(uint16_t)offsetof(Library_chip_temple, blendMode), 0},
+	{(uint16_t)offsetof(Library_chip_temple, filters), 0},
+	{(uint16_t)offsetof(Library_chip_temple, scrollRect), 0},
+	{(uint16_t)offsetof(Library_chip_temple, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_chip_temple, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_chip_temple, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_chip_temple, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_chip_temple, _cacheM), 0},
+	{(uint16_t)offsetof(Library_chip_temple, _ct), 0},
+	{(uint16_t)offsetof(Library_chip_temple, bitmapData), 0},
+	{(uint16_t)offsetof(Library_chip_temple, pixelSnapping), 0},
+};
 const As3Class Library_chip_temple_class = {
 	"Library_chip_temple", &BitmapAsset_class, (void *(*)(void))Library_chip_temple_new,
 	.gvt = &Library_chip_temple_gvt,
+	.gcRefs = Library_chip_temple_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_chip_temple *Library_chip_temple_new(void)
 {
 	if (!Library_chip_temple_inited)
 		Library_chip_temple_static_init();
-	Library_chip_temple *self = as3_alloc_obj(sizeof *self);
+	Library_chip_temple *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_chip_temple_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

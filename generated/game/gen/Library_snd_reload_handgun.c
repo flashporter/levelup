@@ -12,16 +12,25 @@ static const GameVT Library_snd_reload_handgun_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_reload_handgun_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_reload_handgun, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_reload_handgun, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_reload_handgun, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_reload_handgun, url), 0},
+	{(uint16_t)offsetof(Library_snd_reload_handgun, id3), 1},
+};
 const As3Class Library_snd_reload_handgun_class = {
 	"Library_snd_reload_handgun", &SoundAsset_class, (void *(*)(void))Library_snd_reload_handgun_new,
 	.gvt = &Library_snd_reload_handgun_gvt,
+	.gcRefs = Library_snd_reload_handgun_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_reload_handgun *Library_snd_reload_handgun_new(void)
 {
 	if (!Library_snd_reload_handgun_inited)
 		Library_snd_reload_handgun_static_init();
-	Library_snd_reload_handgun *self = as3_alloc_obj(sizeof *self);
+	Library_snd_reload_handgun *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_reload_handgun_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

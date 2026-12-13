@@ -1,13 +1,20 @@
 /* com/adobe/serialization/json/JSONTokenizer.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef JSONTokenizer_gcRefs[] = {
+	{(uint16_t)offsetof(JSONTokenizer, ch), 0},
+	{(uint16_t)offsetof(JSONTokenizer, obj), 1},
+	{(uint16_t)offsetof(JSONTokenizer, jsonString), 0},
+};
 const As3Class JSONTokenizer_class = {
 	"JSONTokenizer", NULL, NULL,
+	.gcRefs = JSONTokenizer_gcRefs,
+	.gcRefCount = 3,
 };
 
 JSONTokenizer *JSONTokenizer_new(const char *param1)
 {
-	JSONTokenizer *self = as3_alloc_obj(sizeof *self);
+	JSONTokenizer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &JSONTokenizer_class;
 	AS3_STORE_WB_ANY(self->obj, ANY_NULL);
 	JSONTokenizer_ctor(self, param1);

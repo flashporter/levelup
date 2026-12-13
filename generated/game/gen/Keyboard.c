@@ -110,11 +110,13 @@ const char *Keyboard_physicalKeyboardType = "none";
 
 const As3Class Keyboard_class = {
 	"Keyboard", NULL, (void *(*)(void))Keyboard_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Keyboard *Keyboard_new(void)
 {
-	Keyboard *self = as3_alloc_obj(sizeof *self);
+	Keyboard *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Keyboard_class;
 	Keyboard_fields((Keyboard *)self);
 	Keyboard_ctor(self);

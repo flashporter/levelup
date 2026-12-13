@@ -148,13 +148,15 @@ As3List *Library_npc_list;
 
 const As3Class Library_class = {
 	"Library", NULL, (void *(*)(void))Library_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Library *Library_new(void)
 {
 	if (!Library_inited)
 		Library_static_init();
-	Library *self = as3_alloc_obj(sizeof *self);
+	Library *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_class;
 	Library_ctor(self);
 	return self;

@@ -17,14 +17,36 @@ static const GameVT LevGemDark_gvt = {
 	.LevGem_respawn = (void *)LevGemDark_respawn,
 	.LevGem_get_isDragged = (void *)LevGem_get_isDragged,
 };
+static const As3GcRef LevGemDark_gcRefs[] = {
+	{(uint16_t)offsetof(LevGemDark, scrollFactor), 0},
+	{(uint16_t)offsetof(LevGemDark, acceleration), 0},
+	{(uint16_t)offsetof(LevGemDark, _animations), 0},
+	{(uint16_t)offsetof(LevGemDark, offset), 0},
+	{(uint16_t)offsetof(LevGemDark, _callback), 1},
+	{(uint16_t)offsetof(LevGemDark, _curAnim), 0},
+	{(uint16_t)offsetof(LevGemDark, drag), 0},
+	{(uint16_t)offsetof(LevGemDark, _pZero), 0},
+	{(uint16_t)offsetof(LevGemDark, pixels), 0},
+	{(uint16_t)offsetof(LevGemDark, scale), 0},
+	{(uint16_t)offsetof(LevGemDark, _pixels), 0},
+	{(uint16_t)offsetof(LevGemDark, velocity), 0},
+	{(uint16_t)offsetof(LevGemDark, maxVelocity), 0},
+	{(uint16_t)offsetof(LevGemDark, _p), 0},
+	{(uint16_t)offsetof(LevGemDark, _r), 0},
+	{(uint16_t)offsetof(LevGemDark, m_name), 0},
+	{(uint16_t)offsetof(LevGemDark, drag_targ), 0},
+	{(uint16_t)offsetof(LevGemDark, _gibs), 0},
+};
 const As3Class LevGemDark_class = {
 	"LevGemDark", &LevGem_class, NULL,
 	.gvt = &LevGemDark_gvt,
+	.gcRefs = LevGemDark_gcRefs,
+	.gcRefCount = 18,
 };
 
 LevGemDark *LevGemDark_new(int32_t param1, int32_t param2)
 {
-	LevGemDark *self = as3_alloc_obj(sizeof *self);
+	LevGemDark *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevGemDark_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

@@ -43,6 +43,8 @@ static const GameVT NGLogo_logo_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT NGLogo_logo_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef NGLogo_logo_gcRefs[] = {
+	{(uint16_t)offsetof(NGLogo_logo, _listeners), 1},
+	{(uint16_t)offsetof(NGLogo_logo, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NGLogo_logo, name), 0},
+	{(uint16_t)offsetof(NGLogo_logo, _mask), 0},
+	{(uint16_t)offsetof(NGLogo_logo, _maskOwner), 0},
+	{(uint16_t)offsetof(NGLogo_logo, _parent), 0},
+	{(uint16_t)offsetof(NGLogo_logo, loadedBy), 0},
+	{(uint16_t)offsetof(NGLogo_logo, blendMode), 0},
+	{(uint16_t)offsetof(NGLogo_logo, filters), 0},
+	{(uint16_t)offsetof(NGLogo_logo, scrollRect), 0},
+	{(uint16_t)offsetof(NGLogo_logo, opaqueBackground), 1},
+	{(uint16_t)offsetof(NGLogo_logo, accessibilityProperties), 1},
+	{(uint16_t)offsetof(NGLogo_logo, scale9Grid), 0},
+	{(uint16_t)offsetof(NGLogo_logo, _cacheBd), 0},
+	{(uint16_t)offsetof(NGLogo_logo, _cacheM), 0},
+	{(uint16_t)offsetof(NGLogo_logo, _ct), 0},
+	{(uint16_t)offsetof(NGLogo_logo, bitmapData), 0},
+	{(uint16_t)offsetof(NGLogo_logo, pixelSnapping), 0},
+};
 const As3Class NGLogo_logo_class = {
 	"NGLogo_logo", &BitmapAsset_class, (void *(*)(void))NGLogo_logo_new,
 	.gvt = &NGLogo_logo_gvt,
+	.gcRefs = NGLogo_logo_gcRefs,
+	.gcRefCount = 18,
 };
 
 NGLogo_logo *NGLogo_logo_new(void)
 {
 	if (!NGLogo_logo_inited)
 		NGLogo_logo_static_init();
-	NGLogo_logo *self = as3_alloc_obj(sizeof *self);
+	NGLogo_logo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NGLogo_logo_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

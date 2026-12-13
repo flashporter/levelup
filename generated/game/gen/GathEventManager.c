@@ -22,14 +22,25 @@ static const GameVT GathEventManager_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef GathEventManager_gcRefs[] = {
+	{(uint16_t)offsetof(GathEventManager, scrollFactor), 0},
+	{(uint16_t)offsetof(GathEventManager, image_object), 0},
+	{(uint16_t)offsetof(GathEventManager, m_event_data), 0},
+	{(uint16_t)offsetof(GathEventManager, m_data_stack), 0},
+	{(uint16_t)offsetof(GathEventManager, m_callback), 1},
+	{(uint16_t)offsetof(GathEventManager, NPC_LIST), 0},
+	{(uint16_t)offsetof(GathEventManager, m_scene_name), 0},
+};
 const As3Class GathEventManager_class = {
 	"GathEventManager", &FlxCore_class, NULL,
 	.gvt = &GathEventManager_gvt,
+	.gcRefs = GathEventManager_gcRefs,
+	.gcRefCount = 7,
 };
 
 GathEventManager *GathEventManager_new(const void *param1, Any param2)
 {
-	GathEventManager *self = as3_alloc_obj(sizeof *self);
+	GathEventManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathEventManager_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

@@ -15,16 +15,29 @@ static const GameVT NewgroundsURLLoader_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef NewgroundsURLLoader_gcRefs[] = {
+	{(uint16_t)offsetof(NewgroundsURLLoader, _listeners), 1},
+	{(uint16_t)offsetof(NewgroundsURLLoader, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NewgroundsURLLoader, _urlRequest), 0},
+	{(uint16_t)offsetof(NewgroundsURLLoader, _method), 0},
+	{(uint16_t)offsetof(NewgroundsURLLoader, _files), 0},
+	{(uint16_t)offsetof(NewgroundsURLLoader, _dataFormat), 0},
+	{(uint16_t)offsetof(NewgroundsURLLoader, _urlLoader), 0},
+	{(uint16_t)offsetof(NewgroundsURLLoader, _variables), 0},
+	{(uint16_t)offsetof(NewgroundsURLLoader, owner), 1},
+};
 const As3Class NewgroundsURLLoader_class = {
 	"NewgroundsURLLoader", &EventDispatcher_class, (void *(*)(void))NewgroundsURLLoader_new,
 	.gvt = &NewgroundsURLLoader_gvt,
+	.gcRefs = NewgroundsURLLoader_gcRefs,
+	.gcRefCount = 9,
 };
 
 NewgroundsURLLoader *NewgroundsURLLoader_new(void)
 {
 	if (!NewgroundsURLLoader_inited)
 		NewgroundsURLLoader_static_init();
-	NewgroundsURLLoader *self = as3_alloc_obj(sizeof *self);
+	NewgroundsURLLoader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NewgroundsURLLoader_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	AS3_STORE_FIELD(const char *, self, self->_method, "GET");

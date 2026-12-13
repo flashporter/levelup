@@ -12,16 +12,25 @@ static const GameVT Library_mus_temple_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_mus_temple_gcRefs[] = {
+	{(uint16_t)offsetof(Library_mus_temple, _listeners), 1},
+	{(uint16_t)offsetof(Library_mus_temple, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_mus_temple, _pcm), 0},
+	{(uint16_t)offsetof(Library_mus_temple, url), 0},
+	{(uint16_t)offsetof(Library_mus_temple, id3), 1},
+};
 const As3Class Library_mus_temple_class = {
 	"Library_mus_temple", &SoundAsset_class, (void *(*)(void))Library_mus_temple_new,
 	.gvt = &Library_mus_temple_gvt,
+	.gcRefs = Library_mus_temple_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_mus_temple *Library_mus_temple_new(void)
 {
 	if (!Library_mus_temple_inited)
 		Library_mus_temple_static_init();
-	Library_mus_temple *self = as3_alloc_obj(sizeof *self);
+	Library_mus_temple *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_mus_temple_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

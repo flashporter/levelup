@@ -13,14 +13,22 @@ static const GameVT GathFloatingMessage_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxText_setText = (void *)FlxText_setText,
 };
+static const As3GcRef GathFloatingMessage_gcRefs[] = {
+	{(uint16_t)offsetof(GathFloatingMessage, scrollFactor), 0},
+	{(uint16_t)offsetof(GathFloatingMessage, _tf), 0},
+	{(uint16_t)offsetof(GathFloatingMessage, _mtx), 0},
+	{(uint16_t)offsetof(GathFloatingMessage, m_target), 0},
+};
 const As3Class GathFloatingMessage_class = {
 	"GathFloatingMessage", &FlxText_class, NULL,
 	.gvt = &GathFloatingMessage_gvt,
+	.gcRefs = GathFloatingMessage_gcRefs,
+	.gcRefCount = 4,
 };
 
 GathFloatingMessage *GathFloatingMessage_new(const char *param1, GathSprite *param2, const char *param3, int32_t param4, int32_t param5)
 {
-	GathFloatingMessage *self = as3_alloc_obj(sizeof *self);
+	GathFloatingMessage *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathFloatingMessage_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

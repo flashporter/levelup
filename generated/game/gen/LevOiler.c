@@ -14,14 +14,33 @@ static const GameVT LevOiler_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevEnemy_hit = (void *)LevEnemy_hit,
 };
+static const As3GcRef LevOiler_gcRefs[] = {
+	{(uint16_t)offsetof(LevOiler, scrollFactor), 0},
+	{(uint16_t)offsetof(LevOiler, acceleration), 0},
+	{(uint16_t)offsetof(LevOiler, _animations), 0},
+	{(uint16_t)offsetof(LevOiler, offset), 0},
+	{(uint16_t)offsetof(LevOiler, _callback), 1},
+	{(uint16_t)offsetof(LevOiler, _curAnim), 0},
+	{(uint16_t)offsetof(LevOiler, drag), 0},
+	{(uint16_t)offsetof(LevOiler, _pZero), 0},
+	{(uint16_t)offsetof(LevOiler, pixels), 0},
+	{(uint16_t)offsetof(LevOiler, scale), 0},
+	{(uint16_t)offsetof(LevOiler, _pixels), 0},
+	{(uint16_t)offsetof(LevOiler, velocity), 0},
+	{(uint16_t)offsetof(LevOiler, maxVelocity), 0},
+	{(uint16_t)offsetof(LevOiler, _p), 0},
+	{(uint16_t)offsetof(LevOiler, _r), 0},
+};
 const As3Class LevOiler_class = {
 	"LevOiler", &LevPatrolEnemy_class, NULL,
 	.gvt = &LevOiler_gvt,
+	.gcRefs = LevOiler_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevOiler *LevOiler_new(int32_t param1, int32_t param2)
 {
-	LevOiler *self = as3_alloc_obj(sizeof *self);
+	LevOiler *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevOiler_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

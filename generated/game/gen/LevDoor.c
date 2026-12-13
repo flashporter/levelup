@@ -16,14 +16,36 @@ static const GameVT LevDoor_gvt = {
 	.LevEntity_setEvent = (void *)LevEntity_setEvent,
 	.LevSprite_trigger = (void *)LevSprite_trigger,
 };
+static const As3GcRef LevDoor_gcRefs[] = {
+	{(uint16_t)offsetof(LevDoor, scrollFactor), 0},
+	{(uint16_t)offsetof(LevDoor, acceleration), 0},
+	{(uint16_t)offsetof(LevDoor, _animations), 0},
+	{(uint16_t)offsetof(LevDoor, offset), 0},
+	{(uint16_t)offsetof(LevDoor, _callback), 1},
+	{(uint16_t)offsetof(LevDoor, _curAnim), 0},
+	{(uint16_t)offsetof(LevDoor, drag), 0},
+	{(uint16_t)offsetof(LevDoor, _pZero), 0},
+	{(uint16_t)offsetof(LevDoor, pixels), 0},
+	{(uint16_t)offsetof(LevDoor, scale), 0},
+	{(uint16_t)offsetof(LevDoor, _pixels), 0},
+	{(uint16_t)offsetof(LevDoor, velocity), 0},
+	{(uint16_t)offsetof(LevDoor, maxVelocity), 0},
+	{(uint16_t)offsetof(LevDoor, _p), 0},
+	{(uint16_t)offsetof(LevDoor, _r), 0},
+	{(uint16_t)offsetof(LevDoor, m_name), 0},
+	{(uint16_t)offsetof(LevDoor, m_scene_id), 0},
+	{(uint16_t)offsetof(LevDoor, m_id), 0},
+};
 const As3Class LevDoor_class = {
 	"LevDoor", &LevEntity_class, NULL,
 	.gvt = &LevDoor_gvt,
+	.gcRefs = LevDoor_gcRefs,
+	.gcRefCount = 18,
 };
 
 LevDoor *LevDoor_new(int32_t param1, int32_t param2)
 {
-	LevDoor *self = as3_alloc_obj(sizeof *self);
+	LevDoor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevDoor_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

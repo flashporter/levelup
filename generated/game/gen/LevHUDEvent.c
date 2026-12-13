@@ -12,14 +12,29 @@ static const GameVT LevHUDEvent_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef LevHUDEvent_gcRefs[] = {
+	{(uint16_t)offsetof(LevHUDEvent, scrollFactor), 0},
+	{(uint16_t)offsetof(LevHUDEvent, _children), 0},
+	{(uint16_t)offsetof(LevHUDEvent, m_choice_string), 0},
+	{(uint16_t)offsetof(LevHUDEvent, m_string), 0},
+	{(uint16_t)offsetof(LevHUDEvent, m_choice_pointer), 0},
+	{(uint16_t)offsetof(LevHUDEvent, m_text), 0},
+	{(uint16_t)offsetof(LevHUDEvent, m_choice_text), 0},
+	{(uint16_t)offsetof(LevHUDEvent, m_face_pic), 0},
+	{(uint16_t)offsetof(LevHUDEvent, m_choice_bg), 0},
+	{(uint16_t)offsetof(LevHUDEvent, m_bg), 0},
+	{(uint16_t)offsetof(LevHUDEvent, m_next_indicator), 0},
+};
 const As3Class LevHUDEvent_class = {
 	"LevHUDEvent", &FlxLayer_class, (void *(*)(void))LevHUDEvent_new,
 	.gvt = &LevHUDEvent_gvt,
+	.gcRefs = LevHUDEvent_gcRefs,
+	.gcRefCount = 11,
 };
 
 LevHUDEvent *LevHUDEvent_new(void)
 {
-	LevHUDEvent *self = as3_alloc_obj(sizeof *self);
+	LevHUDEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevHUDEvent_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

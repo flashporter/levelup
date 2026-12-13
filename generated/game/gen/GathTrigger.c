@@ -18,14 +18,34 @@ static const GameVT GathTrigger_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.GathTrigger_trigger = (void *)GathTrigger_trigger,
 };
+static const As3GcRef GathTrigger_gcRefs[] = {
+	{(uint16_t)offsetof(GathTrigger, scrollFactor), 0},
+	{(uint16_t)offsetof(GathTrigger, acceleration), 0},
+	{(uint16_t)offsetof(GathTrigger, _animations), 0},
+	{(uint16_t)offsetof(GathTrigger, offset), 0},
+	{(uint16_t)offsetof(GathTrigger, _callback), 1},
+	{(uint16_t)offsetof(GathTrigger, _curAnim), 0},
+	{(uint16_t)offsetof(GathTrigger, drag), 0},
+	{(uint16_t)offsetof(GathTrigger, _pZero), 0},
+	{(uint16_t)offsetof(GathTrigger, pixels), 0},
+	{(uint16_t)offsetof(GathTrigger, scale), 0},
+	{(uint16_t)offsetof(GathTrigger, _pixels), 0},
+	{(uint16_t)offsetof(GathTrigger, velocity), 0},
+	{(uint16_t)offsetof(GathTrigger, maxVelocity), 0},
+	{(uint16_t)offsetof(GathTrigger, _p), 0},
+	{(uint16_t)offsetof(GathTrigger, _r), 0},
+	{(uint16_t)offsetof(GathTrigger, m_scene_id), 0},
+};
 const As3Class GathTrigger_class = {
 	"GathTrigger", &FlxSprite_class, NULL,
 	.gvt = &GathTrigger_gvt,
+	.gcRefs = GathTrigger_gcRefs,
+	.gcRefCount = 16,
 };
 
 GathTrigger *GathTrigger_new(int32_t param1, int32_t param2, Number param3, const void *param4, int32_t param5, int32_t param6)
 {
-	GathTrigger *self = as3_alloc_obj(sizeof *self);
+	GathTrigger *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GathTrigger_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

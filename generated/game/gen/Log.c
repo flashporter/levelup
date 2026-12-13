@@ -7,13 +7,15 @@ Any Log_setColor = {.tag = ANY_T_NULL};
 
 const As3Class Log_class = {
 	"Log", NULL, (void *(*)(void))Log_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Log *Log_new(void)
 {
 	if (!Log_inited)
 		Log_static_init();
-	Log *self = as3_alloc_obj(sizeof *self);
+	Log *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Log_class;
 	Log_ctor(self);
 	return self;

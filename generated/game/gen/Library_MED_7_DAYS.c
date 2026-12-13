@@ -43,6 +43,8 @@ static const GameVT Library_MED_7_DAYS_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_MED_7_DAYS_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_MED_7_DAYS_gcRefs[] = {
+	{(uint16_t)offsetof(Library_MED_7_DAYS, _listeners), 1},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, name), 0},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, _mask), 0},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, _parent), 0},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, loadedBy), 0},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, blendMode), 0},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, filters), 0},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, scrollRect), 0},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, _cacheM), 0},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, _ct), 0},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, bitmapData), 0},
+	{(uint16_t)offsetof(Library_MED_7_DAYS, pixelSnapping), 0},
+};
 const As3Class Library_MED_7_DAYS_class = {
 	"Library_MED_7_DAYS", &BitmapAsset_class, (void *(*)(void))Library_MED_7_DAYS_new,
 	.gvt = &Library_MED_7_DAYS_gvt,
+	.gcRefs = Library_MED_7_DAYS_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_MED_7_DAYS *Library_MED_7_DAYS_new(void)
 {
 	if (!Library_MED_7_DAYS_inited)
 		Library_MED_7_DAYS_static_init();
-	Library_MED_7_DAYS *self = as3_alloc_obj(sizeof *self);
+	Library_MED_7_DAYS *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_MED_7_DAYS_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

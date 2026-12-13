@@ -12,16 +12,25 @@ static const GameVT Library_snd_pickup_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Library_snd_pickup_gcRefs[] = {
+	{(uint16_t)offsetof(Library_snd_pickup, _listeners), 1},
+	{(uint16_t)offsetof(Library_snd_pickup, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_snd_pickup, _pcm), 0},
+	{(uint16_t)offsetof(Library_snd_pickup, url), 0},
+	{(uint16_t)offsetof(Library_snd_pickup, id3), 1},
+};
 const As3Class Library_snd_pickup_class = {
 	"Library_snd_pickup", &SoundAsset_class, (void *(*)(void))Library_snd_pickup_new,
 	.gvt = &Library_snd_pickup_gvt,
+	.gcRefs = Library_snd_pickup_gcRefs,
+	.gcRefCount = 5,
 };
 
 Library_snd_pickup *Library_snd_pickup_new(void)
 {
 	if (!Library_snd_pickup_inited)
 		Library_snd_pickup_static_init();
-	Library_snd_pickup *self = as3_alloc_obj(sizeof *self);
+	Library_snd_pickup *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_snd_pickup_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

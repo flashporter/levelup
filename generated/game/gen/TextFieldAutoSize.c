@@ -8,11 +8,13 @@ const char *TextFieldAutoSize_RIGHT = "right";
 
 const As3Class TextFieldAutoSize_class = {
 	"TextFieldAutoSize", NULL, (void *(*)(void))TextFieldAutoSize_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 TextFieldAutoSize *TextFieldAutoSize_new(void)
 {
-	TextFieldAutoSize *self = as3_alloc_obj(sizeof *self);
+	TextFieldAutoSize *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TextFieldAutoSize_class;
 	TextFieldAutoSize_fields((TextFieldAutoSize *)self);
 	TextFieldAutoSize_ctor(self);

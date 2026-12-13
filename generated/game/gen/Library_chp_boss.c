@@ -43,6 +43,8 @@ static const GameVT Library_chp_boss_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_chp_boss_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_chp_boss_gcRefs[] = {
+	{(uint16_t)offsetof(Library_chp_boss, _listeners), 1},
+	{(uint16_t)offsetof(Library_chp_boss, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_chp_boss, name), 0},
+	{(uint16_t)offsetof(Library_chp_boss, _mask), 0},
+	{(uint16_t)offsetof(Library_chp_boss, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_chp_boss, _parent), 0},
+	{(uint16_t)offsetof(Library_chp_boss, loadedBy), 0},
+	{(uint16_t)offsetof(Library_chp_boss, blendMode), 0},
+	{(uint16_t)offsetof(Library_chp_boss, filters), 0},
+	{(uint16_t)offsetof(Library_chp_boss, scrollRect), 0},
+	{(uint16_t)offsetof(Library_chp_boss, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_chp_boss, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_chp_boss, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_chp_boss, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_chp_boss, _cacheM), 0},
+	{(uint16_t)offsetof(Library_chp_boss, _ct), 0},
+	{(uint16_t)offsetof(Library_chp_boss, bitmapData), 0},
+	{(uint16_t)offsetof(Library_chp_boss, pixelSnapping), 0},
+};
 const As3Class Library_chp_boss_class = {
 	"Library_chp_boss", &BitmapAsset_class, (void *(*)(void))Library_chp_boss_new,
 	.gvt = &Library_chp_boss_gvt,
+	.gcRefs = Library_chp_boss_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_chp_boss *Library_chp_boss_new(void)
 {
 	if (!Library_chp_boss_inited)
 		Library_chp_boss_static_init();
-	Library_chp_boss *self = as3_alloc_obj(sizeof *self);
+	Library_chp_boss *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_chp_boss_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -13,14 +13,33 @@ static const GameVT LevEmote_gvt = {
 	.FlxCore_collide = (void *)FlxCore_collide,
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 };
+static const As3GcRef LevEmote_gcRefs[] = {
+	{(uint16_t)offsetof(LevEmote, scrollFactor), 0},
+	{(uint16_t)offsetof(LevEmote, acceleration), 0},
+	{(uint16_t)offsetof(LevEmote, _animations), 0},
+	{(uint16_t)offsetof(LevEmote, offset), 0},
+	{(uint16_t)offsetof(LevEmote, _callback), 1},
+	{(uint16_t)offsetof(LevEmote, _curAnim), 0},
+	{(uint16_t)offsetof(LevEmote, drag), 0},
+	{(uint16_t)offsetof(LevEmote, _pZero), 0},
+	{(uint16_t)offsetof(LevEmote, pixels), 0},
+	{(uint16_t)offsetof(LevEmote, scale), 0},
+	{(uint16_t)offsetof(LevEmote, _pixels), 0},
+	{(uint16_t)offsetof(LevEmote, velocity), 0},
+	{(uint16_t)offsetof(LevEmote, maxVelocity), 0},
+	{(uint16_t)offsetof(LevEmote, _p), 0},
+	{(uint16_t)offsetof(LevEmote, _r), 0},
+};
 const As3Class LevEmote_class = {
 	"LevEmote", &FlxSprite_class, (void *(*)(void))LevEmote_new,
 	.gvt = &LevEmote_gvt,
+	.gcRefs = LevEmote_gcRefs,
+	.gcRefCount = 15,
 };
 
 LevEmote *LevEmote_new(void)
 {
-	LevEmote *self = as3_alloc_obj(sizeof *self);
+	LevEmote *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevEmote_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

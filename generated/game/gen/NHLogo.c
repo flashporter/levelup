@@ -14,6 +14,8 @@ static const GameVT NHLogo_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -26,16 +28,56 @@ static const GameVT NHLogo_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef NHLogo_gcRefs[] = {
+	{(uint16_t)offsetof(NHLogo, _dyn), 0},
+	{(uint16_t)offsetof(NHLogo, _listeners), 1},
+	{(uint16_t)offsetof(NHLogo, _dispatchTarget), 1},
+	{(uint16_t)offsetof(NHLogo, name), 0},
+	{(uint16_t)offsetof(NHLogo, _mask), 0},
+	{(uint16_t)offsetof(NHLogo, _maskOwner), 0},
+	{(uint16_t)offsetof(NHLogo, _parent), 0},
+	{(uint16_t)offsetof(NHLogo, loadedBy), 0},
+	{(uint16_t)offsetof(NHLogo, blendMode), 0},
+	{(uint16_t)offsetof(NHLogo, filters), 0},
+	{(uint16_t)offsetof(NHLogo, scrollRect), 0},
+	{(uint16_t)offsetof(NHLogo, opaqueBackground), 1},
+	{(uint16_t)offsetof(NHLogo, accessibilityProperties), 1},
+	{(uint16_t)offsetof(NHLogo, scale9Grid), 0},
+	{(uint16_t)offsetof(NHLogo, _cacheBd), 0},
+	{(uint16_t)offsetof(NHLogo, _cacheM), 0},
+	{(uint16_t)offsetof(NHLogo, _ct), 0},
+	{(uint16_t)offsetof(NHLogo, focusRect), 1},
+	{(uint16_t)offsetof(NHLogo, contextMenu), 1},
+	{(uint16_t)offsetof(NHLogo, _children), 0},
+	{(uint16_t)offsetof(NHLogo, hitArea), 0},
+	{(uint16_t)offsetof(NHLogo, soundTransform), 1},
+	{(uint16_t)offsetof(NHLogo, _graphics), 0},
+	{(uint16_t)offsetof(NHLogo, _swfShow), 1},
+	{(uint16_t)offsetof(NHLogo, _swfDraw), 1},
+	{(uint16_t)offsetof(NHLogo, _labelNames), 0},
+	{(uint16_t)offsetof(NHLogo, _labelFrames), 0},
+	{(uint16_t)offsetof(NHLogo, _scripts), 1},
+	{(uint16_t)offsetof(NHLogo, currentScene), 1},
+	{(uint16_t)offsetof(NHLogo, scenes), 0},
+	{(uint16_t)offsetof(NHLogo, m_cover), 0},
+	{(uint16_t)offsetof(NHLogo, nh_logo), 0},
+	{(uint16_t)offsetof(NHLogo, ng_logo), 0},
+	{(uint16_t)offsetof(NHLogo, m_blocks), 0},
+	{(uint16_t)offsetof(NHLogo, m_fading_blocks), 0},
+	{(uint16_t)offsetof(NHLogo, m_logo), 0},
+};
 const As3Class NHLogo_class = {
 	"NHLogo", &MovieClip_class, (void *(*)(void))NHLogo_new,
 	.gvt = &NHLogo_gvt,
+	.gcRefs = NHLogo_gcRefs,
+	.gcRefCount = 36,
 };
 
 NHLogo *NHLogo_new(void)
 {
 	if (!NHLogo_inited)
 		NHLogo_static_init();
-	NHLogo *self = as3_alloc_obj(sizeof *self);
+	NHLogo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &NHLogo_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

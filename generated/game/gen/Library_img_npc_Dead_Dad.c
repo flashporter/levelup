@@ -43,6 +43,8 @@ static const GameVT Library_img_npc_Dead_Dad_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Library_img_npc_Dead_Dad_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Library_img_npc_Dead_Dad_gcRefs[] = {
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, _listeners), 1},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, name), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, _mask), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, _maskOwner), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, _parent), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, loadedBy), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, blendMode), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, filters), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, scrollRect), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, opaqueBackground), 1},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, _cacheBd), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, _cacheM), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, _ct), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, bitmapData), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Dad, pixelSnapping), 0},
+};
 const As3Class Library_img_npc_Dead_Dad_class = {
 	"Library_img_npc_Dead_Dad", &BitmapAsset_class, (void *(*)(void))Library_img_npc_Dead_Dad_new,
 	.gvt = &Library_img_npc_Dead_Dad_gvt,
+	.gcRefs = Library_img_npc_Dead_Dad_gcRefs,
+	.gcRefCount = 18,
 };
 
 Library_img_npc_Dead_Dad *Library_img_npc_Dead_Dad_new(void)
 {
 	if (!Library_img_npc_Dead_Dad_inited)
 		Library_img_npc_Dead_Dad_static_init();
-	Library_img_npc_Dead_Dad *self = as3_alloc_obj(sizeof *self);
+	Library_img_npc_Dead_Dad *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Library_img_npc_Dead_Dad_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

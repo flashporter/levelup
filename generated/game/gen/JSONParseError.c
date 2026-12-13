@@ -1,13 +1,21 @@
 /* com/adobe/serialization/json/JSONParseError.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef JSONParseError_gcRefs[] = {
+	{(uint16_t)offsetof(JSONParseError, _dyn), 0},
+	{(uint16_t)offsetof(JSONParseError, message), 0},
+	{(uint16_t)offsetof(JSONParseError, name), 0},
+	{(uint16_t)offsetof(JSONParseError, _text), 0},
+};
 const As3Class JSONParseError_class = {
 	"JSONParseError", &Error_class, NULL,
+	.gcRefs = JSONParseError_gcRefs,
+	.gcRefCount = 4,
 };
 
 JSONParseError *JSONParseError_new(const char *param1, int32_t param2, const char *param3)
 {
-	JSONParseError *self = as3_alloc_obj(sizeof *self);
+	JSONParseError *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &JSONParseError_class;
 	Error_fields((Error *)self);
 	JSONParseError_ctor(self, param1, param2, param3);

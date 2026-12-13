@@ -11,11 +11,13 @@ static Any DynSound_fn1_thunk(void *_penv, int argc, const Any *argv);
 
 const As3Class DynSound_class = {
 	"DynSound", NULL, (void *(*)(void))DynSound_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 DynSound *DynSound_new(void)
 {
-	DynSound *self = as3_alloc_obj(sizeof *self);
+	DynSound *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DynSound_class;
 	DynSound_ctor(self);
 	return self;

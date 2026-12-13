@@ -7,15 +7,21 @@ static As3DynSite _dx2; /* a dynamic access's site */
 bool Void___isenum = true;
 Any Void___constructs__;
 
+static const As3GcRef Void_gcRefs[] = {
+	{(uint16_t)offsetof(Void, tag), 0},
+	{(uint16_t)offsetof(Void, params), 0},
+};
 const As3Class Void_class = {
 	"Void", NULL, NULL,
+	.gcRefs = Void_gcRefs,
+	.gcRefCount = 2,
 };
 
 Void *Void_new(const char *param1, int32_t param2, Any param3)
 {
 	if (!Void_inited)
 		Void_static_init();
-	Void *self = as3_alloc_obj(sizeof *self);
+	Void *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Void_class;
 	self->__enum__ = true;
 	Void_ctor(self, param1, param2, param3);

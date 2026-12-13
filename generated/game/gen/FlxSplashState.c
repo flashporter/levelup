@@ -15,6 +15,8 @@ static const GameVT FlxSplashState_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -27,16 +29,45 @@ static const GameVT FlxSplashState_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef FlxSplashState_gcRefs[] = {
+	{(uint16_t)offsetof(FlxSplashState, _listeners), 1},
+	{(uint16_t)offsetof(FlxSplashState, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxSplashState, name), 0},
+	{(uint16_t)offsetof(FlxSplashState, _mask), 0},
+	{(uint16_t)offsetof(FlxSplashState, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxSplashState, _parent), 0},
+	{(uint16_t)offsetof(FlxSplashState, loadedBy), 0},
+	{(uint16_t)offsetof(FlxSplashState, blendMode), 0},
+	{(uint16_t)offsetof(FlxSplashState, filters), 0},
+	{(uint16_t)offsetof(FlxSplashState, scrollRect), 0},
+	{(uint16_t)offsetof(FlxSplashState, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxSplashState, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxSplashState, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxSplashState, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxSplashState, _cacheM), 0},
+	{(uint16_t)offsetof(FlxSplashState, _ct), 0},
+	{(uint16_t)offsetof(FlxSplashState, focusRect), 1},
+	{(uint16_t)offsetof(FlxSplashState, contextMenu), 1},
+	{(uint16_t)offsetof(FlxSplashState, _children), 0},
+	{(uint16_t)offsetof(FlxSplashState, hitArea), 0},
+	{(uint16_t)offsetof(FlxSplashState, soundTransform), 1},
+	{(uint16_t)offsetof(FlxSplashState, _graphics), 0},
+	{(uint16_t)offsetof(FlxSplashState, _layer), 0},
+	{(uint16_t)offsetof(FlxSplashState, cur_splash), 0},
+	{(uint16_t)offsetof(FlxSplashState, m_splashes), 0},
+};
 const As3Class FlxSplashState_class = {
 	"FlxSplashState", &FlxState_class, (void *(*)(void))FlxSplashState_new,
 	.gvt = &FlxSplashState_gvt,
+	.gcRefs = FlxSplashState_gcRefs,
+	.gcRefCount = 25,
 };
 
 FlxSplashState *FlxSplashState_new(void)
 {
 	if (!FlxSplashState_inited)
 		FlxSplashState_static_init();
-	FlxSplashState *self = as3_alloc_obj(sizeof *self);
+	FlxSplashState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxSplashState_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

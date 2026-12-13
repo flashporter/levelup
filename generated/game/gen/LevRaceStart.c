@@ -14,14 +14,34 @@ static const GameVT LevRaceStart_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevSprite_trigger = (void *)LevRaceStart_trigger,
 };
+static const As3GcRef LevRaceStart_gcRefs[] = {
+	{(uint16_t)offsetof(LevRaceStart, scrollFactor), 0},
+	{(uint16_t)offsetof(LevRaceStart, acceleration), 0},
+	{(uint16_t)offsetof(LevRaceStart, _animations), 0},
+	{(uint16_t)offsetof(LevRaceStart, offset), 0},
+	{(uint16_t)offsetof(LevRaceStart, _callback), 1},
+	{(uint16_t)offsetof(LevRaceStart, _curAnim), 0},
+	{(uint16_t)offsetof(LevRaceStart, drag), 0},
+	{(uint16_t)offsetof(LevRaceStart, _pZero), 0},
+	{(uint16_t)offsetof(LevRaceStart, pixels), 0},
+	{(uint16_t)offsetof(LevRaceStart, scale), 0},
+	{(uint16_t)offsetof(LevRaceStart, _pixels), 0},
+	{(uint16_t)offsetof(LevRaceStart, velocity), 0},
+	{(uint16_t)offsetof(LevRaceStart, maxVelocity), 0},
+	{(uint16_t)offsetof(LevRaceStart, _p), 0},
+	{(uint16_t)offsetof(LevRaceStart, _r), 0},
+	{(uint16_t)offsetof(LevRaceStart, m_name), 0},
+};
 const As3Class LevRaceStart_class = {
 	"LevRaceStart", &LevSprite_class, NULL,
 	.gvt = &LevRaceStart_gvt,
+	.gcRefs = LevRaceStart_gcRefs,
+	.gcRefCount = 16,
 };
 
 LevRaceStart *LevRaceStart_new(int32_t param1, int32_t param2)
 {
-	LevRaceStart *self = as3_alloc_obj(sizeof *self);
+	LevRaceStart *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevRaceStart_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

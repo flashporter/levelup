@@ -12,14 +12,19 @@ static const GameVT FlxCore_gvt = {
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 	.FlxCore_collide = (void *)FlxCore_collide,
 };
+static const As3GcRef FlxCore_gcRefs[] = {
+	{(uint16_t)offsetof(FlxCore, scrollFactor), 0},
+};
 const As3Class FlxCore_class = {
 	"FlxCore", NULL, (void *(*)(void))FlxCore_new,
 	.gvt = &FlxCore_gvt,
+	.gcRefs = FlxCore_gcRefs,
+	.gcRefCount = 1,
 };
 
 FlxCore *FlxCore_new(void)
 {
-	FlxCore *self = as3_alloc_obj(sizeof *self);
+	FlxCore *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxCore_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

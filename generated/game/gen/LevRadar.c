@@ -14,14 +14,38 @@ static const GameVT LevRadar_gvt = {
 	.FlxSprite_hurt = (void *)FlxSprite_hurt,
 	.LevSprite_trigger = (void *)LevSprite_trigger,
 };
+static const As3GcRef LevRadar_gcRefs[] = {
+	{(uint16_t)offsetof(LevRadar, scrollFactor), 0},
+	{(uint16_t)offsetof(LevRadar, acceleration), 0},
+	{(uint16_t)offsetof(LevRadar, _animations), 0},
+	{(uint16_t)offsetof(LevRadar, offset), 0},
+	{(uint16_t)offsetof(LevRadar, _callback), 1},
+	{(uint16_t)offsetof(LevRadar, _curAnim), 0},
+	{(uint16_t)offsetof(LevRadar, drag), 0},
+	{(uint16_t)offsetof(LevRadar, _pZero), 0},
+	{(uint16_t)offsetof(LevRadar, pixels), 0},
+	{(uint16_t)offsetof(LevRadar, scale), 0},
+	{(uint16_t)offsetof(LevRadar, _pixels), 0},
+	{(uint16_t)offsetof(LevRadar, velocity), 0},
+	{(uint16_t)offsetof(LevRadar, maxVelocity), 0},
+	{(uint16_t)offsetof(LevRadar, _p), 0},
+	{(uint16_t)offsetof(LevRadar, _r), 0},
+	{(uint16_t)offsetof(LevRadar, m_name), 0},
+	{(uint16_t)offsetof(LevRadar, m_cur_target), 0},
+	{(uint16_t)offsetof(LevRadar, m_target), 0},
+	{(uint16_t)offsetof(LevRadar, m_start_object), 0},
+	{(uint16_t)offsetof(LevRadar, m_target_object), 0},
+};
 const As3Class LevRadar_class = {
 	"LevRadar", &LevSprite_class, NULL,
 	.gvt = &LevRadar_gvt,
+	.gcRefs = LevRadar_gcRefs,
+	.gcRefCount = 20,
 };
 
 LevRadar *LevRadar_new(LevSprite *param1)
 {
-	LevRadar *self = as3_alloc_obj(sizeof *self);
+	LevRadar *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevRadar_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

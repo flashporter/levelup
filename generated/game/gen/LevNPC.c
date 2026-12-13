@@ -16,14 +16,36 @@ static const GameVT LevNPC_gvt = {
 	.LevEntity_setEvent = (void *)LevEntity_setEvent,
 	.LevSprite_trigger = (void *)LevSprite_trigger,
 };
+static const As3GcRef LevNPC_gcRefs[] = {
+	{(uint16_t)offsetof(LevNPC, scrollFactor), 0},
+	{(uint16_t)offsetof(LevNPC, acceleration), 0},
+	{(uint16_t)offsetof(LevNPC, _animations), 0},
+	{(uint16_t)offsetof(LevNPC, offset), 0},
+	{(uint16_t)offsetof(LevNPC, _callback), 1},
+	{(uint16_t)offsetof(LevNPC, _curAnim), 0},
+	{(uint16_t)offsetof(LevNPC, drag), 0},
+	{(uint16_t)offsetof(LevNPC, _pZero), 0},
+	{(uint16_t)offsetof(LevNPC, pixels), 0},
+	{(uint16_t)offsetof(LevNPC, scale), 0},
+	{(uint16_t)offsetof(LevNPC, _pixels), 0},
+	{(uint16_t)offsetof(LevNPC, velocity), 0},
+	{(uint16_t)offsetof(LevNPC, maxVelocity), 0},
+	{(uint16_t)offsetof(LevNPC, _p), 0},
+	{(uint16_t)offsetof(LevNPC, _r), 0},
+	{(uint16_t)offsetof(LevNPC, m_name), 0},
+	{(uint16_t)offsetof(LevNPC, m_scene_id), 0},
+	{(uint16_t)offsetof(LevNPC, m_id), 0},
+};
 const As3Class LevNPC_class = {
 	"LevNPC", &LevEntity_class, NULL,
 	.gvt = &LevNPC_gvt,
+	.gcRefs = LevNPC_gcRefs,
+	.gcRefCount = 18,
 };
 
 LevNPC *LevNPC_new(const char *param1, const void *param2, int32_t param3, int32_t param4, int32_t param5, int32_t param6, int32_t param7, As3List *param8, bool param9)
 {
-	LevNPC *self = as3_alloc_obj(sizeof *self);
+	LevNPC *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LevNPC_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;
