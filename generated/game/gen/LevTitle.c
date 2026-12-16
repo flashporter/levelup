@@ -61,8 +61,9 @@ LevTitle *LevTitle_new(void)
 
 void LevTitle_ctor(LevTitle *self)
 {
+	Point *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_title_)), 0, 0, false, false, 320, 240, 0));
-	self->scrollFactor->x = (self->scrollFactor->y = 0);
+	_t1 = self->scrollFactor, _t1->x = (self->scrollFactor->y = 0);
 }
 
 void LevTitle_update(LevTitle *self)

@@ -104,10 +104,25 @@ void LevHUD_ctor(LevHUD *self)
 	const char *_t24;
 	As3List *_t25;
 	const char *_t26;
-	uint32_t _i27;
-	As3List *_l27;
-	uint32_t _i28;
-	As3List *_l28;
+	LevHUD *_t27;
+	LevHUD *_t28;
+	LevHUD *_t29;
+	LevHUD *_t30;
+	LevHUD *_t31;
+	LevHUD *_t32;
+	uint32_t _i33;
+	As3List *_l33;
+	LevHUD *_t34;
+	LevHUD *_t35;
+	LevHUD *_t36;
+	LevHUD *_t37;
+	LevHUD *_t38;
+	LevHUD *_t39;
+	LevHUD *_t40;
+	LevHUD *_t41;
+	uint32_t _i42;
+	As3List *_l42;
+	LevHUD *_t43;
 	AS3_STORE_FIELD(const char *, self, self->m_save_string, NativeText_lang("LevHUD.m_save_string#1", "Saving"));
 	AS3_STORE_FIELD(As3List *, self, self->m_hint_strings, Vector_make(List_new(), false));
 	AS3_STORE_FIELD(As3List *, self, self->m_hints, List_new());
@@ -128,12 +143,12 @@ void LevHUD_ctor(LevHUD *self)
 	_t21 = self->m_hint_strings, _t22 = NativeText_lang("LevHUD.LevHUD#12", "Dying costs you 1 hour of game time (60 seconds real time)"), List_set(_t21, 11, any_str(_t22));
 	_t23 = self->m_hint_strings, _t24 = NativeText_lang("LevHUD.LevHUD#13", "Each learning level increases EXP earned by 50%"), List_set(_t23, 12, any_str(_t24));
 	_t25 = self->m_hint_strings, _t26 = NativeText_lang("LevHUD.LevHUD#14", "Each sleep level increases the time you spend awake by 1 hour"), List_set(_t25, 13, any_str(_t26));
-	AS3_STORE_FIELD(LevHUDEvent *, self, self->m_hud_events, LevHUDEvent_new());
-	AS3_STORE_FIELD(FlxText *, self, self->m_hud_message, (FlxText *)LevHUDText_new(1, 224, 320, 14, "TEMP MESSAGE", 4294967295u, NULL, 8, "center", 0, false));
-	AS3_STORE_FIELD(As3List *, self, self->m_message_queue, List_new());
-	AS3_STORE_FIELD(FlxArray *, self, self->m_exp_icons, FlxArray_new());
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_hud_bg, LevHUDSprite_new(NULL, (int32_t)(uint32_t)(((int64_t)320 - 87)), 1, false, false, 86, 24, 1711289207));
-	AS3_STORE_FIELD(FlxArray *, self, self->m_hud_health, FlxArray_new());
+	_t27 = self, AS3_STORE_FIELD(LevHUDEvent *, AS3_NN(LevHUD *, _t27), AS3_NN(LevHUD *, _t27)->m_hud_events, LevHUDEvent_new());
+	_t28 = self, AS3_STORE_FIELD(FlxText *, AS3_NN(LevHUD *, _t28), AS3_NN(LevHUD *, _t28)->m_hud_message, (FlxText *)LevHUDText_new(1, 224, 320, 14, "TEMP MESSAGE", 4294967295u, NULL, 8, "center", 0, false));
+	_t29 = self, AS3_STORE_FIELD(As3List *, AS3_NN(LevHUD *, _t29), AS3_NN(LevHUD *, _t29)->m_message_queue, List_new());
+	_t30 = self, AS3_STORE_FIELD(FlxArray *, AS3_NN(LevHUD *, _t30), AS3_NN(LevHUD *, _t30)->m_exp_icons, FlxArray_new());
+	_t31 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUD *, _t31), AS3_NN(LevHUD *, _t31)->m_hud_bg, LevHUDSprite_new(NULL, (int32_t)(uint32_t)(((int64_t)320 - 87)), 1, false, false, 86, 24, 1711289207));
+	_t32 = self, AS3_STORE_FIELD(FlxArray *, AS3_NN(LevHUD *, _t32), AS3_NN(LevHUD *, _t32)->m_hud_health, FlxArray_new());
 	FlxArray_add((FlxArray *)self->m_hud_health, any_obj(LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_heart_)), 2, 3, true, false, 0, 0, 0)));
 	FlxArray_add((FlxArray *)self->m_hud_health, any_obj(LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_heart_)), 11, 3, true, false, 0, 0, 0)));
 	FlxArray_add((FlxArray *)self->m_hud_health, any_obj(LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_heart_)), 20, 3, true, false, 0, 0, 0)));
@@ -142,25 +157,25 @@ void LevHUD_ctor(LevHUD *self)
 	FlxArray_add((FlxArray *)self->m_hud_health, any_obj(LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_heart_)), 47, 3, true, false, 0, 0, 0)));
 	FlxArray_add((FlxArray *)self->m_hud_health, any_obj(LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_heart_)), 56, 3, true, false, 0, 0, 0)));
 	FlxArray_add((FlxArray *)self->m_hud_health, any_obj(LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_heart_)), 65, 3, true, false, 0, 0, 0)));
-	for (_l27 = any_values(any_obj(self->m_hud_health)), _i27 = 0; _l27 != NULL && _i27 < _l27->length; _i27++) {
-		if (!list_has_item(_l27, _i27))
+	for (_l33 = any_values(any_obj(self->m_hud_health)), _i33 = 0; _l33 != NULL && _i33 < _l33->length; _i33++) {
+		if (!list_has_item(_l33, _i33))
 			continue;
-		_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(_l27, _i27), List_getObj(_l27, _i27), &FlxSprite_class);
+		_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(_l33, _i33), List_getObj(_l33, _i33), &FlxSprite_class);
 		FlxLayer_add((FlxLayer *)self, (FlxCore *)_loc1_);
 	}
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_hud_hp, LevHUDText_new(13, 1, 64, 16, "5/20", 4294967295u, NULL, 8, "center", 0, false));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_hud_gems, LevHUDText_new(238, 12, 42, 16, "0", 4294967295u, NULL, 8, "left", 0, false));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_hud_time, LevHUDText_new(276, 1, 42, 16, "8:00am", 4294967295u, NULL, 8, "right", 0, false));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_hud_codex_per, LevHUDText_new(238, 1, 42, 16, "0%", 4294967295u, NULL, 8, "left", 0, false));
+	_t34 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUD *, _t34), AS3_NN(LevHUD *, _t34)->m_hud_hp, LevHUDText_new(13, 1, 64, 16, "5/20", 4294967295u, NULL, 8, "center", 0, false));
+	_t35 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUD *, _t35), AS3_NN(LevHUD *, _t35)->m_hud_gems, LevHUDText_new(238, 12, 42, 16, "0", 4294967295u, NULL, 8, "left", 0, false));
+	_t36 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUD *, _t36), AS3_NN(LevHUD *, _t36)->m_hud_time, LevHUDText_new(276, 1, 42, 16, "8:00am", 4294967295u, NULL, 8, "right", 0, false));
+	_t37 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUD *, _t37), AS3_NN(LevHUD *, _t37)->m_hud_codex_per, LevHUDText_new(238, 1, 42, 16, "0%", 4294967295u, NULL, 8, "left", 0, false));
 	FlxArray_add((FlxArray *)self->m_exp_icons, any_obj(LevHUDExp_new(0)));
 	FlxArray_add((FlxArray *)self->m_exp_icons, any_obj(LevHUDExp_new(1)));
 	FlxArray_add((FlxArray *)self->m_exp_icons, any_obj(LevHUDExp_new(2)));
 	FlxArray_add((FlxArray *)self->m_exp_icons, any_obj(LevHUDExp_new(3)));
 	FlxArray_add((FlxArray *)self->m_exp_icons, any_obj(LevHUDExp_new(4)));
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_boss_hp_bg, LevHUDSprite_new(NULL, 40, 228, false, false, 240, 10, 1711289207));
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_boss_hp_bar, LevHUDSprite_new(NULL, 42, 230, false, false, 236, 6, 4287102976u));
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_boss_hp_bar_bg, LevHUDSprite_new(NULL, 42, 230, false, false, 236, 6, 2566914048u));
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_boss_hp_overlay, LevHUDSprite_new(NULL, 42, 230, false, false, 236, 6, 4294901760u));
+	_t38 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUD *, _t38), AS3_NN(LevHUD *, _t38)->m_boss_hp_bg, LevHUDSprite_new(NULL, 40, 228, false, false, 240, 10, 1711289207));
+	_t39 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUD *, _t39), AS3_NN(LevHUD *, _t39)->m_boss_hp_bar, LevHUDSprite_new(NULL, 42, 230, false, false, 236, 6, 4287102976u));
+	_t40 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUD *, _t40), AS3_NN(LevHUD *, _t40)->m_boss_hp_bar_bg, LevHUDSprite_new(NULL, 42, 230, false, false, 236, 6, 2566914048u));
+	_t41 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUD *, _t41), AS3_NN(LevHUD *, _t41)->m_boss_hp_overlay, LevHUDSprite_new(NULL, 42, 230, false, false, 236, 6, 4294901760u));
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_boss_hp_bg);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_boss_hp_bar_bg);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_boss_hp_bar);
@@ -176,15 +191,15 @@ void LevHUD_ctor(LevHUD *self)
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_hud_message);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_hud_events);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_hud_codex_per);
-	for (_l28 = any_values(any_obj(self->m_exp_icons)), _i28 = 0; _l28 != NULL && _i28 < _l28->length; _i28++) {
-		if (!list_has_item(_l28, _i28))
+	for (_l42 = any_values(any_obj(self->m_exp_icons)), _i42 = 0; _l42 != NULL && _i42 < _l42->length; _i42++) {
+		if (!list_has_item(_l42, _i42))
 			continue;
-		_loc2_ = AS3_ITEM_TO(LevHUDExp *, List_get(_l28, _i28), List_getObj(_l28, _i28), &LevHUDExp_class);
+		_loc2_ = AS3_ITEM_TO(LevHUDExp *, List_get(_l42, _i42), List_getObj(_l42, _i42), &LevHUDExp_class);
 		FlxLayer_add((FlxLayer *)self, (FlxCore *)_loc2_);
 	}
 	AS3_NN(FlxText *, self->m_hud_message)->visible = false;
 	LevHUD_updateHP((LevHUD *)self, 16, 16);
-	AS3_STORE_FIELD(LevHUDMainMenu *, self, self->m_hud_menu, LevHUDMainMenu_new());
+	_t43 = self, AS3_STORE_FIELD(LevHUDMainMenu *, AS3_NN(LevHUD *, _t43), AS3_NN(LevHUD *, _t43)->m_hud_menu, LevHUDMainMenu_new());
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_hud_menu);
 }
 
@@ -400,19 +415,23 @@ void LevHUD_showMessage(LevHUD *self, const char *param1)
 
 void LevHUD_startupText(LevHUD *self, int32_t param1, int32_t param2)
 {
-	const char *_t1;
-	Number _t2;
+	LevHUD *_t1;
+	LevHUD *_t2;
 	const char *_t3;
+	LevHUD *_t4;
+	Number _t5;
+	const char *_t6;
+	LevHUD *_t7;
 	AS3_SELF(self);
 	AS3_STORE_FIELD(const char *, self, self->m_save_dots, "");
 	if (param2 == 1) {
-		AS3_STORE_FIELD(const char *, self, self->m_save_string, NativeText_lang("LevHUD.startupText#2", "Loading"));
+		_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(LevHUD *, _t1), AS3_NN(LevHUD *, _t1)->m_save_string, NativeText_lang("LevHUD.startupText#2", "Loading"));
 	} else {
 		AS3_STORE_FIELD(const char *, self, self->m_save_string, "");
 	}
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_start_text_1, (_t1 = AS3_CAT(NativeText_lang("LevHUD.startupText#4", "DAY "), as3_num_str(param1)), LevHUDText_new(360, 100, 320, 32, _t1, 16777215, NULL, 32, "left", 0, false)));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_start_text_2, (_t2 = (-20), _t3 = NativeText_lang("LevHUD.startupText#6", "Search for gems"), LevHUDText_new(_t2, 140, 200, 32, _t3, 16777215, NULL, 16, "right", 0, false)));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_start_text_3, LevHUDText_new((Number)(((int64_t)160 - 40)), (Number)(((int64_t)200 - 12)), 90, 12, self->m_save_string, 16777215, NULL, 12, "left", 0, false));
+	_t2 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUD *, _t2), AS3_NN(LevHUD *, _t2)->m_start_text_1, (_t3 = AS3_CAT(NativeText_lang("LevHUD.startupText#4", "DAY "), as3_num_str(param1)), LevHUDText_new(360, 100, 320, 32, _t3, 16777215, NULL, 32, "left", 0, false)));
+	_t4 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUD *, _t4), AS3_NN(LevHUD *, _t4)->m_start_text_2, (_t5 = (-20), _t6 = NativeText_lang("LevHUD.startupText#6", "Search for gems"), LevHUDText_new(_t5, 140, 200, 32, _t6, 16777215, NULL, 16, "right", 0, false)));
+	_t7 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUD *, _t7), AS3_NN(LevHUD *, _t7)->m_start_text_3, LevHUDText_new((Number)(((int64_t)160 - 40)), (Number)(((int64_t)200 - 12)), 90, 12, self->m_save_string, 16777215, NULL, 12, "left", 0, false));
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_start_text_1);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_start_text_2);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_start_text_3);
@@ -430,8 +449,9 @@ void LevHUD_updateBossHealth(LevHUD *self, int32_t param1, int32_t param2)
 
 void LevHUD_loadhints(LevHUD *self, As3List *param1)
 {
+	LevHUD *_t1;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(As3List *, self, self->m_hints, List_slice(AS3_NN(As3List *, param1), 0, 16777215));
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(LevHUD *, _t1), AS3_NN(LevHUD *, _t1)->m_hints, List_slice(AS3_NN(As3List *, param1), 0, 16777215));
 }
 
 void LevHUD_set_boss_mode(LevHUD *self, bool param1)
@@ -463,10 +483,13 @@ void LevHUD_set_boss_mode(LevHUD *self, bool param1)
 
 void LevHUD_cutsceneText(LevHUD *self, const char *param1, Any param2)
 {
+	LevHUD *_t1;
+	LevHUD *_t2;
+	LevHUD *_t3;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->cs_bg, LevHUDSprite_new(NULL, 0, 0, false, false, 320, 240, 4278190080u));
-	AS3_STORE_FIELD(LevHUDText *, self, self->cs_txt1, LevHUDText_new((-120), 120, 320, 12, param1, 4294967295u, NULL, 8, "left", 0, false));
-	AS3_STORE_FIELD(LevHUDText *, self, self->cs_txt2, LevHUDText_new(320, 122, 720, 80, param1, 1146443093, NULL, 32, "left", 0, false));
+	_t1 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUD *, _t1), AS3_NN(LevHUD *, _t1)->cs_bg, LevHUDSprite_new(NULL, 0, 0, false, false, 320, 240, 4278190080u));
+	_t2 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUD *, _t2), AS3_NN(LevHUD *, _t2)->cs_txt1, LevHUDText_new((-120), 120, 320, 12, param1, 4294967295u, NULL, 8, "left", 0, false));
+	_t3 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUD *, _t3), AS3_NN(LevHUD *, _t3)->cs_txt2, LevHUDText_new(320, 122, 720, 80, param1, 1146443093, NULL, 32, "left", 0, false));
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->cs_bg);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->cs_txt2);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->cs_txt1);

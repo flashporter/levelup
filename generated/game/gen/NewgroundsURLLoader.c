@@ -196,6 +196,7 @@ As3Bytes *NewgroundsURLLoader_buildMultipartData(NewgroundsURLLoader *self, cons
 	As3List *_l1;
 	uint32_t _i2;
 	As3List *_l2;
+	const char *_t3;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	_loc4_ = NULL;
@@ -232,7 +233,7 @@ As3Bytes *NewgroundsURLLoader_buildMultipartData(NewgroundsURLLoader *self, cons
 	}
 	As3Bytes_writeUTFBytes(_loc2_, AS3_CAT(param1, "--"));
 	AS3_NN(As3Bytes *, _loc2_)->position = 0;
-	As3_traceOn ? as3_trace(As3Bytes_readUTFBytes(_loc2_, AS3_NN(As3Bytes *, _loc2_)->length)) : (void)0;
+	_t3 = As3Bytes_readUTFBytes(_loc2_, AS3_NN(As3Bytes *, _loc2_)->length), (As3_traceOn ? as3_trace(_t3) : (void)0);
 	AS3_NN(As3Bytes *, _loc2_)->position = 0;
 	return _loc2_;
 	return NULL;
@@ -260,6 +261,7 @@ void NewgroundsURLLoader_load(NewgroundsURLLoader *self, const char *volatile pa
 	const char *volatile url = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	URLRequest *_t2;
 	AS3_SELF(self);
 	urlVariables = NULL;
 	key = NULL;
@@ -293,7 +295,7 @@ void NewgroundsURLLoader_load(NewgroundsURLLoader *self, const char *volatile pa
 			i++;
 		}
 		AS3_STORE_WB(const char *, AS3_NN(URLRequest *, self->_urlRequest)->contentType, AS3_CAT("multipart/form-data; boundary=\"", boundary, "\""));
-		AS3_STORE_WB_ANY(AS3_NN(URLRequest *, self->_urlRequest)->data, any_obj(NewgroundsURLLoader_buildMultipartData((NewgroundsURLLoader *)self, boundary)));
+		_t2 = self->_urlRequest, AS3_STORE_WB_ANY(AS3_NN(URLRequest *, _t2)->data, any_obj(NewgroundsURLLoader_buildMultipartData((NewgroundsURLLoader *)self, boundary)));
 	}
 	if (NewgroundsURLLoader_get_openBrowser(self)) {
 		pkgfn_navigateToURL_call(self->_urlRequest, "_blank");
@@ -307,23 +309,23 @@ void NewgroundsURLLoader_load(NewgroundsURLLoader *self, const char *volatile pa
 		V_EventDispatcher_addEventListener(self->_urlLoader, SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)NewgroundsURLLoader_onSecurityError), false, 0, false);
 		Dict_set(NewgroundsURLLoader__loaders, any_obj(self->_urlLoader), any_obj(self));
 		{
-			As3Try _try2;
-			bool _try2_pass = false;
-			as3_try_enter(&_try2);
-			if (setjmp(_try2.jb) == 0) {
+			As3Try _try3;
+			bool _try3_pass = false;
+			as3_try_enter(&_try3);
+			if (setjmp(_try3.jb) == 0) {
 				URLLoader_load((URLLoader *)self->_urlLoader, self->_urlRequest);
 				as3_try_leave();
 			}
-			else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-				Error *error = AS3_ANY_TO(Error *, _try2.error, &Error_class);
+			else if (as3_is(any_to_inst(_try3.error), &Error_class)) {
+				Error *error = AS3_ANY_TO(Error *, _try3.error, &Error_class);
 				(void)error;
 				event = SecurityErrorEvent_new(SecurityErrorEvent_SECURITY_ERROR, false, false, AS3_NN(Error *, error)->message, 0);
 				NewgroundsURLLoader_onSecurityError((NewgroundsURLLoader *)self, event);
 			}
 			else
-				_try2_pass = true; /* no catch for this error: on to the next try, after finally */
-			if (_try2_pass)
-				as3_throw(_try2.error);
+				_try3_pass = true; /* no catch for this error: on to the next try, after finally */
+			if (_try3_pass)
+				as3_throw(_try3.error);
 		}
 	}
 }

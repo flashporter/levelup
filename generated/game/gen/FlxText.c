@@ -43,11 +43,18 @@ FlxText *FlxText_new(Number param1, Number param2, uint32_t param3, uint32_t par
 
 void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, uint32_t param4, const char *param5, uint32_t param6, const char *param7, uint32_t param8, const char *param9, Number param10)
 {
-	Number _t1;
+	FlxText *_t1;
+	FlxText *_t2;
+	FlxText *_t3;
+	FlxText *_t4;
+	TextField *_t5;
+	TextFormat *_t6;
+	FlxText *_t7;
+	Number _t8;
 	SUPER(FlxCore_ctor((FlxCore *)self));
-	self->_ox = (self->x = param1);
-	self->_oy = (self->y = param2);
-	self->_oa = (self->angle = param10);
+	_t1 = self, AS3_NN(FlxText *, _t1)->_ox = (self->x = param1);
+	_t2 = self, AS3_NN(FlxText *, _t2)->_oy = (self->y = param2);
+	_t3 = self, AS3_NN(FlxText *, _t3)->_oa = (self->angle = param10);
 	self->width = param3;
 	self->height = param4;
 	if (param7 == NULL) {
@@ -56,18 +63,18 @@ void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, 
 	if (param5 == NULL) {
 		param5 = "";
 	}
-	AS3_STORE_FIELD(TextField *, self, self->_tf, TextField_new());
+	_t4 = self, AS3_STORE_FIELD(TextField *, AS3_NN(FlxText *, _t4), AS3_NN(FlxText *, _t4)->_tf, TextField_new());
 	V_DisplayObject_set_width(self->_tf, (Number)(self->width));
 	V_DisplayObject_set_height(self->_tf, (Number)(self->height));
 	AS3_NN(TextField *, self->_tf)->embedFonts = true;
 	AS3_NN(TextField *, self->_tf)->selectable = false;
 	AS3_NN(TextField *, self->_tf)->sharpness = 100;
-	TextField_set_defaultTextFormat(self->_tf, TextFormat_new(param7, any_num(param8), any_num(param6), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, param9, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t5 = self->_tf, TextField_set_defaultTextFormat(_t5, (_t6 = TextFormat_new(param7, any_num(param8), any_num(param6), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, param9, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	TextField_set_text(self->_tf, param5);
-	AS3_STORE_FIELD(Matrix *, self, self->_mtx, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
+	_t7 = self, AS3_STORE_FIELD(Matrix *, AS3_NN(FlxText *, _t7), AS3_NN(FlxText *, _t7)->_mtx, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
 	Matrix_translate((Matrix *)self->_mtx, (-(Number)(AS3_SAR((int32_t)(self->width), 1))), (-(Number)(AS3_SAR((int32_t)(self->height), 1))));
 	Matrix_rotate((Matrix *)self->_mtx, ((Math_PI * 2) * (((Number)self->angle / 360))));
-	_t1 = (as3_floor(self->x) + (AS3_SAR((int32_t)(self->width), 1))), Matrix_translate((Matrix *)self->_mtx, _t1, (as3_floor(self->y) + (AS3_SAR((int32_t)(self->height), 1))));
+	_t8 = (as3_floor(self->x) + (AS3_SAR((int32_t)(self->width), 1))), Matrix_translate((Matrix *)self->_mtx, _t8, (as3_floor(self->y) + (AS3_SAR((int32_t)(self->height), 1))));
 }
 
 void FlxText_setColor(FlxText *self, uint32_t param1)
@@ -96,6 +103,7 @@ void FlxText_update(FlxText *self)
 	Number _loc3_ = NAN;
 	Point *_loc1_ = NULL;
 	Number _t1;
+	FlxText *_t2;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc3_ = NAN;
@@ -106,7 +114,7 @@ void FlxText_update(FlxText *self)
 		self->_dirty = false;
 		_loc2_ = TextField_getLineMetrics((TextField *)self->_tf, 0);
 		_loc3_ = (_t1 = AS3_NN(TextLineMetrics *, _loc2_)->x, (_t1 - as3_floor(AS3_NN(TextLineMetrics *, _loc2_)->x)));
-		AS3_STORE_FIELD(Matrix *, self, self->_mtx, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
+		_t2 = self, AS3_STORE_FIELD(Matrix *, AS3_NN(FlxText *, _t2), AS3_NN(FlxText *, _t2)->_mtx, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
 		Matrix_translate((Matrix *)self->_mtx, (-(Number)(AS3_SAR((int32_t)(self->width), 1))), (-(Number)(AS3_SAR((int32_t)(self->height), 1))));
 		Matrix_rotate((Matrix *)self->_mtx, ((Math_PI * 2) * (((Number)self->angle / 360))));
 		Matrix_translate((Matrix *)self->_mtx, ((_loc3_ + _loc1_->x) + (AS3_SAR((int32_t)(self->width), 1))), (_loc1_->y + (AS3_SAR((int32_t)(self->height), 1))));

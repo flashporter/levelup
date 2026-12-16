@@ -104,9 +104,10 @@ void GathOiler_ctor(GathOiler *self, int32_t param1, int32_t param2)
 
 void GathOiler_anim_callback(GathOiler *self, const char *param1, int32_t param2, int32_t param3)
 {
+	Point *_t1;
 	AS3_SELF(self);
 	if (param2 == 5) {
-		self->velocity->x = (170 * ((((Number)(int32_t)(FlxSprite_get_facing((FlxSprite *)self)) * 2) - 1)));
+		_t1 = self->velocity, _t1->x = (170 * ((((Number)(int32_t)(FlxSprite_get_facing((FlxSprite *)self)) * 2) - 1)));
 	}
 }
 

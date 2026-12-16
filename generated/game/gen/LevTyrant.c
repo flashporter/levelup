@@ -74,12 +74,13 @@ void LevTyrant_ctor(LevTyrant *self, int32_t param1, int32_t param2)
 
 void LevTyrant_update(LevTyrant *self)
 {
+	LevTyrant *_t1;
 	AS3_SELF(self);
 	if (FlxCore_onScreen((FlxCore *)self)) {
 		self->m_shoot_timer -= FlxG_elapsed;
 		if (self->m_shoot_timer <= 0) {
 			FlxSprite_play((FlxSprite *)self, "shoot", false);
-			self->m_shoot_timer = (1 + (Math_random() * 0.3));
+			_t1 = self, AS3_NN(LevTyrant *, _t1)->m_shoot_timer = (1 + (Math_random() * 0.3));
 		}
 		SUPER(FlxSprite_update((FlxSprite *)self));
 	}

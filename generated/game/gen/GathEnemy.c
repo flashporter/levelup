@@ -85,11 +85,13 @@ GathEnemy *GathEnemy_new(const void *param1, int32_t param2, int32_t param3, boo
 
 void GathEnemy_ctor(GathEnemy *self, const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7, uint32_t param8)
 {
+	GathEnemy *_t1;
+	GathEnemy *_t2;
 	SUPER(GathSprite_ctor((GathSprite *)self, param1, AS3_INT(((Number)param2 * 16)), AS3_INT(((Number)param3 * 16)), param4, param5, param6, param7, ""));
 	self->health = self->m_health_max;
 	self->SIZE = self->MEDIUM;
-	AS3_STORE_FIELD(FlxArray *, self, self->m_spoils, FlxArray_new());
-	AS3_STORE_FIELD(GathTargetInfo *, self, self->m_info, GathTargetInfo_new(self));
+	_t1 = self, AS3_STORE_FIELD(FlxArray *, AS3_NN(GathEnemy *, _t1), AS3_NN(GathEnemy *, _t1)->m_spoils, FlxArray_new());
+	_t2 = self, AS3_STORE_FIELD(GathTargetInfo *, AS3_NN(GathEnemy *, _t2), AS3_NN(GathEnemy *, _t2)->m_info, GathTargetInfo_new(self));
 	GathTargetInfo_hide((GathTargetInfo *)self->m_info);
 	AS3_STORE_FIELD(GathGameState *, self, self->level, AS3_AS((void *)FlxG_state, GathGameState));
 }

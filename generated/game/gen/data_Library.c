@@ -75,20 +75,20 @@ void data_Library_ctor(data_Library *self)
 As3List *data_Library_get_TriggerList(void)
 {
 	As3Bytes *_loc1_ = NULL;
-	_loc1_ = ((As3Bytes *)any_to_obj(as3_newv(data_Library_events_data, 0, NULL)));
+	_loc1_ = (As3Bytes *)as3_as(any_to_inst(as3_newv(data_Library_events_data, 0, NULL)), &As3Bytes_class);
 	dyn_set_site(&_dx1, NULL, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
 	dyn_set_site(&_dx2, NULL, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
-	return Xml_child(Xml_parse(As3Bytes_readUTFBytes(_loc1_, AS3_NN(As3Bytes *, _loc1_)->length)), "triggers");
+	return Xml_child(Xml_parseStrict(As3Bytes_readUTFBytes(_loc1_, AS3_NN(As3Bytes *, _loc1_)->length)), "triggers");
 	return NULL;
 }
 
 As3List *data_Library_get_HintList(void)
 {
 	As3Bytes *_loc1_ = NULL;
-	_loc1_ = ((As3Bytes *)any_to_obj(as3_newv(data_Library_events_data, 0, NULL)));
+	_loc1_ = (As3Bytes *)as3_as(any_to_inst(as3_newv(data_Library_events_data, 0, NULL)), &As3Bytes_class);
 	dyn_set_site(&_dx3, NULL, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
 	dyn_set_site(&_dx4, NULL, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
-	return Xml_child(Xml_parse(As3Bytes_readUTFBytes(_loc1_, AS3_NN(As3Bytes *, _loc1_)->length)), "hints");
+	return Xml_child(Xml_parseStrict(As3Bytes_readUTFBytes(_loc1_, AS3_NN(As3Bytes *, _loc1_)->length)), "hints");
 	return NULL;
 }
 

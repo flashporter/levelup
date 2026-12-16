@@ -80,8 +80,10 @@ LevComp *LevComp_new(int32_t param1, int32_t param2)
 void LevComp_ctor(LevComp *self, int32_t param1, int32_t param2)
 {
 	FlxSprite *_loc3_ = NULL;
-	uint32_t _i1;
-	As3List *_l1;
+	LevComp *_t1;
+	uint32_t _i2;
+	As3List *_l2;
+	LevComp *_t3;
 	AS3_STORE_FIELD(As3List *, self, self->m_level_data, List_new());
 	_loc3_ = NULL;
 	SUPER(LevNPC_ctor((LevNPC *)self, "Comp", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_computer_)), (int32_t)(uint32_t)(((int64_t)param1 - 6)), (int32_t)(uint32_t)(((int64_t)param2 - 4)), 216, 133, 0, NULL, true));
@@ -95,20 +97,20 @@ void LevComp_ctor(LevComp *self, int32_t param1, int32_t param2)
 	FlxSprite_addAnimation((FlxSprite *)self, "stop", LIST(any_num(0)), 0, true);
 	FlxSprite_play((FlxSprite *)self, "waiting", false);
 	self->m_idle = false;
-	AS3_STORE_FIELD(FlxArray *, self, self->m_mini_screens, FlxArray_new());
+	_t1 = self, AS3_STORE_FIELD(FlxArray *, AS3_NN(LevComp *, _t1), AS3_NN(LevComp *, _t1)->m_mini_screens, FlxArray_new());
 	FlxArray_add((FlxArray *)self->m_mini_screens, any_obj(FlxSprite_new(NULL, AS3_INT(((self->x + 4) - 68)), AS3_INT(((self->y + 30) - 29)), false, false, 20, 4, 4294967295u)));
 	FlxArray_add((FlxArray *)self->m_mini_screens, any_obj(FlxSprite_new(NULL, AS3_INT(((self->x + 2) - 68)), AS3_INT(((self->y + 61) - 29)), false, false, 20, 4, 4294967295u)));
 	FlxArray_add((FlxArray *)self->m_mini_screens, any_obj(FlxSprite_new(NULL, AS3_INT(((self->x + 3) - 68)), AS3_INT(((self->y + 92) - 29)), false, false, 20, 4, 4294967295u)));
 	FlxArray_add((FlxArray *)self->m_mini_screens, any_obj(FlxSprite_new(NULL, AS3_INT(((self->x + 184) - 68)), AS3_INT(((self->y + 50) - 29)), false, false, 20, 4, 4294967295u)));
 	FlxArray_add((FlxArray *)self->m_mini_screens, any_obj(FlxSprite_new(NULL, AS3_INT(((self->x + 182) - 68)), AS3_INT(((self->y + 19) - 29)), false, false, 20, 4, 4294967295u)));
-	for (_l1 = any_values(any_obj(self->m_mini_screens)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-		if (!list_has_item(_l1, _i1))
+	for (_l2 = any_values(any_obj(self->m_mini_screens)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		if (!list_has_item(_l2, _i2))
 			continue;
-		_loc3_ = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
+		_loc3_ = AS3_ITEM_TO(FlxSprite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &FlxSprite_class);
 		AS3_NN(FlxSprite *, _loc3_)->angle = (-6);
 		(AS3_NN(FlxSprite *, _loc3_)->scale)->x = 0;
 	}
-	AS3_STORE_FIELD(FlxText *, self, self->m_percentage, FlxText_new(((self->x + 53) - 68), ((self->y + 21) - 29), 124, 72, "000%", 3140747059u, NULL, 7, "left", (-4)));
+	_t3 = self, AS3_STORE_FIELD(FlxText *, AS3_NN(LevComp *, _t3), AS3_NN(LevComp *, _t3)->m_percentage, FlxText_new(((self->x + 53) - 68), ((self->y + 21) - 29), 124, 72, "000%", 3140747059u, NULL, 7, "left", (-4)));
 	V_FlxText_setText(self->m_percentage, "C:/> Memrest.exe", false);
 }
 

@@ -53,30 +53,35 @@ void LevHUDMainMenu_ctor(LevHUDMainMenu *self)
 	Any _loc3_ = ANY_UNDEF;
 	const char *_loc1_ = NULL;
 	int32_t _loc2_ = 0;
-	Any _t1;
-	Any _t2;
+	LevHUDMainMenu *_t1;
+	LevHUDMainMenu *_t2;
 	Any _t3;
 	Any _t4;
 	Any _t5;
-	uint32_t _i6;
-	As3List *_l6;
+	Any _t6;
+	Any _t7;
+	uint32_t _i8;
+	As3List *_l8;
+	LevHUDMainMenu *_t9;
+	LevHUDMainMenu *_t10;
+	LevHUDMainMenu *_t11;
 	_loc3_ = ANY_UNDEF;
 	SUPER(LevHUDMenu_ctor((LevHUDMenu *)self, NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#1", "MAIN")));
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_more_icon, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_more_icon_)), (int32_t)(uint32_t)(((int64_t)self->X + 4)), AS3_INT((((Number)6 * 21) + 4)), false, false, 18, 18, 4294967295u));
-	AS3_STORE_FIELD(As3List *, self, self->m_sub_menus, (_t1 = any_obj(LevHUDStats_new()), _t2 = any_obj(LevHUDCodex_new()), _t3 = any_obj(LevHUDMenu_new(NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#2", "END DAY"))), _t4 = any_obj(LevHUDMenu_new(NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#3", "LOAD"))), _t5 = any_obj(LevHUDMenu_new(NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#4", "RESTART"))), LIST(_t1, _t2, _t3, _t4, _t5, any_obj(LevHUDMenu_new(NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#5", "    MORE \nGAMES"))))));
+	_t1 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUDMainMenu *, _t1), AS3_NN(LevHUDMainMenu *, _t1)->m_more_icon, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_more_icon_)), (int32_t)(uint32_t)(((int64_t)self->X + 4)), AS3_INT((((Number)6 * 21) + 4)), false, false, 18, 18, 4294967295u));
+	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(LevHUDMainMenu *, _t2), AS3_NN(LevHUDMainMenu *, _t2)->m_sub_menus, (_t3 = any_obj(LevHUDStats_new()), _t4 = any_obj(LevHUDCodex_new()), _t5 = any_obj(LevHUDMenu_new(NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#2", "END DAY"))), _t6 = any_obj(LevHUDMenu_new(NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#3", "LOAD"))), _t7 = any_obj(LevHUDMenu_new(NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#4", "RESTART"))), LIST(_t3, _t4, _t5, _t6, _t7, any_obj(LevHUDMenu_new(NativeText_lang("LevHUDMainMenu.LevHUDMainMenu#5", "    MORE \nGAMES"))))));
 	_loc1_ = "";
 	self->m_length = (int32_t)(AS3_NN(As3List *, self->m_sub_menus)->length);
 	_loc2_ = self->m_length;
-	for (_l6 = self->m_sub_menus, _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
-		if (!list_has_item(_l6, _i6))
+	for (_l8 = self->m_sub_menus, _i8 = 0; _l8 != NULL && _i8 < _l8->length; _i8++) {
+		if (!list_has_item(_l8, _i8))
 			continue;
-		_loc3_ = List_get(_l6, _i6);
+		_loc3_ = List_get(_l8, _i8);
 		_loc1_ = AS3_CAT(_loc1_, AS3_CAT(LevHUDMenu_get_name(((LevHUDMenu *)any_cast(_loc3_, &LevHUDMenu_class))), "\n"));
 		FlxLayer_add((FlxLayer *)self, AS3_ANY_TO(FlxCore *, _loc3_, &FlxCore_class));
 	}
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_bg, LevHUDSprite_new(NULL, self->X, self->Y, false, false, AS3_UINT(self->WIDTH), AS3_UINT(self->HEIGHT), 2281714551u));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_choice_string, LevHUDText_new((Number)(((int64_t)self->X + 1)), (Number)(((int64_t)self->Y + 1)), (uint32_t)(((int64_t)self->WIDTH - 1)), (uint32_t)(((int64_t)self->HEIGHT - 1)), _loc1_, 16777215, NULL, 16, "left", 0, true));
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_choice_pointer, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_pointer_)), (int32_t)(uint32_t)(((int64_t)self->X - 10)), (int32_t)(uint32_t)(((int64_t)self->Y + 4)), true, false, 0, 0, 0));
+	_t9 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUDMainMenu *, _t9), AS3_NN(LevHUDMainMenu *, _t9)->m_bg, LevHUDSprite_new(NULL, self->X, self->Y, false, false, AS3_UINT(self->WIDTH), AS3_UINT(self->HEIGHT), 2281714551u));
+	_t10 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUDMainMenu *, _t10), AS3_NN(LevHUDMainMenu *, _t10)->m_choice_string, LevHUDText_new((Number)(((int64_t)self->X + 1)), (Number)(((int64_t)self->Y + 1)), (uint32_t)(((int64_t)self->WIDTH - 1)), (uint32_t)(((int64_t)self->HEIGHT - 1)), _loc1_, 16777215, NULL, 16, "left", 0, true));
+	_t11 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUDMainMenu *, _t11), AS3_NN(LevHUDMainMenu *, _t11)->m_choice_pointer, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_pointer_)), (int32_t)(uint32_t)(((int64_t)self->X - 10)), (int32_t)(uint32_t)(((int64_t)self->Y + 4)), true, false, 0, 0, 0));
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_bg);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_more_icon);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_choice_string);

@@ -72,8 +72,9 @@ GathPickup *GathPickup_new(const void *param1, int32_t param2, int32_t param3, b
 void GathPickup_ctor(GathPickup *self, const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7)
 {
 	int32_t _loc8_ = 0;
+	GathPickup *_t1;
 	SUPER(GathSprite_ctor((GathSprite *)self, param1, param2, param3, param4, param5, param6, param7, ""));
-	AS3_STORE_FIELD(FlxArray *, self, self->m_gibs, FlxArray_new());
+	_t1 = self, AS3_STORE_FIELD(FlxArray *, AS3_NN(GathPickup *, _t1), AS3_NN(GathPickup *, _t1)->m_gibs, FlxArray_new());
 	_loc8_ = 0;
 	while (_loc8_ < 20) {
 		FlxArray_add((FlxArray *)self->m_gibs, any_obj(GathPickupMote_new()));
@@ -83,12 +84,13 @@ void GathPickup_ctor(GathPickup *self, const void *param1, int32_t param2, int32
 
 void GathPickup_spawn(GathPickup *self)
 {
+	Point *_t1;
 	AS3_SELF(self);
 	self->drag->x = 10;
 	self->drag->y = 100;
 	self->acceleration->y = 130;
 	self->velocity->y = (-100);
-	self->velocity->x = (30 - (Math_random() * 60));
+	_t1 = self->velocity, _t1->x = (30 - (Math_random() * 60));
 }
 
 bool GathPickup_hitFloor(GathPickup *self)

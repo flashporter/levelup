@@ -191,15 +191,17 @@ void LevAchievements_restoreMedals(LevAchievements *self)
 	Number _loc3_ = NAN;
 	NewgroundsAPIMedal *_loc4_ = NULL;
 	int32_t _loc1_ = 0;
-	const char *_t1;
-	const char *_t2;
+	LevAchievements *_t1;
+	LevAchievements *_t2;
+	const char *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc3_ = 0;
 	_loc4_ = NULL;
 	self->restore = true;
-	AS3_STORE_FIELD(SharedObject *, self, self->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
-	AS3_STORE_FIELD(As3List *, self, self->portal_data, ((As3List *)any_to_obj(dyn_callv_site(&_dx2, &LevAchievements_class, dyn_get_site(&_dx1, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats"), "slice", 0, NULL))));
+	_t1 = self, AS3_STORE_FIELD(SharedObject *, AS3_NN(LevAchievements *, _t1), AS3_NN(LevAchievements *, _t1)->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
+	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(LevAchievements *, _t2), AS3_NN(LevAchievements *, _t2)->portal_data, ((As3List *)any_to_obj(dyn_callv_site(&_dx2, &LevAchievements_class, dyn_get_site(&_dx1, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats"), "slice", 0, NULL))));
 	if (self->portal_data == NULL) {
 		return;
 	}
@@ -212,7 +214,7 @@ void LevAchievements_restoreMedals(LevAchievements *self)
 			if (any_to_bool(List_get(self->portal_data, AS3_INT(_loc3_)))) {
 				List_push(AS3_NN(As3List *, _loc2_), any_obj(Dict_of(2, "name", List_get(self->m_portal_titles, AS3_INT(_loc3_)), "value", any_num(1))));
 				FlxG_log(AS3_CAT(any_to_str(List_get(self->m_portal_titles, AS3_INT(_loc3_))), " resent:", any_String(List_get(self->portal_data, AS3_INT(_loc3_)))));
-				_t1 = any_String(List_get(self->m_portal_strings, AS3_INT(_loc3_))), _t2 = any_String(List_get(self->m_portal_titles, AS3_INT(_loc3_))), LevAchievements_addMedalPopup((LevAchievements *)self, _t1, _t2, any_String(List_get(self->m_portal_descriptions, AS3_INT(_loc3_))));
+				_t3 = any_String(List_get(self->m_portal_strings, AS3_INT(_loc3_))), _t4 = any_String(List_get(self->m_portal_titles, AS3_INT(_loc3_))), LevAchievements_addMedalPopup((LevAchievements *)self, _t3, _t4, any_String(List_get(self->m_portal_descriptions, AS3_INT(_loc3_))));
 			}
 			_loc3_--;
 		}
@@ -312,6 +314,8 @@ void LevAchievements_logPortalAchive(LevAchievements *self, const char *param1)
 	int32_t _loc2_ = 0;
 	const char *_t1;
 	const char *_t2;
+	LevAchievements *_t3;
+	Any _t4;
 	AS3_SELF(self);
 	_loc2_ = (-1);
 	_loc2_ = List_indexOf(AS3_NN(As3List *, self->m_portal_strings), any_str(param1));
@@ -323,8 +327,8 @@ void LevAchievements_logPortalAchive(LevAchievements *self, const char *param1)
 		dyn_callv_site(&_dx7, &LevAchievements_class, dyn_get_site(&_dx6, &LevAchievements_class, AS3_NN(FlxKong *, FlxG_kong)->kongregate, "stats"), "submit", 2, (Any[]){List_get(self->m_portal_titles, _loc2_), any_num(1)});
 		_t1 = any_String(List_get(self->m_portal_strings, _loc2_)), _t2 = any_String(List_get(self->m_portal_titles, _loc2_)), LevAchievements_addMedalPopup((LevAchievements *)self, _t1, _t2, any_String(List_get(self->m_portal_descriptions, _loc2_)));
 	}
-	AS3_STORE_FIELD(SharedObject *, self, self->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
-	dyn_set_site(&_dx8, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats", any_obj(List_slice(AS3_NN(As3List *, self->portal_data), 0, 16777215)));
+	_t3 = self, AS3_STORE_FIELD(SharedObject *, AS3_NN(LevAchievements *, _t3), AS3_NN(LevAchievements *, _t3)->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
+	_t4 = AS3_NN(SharedObject *, self->portal_save)->data, dyn_set_site(&_dx8, &LevAchievements_class, _t4, "stats", any_obj(List_slice(AS3_NN(As3List *, self->portal_data), 0, 16777215)));
 	SharedObject_flush((SharedObject *)self->portal_save, 0);
 }
 
@@ -543,10 +547,12 @@ void LevAchievements_set_stat_air_time(LevAchievements *self, Number param1)
 
 void LevAchievements_initSO(LevAchievements *self)
 {
+	LevAchievements *_t1;
+	Any _t2;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(SharedObject *, self, self->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
+	_t1 = self, AS3_STORE_FIELD(SharedObject *, AS3_NN(LevAchievements *, _t1), AS3_NN(LevAchievements *, _t1)->portal_save, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("LevUpMedals", NULL, false)));
 	if (any_is_null(dyn_get_site(&_dx12, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats"))) {
-		dyn_set_site(&_dx13, &LevAchievements_class, AS3_NN(SharedObject *, self->portal_save)->data, "stats", any_obj(List_slice(AS3_NN(As3List *, self->portal_data), 0, 16777215)));
+		_t2 = AS3_NN(SharedObject *, self->portal_save)->data, dyn_set_site(&_dx13, &LevAchievements_class, _t2, "stats", any_obj(List_slice(AS3_NN(As3List *, self->portal_data), 0, 16777215)));
 	}
 	SharedObject_flush((SharedObject *)self->portal_save, 0);
 	V_EventDispatcher_addEventListener(FlxG_state, Event_ADDED_TO_STAGE, any_fn(self, (void *)LevAchievements_init), false, 0, false);

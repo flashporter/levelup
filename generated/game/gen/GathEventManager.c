@@ -53,12 +53,15 @@ GathEventManager *GathEventManager_new(const void *param1, Any param2)
 
 void GathEventManager_ctor(GathEventManager *self, const void *param1, Any param2)
 {
+	GathEventManager *_t1;
+	GathEventManager *_t2;
+	GathEventManager *_t3;
 	SUPER(FlxCore_ctor((FlxCore *)self));
 	GathEventManager_entity_index = any_obj(Dict_new());
-	AS3_STORE_FIELD(As3List *, self, self->m_data_stack, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->m_event_data, XmlList_child(Xml_child(GathEventManager_toXML(param1), "scenes"), "*"));
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(GathEventManager *, _t1), AS3_NN(GathEventManager *, _t1)->m_data_stack, List_new());
+	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(GathEventManager *, _t2), AS3_NN(GathEventManager *, _t2)->m_event_data, XmlList_child(Xml_child(GathEventManager_toXML(param1), "scenes"), "*"));
 	AS3_STORE_WB_ANY(self->m_callback, param2);
-	AS3_STORE_FIELD(As3List *, self, self->NPC_LIST, XmlList_child(Xml_child(GathEventManager_toXML(param1), "npcs"), "*"));
+	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(GathEventManager *, _t3), AS3_NN(GathEventManager *, _t3)->NPC_LIST, XmlList_child(Xml_child(GathEventManager_toXML(param1), "npcs"), "*"));
 }
 
 void GathEventManager_registerEntity(GathSprite *param1, const char *param2)
@@ -82,10 +85,10 @@ void GathEventManager_registerPC(GathPlayer *param1)
 As3Xml *GathEventManager_toXML(const void *param1)
 {
 	As3Bytes *_loc2_ = NULL;
-	_loc2_ = ((As3Bytes *)any_to_obj(as3_newv(param1, 0, NULL)));
+	_loc2_ = (As3Bytes *)as3_as(any_to_inst(as3_newv(param1, 0, NULL)), &As3Bytes_class);
 	dyn_set_site(&_dx1, &GathEventManager_class, any_class(as3_builtin_class("XML")), "prettyPrinting", any_bool(false));
 	dyn_set_site(&_dx2, &GathEventManager_class, any_class(as3_builtin_class("XML")), "ignoreWhitespace", any_bool(true));
-	return Xml_parse(As3Bytes_readUTFBytes(_loc2_, AS3_NN(As3Bytes *, _loc2_)->length));
+	return Xml_parseStrict(As3Bytes_readUTFBytes(_loc2_, AS3_NN(As3Bytes *, _loc2_)->length));
 	return NULL;
 }
 
@@ -294,7 +297,7 @@ void GathEventManager_event_case(GathEventManager *self, const char *param1, con
 	_loc4_ = 0;
 	_loc5_ = 0;
 	_loc6_ = false;
-	_loc7_ = RegExp_new(any_str("\\w"), "");
+	_loc7_ = RegExp_new(any_str("\\w"), any_str(""));
 	_loc8_ = List_new();
 	if (RegExp_test((RegExp *)_loc7_, param1)) {
 		FlxG_log(AS3_CAT("first value is dynamic ", param1));
@@ -349,9 +352,10 @@ void GathEventManager_event_case(GathEventManager *self, const char *param1, con
 
 void GathEventManager_event_end(GathEventManager *self)
 {
+	GathEventManager *_t1;
 	AS3_SELF(self);
 	if (!any_is_null(List_get(self->m_data_stack, 0))) {
-		AS3_STORE_FIELD(As3List *, self, self->m_data_stack, List_new());
+		_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(GathEventManager *, _t1), AS3_NN(GathEventManager *, _t1)->m_data_stack, List_new());
 	}
 	FlxG_log("post event end");
 	if ((AS3_NN(GathHUD *, AS3_NN(GathPlayer *, GathEventManager_PC)->hud)->events != NULL) && AS3_NN(GathHUDEvent *, AS3_NN(GathHUD *, AS3_NN(GathPlayer *, GathEventManager_PC)->hud)->events)->visible) {
@@ -402,10 +406,11 @@ void GathEventManager_loadBlock(GathEventManager *self, int32_t param1)
 
 void GathEventManager_update(GathEventManager *self)
 {
+	const char *_t1;
 	AS3_SELF(self);
 	if (self->m_wait_timer > 0) {
 		self->m_wait_timer -= FlxG_elapsed;
-		As3_traceOn ? as3_trace(as3_str_substr(AS3_NN(const char *, as3_num_str(self->m_wait_timer)), 0, 4)) : (void)0;
+		_t1 = as3_str_substr(AS3_NN(const char *, as3_num_str(self->m_wait_timer)), 0, 4), (As3_traceOn ? as3_trace(_t1) : (void)0);
 		if (self->m_wait_timer < 0) {
 			self->m_wait_timer = 0;
 			GathEventManager_run((GathEventManager *)self);
@@ -434,18 +439,20 @@ void GathEventManager_event_music(GathEventManager *self, const char *param1)
 void GathEventManager_loadScript(GathEventManager *self, const char *param1, int32_t param2)
 {
 	As3Xml *_loc3_ = NULL;
-	uint32_t _i1;
-	As3List *_l1;
+	const char *_t1;
+	uint32_t _i2;
+	As3List *_l2;
+	const char *_t7;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	if (self->m_event_data == NULL) {
 		As3_traceOn ? as3_trace("error, no data") : (void)0;
 	}
-	As3_traceOn ? as3_trace(AS3_CAT("Loading Script: ", param1, " Event No.", as3_num_str(param2))) : (void)0;
-	for (_l1 = self->m_event_data, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-		if (!list_has_item(_l1, _i1))
+	_t1 = AS3_CAT("Loading Script: ", param1, " Event No.", as3_num_str(param2)), (As3_traceOn ? as3_trace(_t1) : (void)0);
+	for (_l2 = self->m_event_data, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		if (!list_has_item(_l2, _i2))
 			continue;
-		_loc3_ = any_to_xml(List_get(_l1, _i1));
+		_loc3_ = any_to_xml(List_get(_l2, _i2));
 		if (as3_streq(Xml_attr(_loc3_, "name"), param1) && (Xml_childAt(_loc3_, "*", param2) != NULL)) {
 			List_unshift(AS3_NN(As3List *, self->m_data_stack), any_obj(GathEvent_new(Xml_child(Xml_childAt(_loc3_, "*", param2), "*"))));
 			if ((int32_t)AS3_NN(As3List *, Xml_attributes(_loc3_))->length == 1) {
@@ -455,7 +462,7 @@ void GathEventManager_loadScript(GathEventManager *self, const char *param1, int
 			return;
 		}
 	}
-	As3_traceOn ? as3_trace(AS3_CAT("No Script: ", param1, " Event No.", as3_num_str(param2))) : (void)0;
+	_t7 = AS3_CAT("No Script: ", param1, " Event No.", as3_num_str(param2)), (As3_traceOn ? as3_trace(_t7) : (void)0);
 }
 
 void GathEventManager_event_function(GathEventManager *self, As3List *rest)
@@ -552,6 +559,8 @@ void GathEventManager_event_quake(GathEventManager *self, Number param1, Number 
 void GathEventManager_event_image(GathEventManager *self, const char *param1)
 {
 	const void *_loc2_ = NULL;
+	GathEventManager *_t1;
+	Point *_t2;
 	AS3_SELF(self);
 	if (self->image_object != NULL) {
 		V_FlxCore_kill(self->image_object);
@@ -561,8 +570,8 @@ void GathEventManager_event_image(GathEventManager *self, const char *param1)
 		return;
 	}
 	_loc2_ = any_to_classref(dyn_index_in(&GathEventManager_class, any_class(&data_Library_class), any_str(param1)));
-	AS3_STORE_FIELD(FlxSprite *, self, self->image_object, FlxSprite_new(_loc2_, 0, 0, false, false, 0, 0, 0));
-	(AS3_NN(FlxSprite *, self->image_object)->scrollFactor)->x = ((AS3_NN(FlxSprite *, self->image_object)->scrollFactor)->y = 0);
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(GathEventManager *, _t1), AS3_NN(GathEventManager *, _t1)->image_object, FlxSprite_new(_loc2_, 0, 0, false, false, 0, 0, 0));
+	_t2 = AS3_NN(FlxSprite *, self->image_object)->scrollFactor, _t2->x = ((AS3_NN(FlxSprite *, self->image_object)->scrollFactor)->y = 0);
 	FlxLayer_add((FlxLayer *)(AS3_NN(GathPlayer *, GathEventManager_PC)->hud), (FlxCore *)self->image_object);
 	GathEventManager_run((GathEventManager *)self);
 }
@@ -593,8 +602,9 @@ void GathEventManager_event_wait(GathEventManager *self, Number param1)
 
 void GathEventManager_event_start(GathEventManager *self, const char *param1, int32_t param2)
 {
+	GathEventManager *_t1;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(As3List *, self, self->m_data_stack, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(GathEventManager *, _t1), AS3_NN(GathEventManager *, _t1)->m_data_stack, List_new());
 	GathEventManager_loadScript((GathEventManager *)self, param1, param2);
 }
 

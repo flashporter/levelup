@@ -61,8 +61,9 @@ LevCam *LevCam_new(void)
 
 void LevCam_ctor(LevCam *self)
 {
+	LevCam *_t1;
 	SUPER(FlxCore_ctor((FlxCore *)self));
-	AS3_STORE_FIELD(As3List *, self, self->m_nodes, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(LevCam *, _t1), AS3_NN(LevCam *, _t1)->m_nodes, List_new());
 	LevCam_m_old_track = FlxG_followTarget;
 }
 
@@ -132,9 +133,10 @@ void LevCam_update(LevCam *self)
 
 void LevCam_kill(LevCam *self)
 {
+	LevCam *_t1;
 	AS3_SELF(self);
 	if (!self->dead) {
-		AS3_STORE_FIELD(As3List *, self, self->m_nodes, List_new());
+		_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(LevCam *, _t1), AS3_NN(LevCam *, _t1)->m_nodes, List_new());
 		FlxG_follow(LevCam_m_old_track, 1);
 	}
 	SUPER(FlxCore_kill((FlxCore *)self));

@@ -35,6 +35,7 @@ FlxCore *FlxCore_new(void)
 
 void FlxCore_ctor(FlxCore *self)
 {
+	FlxCore *_t1;
 	/* super() */ (void)0;
 	self->exists = true;
 	self->active = true;
@@ -44,7 +45,7 @@ void FlxCore_ctor(FlxCore *self)
 	self->y = 0;
 	self->width = 0;
 	self->height = 0;
-	AS3_STORE_FIELD(Point *, self, self->scrollFactor, Point_alloc(1, 1));
+	_t1 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxCore *, _t1), AS3_NN(FlxCore *, _t1)->scrollFactor, Point_alloc(1, 1));
 	self->_flicker = false;
 	self->_flickerTimer = (-1);
 }
@@ -107,11 +108,13 @@ void FlxCore_kill(FlxCore *self)
 
 void FlxCore_getScreenXY(FlxCore *self, Point *param1)
 {
-	Number _t1;
+	Point *_t1;
 	Number _t2;
+	Point *_t3;
+	Number _t4;
 	AS3_SELF(self);
-	param1->x = (_t1 = as3_floor(self->x), (_t1 + as3_floor((FlxG_scroll->x * self->scrollFactor->x))));
-	param1->y = (_t2 = as3_floor(self->y), (_t2 + as3_floor((FlxG_scroll->y * self->scrollFactor->y))));
+	_t1 = param1, _t1->x = (_t2 = as3_floor(self->x), (_t2 + as3_floor((FlxG_scroll->x * self->scrollFactor->x))));
+	_t3 = param1, _t3->y = (_t4 = as3_floor(self->y), (_t4 + as3_floor((FlxG_scroll->y * self->scrollFactor->y))));
 }
 
 bool FlxCore_hitFloor(FlxCore *self)

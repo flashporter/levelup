@@ -52,19 +52,28 @@ LevHUDStats *LevHUDStats_new(void)
 void LevHUDStats_ctor(LevHUDStats *self)
 {
 	FlxSprite *_loc1_ = NULL;
-	uint32_t _i1;
-	As3List *_l1;
+	LevHUDStats *_t1;
+	LevHUDStats *_t2;
+	LevHUDStats *_t3;
+	LevHUDStats *_t4;
+	LevHUDStats *_t5;
+	LevHUDStats *_t6;
+	LevHUDStats *_t7;
+	LevHUDStats *_t8;
+	LevHUDStats *_t9;
+	uint32_t _i10;
+	As3List *_l10;
 	_loc1_ = NULL;
 	SUPER(LevHUDMenu_ctor((LevHUDMenu *)self, NativeText_lang("LevHUDStats.LevHUDStats#1", "STATS")));
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_bg, LevHUDSprite_new(NULL, self->X, self->Y, false, false, AS3_UINT(self->WIDTH), (uint32_t)(((int64_t)self->HEIGHT - 1)), 2281714551u));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_text_col0, LevHUDText_new((Number)(((int64_t)self->X + 57)), (Number)(((int64_t)self->Y + 1)), (uint32_t)(((int64_t)self->WIDTH + 60)), 64, "", 16777215, NULL, 8, "left", 0, false));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_text_col1, LevHUDText_new((Number)(((int64_t)self->X + 57)), (Number)(((int64_t)self->Y + 12)), (uint32_t)(((int64_t)self->WIDTH + 60)), 64, "", 16777215, NULL, 8, "left", 0, false));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_text_col2, LevHUDText_new((Number)(((int64_t)self->X + 1)), (Number)(((int64_t)self->Y + 64)), (uint32_t)(((int64_t)self->WIDTH - 1)), (uint32_t)(((int64_t)self->HEIGHT - 56)), "", 16777215, NULL, 8, NULL, 0, false));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_text_col3, LevHUDText_new((Number)(((int64_t)self->X + 1)), (Number)(((int64_t)self->Y + 115)), (uint32_t)(((int64_t)self->WIDTH - 1)), (uint32_t)(((int64_t)self->HEIGHT - 112)), "", 16777215, NULL, 8, NULL, 0, false));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_text_col4, LevHUDText_new((Number)(((int64_t)self->X + 198)), (Number)(((int64_t)self->Y + 12)), 40, (uint32_t)(((int64_t)self->HEIGHT - 112)), "", 16777215, NULL, 8, NULL, 0, false));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_text_col5, LevHUDText_new((Number)(((int64_t)self->X + 138)), (Number)(((int64_t)self->Y + 64)), (uint32_t)(((int64_t)self->WIDTH - 1)), (uint32_t)(((int64_t)self->HEIGHT - 56)), "", 16777215, NULL, 8, NULL, 0, false));
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_face_pic, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_lev_faces_)), (int32_t)(uint32_t)(((int64_t)self->X + 4)), (int32_t)(uint32_t)(((int64_t)self->Y + 4)), true, false, 48, 48, 0));
-	AS3_STORE_FIELD(FlxArray *, self, self->m_skill_icons, FlxArray_new());
+	_t1 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUDStats *, _t1), AS3_NN(LevHUDStats *, _t1)->m_bg, LevHUDSprite_new(NULL, self->X, self->Y, false, false, AS3_UINT(self->WIDTH), (uint32_t)(((int64_t)self->HEIGHT - 1)), 2281714551u));
+	_t2 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUDStats *, _t2), AS3_NN(LevHUDStats *, _t2)->m_text_col0, LevHUDText_new((Number)(((int64_t)self->X + 57)), (Number)(((int64_t)self->Y + 1)), (uint32_t)(((int64_t)self->WIDTH + 60)), 64, "", 16777215, NULL, 8, "left", 0, false));
+	_t3 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUDStats *, _t3), AS3_NN(LevHUDStats *, _t3)->m_text_col1, LevHUDText_new((Number)(((int64_t)self->X + 57)), (Number)(((int64_t)self->Y + 12)), (uint32_t)(((int64_t)self->WIDTH + 60)), 64, "", 16777215, NULL, 8, "left", 0, false));
+	_t4 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUDStats *, _t4), AS3_NN(LevHUDStats *, _t4)->m_text_col2, LevHUDText_new((Number)(((int64_t)self->X + 1)), (Number)(((int64_t)self->Y + 64)), (uint32_t)(((int64_t)self->WIDTH - 1)), (uint32_t)(((int64_t)self->HEIGHT - 56)), "", 16777215, NULL, 8, NULL, 0, false));
+	_t5 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUDStats *, _t5), AS3_NN(LevHUDStats *, _t5)->m_text_col3, LevHUDText_new((Number)(((int64_t)self->X + 1)), (Number)(((int64_t)self->Y + 115)), (uint32_t)(((int64_t)self->WIDTH - 1)), (uint32_t)(((int64_t)self->HEIGHT - 112)), "", 16777215, NULL, 8, NULL, 0, false));
+	_t6 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUDStats *, _t6), AS3_NN(LevHUDStats *, _t6)->m_text_col4, LevHUDText_new((Number)(((int64_t)self->X + 198)), (Number)(((int64_t)self->Y + 12)), 40, (uint32_t)(((int64_t)self->HEIGHT - 112)), "", 16777215, NULL, 8, NULL, 0, false));
+	_t7 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUDStats *, _t7), AS3_NN(LevHUDStats *, _t7)->m_text_col5, LevHUDText_new((Number)(((int64_t)self->X + 138)), (Number)(((int64_t)self->Y + 64)), (uint32_t)(((int64_t)self->WIDTH - 1)), (uint32_t)(((int64_t)self->HEIGHT - 56)), "", 16777215, NULL, 8, NULL, 0, false));
+	_t8 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUDStats *, _t8), AS3_NN(LevHUDStats *, _t8)->m_face_pic, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_lev_faces_)), (int32_t)(uint32_t)(((int64_t)self->X + 4)), (int32_t)(uint32_t)(((int64_t)self->Y + 4)), true, false, 48, 48, 0));
+	_t9 = self, AS3_STORE_FIELD(FlxArray *, AS3_NN(LevHUDStats *, _t9), AS3_NN(LevHUDStats *, _t9)->m_skill_icons, FlxArray_new());
 	FlxArray_add((FlxArray *)self->m_skill_icons, any_obj(LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_skill_icon_)), (int32_t)(uint32_t)(((int64_t)self->X + 13)), 54, true, false, 11, 11, 0)));
 	FlxArray_add((FlxArray *)self->m_skill_icons, any_obj(LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_skill_icon_)), (int32_t)(uint32_t)(((int64_t)self->X + 2)), 54, true, false, 11, 11, 0)));
 	FlxArray_add((FlxArray *)self->m_skill_icons, any_obj(LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_skill_icon_)), (int32_t)(uint32_t)(((int64_t)self->X + 24)), 54, true, false, 11, 11, 0)));
@@ -78,10 +87,10 @@ void LevHUDStats_ctor(LevHUDStats *self)
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_text_col4);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_text_col5);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_face_pic);
-	for (_l1 = any_values(any_obj(self->m_skill_icons)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-		if (!list_has_item(_l1, _i1))
+	for (_l10 = any_values(any_obj(self->m_skill_icons)), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+		if (!list_has_item(_l10, _i10))
 			continue;
-		_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &FlxSprite_class);
+		_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(_l10, _i10), List_getObj(_l10, _i10), &FlxSprite_class);
 		FlxLayer_add((FlxLayer *)self, (FlxCore *)_loc1_);
 		AS3_NN(FlxSprite *, _loc1_)->visible = false;
 	}

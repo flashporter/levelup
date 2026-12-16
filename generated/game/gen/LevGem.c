@@ -73,8 +73,9 @@ LevGem *LevGem_new(const void *param1, int32_t param2, int32_t param3)
 
 void LevGem_ctor(LevGem *self, const void *param1, int32_t param2, int32_t param3)
 {
+	Point *_t1;
 	SUPER(LevSprite_ctor((LevSprite *)self, param1, AS3_INT(((Number)param2 * 16)), AS3_INT(((Number)param3 * 16)), true, false, 0, 0, 0));
-	self->maxVelocity->x = (self->maxVelocity->y = 250);
+	_t1 = self->maxVelocity, _t1->x = (self->maxVelocity->y = 250);
 	self->width = 12;
 	self->height = 12;
 	self->health = 10;
@@ -98,6 +99,7 @@ void LevGem_kill(LevGem *self)
 {
 	FlxEmitter *_loc1_ = NULL;
 	int32_t _loc2_ = 0;
+	LevGem *_t1;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = 0;
@@ -113,7 +115,7 @@ void LevGem_kill(LevGem *self)
 		}
 	}
 	FlxG_play((*((Library_inited ? (void)0 : Library_static_init()), &Library_snd_pickup_)), 1);
-	AS3_STORE_FIELD(FlxEmitter *, self, self->_gibs, ((FlxEmitter *)any_cast(List_get(((As3List *)LevGem_gibs_array), LevGem_cur_gib), &FlxEmitter_class)));
+	_t1 = self, AS3_STORE_FIELD(FlxEmitter *, AS3_NN(LevGem *, _t1), AS3_NN(LevGem *, _t1)->_gibs, ((FlxEmitter *)any_cast(List_get(((As3List *)LevGem_gibs_array), LevGem_cur_gib), &FlxEmitter_class)));
 	AS3_NN(FlxEmitter *, self->_gibs)->x = (self->x + ((Number)self->width / 2));
 	AS3_NN(FlxEmitter *, self->_gibs)->y = (self->y + ((Number)self->height / 2));
 	FlxEmitter_reset((FlxEmitter *)self->_gibs);
@@ -126,9 +128,11 @@ void LevGem_kill(LevGem *self)
 
 void LevGem_load(LevGem *self)
 {
+	Point *_t1;
+	Point *_t2;
 	AS3_SELF(self);
-	self->velocity->x = (self->velocity->y = 0);
-	self->acceleration->x = (self->acceleration->y = 0);
+	_t1 = self->velocity, _t1->x = (self->velocity->y = 0);
+	_t2 = self->acceleration, _t2->x = (self->acceleration->y = 0);
 	self->x = self->m_start_x;
 	self->y = self->m_start_y;
 	AS3_STORE_FIELD(LevPlayer *, self, self->drag_targ, NULL);
@@ -161,12 +165,14 @@ void LevGem_moveToward(LevGem *self, int32_t param1, int32_t param2, int32_t par
 
 void LevGem_respawn(LevGem *self)
 {
+	Point *_t1;
+	Point *_t2;
 	AS3_SELF(self);
 	if (self->dead) {
 		FlxSprite_set_alpha((FlxSprite *)self, 0.5);
 	}
-	self->velocity->x = (self->velocity->y = 0);
-	self->acceleration->x = (self->acceleration->y = 0);
+	_t1 = self->velocity, _t1->x = (self->velocity->y = 0);
+	_t2 = self->acceleration, _t2->x = (self->acceleration->y = 0);
 	self->x = self->m_start_x;
 	self->y = self->m_start_y;
 	AS3_STORE_FIELD(LevPlayer *, self, self->drag_targ, NULL);

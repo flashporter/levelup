@@ -85,14 +85,16 @@ void GathPickupMote_update(GathPickupMote *self)
 
 void GathPickupMote_reset(GathPickupMote *self)
 {
-	int32_t _t1;
+	Point *_t1;
+	int32_t _t2;
+	Point *_t3;
 	AS3_SELF(self);
 	self->visible = true;
 	self->drag->x = 50;
 	self->drag->y = 25;
 	self->acceleration->y = 100;
-	self->velocity->y = (_t1 = (-75), (_t1 + (Math_random() * 95)));
-	self->velocity->x = (100 - (Math_random() * 200));
+	_t1 = self->velocity, _t1->y = (_t2 = (-75), (_t2 + (Math_random() * 95)));
+	_t3 = self->velocity, _t3->x = (100 - (Math_random() * 200));
 }
 
 void GathPickupMote_static_init(void)

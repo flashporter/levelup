@@ -166,6 +166,11 @@ void LevPlayer_ctor(LevPlayer *self)
 	Any _t27;
 	Any _t28;
 	Any _t29;
+	LevPlayer *_t30;
+	LevPlayer *_t31;
+	LevPlayer *_t32;
+	LevPlayer *_t33;
+	LevPlayer *_t34;
 	AS3_STORE_FIELD(As3List *, self, self->m_title_mid, (_t1 = any_str(NativeText_lang("LevPlayer.m_title_mid#1", "Squarian")), _t2 = any_str(NativeText_lang("LevPlayer.m_title_mid#2", "Oblong")), _t3 = any_str(NativeText_lang("LevPlayer.m_title_mid#3", "Trapeziod")), _t4 = any_str(NativeText_lang("LevPlayer.m_title_mid#4", "Polyline")), _t5 = any_str(NativeText_lang("LevPlayer.m_title_mid#5", "Strait Edged")), _t6 = any_str(NativeText_lang("LevPlayer.m_title_mid#6", "Shapeless")), _t7 = any_str(NativeText_lang("LevPlayer.m_title_mid#7", "Bezier")), _t8 = any_str(NativeText_lang("LevPlayer.m_title_mid#8", "Eliptical")), _t9 = any_str(NativeText_lang("LevPlayer.m_title_mid#9", "Curvatious")), LIST(_t1, _t2, _t3, _t4, _t5, _t6, _t7, _t8, _t9, any_str(NativeText_lang("LevPlayer.m_title_mid#10", "Roundite")))));
 	AS3_STORE_FIELD(As3List *, self, self->m_title_start, (_t10 = any_str(NativeText_lang("LevPlayer.m_title_start#1", "Indecisive")), _t11 = any_str(NativeText_lang("LevPlayer.m_title_start#2", "Speedy")), _t12 = any_str(NativeText_lang("LevPlayer.m_title_start#3", "Gracefull")), _t13 = any_str(NativeText_lang("LevPlayer.m_title_start#4", "Self Supporting")), _t14 = any_str(NativeText_lang("LevPlayer.m_title_start#5", "Invincible")), _t15 = any_str(NativeText_lang("LevPlayer.m_title_start#6", "Obsessesive")), _t16 = any_str(NativeText_lang("LevPlayer.m_title_start#7", "Loving")), _t17 = any_str(NativeText_lang("LevPlayer.m_title_start#8", "Curious")), _t18 = any_str(NativeText_lang("LevPlayer.m_title_start#9", "Lazy")), _t19 = any_str(NativeText_lang("LevPlayer.m_title_start#10", "Knowledgable")), LIST(_t10, _t11, _t12, _t13, _t14, _t15, _t16, _t17, _t18, _t19, any_str(NativeText_lang("LevPlayer.m_title_start#11", "Balanced")))));
 	AS3_STORE_FIELD(As3List *, self, self->m_title_end, (_t20 = any_str(NativeText_lang("LevPlayer.m_title_end#1", "Newbie")), _t21 = any_str(NativeText_lang("LevPlayer.m_title_end#2", "Apprentice")), _t22 = any_str(NativeText_lang("LevPlayer.m_title_end#3", "Accolyte")), _t23 = any_str(NativeText_lang("LevPlayer.m_title_end#4", "Adventurer")), _t24 = any_str(NativeText_lang("LevPlayer.m_title_end#5", "Ranger")), _t25 = any_str(NativeText_lang("LevPlayer.m_title_end#6", "Journywoman")), _t26 = any_str(NativeText_lang("LevPlayer.m_title_end#7", "Explorer")), _t27 = any_str(NativeText_lang("LevPlayer.m_title_end#8", "Hero")), _t28 = any_str(NativeText_lang("LevPlayer.m_title_end#9", "Master")), _t29 = any_str(NativeText_lang("LevPlayer.m_title_end#10", "Legend")), LIST(_t20, _t21, _t22, _t23, _t24, _t25, _t26, _t27, _t28, _t29, any_str(NativeText_lang("LevPlayer.m_title_end#11", "Deity")))));
@@ -175,10 +180,10 @@ void LevPlayer_ctor(LevPlayer *self)
 	SUPER(LevEntity_ctor((LevEntity *)self, "Girl", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_char_)), 0, 0, true, true, 0, 0, 0));
 	AS3_STORE_FIELD(const char *, self, self->m_id, "Girl");
 	LevEventManager_registerPC(self);
-	AS3_STORE_FIELD(LevAchievements *, self, self->m_achivements, LevAchievements_new());
+	_t30 = self, AS3_STORE_FIELD(LevAchievements *, AS3_NN(LevPlayer *, _t30), AS3_NN(LevPlayer *, _t30)->m_achivements, LevAchievements_new());
 	LevAchievements_generateKey((LevAchievements *)self->m_achivements);
-	AS3_STORE_FIELD(LevHUD *, self, self->hud, LevHUD_new());
-	AS3_STORE_FIELD(LevCodex *, self, self->codex, LevCodex_new(self->hud));
+	_t31 = self, AS3_STORE_FIELD(LevHUD *, AS3_NN(LevPlayer *, _t31), AS3_NN(LevPlayer *, _t31)->hud, LevHUD_new());
+	_t32 = self, AS3_STORE_FIELD(LevCodex *, AS3_NN(LevPlayer *, _t32), AS3_NN(LevPlayer *, _t32)->codex, LevCodex_new(self->hud));
 	AS3_STORE_FIELD(As3List *, self, self->m_exp, LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0)));
 	AS3_STORE_FIELD(As3List *, self, self->m_level, LIST(any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1)));
 	self->width = 16;
@@ -206,8 +211,8 @@ void LevPlayer_ctor(LevPlayer *self)
 	FlxSprite_addAnimation((FlxSprite *)self, "idle_4", LIST(any_num(74), any_num(75), any_num(76), any_num(77), any_num(78), any_num(79), any_num(80), any_num(76), any_num(77), any_num(78), any_num(79), any_num(80), any_num(81)), 12, false);
 	FlxSprite_addAnimation((FlxSprite *)self, "idle_5", LIST(any_num(67), any_num(68), any_num(69), any_num(70), any_num(71), any_num(70), any_num(69), any_num(71), any_num(72), any_num(73)), 8, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)LevPlayer_anim_callback));
-	AS3_STORE_FIELD(FlxEmitter *, self, self->m_respawn_effect, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 0, 0, NULL, (-2), (-80), 80, (-80), 80, 0, 0, 0, 10, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_par_respawn_)), 30, true, NULL)), FlxEmitter));
-	AS3_STORE_FIELD(LevRadar *, self, self->radar_object, LevRadar_new(AS3_AS((void *)self, LevSprite)));
+	_t33 = self, AS3_STORE_FIELD(FlxEmitter *, AS3_NN(LevPlayer *, _t33), AS3_NN(LevPlayer *, _t33)->m_respawn_effect, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 0, 0, NULL, (-2), (-80), 80, (-80), 80, 0, 0, 0, 10, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_par_respawn_)), 30, true, NULL)), FlxEmitter));
+	_t34 = self, AS3_STORE_FIELD(LevRadar *, AS3_NN(LevPlayer *, _t34), AS3_NN(LevPlayer *, _t34)->radar_object, LevRadar_new(AS3_AS((void *)self, LevSprite)));
 }
 
 void LevPlayer_cheats(LevPlayer *self)
@@ -236,8 +241,8 @@ void LevPlayer_spring(LevPlayer *self)
 
 void LevPlayer_hurt(LevPlayer *self, Number param1)
 {
-	Number _t1;
-	const char *_t2;
+	const char *_t1;
+	LevPlayer *_t2;
 	AS3_SELF(self);
 	param1 -= AS3_INT((((any_to_num(List_get(self->m_level, self->FORTITUDE)) - 1)) * 1.5));
 	if (param1 < 0) {
@@ -245,7 +250,7 @@ void LevPlayer_hurt(LevPlayer *self, Number param1)
 	}
 	if (((!self->m_isDamage && (self->m_stun_timer == 0)) && (self->m_invun_timer <= 0)) && (self->m_damage_timer == 0)) {
 		LevPlayer_set_hp(self, AS3_INT((LevPlayer_get_hp(self) - param1)));
-		_t1 = (AS3_NN(LevAchievements *, self->m_achivements)->stat_total_damage + param1), AS3_NN(LevAchievements *, self->m_achivements)->stat_total_damage = AS3_INT(_t1), _t1;
+		AS3_NN(LevAchievements *, self->m_achivements)->stat_total_damage = AS3_INT((AS3_NN(LevAchievements *, self->m_achivements)->stat_total_damage + param1));
 		if (self->m_hp > 0) {
 			if (param1 > 0) {
 				if (self->m_dash_timer <= 0) {
@@ -266,12 +271,12 @@ void LevPlayer_hurt(LevPlayer *self, Number param1)
 				AS3_NN(LevAchievements *, self->m_achivements)->stat_total_hits += 1;
 				++self->m_chain_hits;
 			} else {
-				FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t2 = NativeText_lang("LevPlayer.hurt#3", "EVADE"), LevFloatingMessage_new(_t2, (FlxSprite *)self, "green", 0, 0)));
+				FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t1 = NativeText_lang("LevPlayer.hurt#3", "EVADE"), LevFloatingMessage_new(_t1, (FlxSprite *)self, "green", 0, 0)));
 			}
 			self->m_damage_timer = self->TIME_DAMAGE;
 		} else {
 			++AS3_NN(LevAchievements *, self->m_achivements)->stat_total_deaths;
-			AS3_STORE_FIELD(FlxEmitter *, self, self->m_death_effect, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 0, 0, NULL, (-3), (-100), 100, (-100), 100, 0, 0, 0, 10, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_par_respawn_)), 70, true, NULL)), FlxEmitter));
+			_t2 = self, AS3_STORE_FIELD(FlxEmitter *, AS3_NN(LevPlayer *, _t2), AS3_NN(LevPlayer *, _t2)->m_death_effect, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 0, 0, NULL, (-3), (-100), 100, (-100), 100, 0, 0, 0, 10, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_par_respawn_)), 70, true, NULL)), FlxEmitter));
 			FlxEmitter_reset((FlxEmitter *)self->m_death_effect);
 			AS3_NN(FlxEmitter *, self->m_death_effect)->x = (self->x + ((Number)self->width / 2));
 			AS3_NN(FlxEmitter *, self->m_death_effect)->y = (self->y + ((Number)self->height / 2));
@@ -304,10 +309,10 @@ void LevPlayer_getGem(LevPlayer *self, LevGem *param1)
 	self->m_gems_in_a_day += LevGem_get_value(param1);
 	LevAchievements_set_stat_best_gems(self->m_achivements, self->m_gems_in_a_day);
 	if (!(AS3_NN(LevGem *, param1)->collected) && (LevGem_get_value(param1) == 1)) {
-		LevAchievements_set_stat_gems(self->m_achivements, (int32_t)(uint32_t)(((int64_t)(LevAchievements_get_stat_gems(self->m_achivements)) + 1)));
+		LevAchievements_set_stat_gems(self->m_achivements, (int32_t)(uint32_t)(((int64_t)(+(LevAchievements_get_stat_gems(self->m_achivements))) + 1)));
 		LevPlayer_updatePercentage((LevPlayer *)self);
 	} else if (LevGem_get_value(param1) == 20) {
-		LevAchievements_set_stat_giant_gems(self->m_achivements, (int32_t)(uint32_t)(((int64_t)(LevAchievements_get_stat_giant_gems(self->m_achivements)) + 1)));
+		LevAchievements_set_stat_giant_gems(self->m_achivements, (int32_t)(uint32_t)(((int64_t)(+(LevAchievements_get_stat_giant_gems(self->m_achivements))) + 1)));
 		LevPlayer_updatePercentage((LevPlayer *)self);
 	}
 	LevPlayer_gainExp((LevPlayer *)self, self->COLLECT, 1);
@@ -511,6 +516,7 @@ void LevPlayer_endEvent(LevPlayer *self)
 
 void LevPlayer_showCode(LevPlayer *self)
 {
+	LevPlayer *_t1;
 	AS3_SELF(self);
 	if (LevPlayer_get_age(self) == 0) {
 		LevAchievements_logPortalAchive((LevAchievements *)self->m_achivements, "DAY_0");
@@ -519,7 +525,7 @@ void LevPlayer_showCode(LevPlayer *self)
 		LevAchievements_logPortalAchive((LevAchievements *)self->m_achivements, "GAME_END");
 	}
 	Mouse_show();
-	AS3_STORE_FIELD(LevCarryOverCode *, self, self->m_code, LevCarryOverCode_new(LevAchievements_generateKey((LevAchievements *)self->m_achivements)));
+	_t1 = self, AS3_STORE_FIELD(LevCarryOverCode *, AS3_NN(LevPlayer *, _t1), AS3_NN(LevPlayer *, _t1)->m_code, LevCarryOverCode_new(LevAchievements_generateKey((LevAchievements *)self->m_achivements)));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)FlxG_state, (DisplayObject *)self->m_code);
 }
 
@@ -566,7 +572,9 @@ void LevPlayer_loadSkills(LevPlayer *self, As3List *param1)
 void LevPlayer_update(LevPlayer *self)
 {
 	Number _loc1_ = NAN;
-	const char *_t1;
+	LevPlayer *_t1;
+	const char *_t2;
+	Point *_t3;
 	AS3_SELF(self);
 	_loc1_ = FlxG_elapsed;
 	if (self->m_event_timer > 0) {
@@ -627,14 +635,14 @@ void LevPlayer_update(LevPlayer *self)
 		}
 		if ((self->m_respawn_timer <= 0.3) && (self->m_respawn_state == 2)) {
 			FlxG_play((*((Library_inited ? (void)0 : Library_static_init()), &Library_snd_respawn_)), 1);
-			AS3_STORE_FIELD(FlxEmitter *, self, self->m_respawn_effect, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 0, 0, NULL, (-0.5), (-80), 80, (-80), 80, 0, 0, 0, 20, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_par_respawn_)), 30, true, NULL)), FlxEmitter));
+			_t1 = self, AS3_STORE_FIELD(FlxEmitter *, AS3_NN(LevPlayer *, _t1), AS3_NN(LevPlayer *, _t1)->m_respawn_effect, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 0, 0, NULL, (-0.5), (-80), 80, (-80), 80, 0, 0, 0, 20, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_par_respawn_)), 30, true, NULL)), FlxEmitter));
 			FlxEmitter_reset((FlxEmitter *)self->m_respawn_effect);
 			AS3_NN(FlxEmitter *, self->m_respawn_effect)->x = (self->x + ((Number)self->width / 2));
 			AS3_NN(FlxEmitter *, self->m_respawn_effect)->y = (self->y + ((Number)self->height / 2));
 			++self->m_respawn_state;
 		}
 		if (self->m_respawn_timer <= 0) {
-			FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t1 = NativeText_lang("LevPlayer.update#1", "-60 SECONDS"), LevFloatingMessage_new(_t1, (FlxSprite *)self, "red", 0, 0)));
+			FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t2 = NativeText_lang("LevPlayer.update#1", "-60 SECONDS"), LevFloatingMessage_new(_t2, (FlxSprite *)self, "red", 0, 0)));
 			LevRadar_resetPosition((LevRadar *)self->radar_object);
 			FlxSprite_set_alpha((FlxSprite *)self, 1);
 			LevPlayer_clearDamage((LevPlayer *)self);
@@ -706,7 +714,7 @@ void LevPlayer_update(LevPlayer *self)
 	}
 	if (self->acceleration->x != 0) {
 		if (!self->m_isDamage) {
-			self->acceleration->x = AS3_INT((self->acceleration->x * 0.3));
+			_t3 = self->acceleration, _t3->x = AS3_INT((self->acceleration->x * 0.3));
 		}
 	}
 	if ((FlxG_kLeft && !self->m_isDamage) && !(as3_truthy(self->m_dash_timer))) {
@@ -779,7 +787,7 @@ void LevPlayer_update(LevPlayer *self)
 		}
 		if (self->m_heal_timer <= 0) {
 			LevPlayer_gainExp((LevPlayer *)self, self->HEALING, 1);
-			LevPlayer_set_hp(self, (int32_t)(uint32_t)(((int64_t)(LevPlayer_get_hp(self)) + 1)));
+			LevPlayer_set_hp(self, (int32_t)(uint32_t)(((int64_t)(+(LevPlayer_get_hp(self))) + 1)));
 			++AS3_NN(LevAchievements *, self->m_achivements)->stat_total_healed;
 			self->m_heal_timer = (self->TIME_HEAL - self->m_heal_mod);
 			if (LevPlayer_get_hp(self) < 4) {

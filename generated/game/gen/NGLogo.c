@@ -105,6 +105,10 @@ void NGLogo_ctor(NGLogo *self)
 	int32_t _loc3_ = 0;
 	Sprite *_loc4_ = NULL;
 	int32_t _loc1_ = 0;
+	NGLogo *_t1;
+	NGLogo *_t2;
+	NGLogo *_t3;
+	Sprite *_t4;
 	AS3_STORE_FIELD(const void *, self, self->logo, &NGLogo_logo_class);
 	AS3_STORE_FIELD(const void *, self, self->sound, &NGLogo_sound_class);
 	AS3_STORE_FIELD(Sound *, self, self->sound_channel, AS3_ANY_TO(Sound *, as3_newv(self->sound, 0, NULL), &Sound_class));
@@ -115,12 +119,12 @@ void NGLogo_ctor(NGLogo *self)
 	Sound_play((Sound *)self->sound_channel, 0, 0, NULL);
 	self->x = 64;
 	self->y = 24;
-	AS3_STORE_FIELD(Bitmap *, self, self->m_logo, AS3_AS(any_to_inst(as3_newv(self->logo, 0, NULL)), Bitmap));
+	_t1 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(NGLogo *, _t1), AS3_NN(NGLogo *, _t1)->m_logo, AS3_AS(any_to_inst(as3_newv(self->logo, 0, NULL)), Bitmap));
 	AS3_NN(Bitmap *, self->m_logo)->x += 16;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->m_logo);
 	SUPER(MovieClip_ctor((MovieClip *)self));
-	AS3_STORE_FIELD(As3List *, self, self->m_fading_blocks, List_new());
-	AS3_STORE_FIELD(As3List *, self, self->m_blocks, List_new());
+	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(NGLogo *, _t2), AS3_NN(NGLogo *, _t2)->m_fading_blocks, List_new());
+	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(NGLogo *, _t3), AS3_NN(NGLogo *, _t3)->m_blocks, List_new());
 	_loc1_ = 0;
 	while (_loc1_ <= 35) {
 		_loc2_ = false;
@@ -132,7 +136,7 @@ void NGLogo_ctor(NGLogo *self)
 			_loc3_++;
 		}
 		_loc4_ = Sprite_new();
-		AS3_NN(Sprite *, _loc4_)->y = ((Number)(AS3_INT(((Number)_loc1_ / 6))) * 32);
+		_t4 = _loc4_, AS3_NN(Sprite *, _t4)->y = ((Number)(AS3_INT(((Number)_loc1_ / 6))) * 32);
 		AS3_NN(Sprite *, _loc4_)->x = (as3_mod(_loc1_, 6) * 32);
 		Graphics_lineStyle((Graphics *)(Sprite_get_graphics(_loc4_)), 0, 0, 0, false, "normal", NULL, NULL, 3);
 		if (_loc2_) {

@@ -83,10 +83,11 @@ void FlxLogoPixel_ctor(FlxLogoPixel *self, int32_t param1, int32_t param2, uint3
 {
 	As3List *_loc6_ = NULL;
 	uint32_t _loc7_ = 0;
+	FlxLogoPixel *_t1;
 	SUPER(Sprite_ctor((Sprite *)self));
 	self->x = param1;
 	self->y = param2;
-	AS3_STORE_FIELD(As3List *, self, self->_layers, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxLogoPixel *, _t1), AS3_NN(FlxLogoPixel *, _t1)->_layers, List_new());
 	_loc6_ = LIST(any_num(4294901760u), any_num(4278255360u), any_num(4278190335u), any_num(4294967040u), any_num(4278255615u));
 	List_push(AS3_NN(As3List *, self->_layers), any_obj(DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)Bitmap_new(BitmapData_new((int32_t)(param3), (int32_t)(param3), true, param5), "auto", false))));
 	_loc7_ = 0;

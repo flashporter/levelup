@@ -160,11 +160,14 @@ Boot *Boot_new(MovieClip *param1)
 
 void Boot_init(void)
 {
+	const void *_t1;
+	const void *_t2;
+	const void *_t3;
 	Boot_init_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
-	dyn_set_site(&_dx1, NULL, any_class(as3_builtin_class("Math")), "NaN", any_num(NAN));
-	dyn_set_site(&_dx2, NULL, any_class(as3_builtin_class("Math")), "NEGATIVE_INFINITY", any_num((-INFINITY)));
-	dyn_set_site(&_dx3, NULL, any_class(as3_builtin_class("Math")), "POSITIVE_INFINITY", any_num(INFINITY));
+	_t1 = as3_builtin_class("Math"), dyn_set_site(&_dx1, NULL, any_obj(_t1), "NaN", any_num(NAN));
+	_t2 = as3_builtin_class("Math"), dyn_set_site(&_dx2, NULL, any_obj(_t2), "NEGATIVE_INFINITY", any_num((-INFINITY)));
+	_t3 = as3_builtin_class("Math"), dyn_set_site(&_dx3, NULL, any_obj(_t3), "POSITIVE_INFINITY", any_num(INFINITY));
 	dyn_set_site(&_dx4, NULL, any_class(as3_builtin_class("Math")), "isFinite", any_fn4(_env, (void *)Boot_fn1, Boot_fn1_thunk, 1));
 	dyn_set_site(&_dx5, NULL, any_class(as3_builtin_class("Math")), "isNaN", any_fn4(_env, (void *)Boot_fn2, Boot_fn2_thunk, 1));
 	NULL;
@@ -283,10 +286,11 @@ TextField *Boot_getTrace(void)
 {
 	TextFormat *_loc2_ = NULL;
 	MovieClip *_loc1_ = NULL;
+	const void *_t1;
 	_loc2_ = AS3_AS(NULL, TextFormat);
 	_loc1_ = Lib_current;
 	if (Boot_tf == NULL) {
-		Boot_tf = TextField_new();
+		_t1 = &Boot_class, AS3_STORE_WB(TextField *, Boot_tf, TextField_new());
 		_loc2_ = TextField_getTextFormat((TextField *)Boot_tf, (-1), (-1));
 		AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc2_), AS3_NN(TextFormat *, _loc2_)->font, "_sans");
 		TextField_set_defaultTextFormat(Boot_tf, _loc2_);
@@ -305,17 +309,22 @@ void Boot___trace(Any param1, Any param2)
 	TextField *_loc3_ = NULL;
 	const char *_loc4_ = NULL;
 	Stage *_loc5_ = NULL;
+	const void *_t1;
+	TextField *_t2;
+	const char *_t3;
+	TextField *_t4;
+	const char *_t5;
 	_loc3_ = Boot_getTrace();
 	_loc4_ = (any_is_null(param2) ? "(null)" : AS3_CAT(any_to_str(dyn_get_site(&_dx29, NULL, param2, "fileName")), ":", as3_num_str(AS3_INT(any_to_num(dyn_get_site(&_dx30, NULL, param2, "lineNumber"))))));
-	Boot_lines = List_concat(AS3_NN(As3List *, Boot_lines), any_obj(as3_str_split(AS3_NN(const char *, (AS3_CAT(_loc4_, ": ", Boot___string_rec(param1, "")))), "\n", 0x7fffffff)));
-	TextField_set_text(_loc3_, List_join(AS3_NN(As3List *, Boot_lines), "\n"));
+	_t1 = &Boot_class, AS3_STORE_WB(As3List *, Boot_lines, List_concat(AS3_NN(As3List *, Boot_lines), any_obj(as3_str_split(AS3_NN(const char *, (AS3_CAT(_loc4_, ": ", Boot___string_rec(param1, "")))), "\n", 0x7fffffff))));
+	_t2 = _loc3_, TextField_set_text(_t2, (_t3 = List_join(AS3_NN(As3List *, Boot_lines), "\n")));
 	_loc5_ = DisplayObject_get_stage((DisplayObject *)Lib_current);
 	if (_loc5_ == NULL) {
 		return;
 	}
 	while (((int32_t)(AS3_NN(As3List *, Boot_lines)->length) > 1) && (V_DisplayObject_get_height(_loc3_) > AS3_NN(Stage *, _loc5_)->stageHeight)) {
 		List_shift(AS3_NN(As3List *, Boot_lines));
-		TextField_set_text(_loc3_, List_join(AS3_NN(As3List *, Boot_lines), "\n"));
+		_t4 = _loc3_, TextField_set_text(_t4, (_t5 = List_join(AS3_NN(As3List *, Boot_lines), "\n")));
 	}
 }
 
@@ -337,8 +346,8 @@ const char *Boot___string_rec(Any param1, const char *param2)
 	Number _t2;
 	Number _t3;
 	_loc4_ = any_as_prim(any_obj(NULL), 's');
-	_loc5_ = any_obj(NULL);
-	_loc6_ = any_obj(NULL);
+	_loc5_ = any_obj((As3List *)as3_as(NULL, &As3List_class));
+	_loc6_ = any_obj((As3List *)as3_as(NULL, &As3List_class));
 	_loc7_ = any_num(0);
 	_loc8_ = any_obj(NULL);
 	_loc9_ = any_as_prim(any_obj(NULL), 's');
@@ -362,7 +371,7 @@ const char *Boot___string_rec(Any param1, const char *param2)
 		_loc7_ = any_num(0);
 		_loc11_ = AS3_INT(any_to_num(dyn_get_site(&_dx32, NULL, _loc5_, "length")));
 		while (any_to_num(_loc7_) < _loc11_) {
-			_loc12_ = AS3_INT((_t2 = any_to_num(_loc7_), _loc7_ = any_add(_loc7_, any_num(1)), _t2));
+			_loc12_ = AS3_INT((_t2 = any_to_num(_loc7_), _loc7_ = any_num(((+(any_to_num(_loc7_))) + 1)), _t2));
 			_loc13_ = dyn_index_in(NULL, _loc5_, any_num(_loc12_));
 			if (_loc10_) {
 				_loc10_ = false;
@@ -383,7 +392,7 @@ const char *Boot___string_rec(Any param1, const char *param2)
 		_loc7_ = any_num(0);
 		_loc11_ = AS3_INT(any_to_num(dyn_get_site(&_dx33, NULL, _loc5_, "length")));
 		while (any_to_num(_loc7_) < _loc11_) {
-			_loc12_ = AS3_INT((_t3 = any_to_num(_loc7_), _loc7_ = any_add(_loc7_, any_num(1)), _t3));
+			_loc12_ = AS3_INT((_t3 = any_to_num(_loc7_), _loc7_ = any_num(((+(any_to_num(_loc7_))) + 1)), _t3));
 			if (_loc10_) {
 				_loc10_ = false;
 			} else {
@@ -419,8 +428,7 @@ void Boot_static_init(void)
 static bool Boot_fn1(Boot_init_env *_penv, Number param1)
 {
 	(void)_penv;
-	return isfinite(param1);
-	return false;
+	return isfinite((Number)param1);
 	return false;
 }
 
@@ -433,8 +441,7 @@ static Any Boot_fn1_thunk(void *_penv, int argc, const Any *argv)
 static bool Boot_fn2(Boot_init_env *_penv, Number param1)
 {
 	(void)_penv;
-	return isnan(param1);
-	return false;
+	return isnan((Number)param1);
 	return false;
 }
 
@@ -450,7 +457,6 @@ static Any Boot_fn3(Boot_ctor_env *_penv, Any _this)
 	Boot *self = _penv->self;
 	(void)self;
 	return dyn_callv_site(&_dx7, NULL, _this, "slice", 0, NULL);
-	return ANY_UNDEF;
 	return ANY_UNDEF;
 }
 
@@ -490,7 +496,6 @@ static bool Boot_fn5(Boot_ctor_env *_penv, Any _this, Any param1)
 	dyn_callv_site(&_dx12, NULL, _this, "splice", 2, (Any[]){any_num(_loc2_), any_num(1)});
 	return true;
 	return false;
-	return false;
 }
 
 static Any Boot_fn5_thunk(void *_penv, int argc, const Any *argv)
@@ -507,7 +512,6 @@ static bool Boot_fn7(Boot_fn6_env *_penv)
 	Boot *self = _penv->self;
 	(void)self;
 	return (_t1 = _penv->cur, (_t1 < (int32_t)(AS3_NN(As3List *, _penv->arr)->length)));
-	return false;
 	return false;
 }
 
@@ -527,7 +531,6 @@ static Any Boot_fn8(Boot_fn6_env *_penv)
 	_temp_2 = _penv->arr;
 	_penv->cur = (int32_t)(uint32_t)(((int64_t)(_loc1_ = _penv->cur) + 1));
 	return List_get(_temp_2, _loc1_);
-	return ANY_UNDEF;
 	return ANY_UNDEF;
 }
 
@@ -551,7 +554,6 @@ static Any Boot_fn6(Boot_ctor_env *_penv, Any _this)
 	AS3_STORE_WB(As3List *, _env->arr, ((As3List *)any_to_obj(_this)));
 	return any_obj(Dict_of(2, "hasNext", any_fn4(_env, (void *)Boot_fn7, Boot_fn7_thunk, 0), "next", any_fn4(_env, (void *)Boot_fn8, Boot_fn8_thunk, 0)));
 	return ANY_NULL;
-	return ANY_NULL;
 }
 
 static Any Boot_fn6_thunk(void *_penv, int argc, const Any *argv)
@@ -568,11 +570,10 @@ static Any Boot_fn9(Boot_ctor_env *_penv, Any _this, Any param1)
 	Boot *self = _penv->self;
 	(void)self;
 	_loc2_ = dyn_callv_site(&_dx21, NULL, _penv->cca, "call", 2, (Any[]){_this, param1});
-	if (isnan(any_to_num(_loc2_))) {
+	if (isnan((Number)(any_to_num(_loc2_)))) {
 		return any_obj(NULL);
 	}
 	return _loc2_;
-	return ANY_UNDEF;
 	return ANY_UNDEF;
 }
 

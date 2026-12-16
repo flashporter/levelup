@@ -49,9 +49,10 @@ LevEventManager *LevEventManager_new(As3List *param1, Any param2)
 
 void LevEventManager_ctor(LevEventManager *self, As3List *param1, Any param2)
 {
+	LevEventManager *_t1;
 	SUPER(FlxCore_ctor((FlxCore *)self));
 	LevEventManager_entity_index = any_obj(Dict_new());
-	AS3_STORE_FIELD(As3List *, self, self->m_data_stack, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(LevEventManager *, _t1), AS3_NN(LevEventManager *, _t1)->m_data_stack, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->m_event_data, param1);
 	AS3_STORE_WB_ANY(self->m_callback, param2);
 }
@@ -307,7 +308,7 @@ void LevEventManager_event_case(LevEventManager *self, const char *param1, const
 	_loc4_ = 0;
 	_loc5_ = 0;
 	_loc6_ = false;
-	_loc7_ = RegExp_new(any_str("\\w"), "");
+	_loc7_ = RegExp_new(any_str("\\w"), any_str(""));
 	_loc8_ = List_new();
 	if (RegExp_test((RegExp *)_loc7_, param1)) {
 		_loc8_ = as3_str_split(AS3_NN(const char *, param1), ".", 2);
@@ -356,9 +357,10 @@ void LevEventManager_event_case(LevEventManager *self, const char *param1, const
 
 void LevEventManager_event_end(LevEventManager *self)
 {
+	LevEventManager *_t1;
 	AS3_SELF(self);
 	if (!any_is_null(List_get(self->m_data_stack, 0))) {
-		AS3_STORE_FIELD(As3List *, self, self->m_data_stack, List_new());
+		_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(LevEventManager *, _t1), AS3_NN(LevEventManager *, _t1)->m_data_stack, List_new());
 	}
 	LevEventManager_post_event((LevEventManager *)self);
 }
@@ -412,10 +414,11 @@ void LevEventManager_loadBlock(LevEventManager *self, int32_t param1)
 
 void LevEventManager_update(LevEventManager *self)
 {
+	const char *_t1;
 	AS3_SELF(self);
 	if (self->m_wait_timer > 0) {
 		self->m_wait_timer -= FlxG_elapsed;
-		As3_traceOn ? as3_trace(as3_str_substr(AS3_NN(const char *, as3_num_str(self->m_wait_timer)), 0, 4)) : (void)0;
+		_t1 = as3_str_substr(AS3_NN(const char *, as3_num_str(self->m_wait_timer)), 0, 4), (As3_traceOn ? as3_trace(_t1) : (void)0);
 		if (self->m_wait_timer < 0) {
 			self->m_wait_timer = 0;
 			LevEventManager_run((LevEventManager *)self);
@@ -445,18 +448,19 @@ void LevEventManager_event_music(LevEventManager *self, const char *param1)
 void LevEventManager_loadScript(LevEventManager *self, const char *param1, int32_t param2)
 {
 	As3Xml *_loc3_ = NULL;
-	uint32_t _i1;
-	As3List *_l1;
+	const char *_t1;
+	uint32_t _i2;
+	As3List *_l2;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	if (self->m_event_data == NULL) {
 		As3_traceOn ? as3_trace("error, no data") : (void)0;
 	}
-	As3_traceOn ? as3_trace(AS3_CAT("Loading Script: ", param1, " Event No.", as3_num_str(param2))) : (void)0;
-	for (_l1 = self->m_event_data, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-		if (!list_has_item(_l1, _i1))
+	_t1 = AS3_CAT("Loading Script: ", param1, " Event No.", as3_num_str(param2)), (As3_traceOn ? as3_trace(_t1) : (void)0);
+	for (_l2 = self->m_event_data, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		if (!list_has_item(_l2, _i2))
 			continue;
-		_loc3_ = any_to_xml(List_get(_l1, _i1));
+		_loc3_ = any_to_xml(List_get(_l2, _i2));
 		if (as3_streq(Xml_attr(_loc3_, "name"), param1) && (Xml_child(_loc3_, as3_num_str(param2)) != NULL)) {
 			AS3_STORE_FIELD(const char *, self, self->m_scene_name, param1);
 			List_unshift(AS3_NN(As3List *, self->m_data_stack), any_obj(LevEvent_new(XmlList_child(Xml_child(_loc3_, as3_num_str(param2)), "*"))));
@@ -616,6 +620,8 @@ void LevEventManager_event_choice(LevEventManager *self, As3List *rest)
 void LevEventManager_event_image(LevEventManager *self, const char *param1)
 {
 	const void *_loc2_ = NULL;
+	LevEventManager *_t1;
+	Point *_t2;
 	AS3_SELF(self);
 	if (self->image_object != NULL) {
 		V_FlxCore_kill(self->image_object);
@@ -626,8 +632,8 @@ void LevEventManager_event_image(LevEventManager *self, const char *param1)
 		return;
 	}
 	_loc2_ = any_to_classref(dyn_index_in(&LevEventManager_class, any_class(&Library_class), any_str(param1)));
-	AS3_STORE_FIELD(FlxSprite *, self, self->image_object, FlxSprite_new(_loc2_, 0, 0, false, false, 0, 0, 0));
-	(AS3_NN(FlxSprite *, self->image_object)->scrollFactor)->x = ((AS3_NN(FlxSprite *, self->image_object)->scrollFactor)->y = 0);
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(LevEventManager *, _t1), AS3_NN(LevEventManager *, _t1)->image_object, FlxSprite_new(_loc2_, 0, 0, false, false, 0, 0, 0));
+	_t2 = AS3_NN(FlxSprite *, self->image_object)->scrollFactor, _t2->x = ((AS3_NN(FlxSprite *, self->image_object)->scrollFactor)->y = 0);
 	FlxLayer_add((FlxLayer *)(AS3_NN(LevPlayer *, LevEventManager_PC)->hud), (FlxCore *)self->image_object);
 	AS3_NN(LevRadar *, AS3_NN(LevPlayer *, LevEventManager_PC)->radar_object)->exists = false;
 	LevEventManager_run((LevEventManager *)self);
@@ -648,8 +654,9 @@ void LevEventManager_event_wait(LevEventManager *self, Number param1)
 
 void LevEventManager_event_start(LevEventManager *self, const char *param1, int32_t param2)
 {
+	LevEventManager *_t1;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(As3List *, self, self->m_data_stack, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(LevEventManager *, _t1), AS3_NN(LevEventManager *, _t1)->m_data_stack, List_new());
 	LevEventManager_loadScript((LevEventManager *)self, param1, param2);
 }
 

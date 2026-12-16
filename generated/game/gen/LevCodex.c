@@ -39,9 +39,10 @@ LevCodex *LevCodex_new(LevHUD *param1)
 
 void LevCodex_ctor(LevCodex *self, LevHUD *param1)
 {
+	LevCodex *_t1;
 	SUPER(FlxCore_ctor((FlxCore *)self));
 	AS3_STORE_FIELD(LevHUD *, self, self->m_hud, param1);
-	AS3_STORE_FIELD(As3List *, self, self->m_index, List_newLength(Xml_childCount(((Library_inited ? (void)0 : Library_static_init()), Library_get_codex_data()), "*")));
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(LevCodex *, _t1), AS3_NN(LevCodex *, _t1)->m_index, List_newLength(Xml_childCount(((Library_inited ? (void)0 : Library_static_init()), Library_get_codex_data()), "*")));
 	self->m_length = (int32_t)(AS3_NN(As3List *, self->m_index)->length);
 }
 
@@ -141,7 +142,7 @@ const char *LevCodex_getList(LevCodex *self, int32_t param1, int32_t param2)
 		} else if (any_to_bool(List_get(self->m_index, _loc4_))) {
 			_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, AS3_CAT(as3_num_str(((int64_t)_loc4_ + 1)), ". ", XmlList_toString(Xml_child(Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_codex_data()), "*", _loc4_), "name"))));
 		} else if (_loc4_ < self->m_length) {
-			_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, AS3_CAT(as3_num_str(((int64_t)_loc4_ + 1)), ". ", "?\??\??\?"));
+			_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, AS3_CAT(as3_num_str(((int64_t)_loc4_ + 1)), ". ", "?\?\?\?\?\?"));
 		}
 		_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, "\n");
 		_loc4_++;

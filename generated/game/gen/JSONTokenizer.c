@@ -350,7 +350,7 @@ JSONToken *JSONTokenizer_readNumber(JSONTokenizer *self)
 		}
 	}
 	_loc3_ = as3_str_num(_loc2_);
-	if (isfinite(_loc3_) && !(isnan(_loc3_))) {
+	if (isfinite((Number)_loc3_) && !(isnan((Number)_loc3_))) {
 		JSONToken_set_value(_loc1_, any_num(_loc3_));
 		return _loc1_;
 	}

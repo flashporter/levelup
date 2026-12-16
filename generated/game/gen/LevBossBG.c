@@ -115,6 +115,8 @@ FlxText *LevBossBG_generateWord(LevBossBG *self)
 	Number _t1;
 	As3List *_t2;
 	int32_t _t3;
+	Point *_t4;
+	Point *_t5;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = AS3_INT((Math_random() * 4));
@@ -123,7 +125,7 @@ FlxText *LevBossBG_generateWord(LevBossBG *self)
 	_loc5_ = AS3_INT((Math_random() * 320));
 	_loc6_ = AS3_INT((Math_random() * 240));
 	_loc1_ = FlxText_new(_loc5_, _loc6_, 160, 46, any_coerce_str(List_get(self->m_words, _loc3_)), AS3_UINT(any_to_num(List_get(self->m_colours, _loc2_))), NULL, AS3_UINT(_loc4_), "left", 0);
-	(AS3_NN(FlxText *, _loc1_)->scrollFactor)->x = ((AS3_NN(FlxText *, _loc1_)->scrollFactor)->y = (Math_random() * 0.3));
+	_t4 = AS3_NN(FlxText *, _loc1_)->scrollFactor, _t4->x = ((_t5 = AS3_NN(FlxText *, _loc1_)->scrollFactor, _t5->y = (Math_random() * 0.3)));
 	return _loc1_;
 	return NULL;
 }

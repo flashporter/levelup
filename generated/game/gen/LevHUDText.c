@@ -45,12 +45,13 @@ LevHUDText *LevHUDText_new(Number param1, Number param2, uint32_t param3, uint32
 
 void LevHUDText_ctor(LevHUDText *self, Number param1, Number param2, uint32_t param3, uint32_t param4, const char *param5, uint32_t param6, const char *param7, uint32_t param8, const char *param9, Number param10, bool param11)
 {
+	LevHUDText *_t1;
 	SUPER(FlxText_ctor((FlxText *)self, param1, param2, param3, param4, param5, param6, param7, param8, param9, param10));
 	self->scrollFactor->x = 0;
 	self->scrollFactor->y = 0;
 	self->m_shadow = param11;
 	if (param11) {
-		AS3_STORE_FIELD(FlxText *, self, self->m_shadow_effect, (FlxText *)LevHUDText_new((param1 + 1), (param2 + 1), param3, param4, param5, 0, param7, param8, param9, param10, false));
+		_t1 = self, AS3_STORE_FIELD(FlxText *, AS3_NN(LevHUDText *, _t1), AS3_NN(LevHUDText *, _t1)->m_shadow_effect, (FlxText *)LevHUDText_new((param1 + 1), (param2 + 1), param3, param4, param5, 0, param7, param8, param9, param10, false));
 	}
 }
 

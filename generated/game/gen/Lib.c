@@ -47,7 +47,7 @@ Any Lib_eval(const char *volatile param1)
 			bool _try1_pass = false;
 			as3_try_enter(&_try1);
 			if (setjmp(_try1.jb) == 0) {
-				_loc5_ = any_raw(as3_getDefinitionByName(List_join(AS3_NN(As3List *, _loc3_), ".")));
+				_loc5_ = any_classref(as3_getDefinitionByName(List_join(AS3_NN(As3List *, _loc3_), ".")));
 				as3_try_leave();
 			}
 			else if (true) {
@@ -101,7 +101,8 @@ void Lib_trace(Any param1)
 MovieClip *Lib_attach(const char *param1)
 {
 	Any _loc2_ = ANY_UNDEF;
-	_loc2_ = any_classref((const void *)as3_getDefinitionByName(param1));
+	Any _t1;
+	_loc2_ = any_classref(((_t1 = any_classref(as3_getDefinitionByName(param1))), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL));
 	return AS3_ANY_TO(MovieClip *, as3_newv(any_to_classref(_loc2_), 0, NULL), &MovieClip_class);
 	return NULL;
 }

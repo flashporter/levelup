@@ -71,11 +71,12 @@ GathHint *GathHint_new(int32_t param1, int32_t param2, int32_t param3)
 
 void GathHint_ctor(GathHint *self, int32_t param1, int32_t param2, int32_t param3)
 {
+	GathHint *_t1;
 	SUPER(GathTrigger_ctor((GathTrigger *)self, param1, (int32_t)(uint32_t)(((int64_t)param2 - 1)), param3, (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_sign)), 20, 28));
 	FlxSprite_set_alpha((FlxSprite *)self, 1);
 	self->offset->y = (-4);
 	self->offset->x = 6;
-	AS3_STORE_FIELD(const char *, self, self->m_hint_text, any_coerce_str(dyn_callv_site(&_dx1, &GathHint_class, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_HintList())), "child", 1, (Any[]){any_num(param3)})));
+	_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(GathHint *, _t1), AS3_NN(GathHint *, _t1)->m_hint_text, any_coerce_str(dyn_callv_site(&_dx1, &GathHint_class, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_HintList())), "child", 1, (Any[]){any_num(param3)})));
 	self->m_type = self->ONCE;
 }
 
@@ -90,11 +91,12 @@ void GathHint_hideHint(GathHint *self)
 
 void GathHint_showHint(GathHint *self)
 {
+	GathHint *_t1;
 	AS3_SELF(self);
 	if (!self->visible) {
 		return;
 	}
-	AS3_STORE_FIELD(FlxSprite *, self, self->m_hint, FlxSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_down_icon)), AS3_INT((self->x + 4)), AS3_INT((self->y - 10)), true, false, 9, 15, 0));
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(GathHint *, _t1), AS3_NN(GathHint *, _t1)->m_hint, FlxSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_down_icon)), AS3_INT((self->x + 4)), AS3_INT((self->y - 10)), true, false, 9, 15, 0));
 	FlxLayer_add((FlxLayer *)(AS3_NN(GathGameState *, (AS3_AS((void *)FlxG_state, GathGameState)))->layer_main), (FlxCore *)self->m_hint);
 	FlxSprite_addAnimation((FlxSprite *)self->m_hint, "idle", LIST(any_num(0), any_num(1), any_num(1), any_num(2), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0)), 12, true);
 	FlxSprite_play((FlxSprite *)self->m_hint, "idle", false);

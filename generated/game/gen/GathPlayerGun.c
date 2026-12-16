@@ -221,9 +221,8 @@ void GathPlayerGun_correctPosition(GathPlayerGun *self, int32_t param1, bool par
 	int32_t _loc5_ = 0;
 	int32_t _t1;
 	int32_t _t2;
-	Number _t3;
+	int32_t _t3;
 	int32_t _t4;
-	int32_t _t5;
 	AS3_SELF(self);
 	_loc4_ = 0;
 	_loc5_ = 0;
@@ -304,9 +303,9 @@ void GathPlayerGun_correctPosition(GathPlayerGun *self, int32_t param1, bool par
 			;
 		}
 	}
-	_t3 = (_t2 = _loc4_, (_t2 * (_t1 = (-1), (_t1 + ((Number)(int32_t)(param3) * 2))))), _loc4_ = AS3_INT(_t3), _t3;
-	_loc4_ = AS3_INT((_t4 = _loc4_, (_t4 + ((Number)(int32_t)(!param3) * 12))));
-	_loc4_ = AS3_INT((_t5 = _loc4_, (_t5 - ((Number)(int32_t)(param2) * 4))));
+	_loc4_ = AS3_INT((_t2 = _loc4_, (_t2 * (_t1 = (-1), (_t1 + ((Number)(int32_t)(param3) * 2))))));
+	_loc4_ = AS3_INT((_t3 = _loc4_, (_t3 + ((Number)(int32_t)(!param3) * 12))));
+	_loc4_ = AS3_INT((_t4 = _loc4_, (_t4 - ((Number)(int32_t)(param2) * 4))));
 	self->offset->x = (Number)(((int64_t)self->OFF_X + _loc4_));
 	self->offset->y = (Number)(((int64_t)self->OFF_Y + _loc5_));
 }

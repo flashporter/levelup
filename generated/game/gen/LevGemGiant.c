@@ -86,9 +86,11 @@ bool LevGemGiant_get_isDragged(LevGemGiant *self)
 
 void LevGemGiant_load(LevGemGiant *self)
 {
+	Point *_t1;
+	Point *_t2;
 	AS3_SELF(self);
-	self->velocity->x = (self->velocity->y = 0);
-	self->acceleration->x = (self->acceleration->y = 0);
+	_t1 = self->velocity, _t1->x = (self->velocity->y = 0);
+	_t2 = self->acceleration, _t2->x = (self->acceleration->y = 0);
 	self->x = self->m_start_x;
 	self->y = self->m_start_y;
 	AS3_STORE_FIELD(LevPlayer *, self, self->drag_targ, NULL);

@@ -106,9 +106,10 @@ void FlxSplashState_checkRemove(FlxSplashState *self, Event *param1)
 
 void FlxSplashState_showNextSplash(FlxSplashState *self)
 {
+	FlxSplashState *_t1;
 	AS3_SELF(self);
 	AS3_STORE_FIELD(MovieClip *, self, self->cur_splash, NULL);
-	AS3_STORE_FIELD(MovieClip *, self, self->cur_splash, AS3_ANY_TO(MovieClip *, List_shift(AS3_NN(As3List *, self->m_splashes)), &MovieClip_class));
+	_t1 = self, AS3_STORE_FIELD(MovieClip *, AS3_NN(FlxSplashState *, _t1), AS3_NN(FlxSplashState *, _t1)->cur_splash, AS3_ANY_TO(MovieClip *, List_shift(AS3_NN(As3List *, self->m_splashes)), &MovieClip_class));
 	V_EventDispatcher_addEventListener(self->cur_splash, Event_REMOVED_FROM_STAGE, any_fn(self, (void *)FlxSplashState_checkRemove), false, 0, false);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->cur_splash);
 }

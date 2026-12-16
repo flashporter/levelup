@@ -74,6 +74,7 @@ const char *NewgroundsAPISaveFile_get_description(NewgroundsAPISaveFile *self)
 void NewgroundsAPISaveFile_sendRating(NewgroundsAPISaveFile *self, const char *param1, Number param2)
 {
 	NewgroundsAPIRating *_loc3_ = NULL;
+	const char *_t1;
 	AS3_SELF(self);
 	_loc3_ = NewgroundsAPISaveGroup_getRatingByName((NewgroundsAPISaveGroup *)self->_group, param1);
 	if (!(_loc3_ != NULL)) {
@@ -81,7 +82,7 @@ void NewgroundsAPISaveFile_sendRating(NewgroundsAPISaveFile *self, const char *p
 		return;
 	}
 	if ((param2 < NewgroundsAPIRating_get_minValue(_loc3_)) || (param2 > NewgroundsAPIRating_get_maxValue(_loc3_))) {
-		As3_traceOn ? as3_trace(AS3_CAT("[NewgroundsAPISaveFile] Vote must be between ", as3_num_str(NewgroundsAPIRating_get_minValue(_loc3_)), " and ", as3_num_str(NewgroundsAPIRating_get_maxValue(_loc3_)))) : (void)0;
+		_t1 = AS3_CAT("[NewgroundsAPISaveFile] Vote must be between ", as3_num_str(NewgroundsAPIRating_get_minValue(_loc3_)), " and ", as3_num_str(NewgroundsAPIRating_get_maxValue(_loc3_))), (As3_traceOn ? as3_trace(_t1) : (void)0);
 		return;
 	}
 	NewgroundsAPIRating_set_voted(_loc3_, true);

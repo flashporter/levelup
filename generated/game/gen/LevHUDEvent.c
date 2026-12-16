@@ -91,6 +91,9 @@ void LevHUDEvent_setChoice(LevHUDEvent *self, As3List *param1)
 	const char *_loc5_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	LevHUDEvent *_t2;
+	LevHUDEvent *_t3;
+	LevHUDEvent *_t4;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc4_ = 0;
@@ -117,9 +120,9 @@ void LevHUDEvent_setChoice(LevHUDEvent *self, As3List *param1)
 	_loc9_ = AS3_INT(((Number)(((int64_t)320 - _loc8_)) / 2));
 	_loc10_ = AS3_INT(((Number)(((int64_t)200 - _loc7_)) / 2));
 	self->m_choice_pos = 0;
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_choice_bg, LevHUDSprite_new(NULL, _loc9_, _loc10_, false, false, AS3_UINT(_loc8_), (uint32_t)(((int64_t)_loc7_ - 6)), 1711289207));
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_choice_text, LevHUDText_new((Number)(((int64_t)_loc9_ + 2)), (Number)(((int64_t)_loc10_ + 2)), (uint32_t)(((int64_t)_loc8_ - _loc6_)), (uint32_t)(((int64_t)_loc7_ - _loc6_)), _loc5_, 16777215, NULL, 8, "left", 0, false));
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_choice_pointer, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_pointer_)), (int32_t)(uint32_t)(((int64_t)_loc9_ - 15)), (int32_t)(uint32_t)(((int64_t)_loc10_ + 4)), true, false, 0, 0, 0));
+	_t2 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUDEvent *, _t2), AS3_NN(LevHUDEvent *, _t2)->m_choice_bg, LevHUDSprite_new(NULL, _loc9_, _loc10_, false, false, AS3_UINT(_loc8_), (uint32_t)(((int64_t)_loc7_ - 6)), 1711289207));
+	_t3 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUDEvent *, _t3), AS3_NN(LevHUDEvent *, _t3)->m_choice_text, LevHUDText_new((Number)(((int64_t)_loc9_ + 2)), (Number)(((int64_t)_loc10_ + 2)), (uint32_t)(((int64_t)_loc8_ - _loc6_)), (uint32_t)(((int64_t)_loc7_ - _loc6_)), _loc5_, 16777215, NULL, 8, "left", 0, false));
+	_t4 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUDEvent *, _t4), AS3_NN(LevHUDEvent *, _t4)->m_choice_pointer, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_pointer_)), (int32_t)(uint32_t)(((int64_t)_loc9_ - 15)), (int32_t)(uint32_t)(((int64_t)_loc10_ + 4)), true, false, 0, 0, 0));
 	FlxSprite_addAnimation((FlxSprite *)self->m_choice_pointer, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 12, true);
 	FlxSprite_play((FlxSprite *)self->m_choice_pointer, "idle", false);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_choice_bg);
@@ -237,13 +240,17 @@ void LevHUDEvent_setDialog(LevHUDEvent *self, const char *param1, const char *pa
 
 void LevHUDEvent_open(LevHUDEvent *self, const char *param1, const char *param2)
 {
+	LevHUDEvent *_t1;
+	LevHUDEvent *_t2;
+	LevHUDEvent *_t3;
+	LevHUDEvent *_t4;
 	AS3_SELF(self);
 	self->m_in_use = true;
 	self->m_anim_timer = 0;
-	AS3_STORE_FIELD(LevHUDText *, self, self->m_text, LevHUDText_new((Number)(((int64_t)self->X + 1)), (Number)(((int64_t)self->Y + 1)), (uint32_t)(((int64_t)self->WIDTH - 48)), (uint32_t)(((int64_t)self->HEIGHT - 2)), param1, 16777215, NULL, 8, "left", 0, false));
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_bg, LevHUDSprite_new(NULL, self->X, self->Y, false, false, AS3_UINT(self->WIDTH), AS3_UINT(self->HEIGHT), 2281714551u));
-	AS3_STORE_FIELD(LevFaces *, self, self->m_face_pic, LevFaces_new());
-	AS3_STORE_FIELD(LevHUDSprite *, self, self->m_next_indicator, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_key_x_)), (int32_t)(uint32_t)(((int64_t)((int64_t)self->X + self->WIDTH) - 16)), (int32_t)(uint32_t)(((int64_t)((int64_t)self->Y + self->HEIGHT) - 16)), false, false, 0, 0, 0));
+	_t1 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUDEvent *, _t1), AS3_NN(LevHUDEvent *, _t1)->m_text, LevHUDText_new((Number)(((int64_t)self->X + 1)), (Number)(((int64_t)self->Y + 1)), (uint32_t)(((int64_t)self->WIDTH - 48)), (uint32_t)(((int64_t)self->HEIGHT - 2)), param1, 16777215, NULL, 8, "left", 0, false));
+	_t2 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUDEvent *, _t2), AS3_NN(LevHUDEvent *, _t2)->m_bg, LevHUDSprite_new(NULL, self->X, self->Y, false, false, AS3_UINT(self->WIDTH), AS3_UINT(self->HEIGHT), 2281714551u));
+	_t3 = self, AS3_STORE_FIELD(LevFaces *, AS3_NN(LevHUDEvent *, _t3), AS3_NN(LevHUDEvent *, _t3)->m_face_pic, LevFaces_new());
+	_t4 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUDEvent *, _t4), AS3_NN(LevHUDEvent *, _t4)->m_next_indicator, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_key_x_)), (int32_t)(uint32_t)(((int64_t)((int64_t)self->X + self->WIDTH) - 16)), (int32_t)(uint32_t)(((int64_t)((int64_t)self->Y + self->HEIGHT) - 16)), false, false, 0, 0, 0));
 	self->visible = true;
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_bg);
 	LevHUDEvent_setDialog((LevHUDEvent *)self, param1, param2);

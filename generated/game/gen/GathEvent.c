@@ -48,7 +48,7 @@ As3Xml *GathEvent_get_current_line(GathEvent *self)
 	if (self->m_pointer < GathEvent_get_length(self)) {
 		return ((As3Xml *)any_to_obj(List_get(self->m_script, self->m_pointer)));
 	}
-	return Xml_parse("<break />");
+	return Xml_parseStrict("<break />");
 	return NULL;
 }
 
@@ -84,7 +84,7 @@ bool GathEvent_get_finished(GathEvent *self)
 const char *GathEvent_toString(GathEvent *self)
 {
 	AS3_SELF(self);
-	return XmlList_toXMLString(self->m_script);
+	return XmlList_toXMLString(AS3_NN(As3List *, self->m_script));
 	return NULL;
 }
 

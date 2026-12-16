@@ -41,7 +41,7 @@ Any Std_parseInt(const char *param1)
 {
 	Number _loc2_ = NAN;
 	_loc2_ = any_to_num(Std_parseInt(param1));
-	if (isnan(_loc2_)) {
+	if (isnan((Number)_loc2_)) {
 		return any_obj(NULL);
 	}
 	return any_num(_loc2_);

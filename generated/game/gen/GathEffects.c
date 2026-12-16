@@ -42,26 +42,32 @@ GathEffects *GathEffects_new(void)
 
 void GathEffects_ctor(GathEffects *self)
 {
+	GathEffects *_t1;
+	GathEffects *_t2;
 	SUPER(FlxLayer_ctor((FlxLayer *)self));
 	self->rain = false;
 	self->thunder = false;
-	AS3_STORE_FIELD(FlxArray *, self, self->m_drops, FlxArray_new());
-	self->m_thunder_timer = ((Math_random() * 3) + 2.5);
+	_t1 = self, AS3_STORE_FIELD(FlxArray *, AS3_NN(GathEffects *, _t1), AS3_NN(GathEffects *, _t1)->m_drops, FlxArray_new());
+	_t2 = self, AS3_NN(GathEffects *, _t2)->m_thunder_timer = ((Math_random() * 3) + 2.5);
 }
 
 void GathEffects_update(GathEffects *self)
 {
 	int32_t _loc1_ = 0;
-	int32_t _t1;
+	GathEffects *_t1;
+	int32_t _t2;
+	Point *_t3;
+	Point *_t4;
+	GathEffects *_t5;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	if (self->rain) {
 		_loc1_ = 0;
 		while (_loc1_ <= self->m_drop_amount) {
-			AS3_STORE_FIELD(FlxSprite *, self, self->m_new_drop, (_t1 = AS3_INT((Math_random() * 320)), FlxSprite_new(NULL, _t1, (-10), false, false, 1, 7, 1433892829)));
+			_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(GathEffects *, _t1), AS3_NN(GathEffects *, _t1)->m_new_drop, (_t2 = AS3_INT((Math_random() * 320)), FlxSprite_new(NULL, _t2, (-10), false, false, 1, 7, 1433892829)));
 			(AS3_NN(FlxSprite *, self->m_new_drop)->maxVelocity)->y = 300;
-			(AS3_NN(FlxSprite *, self->m_new_drop)->velocity)->y = ((Math_random() * 30) + 270);
-			(AS3_NN(FlxSprite *, self->m_new_drop)->scrollFactor)->x = ((AS3_NN(FlxSprite *, self->m_new_drop)->scrollFactor)->y = 0);
+			_t3 = AS3_NN(FlxSprite *, self->m_new_drop)->velocity, _t3->y = ((Math_random() * 30) + 270);
+			_t4 = AS3_NN(FlxSprite *, self->m_new_drop)->scrollFactor, _t4->x = ((AS3_NN(FlxSprite *, self->m_new_drop)->scrollFactor)->y = 0);
 			List_unshift(AS3_NN(As3List *, ((As3List *)self->m_drops)), any_obj(self->m_new_drop));
 			FlxLayer_add((FlxLayer *)self, AS3_ITEM_TO(FlxCore *, List_get(((As3List *)self->m_drops), 0), List_getObj(((As3List *)self->m_drops), 0), &FlxCore_class));
 			if ((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_drops))->length) > (int64_t)200) {
@@ -78,7 +84,7 @@ void GathEffects_update(GathEffects *self)
 			} else {
 				FlxG_play((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_snd_amb_thunder_2)), 1);
 			}
-			self->m_thunder_timer = ((Math_random() * 3) + 4.5);
+			_t5 = self, AS3_NN(GathEffects *, _t5)->m_thunder_timer = ((Math_random() * 3) + 4.5);
 			FlxG_flash(4294967295u, 0.5, any_obj(NULL), true);
 		}
 	}

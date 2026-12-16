@@ -46,7 +46,8 @@ bool Void_inited;
 /* the statements written in the class body (outside any function) */
 static void Void_static_block(void)
 {
-	dyn_set_site(&_dx2, NULL, (dyn_set_site(&_dx1, NULL, as3_global(), "Void", any_class(&Void_class))), "__constructs__", any_obj(List_new()));
+	Any _t1;
+	dyn_set_site(&_dx2, NULL, ((_t1 = as3_global(), dyn_set_site(&_dx1, NULL, _t1, "Void", any_class(&Void_class)))), "__constructs__", any_obj(List_new()));
 }
 
 void Void_static_init(void)

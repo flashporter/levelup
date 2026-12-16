@@ -69,10 +69,12 @@ LevRadar *LevRadar_new(LevSprite *param1)
 
 void LevRadar_ctor(LevRadar *self, LevSprite *param1)
 {
+	Point *_t1;
+	Point *_t2;
 	SUPER(LevSprite_ctor((LevSprite *)self, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_radar_sprite_)), AS3_INT(AS3_NN(LevSprite *, param1)->x), AS3_INT(AS3_NN(LevSprite *, param1)->y), true, true, 0, 0, 0));
 	FlxSprite_set_alpha((FlxSprite *)self, 0.7);
-	self->drag->x = (self->drag->y = 50);
-	self->maxVelocity->x = (self->maxVelocity->y = 150);
+	_t1 = self->drag, _t1->x = (self->drag->y = 50);
+	_t2 = self->maxVelocity, _t2->x = (self->maxVelocity->y = 150);
 	AS3_STORE_FIELD(LevSprite *, self, self->m_start_object, param1);
 	FlxSprite_addAnimation((FlxSprite *)self, "targ", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 12, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(0), any_num(2)), 12, true);
@@ -103,7 +105,6 @@ void LevRadar_setTarget(LevRadar *self, LevSprite *param1)
 
 void LevRadar_update(LevRadar *self)
 {
-	Number _t1;
 	AS3_SELF(self);
 	if (self->m_cur_target == NULL) {
 		LevGameState_getRadarTarget((LevGameState *)((LevGameState *)as3_cast((void *)FlxG_state, &LevGameState_class)));
@@ -136,7 +137,7 @@ void LevRadar_update(LevRadar *self)
 		self->spawn_timer = 0.15;
 	}
 	self->spawn_timer -= FlxG_elapsed;
-	_t1 = (self->m_refresh_timer - FlxG_elapsed), self->m_refresh_timer = AS3_INT(_t1), _t1;
+	self->m_refresh_timer = AS3_INT((self->m_refresh_timer - FlxG_elapsed));
 	SUPER(FlxSprite_update((FlxSprite *)self));
 }
 

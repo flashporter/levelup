@@ -61,10 +61,12 @@ GathDamageDust *GathDamageDust_new(int32_t param1, int32_t param2, Number param3
 
 void GathDamageDust_ctor(GathDamageDust *self, int32_t param1, int32_t param2, Number param3, Number param4)
 {
-	int32_t _t1;
+	Point *_t1;
+	Point *_t2;
+	int32_t _t3;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, NULL, param1, param2, false, false, 1, 1, AS3_UINT(param4)));
-	self->velocity->x = (45 - (Math_random() * 90));
-	self->velocity->y = (_t1 = (-30), (_t1 - (Math_random() * 20)));
+	_t1 = self->velocity, _t1->x = (45 - (Math_random() * 90));
+	_t2 = self->velocity, _t2->y = (_t3 = (-30), (_t3 - (Math_random() * 20)));
 	self->acceleration->y = 20;
 }
 

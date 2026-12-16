@@ -43,8 +43,11 @@ void FlxBlock_ctor(FlxBlock *self, int32_t param1, int32_t param2, uint32_t para
 	uint32_t _loc9_ = 0;
 	uint32_t _loc10_ = 0;
 	uint32_t _loc11_ = 0;
-	uint32_t _t1;
-	Number _t2;
+	FlxBlock *_t1;
+	FlxBlock *_t2;
+	FlxBlock *_t3;
+	uint32_t _t4;
+	Number _t5;
 	_loc7_ = 0;
 	_loc8_ = 0;
 	SUPER(FlxCore_ctor((FlxCore *)self));
@@ -55,9 +58,9 @@ void FlxBlock_ctor(FlxBlock *self, int32_t param1, int32_t param2, uint32_t para
 	if (param5 == NULL) {
 		return;
 	}
-	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, FlxG_addBitmap(param5, false));
-	AS3_STORE_FIELD(FlxArray *, self, self->_rects, FlxArray_new());
-	AS3_STORE_FIELD(Point *, self, self->_p, Point_alloc(0, 0));
+	_t1 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(FlxBlock *, _t1), AS3_NN(FlxBlock *, _t1)->_pixels, FlxG_addBitmap(param5, false));
+	_t2 = self, AS3_STORE_FIELD(FlxArray *, AS3_NN(FlxBlock *, _t2), AS3_NN(FlxBlock *, _t2)->_rects, FlxArray_new());
+	_t3 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxBlock *, _t3), AS3_NN(FlxBlock *, _t3)->_p, Point_alloc(0, 0));
 	self->_tileSize = AS3_UINT(self->_pixels->height);
 	_loc7_ = AS3_UINT(ceil(((Number)self->width / self->_tileSize)));
 	_loc8_ = AS3_UINT(ceil(((Number)self->height / self->_tileSize)));
@@ -68,7 +71,7 @@ void FlxBlock_ctor(FlxBlock *self, int32_t param1, int32_t param2, uint32_t para
 	_loc11_ = 0;
 	while (_loc11_ < _loc9_) {
 		if ((Math_random() * (((int64_t)_loc10_ + param6))) > param6) {
-			List_push(AS3_NN(As3List *, ((As3List *)self->_rects)), any_rect((_t2 = (_t1 = self->_tileSize, (_t1 * as3_floor((Math_random() * _loc10_)))), Rectangle_alloc(_t2, 0, (Number)(self->_tileSize), (Number)(self->_tileSize)))));
+			List_push(AS3_NN(As3List *, ((As3List *)self->_rects)), any_rect((_t5 = (_t4 = self->_tileSize, (_t4 * as3_floor((Math_random() * _loc10_)))), Rectangle_alloc(_t5, 0, (Number)(self->_tileSize), (Number)(self->_tileSize)))));
 		} else {
 			List_push(AS3_NN(As3List *, ((As3List *)self->_rects)), any_obj(NULL));
 		}

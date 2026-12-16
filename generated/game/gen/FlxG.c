@@ -248,6 +248,8 @@ Number FlxG_computeVelocity(Number param1, Number param2, Number param3, Number 
 void FlxG_setGameData(uint32_t param1, uint32_t param2, Any param3, Any param4, Any param5, Any param6, Any param7, Any param8)
 {
 	uint32_t _loc9_ = 0;
+	const void *_t1;
+	const void *_t2;
 	FlxG__cache = any_obj(Dict_new());
 	FlxG_width = param1;
 	FlxG_height = param2;
@@ -272,8 +274,8 @@ void FlxG_setGameData(uint32_t param1, uint32_t param2, Any param3, Any param4, 
 		List_push(AS3_NN(As3List *, FlxG__oldKeys), any_num(0));
 		_loc9_++;
 	}
-	FlxG_levels = FlxArray_new();
-	FlxG_scores = FlxArray_new();
+	_t1 = &FlxG_class, AS3_STORE_WB(FlxArray *, FlxG_levels, FlxArray_new());
+	_t2 = &FlxG_class, AS3_STORE_WB(FlxArray *, FlxG_scores, FlxArray_new());
 	FlxG_level = 0;
 	FlxG_score = 0;
 }
@@ -463,6 +465,8 @@ bool FlxG_justPressed(uint32_t param1)
 
 void FlxG_adjustMusicVolume(void)
 {
+	SoundChannel *_t1;
+	SoundTransform *_t2;
 	if ((int64_t)FlxG__muted < (int64_t)0) {
 		FlxG__muted = 0;
 	} else if ((int64_t)FlxG__muted > (int64_t)1) {
@@ -484,7 +488,7 @@ void FlxG_adjustMusicVolume(void)
 		FlxG__masterVolume = 1;
 	}
 	if (FlxG__musicChannel != NULL) {
-		SoundChannel_set_soundTransform(FlxG__musicChannel, SoundTransform_new((((FlxG__muted * FlxG__volume) * FlxG__musicVolume) * FlxG__masterVolume), 0));
+		_t1 = FlxG__musicChannel, SoundChannel_set_soundTransform(_t1, (_t2 = SoundTransform_new((((FlxG__muted * FlxG__volume) * FlxG__musicVolume) * FlxG__masterVolume), 0)));
 	}
 }
 
@@ -511,13 +515,15 @@ void FlxG_setMute(bool param1)
 
 void FlxG_follow(FlxCore *param1, Number param2)
 {
+	Point *_t1;
+	Point *_t2;
 	FlxG_followTarget = param1;
 	FlxG_followLerp = param2;
 	if (FlxG_followTarget == NULL) {
 		return;
 	}
-	FlxG_scroll->x = (FlxG__scrollTarget->x = (((AS3_SAR((int32_t)(FlxG_width), 1)) - AS3_NN(FlxCore *, FlxG_followTarget)->x) - (AS3_SAR((int32_t)(AS3_NN(FlxCore *, FlxG_followTarget)->width), 1))));
-	FlxG_scroll->y = (FlxG__scrollTarget->y = (((AS3_SAR((int32_t)(FlxG_height), 1)) - AS3_NN(FlxCore *, FlxG_followTarget)->y) - (AS3_SAR((int32_t)(AS3_NN(FlxCore *, FlxG_followTarget)->height), 1))));
+	_t1 = FlxG_scroll, _t1->x = (FlxG__scrollTarget->x = (((AS3_SAR((int32_t)(FlxG_width), 1)) - AS3_NN(FlxCore *, FlxG_followTarget)->x) - (AS3_SAR((int32_t)(AS3_NN(FlxCore *, FlxG_followTarget)->width), 1))));
+	_t2 = FlxG_scroll, _t2->y = (FlxG__scrollTarget->y = (((AS3_SAR((int32_t)(FlxG_height), 1)) - AS3_NN(FlxCore *, FlxG_followTarget)->y) - (AS3_SAR((int32_t)(AS3_NN(FlxCore *, FlxG_followTarget)->height), 1))));
 }
 
 void FlxG_fade(uint32_t param1, Number param2, Any param3, bool param4)

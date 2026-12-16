@@ -120,8 +120,9 @@ const char *NewgroundsAPIMedal_get_name(NewgroundsAPIMedal *self)
 void NewgroundsAPIMedal_onIconLoaderComplete(NewgroundsAPIMedal *self, Event *param1)
 {
 	Bitmap *_loc2_ = NULL;
+	const char *_t1;
 	AS3_SELF(self);
-	As3_traceOn ? as3_trace(AS3_CAT("[NewgroundsAPI] :: Successfully loaded medal icon for ", NewgroundsAPIMedal_get_name(self), " (", any_to_str(List_pop(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, AS3_NN(URLRequest *, self->_iconUrl)->url), "/", 0x7fffffff)))), ")")) : (void)0;
+	_t1 = AS3_CAT("[NewgroundsAPI] :: Successfully loaded medal icon for ", NewgroundsAPIMedal_get_name(self), " (", any_to_str(List_pop(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, AS3_NN(URLRequest *, self->_iconUrl)->url), "/", 0x7fffffff)))), ")"), (As3_traceOn ? as3_trace(_t1) : (void)0);
 	_loc2_ = AS3_AS((void *)Loader_get_content(self->_iconLoader), Bitmap);
 	AS3_STORE_FIELD(BitmapData *, self, self->_icon, AS3_NN(Bitmap *, _loc2_)->bitmapData);
 	Loader_unload((Loader *)self->_iconLoader);
@@ -152,16 +153,18 @@ void NewgroundsAPIMedal_unlock(NewgroundsAPIMedal *self)
 
 void NewgroundsAPIMedal_onIconLoaderError(NewgroundsAPIMedal *self, IOErrorEvent *param1)
 {
+	const char *_t1;
 	AS3_SELF(self);
-	As3_traceOn ? as3_trace(AS3_CAT("[NewgroundsAPI WARNING] :: Failed to load medal icon for ", NewgroundsAPIMedal_get_name(self), " (", any_to_str(List_pop(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, AS3_NN(URLRequest *, self->_iconUrl)->url), "/", 0x7fffffff)))), ")")) : (void)0;
+	_t1 = AS3_CAT("[NewgroundsAPI WARNING] :: Failed to load medal icon for ", NewgroundsAPIMedal_get_name(self), " (", any_to_str(List_pop(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, AS3_NN(URLRequest *, self->_iconUrl)->url), "/", 0x7fffffff)))), ")"), (As3_traceOn ? as3_trace(_t1) : (void)0);
 	Loader_unload((Loader *)self->_iconLoader);
 	AS3_STORE_FIELD(Loader *, self, self->_iconLoader, NULL);
 }
 
 void NewgroundsAPIMedal_onIconLoaderInit(NewgroundsAPIMedal *self, Event *param1)
 {
+	const char *_t1;
 	AS3_SELF(self);
-	As3_traceOn ? as3_trace(AS3_CAT("[NewgroundsAPI] :: Loading medal icon for ", NewgroundsAPIMedal_get_name(self), " (", any_to_str(List_pop(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, AS3_NN(URLRequest *, self->_iconUrl)->url), "/", 0x7fffffff)))), ")")) : (void)0;
+	_t1 = AS3_CAT("[NewgroundsAPI] :: Loading medal icon for ", NewgroundsAPIMedal_get_name(self), " (", any_to_str(List_pop(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, AS3_NN(URLRequest *, self->_iconUrl)->url), "/", 0x7fffffff)))), ")"), (As3_traceOn ? as3_trace(_t1) : (void)0);
 }
 
 bool NewgroundsAPIMedal_get_unlocked(NewgroundsAPIMedal *self)

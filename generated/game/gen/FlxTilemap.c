@@ -46,13 +46,22 @@ void FlxTilemap_ctor(FlxTilemap *self, const char *param1, const void *param2, u
 	uint32_t _loc8_ = 0;
 	uint32_t _loc9_ = 0;
 	uint32_t _loc10_ = 0;
+	FlxTilemap *_t1;
+	FlxTilemap *_t2;
+	FlxTilemap *_t3;
+	FlxTilemap *_t4;
+	FlxTilemap *_t5;
+	FlxTilemap *_t6;
+	Number _t7;
+	FlxTilemap *_t8;
+	Number _t9;
 	_loc5_ = 0;
 	_loc6_ = NULL;
 	SUPER(FlxCore_ctor((FlxCore *)self));
 	self->_ci = param3;
 	self->widthInTiles = 0;
 	self->heightInTiles = 0;
-	AS3_STORE_FIELD(FlxArray *, self, self->_data, FlxArray_new());
+	_t1 = self, AS3_STORE_FIELD(FlxArray *, AS3_NN(FlxTilemap *, _t1), AS3_NN(FlxTilemap *, _t1)->_data, FlxArray_new());
 	_loc7_ = as3_str_split(AS3_NN(const char *, param1), "\n", 0x7fffffff);
 	self->heightInTiles = AS3_NN(As3List *, _loc7_)->length;
 	_loc8_ = 0;
@@ -76,9 +85,9 @@ void FlxTilemap_ctor(FlxTilemap *self, const char *param1, const void *param2, u
 		}
 		_loc8_++;
 	}
-	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, FlxG_addBitmap(param2, false));
-	AS3_STORE_FIELD(FlxArray *, self, self->_rects, FlxArray_new());
-	AS3_STORE_FIELD(Point *, self, self->_p, Point_alloc(0, 0));
+	_t2 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(FlxTilemap *, _t2), AS3_NN(FlxTilemap *, _t2)->_pixels, FlxG_addBitmap(param2, false));
+	_t3 = self, AS3_STORE_FIELD(FlxArray *, AS3_NN(FlxTilemap *, _t3), AS3_NN(FlxTilemap *, _t3)->_rects, FlxArray_new());
+	_t4 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxTilemap *, _t4), AS3_NN(FlxTilemap *, _t4)->_p, Point_alloc(0, 0));
 	self->_tileSize = AS3_UINT(self->_pixels->height);
 	self->width = AS3_UINT(((Number)self->widthInTiles * self->_tileSize));
 	self->height = AS3_UINT(((Number)self->heightInTiles * self->_tileSize));
@@ -92,12 +101,12 @@ void FlxTilemap_ctor(FlxTilemap *self, const char *param1, const void *param2, u
 		}
 		_loc10_++;
 	}
-	AS3_STORE_FIELD(FlxBlock *, self, self->_block, FlxBlock_new(0, 0, self->_tileSize, self->_tileSize, NULL, 0));
-	self->_screenRows = AS3_UINT((ceil(((Number)FlxG_height / self->_tileSize)) + 1));
+	_t5 = self, AS3_STORE_FIELD(FlxBlock *, AS3_NN(FlxTilemap *, _t5), AS3_NN(FlxTilemap *, _t5)->_block, FlxBlock_new(0, 0, self->_tileSize, self->_tileSize, NULL, 0));
+	_t6 = self, (_t7 = (ceil(((Number)FlxG_height / self->_tileSize)) + 1), AS3_NN(FlxTilemap *, _t6)->_screenRows = AS3_UINT(_t7), _t7);
 	if (self->_screenRows > self->heightInTiles) {
 		self->_screenRows = self->heightInTiles;
 	}
-	self->_screenCols = AS3_UINT((ceil(((Number)FlxG_width / self->_tileSize)) + 1));
+	_t8 = self, (_t9 = (ceil(((Number)FlxG_width / self->_tileSize)) + 1), AS3_NN(FlxTilemap *, _t8)->_screenCols = AS3_UINT(_t9), _t9);
 	if (self->_screenCols > self->widthInTiles) {
 		self->_screenCols = self->widthInTiles;
 	}
@@ -145,7 +154,6 @@ void FlxTilemap_render(FlxTilemap *self)
 	int32_t _loc3_ = 0;
 	int32_t _loc4_ = 0;
 	uint32_t _loc7_ = 0;
-	Number _t1;
 	AS3_SELF(self);
 	_loc5_ = 0;
 	_loc6_ = 0;
@@ -181,7 +189,7 @@ void FlxTilemap_render(FlxTilemap *self)
 			self->_p->x += self->_tileSize;
 			_loc5_++;
 		}
-		_t1 = ((int64_t)_loc3_ + self->widthInTiles), _loc3_ = AS3_INT(_t1), _t1;
+		_loc3_ = (int32_t)(uint32_t)(((int64_t)_loc3_ + self->widthInTiles));
 		self->_p->x = _loc4_;
 		self->_p->y += self->_tileSize;
 		_loc7_++;

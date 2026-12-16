@@ -72,16 +72,18 @@ GathTrigger *GathTrigger_new(int32_t param1, int32_t param2, Number param3, cons
 void GathTrigger_ctor(GathTrigger *self, int32_t param1, int32_t param2, Number param3, const void *param4, int32_t param5, int32_t param6)
 {
 	const char *_loc7_ = NULL;
-	int _s1;
-	const char *_t2;
-	As3_traceOn ? as3_trace(Xml_attr(any_to_xml(dyn_callv_site(&_dx1, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "scene")) : (void)0;
+	const char *_t1;
+	GathTrigger *_t2;
+	int _s3;
+	const char *_t4;
+	_t1 = Xml_attr(any_to_xml(dyn_callv_site(&_dx1, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "scene"), (As3_traceOn ? as3_trace(_t1) : (void)0);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param4, AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)param2 * 16)), false, false, AS3_UINT(param5), AS3_UINT(param6), 16711680));
-	AS3_STORE_FIELD(const char *, self, self->m_scene_id, Xml_attr(any_to_xml(dyn_callv_site(&_dx2, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "scene"));
+	_t2 = self, AS3_STORE_FIELD(const char *, AS3_NN(GathTrigger *, _t2), AS3_NN(GathTrigger *, _t2)->m_scene_id, Xml_attr(any_to_xml(dyn_callv_site(&_dx2, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "scene"));
 	_loc7_ = Xml_attr(any_to_xml(dyn_callv_site(&_dx3, NULL, any_obj(((data_Library_inited ? (void)0 : data_Library_static_init()), data_Library_get_TriggerList())), "child", 1, (Any[]){any_num(param3)})), "type");
 	self->m_event_id = 0;
-	_t2 = _loc7_;
-	_s1 = as3_streq(_t2, "once") ? 0 : as3_streq(_t2, "many") ? 1 : -1;
-	switch (_s1) {
+	_t4 = _loc7_;
+	_s3 = as3_streq(_t4, "once") ? 0 : as3_streq(_t4, "many") ? 1 : -1;
+	switch (_s3) {
 	case 0:
 		self->m_type = self->ONCE;
 		break;

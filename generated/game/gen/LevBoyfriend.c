@@ -136,11 +136,11 @@ void LevBoyfriend_hitGround(LevBoyfriend *self)
 
 void LevBoyfriend_dayChange(LevBoyfriend *self, int32_t param1)
 {
-	int32_t _t1;
-	Number _t2;
+	LevBoyfriend *_t1;
+	int32_t _t2;
 	AS3_SELF(self);
 	if (param1 > 0) {
-		_t2 = (_t1 = self->m_state_change, ((int64_t)_t1 - ((int64_t)(AS3_INT(((Number)param1 / 2))) + 1))), self->m_state_change = AS3_INT(_t2), _t2;
+		_t1 = self, AS3_NN(LevBoyfriend *, _t1)->m_state_change = (int32_t)(uint32_t)((_t2 = self->m_state_change, ((int64_t)_t2 - ((int64_t)(AS3_INT(((Number)param1 / 2))) + 1))));
 	}
 	self->m_once_a_day = false;
 }

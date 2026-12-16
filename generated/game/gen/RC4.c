@@ -57,12 +57,11 @@ As3List *RC4_hexToChars(const char *param1)
 {
 	As3List *_loc2_ = NULL;
 	uint32_t _loc3_ = 0;
-	Number _t1;
 	_loc2_ = List_new();
 	_loc3_ = AS3_UINT((as3_streq(as3_str_substr(AS3_NN(const char *, param1), 0, 2), "0x") ? 2 : 0));
 	while ((int64_t)_loc3_ < (int64_t)(as3_strlen(AS3_NN(const char *, param1)))) {
 		List_push(AS3_NN(As3List *, _loc2_), any_num(parseIntRadix(as3_str_substr(AS3_NN(const char *, param1), (Number)(_loc3_), 2), 16)));
-		_t1 = ((int64_t)_loc3_ + 2), _loc3_ = AS3_UINT(_t1), _t1;
+		_loc3_ = (uint32_t)(((int64_t)_loc3_ + 2));
 	}
 	return _loc2_;
 	return NULL;

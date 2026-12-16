@@ -48,6 +48,9 @@ FlxEmitter *FlxEmitter_new(Number param1, Number param2, uint32_t param3, uint32
 void FlxEmitter_ctor(FlxEmitter *self, Number param1, Number param2, uint32_t param3, uint32_t param4, FlxArray *param5, Number param6, Number param7, Number param8, Number param9, Number param10, Number param11, Number param12, Number param13, Number param14, const void *param15, uint32_t param16, bool param17, FlxLayer *param18)
 {
 	uint32_t _loc19_ = 0;
+	FlxEmitter *_t1;
+	FlxEmitter *_t2;
+	FlxEmitter *_t3;
 	_loc19_ = 0;
 	SUPER(FlxCore_ctor((FlxCore *)self));
 	self->visible = false;
@@ -55,15 +58,15 @@ void FlxEmitter_ctor(FlxEmitter *self, Number param1, Number param2, uint32_t pa
 	self->y = param2;
 	self->width = param3;
 	self->height = param4;
-	AS3_STORE_FIELD(Point *, self, self->minVelocity, Point_alloc(param7, param9));
-	AS3_STORE_FIELD(Point *, self, self->maxVelocity, Point_alloc(param8, param10));
+	_t1 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxEmitter *, _t1), AS3_NN(FlxEmitter *, _t1)->minVelocity, Point_alloc(param7, param9));
+	_t2 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxEmitter *, _t2), AS3_NN(FlxEmitter *, _t2)->maxVelocity, Point_alloc(param8, param10));
 	self->_minRotation = param11;
 	self->_maxRotation = param12;
 	self->_gravity = param13;
 	self->_drag = param14;
 	self->_delay = param6;
 	if (param15 != NULL) {
-		AS3_STORE_FIELD(FlxArray *, self, self->_sprites, FlxArray_new());
+		_t3 = self, AS3_STORE_FIELD(FlxArray *, AS3_NN(FlxEmitter *, _t3), AS3_NN(FlxEmitter *, _t3)->_sprites, FlxArray_new());
 		_loc19_ = 0;
 		while (_loc19_ < param16) {
 			if (param17) {
@@ -94,6 +97,7 @@ void FlxEmitter_ctor(FlxEmitter *self, Number param1, Number param2, uint32_t pa
 void FlxEmitter_emit(FlxEmitter *self)
 {
 	FlxSprite *_loc1_ = NULL;
+	FlxSprite *_t1;
 	AS3_SELF(self);
 	_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(((As3List *)self->_sprites), (int32_t)(self->_particle)), List_getObj(((As3List *)self->_sprites), (int32_t)(self->_particle)), &FlxSprite_class);
 	AS3_NN(FlxSprite *, _loc1_)->exists = true;
@@ -119,7 +123,7 @@ void FlxEmitter_emit(FlxEmitter *self)
 		AS3_NN(FlxSprite *, _loc1_)->angularVelocity += (Math_random() * ((self->_maxRotation - self->_minRotation)));
 	}
 	if (AS3_NN(FlxSprite *, _loc1_)->angularVelocity != 0) {
-		AS3_NN(FlxSprite *, _loc1_)->angle = ((Math_random() * 360) - 180);
+		_t1 = _loc1_, AS3_NN(FlxSprite *, _t1)->angle = ((Math_random() * 360) - 180);
 	}
 	(AS3_NN(FlxSprite *, _loc1_)->drag)->x = self->_drag;
 	(AS3_NN(FlxSprite *, _loc1_)->drag)->y = self->_drag;
