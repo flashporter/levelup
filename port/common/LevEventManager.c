@@ -4,7 +4,7 @@
 const FlxSprite *LU_picture;
 const char *LU_pictureName;
 
-/* as2c-base: 0480cea4522d */
+/* as2c-base: 9ee49167eacc */
 void LevEventManager_event_image(LevEventManager *self, const char *param1)
 {
 	LU_picture = NULL;

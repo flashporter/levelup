@@ -2,7 +2,7 @@
    ADAPTATION: Flash has no stereo picture; the left eye is the original frame. */
 #include "platform/flash/port_hooks.h"
 
-/* as2c-base: 96f7edfe75db */
+/* as2c-base: 50bf8717e9fa */
 void FlxTilemap_render(FlxTilemap *self)
 {
 	const LevGameState *s = FlxG_state != NULL && as3_is(FlxG_state, &LevGameState_class) ? (const LevGameState *)FlxG_state : NULL;
