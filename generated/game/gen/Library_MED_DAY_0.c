@@ -126,6 +126,7 @@ static const As3GcRef Library_MED_DAY_0_gcRefs[] = {
 	{(uint16_t)offsetof(Library_MED_DAY_0, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_MED_DAY_0, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_MED_DAY_0, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_MED_DAY_0, _clipBd), 0},
 	{(uint16_t)offsetof(Library_MED_DAY_0, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_MED_DAY_0, _ct), 0},
 	{(uint16_t)offsetof(Library_MED_DAY_0, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_MED_DAY_0_class = {
 	"Library_MED_DAY_0", &BitmapAsset_class, (void *(*)(void))Library_MED_DAY_0_new,
 	.gvt = &Library_MED_DAY_0_gvt,
 	.gcRefs = Library_MED_DAY_0_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_MED_DAY_0 *Library_MED_DAY_0_new(void)

@@ -50,6 +50,7 @@ static const As3GcRef NGLogo_gcRefs[] = {
 	{(uint16_t)offsetof(NGLogo, opaqueBackground), 1},
 	{(uint16_t)offsetof(NGLogo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NGLogo, scale9Grid), 0},
+	{(uint16_t)offsetof(NGLogo, _clipBd), 0},
 	{(uint16_t)offsetof(NGLogo, _cacheBd), 0},
 	{(uint16_t)offsetof(NGLogo, _ct), 0},
 	{(uint16_t)offsetof(NGLogo, focusRect), 1},
@@ -77,7 +78,7 @@ const As3Class NGLogo_class = {
 	"NGLogo", &MovieClip_class, (void *(*)(void))NGLogo_new,
 	.gvt = &NGLogo_gvt,
 	.gcRefs = NGLogo_gcRefs,
-	.gcRefCount = 36,
+	.gcRefCount = 37,
 };
 
 NGLogo *NGLogo_new(void)

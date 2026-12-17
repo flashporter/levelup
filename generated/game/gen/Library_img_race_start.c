@@ -126,6 +126,7 @@ static const As3GcRef Library_img_race_start_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_race_start, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_race_start, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_race_start, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_race_start, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_race_start, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_race_start, _ct), 0},
 	{(uint16_t)offsetof(Library_img_race_start, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_race_start_class = {
 	"Library_img_race_start", &BitmapAsset_class, (void *(*)(void))Library_img_race_start_new,
 	.gvt = &Library_img_race_start_gvt,
 	.gcRefs = Library_img_race_start_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_race_start *Library_img_race_start_new(void)

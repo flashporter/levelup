@@ -126,6 +126,7 @@ static const As3GcRef NGLinker_imgData_gcRefs[] = {
 	{(uint16_t)offsetof(NGLinker_imgData, opaqueBackground), 1},
 	{(uint16_t)offsetof(NGLinker_imgData, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NGLinker_imgData, scale9Grid), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, _clipBd), 0},
 	{(uint16_t)offsetof(NGLinker_imgData, _cacheBd), 0},
 	{(uint16_t)offsetof(NGLinker_imgData, _ct), 0},
 	{(uint16_t)offsetof(NGLinker_imgData, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class NGLinker_imgData_class = {
 	"NGLinker_imgData", &BitmapAsset_class, (void *(*)(void))NGLinker_imgData_new,
 	.gvt = &NGLinker_imgData_gvt,
 	.gcRefs = NGLinker_imgData_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 NGLinker_imgData *NGLinker_imgData_new(void)

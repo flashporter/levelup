@@ -126,6 +126,7 @@ static const As3GcRef Library_img_squarian_wide_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_squarian_wide, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_squarian_wide, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_squarian_wide, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_squarian_wide, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_squarian_wide, _ct), 0},
 	{(uint16_t)offsetof(Library_img_squarian_wide, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_squarian_wide_class = {
 	"Library_img_squarian_wide", &BitmapAsset_class, (void *(*)(void))Library_img_squarian_wide_new,
 	.gvt = &Library_img_squarian_wide_gvt,
 	.gcRefs = Library_img_squarian_wide_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_squarian_wide *Library_img_squarian_wide_new(void)

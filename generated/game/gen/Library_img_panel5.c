@@ -126,6 +126,7 @@ static const As3GcRef Library_img_panel5_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_panel5, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_panel5, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_panel5, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_panel5, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_panel5, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_panel5, _ct), 0},
 	{(uint16_t)offsetof(Library_img_panel5, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_panel5_class = {
 	"Library_img_panel5", &BitmapAsset_class, (void *(*)(void))Library_img_panel5_new,
 	.gvt = &Library_img_panel5_gvt,
 	.gcRefs = Library_img_panel5_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_panel5 *Library_img_panel5_new(void)

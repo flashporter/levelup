@@ -44,6 +44,7 @@ static const As3GcRef NHLogo_gcRefs[] = {
 	{(uint16_t)offsetof(NHLogo, opaqueBackground), 1},
 	{(uint16_t)offsetof(NHLogo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NHLogo, scale9Grid), 0},
+	{(uint16_t)offsetof(NHLogo, _clipBd), 0},
 	{(uint16_t)offsetof(NHLogo, _cacheBd), 0},
 	{(uint16_t)offsetof(NHLogo, _ct), 0},
 	{(uint16_t)offsetof(NHLogo, focusRect), 1},
@@ -70,7 +71,7 @@ const As3Class NHLogo_class = {
 	"NHLogo", &MovieClip_class, (void *(*)(void))NHLogo_new,
 	.gvt = &NHLogo_gvt,
 	.gcRefs = NHLogo_gcRefs,
-	.gcRefCount = 35,
+	.gcRefCount = 36,
 };
 
 NHLogo *NHLogo_new(void)

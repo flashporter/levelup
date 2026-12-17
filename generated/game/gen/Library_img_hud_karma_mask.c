@@ -126,6 +126,7 @@ static const As3GcRef Library_img_hud_karma_mask_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_hud_karma_mask, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_hud_karma_mask, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_hud_karma_mask, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_hud_karma_mask, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_karma_mask, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_karma_mask, _ct), 0},
 	{(uint16_t)offsetof(Library_img_hud_karma_mask, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_hud_karma_mask_class = {
 	"Library_img_hud_karma_mask", &BitmapAsset_class, (void *(*)(void))Library_img_hud_karma_mask_new,
 	.gvt = &Library_img_hud_karma_mask_gvt,
 	.gcRefs = Library_img_hud_karma_mask_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_hud_karma_mask *Library_img_hud_karma_mask_new(void)

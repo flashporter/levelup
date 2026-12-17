@@ -126,6 +126,7 @@ static const As3GcRef Library_lev_faces_gcRefs[] = {
 	{(uint16_t)offsetof(Library_lev_faces, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_lev_faces, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_lev_faces, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_lev_faces, _clipBd), 0},
 	{(uint16_t)offsetof(Library_lev_faces, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_lev_faces, _ct), 0},
 	{(uint16_t)offsetof(Library_lev_faces, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_lev_faces_class = {
 	"Library_lev_faces", &BitmapAsset_class, (void *(*)(void))Library_lev_faces_new,
 	.gvt = &Library_lev_faces_gvt,
 	.gcRefs = Library_lev_faces_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_lev_faces *Library_lev_faces_new(void)

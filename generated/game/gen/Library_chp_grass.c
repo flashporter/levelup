@@ -126,6 +126,7 @@ static const As3GcRef Library_chp_grass_gcRefs[] = {
 	{(uint16_t)offsetof(Library_chp_grass, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_chp_grass, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_chp_grass, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_chp_grass, _clipBd), 0},
 	{(uint16_t)offsetof(Library_chp_grass, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_chp_grass, _ct), 0},
 	{(uint16_t)offsetof(Library_chp_grass, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_chp_grass_class = {
 	"Library_chp_grass", &BitmapAsset_class, (void *(*)(void))Library_chp_grass_new,
 	.gvt = &Library_chp_grass_gvt,
 	.gcRefs = Library_chp_grass_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_chp_grass *Library_chp_grass_new(void)

@@ -126,6 +126,7 @@ static const As3GcRef Library_img_spark_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_spark, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_spark, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_spark, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_spark, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_spark, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_spark, _ct), 0},
 	{(uint16_t)offsetof(Library_img_spark, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_spark_class = {
 	"Library_img_spark", &BitmapAsset_class, (void *(*)(void))Library_img_spark_new,
 	.gvt = &Library_img_spark_gvt,
 	.gcRefs = Library_img_spark_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_spark *Library_img_spark_new(void)

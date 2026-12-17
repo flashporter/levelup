@@ -126,6 +126,7 @@ static const As3GcRef Library_img_par_respawn_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_par_respawn, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_par_respawn, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_par_respawn, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_par_respawn, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_par_respawn, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_par_respawn, _ct), 0},
 	{(uint16_t)offsetof(Library_img_par_respawn, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_par_respawn_class = {
 	"Library_img_par_respawn", &BitmapAsset_class, (void *(*)(void))Library_img_par_respawn_new,
 	.gvt = &Library_img_par_respawn_gvt,
 	.gcRefs = Library_img_par_respawn_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_par_respawn *Library_img_par_respawn_new(void)

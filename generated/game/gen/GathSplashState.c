@@ -44,6 +44,7 @@ static const As3GcRef GathSplashState_gcRefs[] = {
 	{(uint16_t)offsetof(GathSplashState, opaqueBackground), 1},
 	{(uint16_t)offsetof(GathSplashState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(GathSplashState, scale9Grid), 0},
+	{(uint16_t)offsetof(GathSplashState, _clipBd), 0},
 	{(uint16_t)offsetof(GathSplashState, _cacheBd), 0},
 	{(uint16_t)offsetof(GathSplashState, _ct), 0},
 	{(uint16_t)offsetof(GathSplashState, focusRect), 1},
@@ -62,7 +63,7 @@ const As3Class GathSplashState_class = {
 	"GathSplashState", &FlxState_class, (void *(*)(void))GathSplashState_new,
 	.gvt = &GathSplashState_gvt,
 	.gcRefs = GathSplashState_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 GathSplashState *GathSplashState_new(void)

@@ -126,6 +126,7 @@ static const As3GcRef Library_img_lava_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_lava, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_lava, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_lava, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_lava, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_lava, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_lava, _ct), 0},
 	{(uint16_t)offsetof(Library_img_lava, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_lava_class = {
 	"Library_img_lava", &BitmapAsset_class, (void *(*)(void))Library_img_lava_new,
 	.gvt = &Library_img_lava_gvt,
 	.gcRefs = Library_img_lava_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_lava *Library_img_lava_new(void)

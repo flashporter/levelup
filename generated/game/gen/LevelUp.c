@@ -43,6 +43,7 @@ static const As3GcRef LevelUp_gcRefs[] = {
 	{(uint16_t)offsetof(LevelUp, opaqueBackground), 1},
 	{(uint16_t)offsetof(LevelUp, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LevelUp, scale9Grid), 0},
+	{(uint16_t)offsetof(LevelUp, _clipBd), 0},
 	{(uint16_t)offsetof(LevelUp, _cacheBd), 0},
 	{(uint16_t)offsetof(LevelUp, _ct), 0},
 	{(uint16_t)offsetof(LevelUp, focusRect), 1},
@@ -93,7 +94,7 @@ const As3Class LevelUp_class = {
 	"LevelUp", &FlxGame_class, (void *(*)(void))LevelUp_new,
 	.gvt = &LevelUp_gvt,
 	.gcRefs = LevelUp_gcRefs,
-	.gcRefCount = 58,
+	.gcRefCount = 59,
 };
 
 LevelUp *LevelUp_new(void)

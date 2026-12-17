@@ -119,6 +119,7 @@ static const As3GcRef Boot_gcRefs[] = {
 	{(uint16_t)offsetof(Boot, opaqueBackground), 1},
 	{(uint16_t)offsetof(Boot, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Boot, scale9Grid), 0},
+	{(uint16_t)offsetof(Boot, _clipBd), 0},
 	{(uint16_t)offsetof(Boot, _cacheBd), 0},
 	{(uint16_t)offsetof(Boot, _ct), 0},
 	{(uint16_t)offsetof(Boot, focusRect), 1},
@@ -139,7 +140,7 @@ const As3Class Boot_class = {
 	"Boot", &MovieClip_class, NULL,
 	.gvt = &Boot_gvt,
 	.gcRefs = Boot_gcRefs,
-	.gcRefCount = 29,
+	.gcRefCount = 30,
 };
 
 Boot *Boot_new(MovieClip *param1)

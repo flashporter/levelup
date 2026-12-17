@@ -126,6 +126,7 @@ static const As3GcRef NewgroundsFlxFactory_ImgText_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, opaqueBackground), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, scale9Grid), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, _clipBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, _cacheBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, _ct), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class NewgroundsFlxFactory_ImgText_class = {
 	"NewgroundsFlxFactory_ImgText", &BitmapAsset_class, (void *(*)(void))NewgroundsFlxFactory_ImgText_new,
 	.gvt = &NewgroundsFlxFactory_ImgText_gvt,
 	.gcRefs = NewgroundsFlxFactory_ImgText_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 NewgroundsFlxFactory_ImgText *NewgroundsFlxFactory_ImgText_new(void)

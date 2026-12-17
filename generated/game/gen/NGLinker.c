@@ -43,6 +43,7 @@ static const As3GcRef NGLinker_gcRefs[] = {
 	{(uint16_t)offsetof(NGLinker, opaqueBackground), 1},
 	{(uint16_t)offsetof(NGLinker, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NGLinker, scale9Grid), 0},
+	{(uint16_t)offsetof(NGLinker, _clipBd), 0},
 	{(uint16_t)offsetof(NGLinker, _cacheBd), 0},
 	{(uint16_t)offsetof(NGLinker, _ct), 0},
 	{(uint16_t)offsetof(NGLinker, focusRect), 1},
@@ -57,7 +58,7 @@ const As3Class NGLinker_class = {
 	"NGLinker", &Sprite_class, (void *(*)(void))NGLinker_new,
 	.gvt = &NGLinker_gvt,
 	.gcRefs = NGLinker_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 23,
 };
 
 NGLinker *NGLinker_new(void)

@@ -126,6 +126,7 @@ static const As3GcRef Library_img_computer_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_computer, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_computer, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_computer, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_computer, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_computer, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_computer, _ct), 0},
 	{(uint16_t)offsetof(Library_img_computer, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_computer_class = {
 	"Library_img_computer", &BitmapAsset_class, (void *(*)(void))Library_img_computer_new,
 	.gvt = &Library_img_computer_gvt,
 	.gcRefs = Library_img_computer_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_computer *Library_img_computer_new(void)

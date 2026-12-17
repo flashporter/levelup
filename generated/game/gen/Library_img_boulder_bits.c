@@ -126,6 +126,7 @@ static const As3GcRef Library_img_boulder_bits_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_boulder_bits, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_boulder_bits, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_boulder_bits, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_boulder_bits, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_boulder_bits, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_boulder_bits, _ct), 0},
 	{(uint16_t)offsetof(Library_img_boulder_bits, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_boulder_bits_class = {
 	"Library_img_boulder_bits", &BitmapAsset_class, (void *(*)(void))Library_img_boulder_bits_new,
 	.gvt = &Library_img_boulder_bits_gvt,
 	.gcRefs = Library_img_boulder_bits_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_boulder_bits *Library_img_boulder_bits_new(void)

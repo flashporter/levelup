@@ -126,6 +126,7 @@ static const As3GcRef Library_effect_mote_pickup_gcRefs[] = {
 	{(uint16_t)offsetof(Library_effect_mote_pickup, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_effect_mote_pickup, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_effect_mote_pickup, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, _clipBd), 0},
 	{(uint16_t)offsetof(Library_effect_mote_pickup, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_effect_mote_pickup, _ct), 0},
 	{(uint16_t)offsetof(Library_effect_mote_pickup, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_effect_mote_pickup_class = {
 	"Library_effect_mote_pickup", &BitmapAsset_class, (void *(*)(void))Library_effect_mote_pickup_new,
 	.gvt = &Library_effect_mote_pickup_gvt,
 	.gcRefs = Library_effect_mote_pickup_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_effect_mote_pickup *Library_effect_mote_pickup_new(void)

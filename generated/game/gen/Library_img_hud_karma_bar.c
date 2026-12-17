@@ -126,6 +126,7 @@ static const As3GcRef Library_img_hud_karma_bar_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_hud_karma_bar, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_hud_karma_bar, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_hud_karma_bar, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_hud_karma_bar, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_karma_bar, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_karma_bar, _ct), 0},
 	{(uint16_t)offsetof(Library_img_hud_karma_bar, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_hud_karma_bar_class = {
 	"Library_img_hud_karma_bar", &BitmapAsset_class, (void *(*)(void))Library_img_hud_karma_bar_new,
 	.gvt = &Library_img_hud_karma_bar_gvt,
 	.gcRefs = Library_img_hud_karma_bar_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_hud_karma_bar *Library_img_hud_karma_bar_new(void)

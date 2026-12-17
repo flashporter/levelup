@@ -126,6 +126,7 @@ static const As3GcRef Library_img_boulder_shadow_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_boulder_shadow, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_boulder_shadow, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_boulder_shadow, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_boulder_shadow, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_boulder_shadow, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_boulder_shadow, _ct), 0},
 	{(uint16_t)offsetof(Library_img_boulder_shadow, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_boulder_shadow_class = {
 	"Library_img_boulder_shadow", &BitmapAsset_class, (void *(*)(void))Library_img_boulder_shadow_new,
 	.gvt = &Library_img_boulder_shadow_gvt,
 	.gcRefs = Library_img_boulder_shadow_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_boulder_shadow *Library_img_boulder_shadow_new(void)

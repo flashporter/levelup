@@ -126,6 +126,7 @@ static const As3GcRef Library_img_roundite_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_roundite, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_roundite, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_roundite, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_roundite, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_roundite, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_roundite, _ct), 0},
 	{(uint16_t)offsetof(Library_img_roundite, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_roundite_class = {
 	"Library_img_roundite", &BitmapAsset_class, (void *(*)(void))Library_img_roundite_new,
 	.gvt = &Library_img_roundite_gvt,
 	.gcRefs = Library_img_roundite_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_roundite *Library_img_roundite_new(void)

@@ -126,6 +126,7 @@ static const As3GcRef Library_img_spark_black_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_spark_black, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_spark_black, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_spark_black, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_spark_black, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_spark_black, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_spark_black, _ct), 0},
 	{(uint16_t)offsetof(Library_img_spark_black, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_spark_black_class = {
 	"Library_img_spark_black", &BitmapAsset_class, (void *(*)(void))Library_img_spark_black_new,
 	.gvt = &Library_img_spark_black_gvt,
 	.gcRefs = Library_img_spark_black_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_spark_black *Library_img_spark_black_new(void)

@@ -126,6 +126,7 @@ static const As3GcRef Library_MED_GAME_END_gcRefs[] = {
 	{(uint16_t)offsetof(Library_MED_GAME_END, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_MED_GAME_END, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_MED_GAME_END, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_MED_GAME_END, _clipBd), 0},
 	{(uint16_t)offsetof(Library_MED_GAME_END, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_MED_GAME_END, _ct), 0},
 	{(uint16_t)offsetof(Library_MED_GAME_END, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_MED_GAME_END_class = {
 	"Library_MED_GAME_END", &BitmapAsset_class, (void *(*)(void))Library_MED_GAME_END_new,
 	.gvt = &Library_MED_GAME_END_gvt,
 	.gcRefs = Library_MED_GAME_END_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_MED_GAME_END *Library_MED_GAME_END_new(void)

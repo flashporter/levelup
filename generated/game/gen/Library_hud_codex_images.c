@@ -126,6 +126,7 @@ static const As3GcRef Library_hud_codex_images_gcRefs[] = {
 	{(uint16_t)offsetof(Library_hud_codex_images, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_hud_codex_images, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_hud_codex_images, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, _clipBd), 0},
 	{(uint16_t)offsetof(Library_hud_codex_images, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_hud_codex_images, _ct), 0},
 	{(uint16_t)offsetof(Library_hud_codex_images, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_hud_codex_images_class = {
 	"Library_hud_codex_images", &BitmapAsset_class, (void *(*)(void))Library_hud_codex_images_new,
 	.gvt = &Library_hud_codex_images_gvt,
 	.gcRefs = Library_hud_codex_images_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_hud_codex_images *Library_hud_codex_images_new(void)

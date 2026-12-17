@@ -126,6 +126,7 @@ static const As3GcRef Library_MED_ALL_CHECK_gcRefs[] = {
 	{(uint16_t)offsetof(Library_MED_ALL_CHECK, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_MED_ALL_CHECK, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_MED_ALL_CHECK, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_CHECK, _clipBd), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_CHECK, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_CHECK, _ct), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_CHECK, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_MED_ALL_CHECK_class = {
 	"Library_MED_ALL_CHECK", &BitmapAsset_class, (void *(*)(void))Library_MED_ALL_CHECK_new,
 	.gvt = &Library_MED_ALL_CHECK_gvt,
 	.gcRefs = Library_MED_ALL_CHECK_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_MED_ALL_CHECK *Library_MED_ALL_CHECK_new(void)

@@ -126,6 +126,7 @@ static const As3GcRef Library_char_main_gcRefs[] = {
 	{(uint16_t)offsetof(Library_char_main, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_char_main, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_char_main, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_char_main, _clipBd), 0},
 	{(uint16_t)offsetof(Library_char_main, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_char_main, _ct), 0},
 	{(uint16_t)offsetof(Library_char_main, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_char_main_class = {
 	"Library_char_main", &BitmapAsset_class, (void *(*)(void))Library_char_main_new,
 	.gvt = &Library_char_main_gvt,
 	.gcRefs = Library_char_main_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_char_main *Library_char_main_new(void)

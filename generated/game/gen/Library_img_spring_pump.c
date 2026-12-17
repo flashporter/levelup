@@ -126,6 +126,7 @@ static const As3GcRef Library_img_spring_pump_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_spring_pump, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_spring_pump, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_spring_pump, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_spring_pump, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_spring_pump, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_spring_pump, _ct), 0},
 	{(uint16_t)offsetof(Library_img_spring_pump, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_spring_pump_class = {
 	"Library_img_spring_pump", &BitmapAsset_class, (void *(*)(void))Library_img_spring_pump_new,
 	.gvt = &Library_img_spring_pump_gvt,
 	.gcRefs = Library_img_spring_pump_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_spring_pump *Library_img_spring_pump_new(void)

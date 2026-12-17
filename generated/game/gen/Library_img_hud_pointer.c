@@ -126,6 +126,7 @@ static const As3GcRef Library_img_hud_pointer_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_hud_pointer, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_hud_pointer, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_hud_pointer, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_hud_pointer, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_pointer, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_pointer, _ct), 0},
 	{(uint16_t)offsetof(Library_img_hud_pointer, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_hud_pointer_class = {
 	"Library_img_hud_pointer", &BitmapAsset_class, (void *(*)(void))Library_img_hud_pointer_new,
 	.gvt = &Library_img_hud_pointer_gvt,
 	.gcRefs = Library_img_hud_pointer_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_hud_pointer *Library_img_hud_pointer_new(void)

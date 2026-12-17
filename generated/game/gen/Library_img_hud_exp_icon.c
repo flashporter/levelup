@@ -126,6 +126,7 @@ static const As3GcRef Library_img_hud_exp_icon_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_hud_exp_icon, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_hud_exp_icon, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_hud_exp_icon, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_hud_exp_icon, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_exp_icon, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_exp_icon, _ct), 0},
 	{(uint16_t)offsetof(Library_img_hud_exp_icon, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_hud_exp_icon_class = {
 	"Library_img_hud_exp_icon", &BitmapAsset_class, (void *(*)(void))Library_img_hud_exp_icon_new,
 	.gvt = &Library_img_hud_exp_icon_gvt,
 	.gcRefs = Library_img_hud_exp_icon_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_hud_exp_icon *Library_img_hud_exp_icon_new(void)

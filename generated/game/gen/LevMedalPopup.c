@@ -43,6 +43,7 @@ static const As3GcRef LevMedalPopup_gcRefs[] = {
 	{(uint16_t)offsetof(LevMedalPopup, opaqueBackground), 1},
 	{(uint16_t)offsetof(LevMedalPopup, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LevMedalPopup, scale9Grid), 0},
+	{(uint16_t)offsetof(LevMedalPopup, _clipBd), 0},
 	{(uint16_t)offsetof(LevMedalPopup, _cacheBd), 0},
 	{(uint16_t)offsetof(LevMedalPopup, _ct), 0},
 	{(uint16_t)offsetof(LevMedalPopup, focusRect), 1},
@@ -56,7 +57,7 @@ const As3Class LevMedalPopup_class = {
 	"LevMedalPopup", &Sprite_class, NULL,
 	.gvt = &LevMedalPopup_gvt,
 	.gcRefs = LevMedalPopup_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 LevMedalPopup *LevMedalPopup_new(const char *param1, const char *param2, const char *param3, Number param4)

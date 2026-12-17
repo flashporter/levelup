@@ -126,6 +126,7 @@ static const As3GcRef Library_img_hud_heart_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_hud_heart, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_hud_heart, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_hud_heart, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_hud_heart, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_heart, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_heart, _ct), 0},
 	{(uint16_t)offsetof(Library_img_hud_heart, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_hud_heart_class = {
 	"Library_img_hud_heart", &BitmapAsset_class, (void *(*)(void))Library_img_hud_heart_new,
 	.gvt = &Library_img_hud_heart_gvt,
 	.gcRefs = Library_img_hud_heart_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_hud_heart *Library_img_hud_heart_new(void)

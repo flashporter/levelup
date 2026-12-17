@@ -126,6 +126,7 @@ static const As3GcRef Library_MED_NO_LOVE_gcRefs[] = {
 	{(uint16_t)offsetof(Library_MED_NO_LOVE, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_MED_NO_LOVE, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_MED_NO_LOVE, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_MED_NO_LOVE, _clipBd), 0},
 	{(uint16_t)offsetof(Library_MED_NO_LOVE, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_MED_NO_LOVE, _ct), 0},
 	{(uint16_t)offsetof(Library_MED_NO_LOVE, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_MED_NO_LOVE_class = {
 	"Library_MED_NO_LOVE", &BitmapAsset_class, (void *(*)(void))Library_MED_NO_LOVE_new,
 	.gvt = &Library_MED_NO_LOVE_gvt,
 	.gcRefs = Library_MED_NO_LOVE_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_MED_NO_LOVE *Library_MED_NO_LOVE_new(void)

@@ -18,7 +18,7 @@ static const GameVT LevCarryOverCode_gvt = {
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
-	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
+	.DisplayObject_contentCacheKey = (void *)TextField_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)TextField_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
@@ -43,6 +43,7 @@ static const As3GcRef LevCarryOverCode_gcRefs[] = {
 	{(uint16_t)offsetof(LevCarryOverCode, opaqueBackground), 1},
 	{(uint16_t)offsetof(LevCarryOverCode, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LevCarryOverCode, scale9Grid), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _clipBd), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _cacheBd), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _ct), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, focusRect), 1},
@@ -57,12 +58,15 @@ static const As3GcRef LevCarryOverCode_gcRefs[] = {
 	{(uint16_t)offsetof(LevCarryOverCode, _default), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _autoSize), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _lines), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _wasLines), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _was), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _wasBox), 0},
 };
 const As3Class LevCarryOverCode_class = {
 	"LevCarryOverCode", &TextField_class, NULL,
 	.gvt = &LevCarryOverCode_gvt,
 	.gcRefs = LevCarryOverCode_gcRefs,
-	.gcRefCount = 27,
+	.gcRefCount = 31,
 };
 
 LevCarryOverCode *LevCarryOverCode_new(const char *param1)

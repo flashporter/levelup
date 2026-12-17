@@ -46,6 +46,7 @@ static const As3GcRef NewgroundsFlxFactory_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsFlxFactory, opaqueBackground), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, scale9Grid), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _clipBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _cacheBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _ct), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, focusRect), 1},
@@ -85,7 +86,7 @@ const As3Class NewgroundsFlxFactory_class = {
 	"NewgroundsFlxFactory", &MovieClip_class, (void *(*)(void))NewgroundsFlxFactory_new,
 	.gvt = &NewgroundsFlxFactory_gvt,
 	.gcRefs = NewgroundsFlxFactory_gcRefs,
-	.gcRefCount = 48,
+	.gcRefCount = 49,
 };
 
 NewgroundsFlxFactory *NewgroundsFlxFactory_new(void)

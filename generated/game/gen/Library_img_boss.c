@@ -126,6 +126,7 @@ static const As3GcRef Library_img_boss_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_boss, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_boss, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_boss, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_boss, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_boss, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_boss, _ct), 0},
 	{(uint16_t)offsetof(Library_img_boss, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_boss_class = {
 	"Library_img_boss", &BitmapAsset_class, (void *(*)(void))Library_img_boss_new,
 	.gvt = &Library_img_boss_gvt,
 	.gcRefs = Library_img_boss_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_boss *Library_img_boss_new(void)

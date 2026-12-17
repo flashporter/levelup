@@ -15,6 +15,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   BlendMode
   BlurFilter
   Border
+  CSSStyleDeclaration
   CapsStyle
   ColorMatrixFilter
   ColorUtil
@@ -210,7 +211,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   pkgfn_clearTimeout
   pkgfn_sendToURL
   pkgfn_setTimeout
-  C:\Users\furka\Documents\GitHub\levelup\original_swf\scripts\mx\styles\CSSStyleDeclaration.as:169: unexpected 'public' in an expression (did not parse)
 
 class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 5
   ApplicationDomain.as:25: return getDefinitionByName(name);

@@ -47,6 +47,7 @@ static const As3GcRef GathGameState_gcRefs[] = {
 	{(uint16_t)offsetof(GathGameState, opaqueBackground), 1},
 	{(uint16_t)offsetof(GathGameState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(GathGameState, scale9Grid), 0},
+	{(uint16_t)offsetof(GathGameState, _clipBd), 0},
 	{(uint16_t)offsetof(GathGameState, _cacheBd), 0},
 	{(uint16_t)offsetof(GathGameState, _ct), 0},
 	{(uint16_t)offsetof(GathGameState, focusRect), 1},
@@ -80,7 +81,7 @@ const As3Class GathGameState_class = {
 	"GathGameState", &FlxState_class, (void *(*)(void))GathGameState_new,
 	.gvt = &GathGameState_gvt,
 	.gcRefs = GathGameState_gcRefs,
-	.gcRefCount = 41,
+	.gcRefCount = 42,
 };
 
 GathGameState *GathGameState_new(void)
@@ -317,8 +318,8 @@ void GathGameState_loadArea(GathGameState *self, int32_t param1)
 	GathGameState_addExits((GathGameState *)self);
 	GathEventManager_registerPC(self->m_player);
 	GathEventManager_registerEntity((GathSprite *)self->m_player, "Hero");
-	AS3_NN(GathPlayer *, self->m_player)->x = (as3_str_num(Xml_attr(Xml_first(XmlList_child(self->m_lst, "OBJ1")), "x")) * 16);
-	AS3_NN(GathPlayer *, self->m_player)->y = ((((as3_str_num(Xml_attr(Xml_first(XmlList_child(self->m_lst, "OBJ1")), "y")) - 1)) * 16) + 5);
+	AS3_NN(GathPlayer *, self->m_player)->x = (as3_str_num(XmlList_toString(XmlList_attrList(XmlList_child(self->m_lst, "OBJ1"), "x"))) * 16);
+	AS3_NN(GathPlayer *, self->m_player)->y = ((((as3_str_num(XmlList_toString(XmlList_attrList(XmlList_child(self->m_lst, "OBJ1"), "y"))) - 1)) * 16) + 5);
 	AS3_STORE_WB(GathHUD *, AS3_NN(GathPlayer *, self->m_player)->hud, self->m_layer_hud);
 	FlxState_add((FlxState *)self, (FlxCore *)self->m_layer_hud);
 	FlxG_follow((FlxCore *)self->m_player, 3);
@@ -543,11 +544,11 @@ void GathGameState_addNPCs(GathGameState *self)
 	As3List *_l4;
 	AS3_SELF(self);
 	_loc1_ = NULL;
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj((_t1 = AS3_INT(as3_str_num(Xml_attr(Xml_first(XmlList_child(self->m_lst, "CHAR1")), "x"))), _t2 = AS3_INT((as3_str_num(Xml_attr(Xml_first(XmlList_child(self->m_lst, "CHAR1")), "y")) - 1)), _t3 = LIST(any_num(0), any_num(1), any_num(2), any_num(3)), GathNPC_new("Child", _t1, _t2, 16, 32, _t3, 0, 0, false))));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(GathNPC_new("Dead_Mom", AS3_INT(as3_str_num(Xml_attr(Xml_first(XmlList_child(self->m_lst, "CHAR2")), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_first(XmlList_child(self->m_lst, "CHAR2")), "y"))), 32, 16, NULL, 0, 0, false)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(GathNPC_new("Dead_Dad", AS3_INT(as3_str_num(Xml_attr(Xml_first(XmlList_child(self->m_lst, "CHAR3")), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_first(XmlList_child(self->m_lst, "CHAR3")), "y"))), 32, 16, NULL, 0, 0, false)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(GathNPCMentor_new(AS3_INT(as3_str_num(Xml_attr(Xml_first(XmlList_child(self->m_lst, "CHAR4")), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_first(XmlList_child(self->m_lst, "CHAR4")), "y"))))));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(GathNPCGhostSable_new(AS3_INT(as3_str_num(Xml_attr(Xml_first(XmlList_child(self->m_lst, "CHAR5")), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_first(XmlList_child(self->m_lst, "CHAR5")), "y"))))));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj((_t1 = AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(XmlList_child(self->m_lst, "CHAR1"), "x")))), _t2 = AS3_INT((as3_str_num(XmlList_toString(XmlList_attrList(XmlList_child(self->m_lst, "CHAR1"), "y"))) - 1)), _t3 = LIST(any_num(0), any_num(1), any_num(2), any_num(3)), GathNPC_new("Child", _t1, _t2, 16, 32, _t3, 0, 0, false))));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(GathNPC_new("Dead_Mom", AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(XmlList_child(self->m_lst, "CHAR2"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(XmlList_child(self->m_lst, "CHAR2"), "y")))), 32, 16, NULL, 0, 0, false)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(GathNPC_new("Dead_Dad", AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(XmlList_child(self->m_lst, "CHAR3"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(XmlList_child(self->m_lst, "CHAR3"), "y")))), 32, 16, NULL, 0, 0, false)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(GathNPCMentor_new(AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(XmlList_child(self->m_lst, "CHAR4"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(XmlList_child(self->m_lst, "CHAR4"), "y")))))));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(GathNPCGhostSable_new(AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(XmlList_child(self->m_lst, "CHAR5"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(XmlList_child(self->m_lst, "CHAR5"), "y")))))));
 	for (_l4 = any_values(any_obj(self->m_npcs)), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 		if (!list_has_item(_l4, _i4))
 			continue;

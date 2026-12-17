@@ -126,6 +126,7 @@ static const As3GcRef Library_img_dark_gem_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_dark_gem, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_dark_gem, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_dark_gem, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_dark_gem, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_dark_gem, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_dark_gem, _ct), 0},
 	{(uint16_t)offsetof(Library_img_dark_gem, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_dark_gem_class = {
 	"Library_img_dark_gem", &BitmapAsset_class, (void *(*)(void))Library_img_dark_gem_new,
 	.gvt = &Library_img_dark_gem_gvt,
 	.gcRefs = Library_img_dark_gem_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_dark_gem *Library_img_dark_gem_new(void)

@@ -126,6 +126,7 @@ static const As3GcRef Library_img_npc_Child_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_npc_Child, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_npc_Child, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_npc_Child, scale9Grid), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_Child, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_Child, _ct), 0},
 	{(uint16_t)offsetof(Library_img_npc_Child, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Library_img_npc_Child_class = {
 	"Library_img_npc_Child", &BitmapAsset_class, (void *(*)(void))Library_img_npc_Child_new,
 	.gvt = &Library_img_npc_Child_gvt,
 	.gcRefs = Library_img_npc_Child_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Library_img_npc_Child *Library_img_npc_Child_new(void)

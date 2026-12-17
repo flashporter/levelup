@@ -62,6 +62,7 @@ static const As3GcRef LevGameState_gcRefs[] = {
 	{(uint16_t)offsetof(LevGameState, opaqueBackground), 1},
 	{(uint16_t)offsetof(LevGameState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LevGameState, scale9Grid), 0},
+	{(uint16_t)offsetof(LevGameState, _clipBd), 0},
 	{(uint16_t)offsetof(LevGameState, _cacheBd), 0},
 	{(uint16_t)offsetof(LevGameState, _ct), 0},
 	{(uint16_t)offsetof(LevGameState, focusRect), 1},
@@ -106,7 +107,7 @@ const As3Class LevGameState_class = {
 	"LevGameState", &FlxState_class, (void *(*)(void))LevGameState_new,
 	.gvt = &LevGameState_gvt,
 	.gcRefs = LevGameState_gcRefs,
-	.gcRefCount = 52,
+	.gcRefCount = 53,
 };
 
 LevGameState *LevGameState_new(void)
@@ -714,8 +715,8 @@ void LevGameState_spawnCheckpoints(LevGameState *self)
 		_loc3_ = any_to_xml(List_get(_l3, _i3));
 		List_push(AS3_NN(As3List *, ((As3List *)self->m_hints)), any_obj(LevHint_new(AS3_INT(as3_str_num(Xml_attr(_loc3_, "x"))), AS3_INT(as3_str_num(Xml_attr(_loc3_, "y"))), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_hints))->length) - 1)))));
 	}
-	_t4 = self, AS3_STORE_FIELD(LevRaceFinish *, AS3_NN(LevGameState *, _t4), AS3_NN(LevGameState *, _t4)->m_race_finish, LevRaceFinish_new(AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ41", 0), "x"))), AS3_INT((as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ41", 0), "y")) - 1))));
-	_t5 = self, AS3_STORE_FIELD(LevRaceStart *, AS3_NN(LevGameState *, _t5), AS3_NN(LevGameState *, _t5)->m_race_start, LevRaceStart_new(AS3_INT((as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ40", 0), "x")) - 1)), AS3_INT((as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ40", 0), "y")) - 1))));
+	_t4 = self, AS3_STORE_FIELD(LevRaceFinish *, AS3_NN(LevGameState *, _t4), AS3_NN(LevGameState *, _t4)->m_race_finish, LevRaceFinish_new(AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ41"), "x")))), AS3_INT((as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ41"), "y"))) - 1))));
+	_t5 = self, AS3_STORE_FIELD(LevRaceStart *, AS3_NN(LevGameState *, _t5), AS3_NN(LevGameState *, _t5)->m_race_start, LevRaceStart_new(AS3_INT((as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ40"), "x"))) - 1)), AS3_INT((as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ40"), "y"))) - 1))));
 	FlxArray_add((FlxArray *)self->m_race, any_obj(self->m_race_finish));
 	FlxArray_add((FlxArray *)self->m_race, any_obj(self->m_race_start));
 	LevRaceStart_reset((LevRaceStart *)self->m_race_start);
@@ -912,8 +913,8 @@ void LevGameState_spawnObject(LevGameState *self)
 		_loc3_ = AS3_ITEM_TO(FlxCore *, List_get(_l12, _i12), List_getObj(_l12, _i12), &FlxCore_class);
 		FlxLayer_add((FlxLayer *)self->m_layer_bg, _loc3_);
 	}
-	FlxLayer_add((FlxLayer *)self->m_layer_game, (FlxCore *)LevPipe_new(AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ25", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ25", 0), "y")))));
-	_t13 = self, AS3_STORE_FIELD(LevDoor *, AS3_NN(LevGameState *, _t13), AS3_NN(LevGameState *, _t13)->m_door, LevDoor_new(AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ25", 0), "x"))), AS3_INT((as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ25", 0), "y")) - 1))));
+	FlxLayer_add((FlxLayer *)self->m_layer_game, (FlxCore *)LevPipe_new(AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ25"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ25"), "y"))))));
+	_t13 = self, AS3_STORE_FIELD(LevDoor *, AS3_NN(LevGameState *, _t13), AS3_NN(LevGameState *, _t13)->m_door, LevDoor_new(AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ25"), "x")))), AS3_INT((as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ25"), "y"))) - 1))));
 	FlxLayer_add((FlxLayer *)self->m_layer_game, (FlxCore *)self->m_door);
 }
 
@@ -986,21 +987,21 @@ void LevGameState_spawnNPCS(LevGameState *self)
 	_loc3_ = NULL;
 	_loc4_ = NULL;
 	_loc1_ = Xml_childAt(((Library_inited ? (void)0 : Library_static_init()), Library_get_level_data()), "objects", 0);
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevBoyfriend_new(AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ11", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ11", 0), "y"))))));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevBoyfriend_new(AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ11"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ11"), "y")))))));
 	AS3_STORE_FIELD(LevBoyfriend *, self, self->m_boyfriend, AS3_ITEM_TO(LevBoyfriend *, List_get(((As3List *)self->m_npcs), 0), List_getObj(((As3List *)self->m_npcs), 0), &LevBoyfriend_class));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Fleet", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_skinny_)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ12", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ12", 0), "y"))), 24, 32, 0, NULL, true)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Joy", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ13", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ13", 0), "y"))), 24, 32, 0, NULL, true)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Mama", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_mama_)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ14", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ14", 0), "y"))), 24, 32, 0, LIST(any_num(0), any_num(1), any_num(1), any_num(2), any_num(2), any_num(3), any_num(3), any_num(2), any_num(2), any_num(1), any_num(1), any_num(0)), true)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Hulker", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_wrestler_)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ15", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ15", 0), "y"))), 24, 32, 0, NULL, true)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Nails", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_punk_)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ16", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ16", 0), "y"))), 24, 32, 0, LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0), any_num(0), any_num(0), any_num(2), any_num(0), any_num(0), any_num(3), any_num(0), any_num(0), any_num(0), any_num(2), any_num(0), any_num(0), any_num(1), any_num(0), any_num(0)), true)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Joe", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_squarian_)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ17", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ17", 0), "y"))), 16, 42, 5, NULL, true)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Gordon", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_squarian_ghost_)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ18", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ18", 0), "y"))), 16, 42, 5, NULL, true)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Fingers", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_squarian_striped_)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ19", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ19", 0), "y"))), 16, 42, 4, NULL, true)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Brains", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_squarian_wide_)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ20", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ20", 0), "y"))), 18, 42, 6, NULL, true)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Junior", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_squarian_baby_)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ21", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ21", 0), "y"))), 16, 42, 2, NULL, true)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevComp_new(AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ22", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ22", 0), "y"))))));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevLever_new(AS3_INT((as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ43", 0), "x")) - 2)), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ43", 0), "y"))))));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevLock_new(AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ25", 0), "x"))), AS3_INT(as3_str_num(Xml_attr(Xml_childAt(_loc1_, "OBJ25", 0), "y"))))));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Fleet", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_skinny_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ12"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ12"), "y")))), 24, 32, 0, NULL, true)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Joy", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ13"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ13"), "y")))), 24, 32, 0, NULL, true)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Mama", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_mama_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ14"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ14"), "y")))), 24, 32, 0, LIST(any_num(0), any_num(1), any_num(1), any_num(2), any_num(2), any_num(3), any_num(3), any_num(2), any_num(2), any_num(1), any_num(1), any_num(0)), true)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Hulker", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_wrestler_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ15"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ15"), "y")))), 24, 32, 0, NULL, true)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Nails", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_punk_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ16"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ16"), "y")))), 24, 32, 0, LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0), any_num(0), any_num(0), any_num(2), any_num(0), any_num(0), any_num(3), any_num(0), any_num(0), any_num(0), any_num(2), any_num(0), any_num(0), any_num(1), any_num(0), any_num(0)), true)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Joe", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_squarian_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ17"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ17"), "y")))), 16, 42, 5, NULL, true)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Gordon", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_squarian_ghost_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ18"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ18"), "y")))), 16, 42, 5, NULL, true)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Fingers", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_squarian_striped_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ19"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ19"), "y")))), 16, 42, 4, NULL, true)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Brains", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_squarian_wide_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ20"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ20"), "y")))), 18, 42, 6, NULL, true)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Junior", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_squarian_baby_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ21"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ21"), "y")))), 16, 42, 2, NULL, true)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevComp_new(AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ22"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ22"), "y")))))));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevLever_new(AS3_INT((as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ43"), "x"))) - 2)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ43"), "y")))))));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevLock_new(AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ25"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ25"), "y")))))));
 	for (_l1 = any_values(any_obj(self->m_npcs)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
