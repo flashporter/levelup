@@ -3,7 +3,7 @@
    port texts (port.choice_yes, port.choice_no in port/lang). The game's own "Yes / No" (m_choice_string) is never shown. */
 #include "platform/flash/port_hooks.h"
 
-/* as2c-base: 03f52e2947b8 */
+/* as2c-base: d824cc0c14e6 */
 void LevHUDEvent_setChoice(LevHUDEvent *self, As3List *param1)
 {
 	As3List *names = List_new();

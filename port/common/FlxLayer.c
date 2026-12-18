@@ -3,7 +3,7 @@
    ADAPTATION: Flash has no second screen. */
 #include "platform/flash/port_hooks.h"
 
-/* as2c-base: 71a58457c228 */
+/* as2c-base: 775cc622681b */
 void FlxLayer_render(FlxLayer *self)
 {
 	if (as3_is(self, &LevHUDMainMenu_class) || as3_is(self, &LevHUDEvent_class)) {
