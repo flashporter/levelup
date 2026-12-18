@@ -127,6 +127,7 @@ static const As3GcRef Library_img_spiker_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_spiker, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_spiker, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_spiker, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_spiker, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_spiker, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_spiker, _ct), 0},
 	{(uint16_t)offsetof(Library_img_spiker, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_spiker_class = {
 	"Library_img_spiker", &BitmapAsset_class, (void *(*)(void))Library_img_spiker_new,
 	.gvt = &Library_img_spiker_gvt,
 	.gcRefs = Library_img_spiker_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_spiker *Library_img_spiker_new(void)

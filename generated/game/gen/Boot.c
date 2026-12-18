@@ -120,6 +120,7 @@ static const As3GcRef Boot_gcRefs[] = {
 	{(uint16_t)offsetof(Boot, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Boot, scale9Grid), 0},
 	{(uint16_t)offsetof(Boot, _clipBd), 0},
+	{(uint16_t)offsetof(Boot, _filterBd), 0},
 	{(uint16_t)offsetof(Boot, _cacheBd), 0},
 	{(uint16_t)offsetof(Boot, _ct), 0},
 	{(uint16_t)offsetof(Boot, focusRect), 1},
@@ -140,7 +141,7 @@ const As3Class Boot_class = {
 	"Boot", &MovieClip_class, NULL,
 	.gvt = &Boot_gvt,
 	.gcRefs = Boot_gcRefs,
-	.gcRefCount = 30,
+	.gcRefCount = 31,
 };
 
 Boot *Boot_new(MovieClip *param1)
@@ -323,7 +324,7 @@ void Boot___trace(Any param1, Any param2)
 	if (_loc5_ == NULL) {
 		return;
 	}
-	while (((int32_t)(AS3_NN(As3List *, Boot_lines)->length) > 1) && (V_DisplayObject_get_height(_loc3_) > AS3_NN(Stage *, _loc5_)->stageHeight)) {
+	while (((int32_t)(List_length(AS3_NN(As3List *, Boot_lines))) > 1) && (V_DisplayObject_get_height(_loc3_) > AS3_NN(Stage *, _loc5_)->stageHeight)) {
 		List_shift(AS3_NN(As3List *, Boot_lines));
 		_t4 = _loc3_, TextField_set_text(_t4, (_t5 = List_join(AS3_NN(As3List *, Boot_lines), "\n")));
 	}
@@ -512,7 +513,7 @@ static bool Boot_fn7(Boot_fn6_env *_penv)
 	int32_t _t1;
 	Boot *self = _penv->self;
 	(void)self;
-	return (_t1 = _penv->cur, (_t1 < (int32_t)(AS3_NN(As3List *, _penv->arr)->length)));
+	return (_t1 = _penv->cur, (_t1 < (int32_t)(List_length(AS3_NN(As3List *, _penv->arr)))));
 	return false;
 }
 

@@ -127,6 +127,7 @@ static const As3GcRef Library_img_skill_icon_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_skill_icon, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_skill_icon, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_skill_icon, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_skill_icon, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_skill_icon, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_skill_icon, _ct), 0},
 	{(uint16_t)offsetof(Library_img_skill_icon, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_skill_icon_class = {
 	"Library_img_skill_icon", &BitmapAsset_class, (void *(*)(void))Library_img_skill_icon_new,
 	.gvt = &Library_img_skill_icon_gvt,
 	.gcRefs = Library_img_skill_icon_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_skill_icon *Library_img_skill_icon_new(void)

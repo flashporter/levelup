@@ -115,7 +115,7 @@ void LevHUDEvent_setChoice(LevHUDEvent *self, As3List *param1)
 		}
 	}
 	_loc6_ = 4;
-	_loc7_ = AS3_INT((((Number)(AS3_NN(As3List *, param1)->length) * 14) + _loc6_));
+	_loc7_ = AS3_INT((((Number)(List_length(AS3_NN(As3List *, param1))) * 14) + _loc6_));
 	_loc8_ = AS3_INT((((Number)_loc3_ * 7) + _loc6_));
 	_loc9_ = AS3_INT(((Number)(((int64_t)320 - _loc8_)) / 2));
 	_loc10_ = AS3_INT(((Number)(((int64_t)200 - _loc7_)) / 2));

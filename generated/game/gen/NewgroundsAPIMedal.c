@@ -205,7 +205,7 @@ uint32_t NewgroundsAPIMedal_get_difficultyId(NewgroundsAPIMedal *self)
 const char *NewgroundsAPIMedal_get_difficulty(NewgroundsAPIMedal *self)
 {
 	AS3_SELF(self);
-	return any_coerce_str(List_get(NewgroundsAPIMedal_DIFFICULT_NAMES, (int32_t)(self->_difficultyId)));
+	return any_coerce_str(List_getU(NewgroundsAPIMedal_DIFFICULT_NAMES, self->_difficultyId));
 	return NULL;
 }
 

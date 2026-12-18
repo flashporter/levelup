@@ -127,6 +127,7 @@ static const As3GcRef Library_img_radar_sprite_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_radar_sprite, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_radar_sprite, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_radar_sprite, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_radar_sprite, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_radar_sprite, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_radar_sprite, _ct), 0},
 	{(uint16_t)offsetof(Library_img_radar_sprite, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_radar_sprite_class = {
 	"Library_img_radar_sprite", &BitmapAsset_class, (void *(*)(void))Library_img_radar_sprite_new,
 	.gvt = &Library_img_radar_sprite_gvt,
 	.gcRefs = Library_img_radar_sprite_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_radar_sprite *Library_img_radar_sprite_new(void)

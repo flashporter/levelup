@@ -235,21 +235,21 @@ void LevHUD_updateHP(LevHUD *self, int32_t param1, int32_t param2)
 	Number _t2;
 	AS3_SELF(self);
 	_loc3_ = 0;
-	if (AS3_NN(As3List *, ((As3List *)self->m_hud_health))->length > ((Number)param2 / 4)) {
+	if (List_length(AS3_NN(As3List *, ((As3List *)self->m_hud_health))) > ((Number)param2 / 4)) {
 	}
 	_loc3_ = 0;
 	while (_t1 = _loc3_, (_t1 < AS3_INT(((Number)param2 / 4)))) {
-		AS3_NN(LevHUDSprite *, ((LevHUDSprite *)any_cast(List_get(((As3List *)self->m_hud_health), AS3_INT(_loc3_)), &LevHUDSprite_class)))->visible = true;
+		AS3_NN(LevHUDSprite *, ((LevHUDSprite *)any_cast(List_getN(((As3List *)self->m_hud_health), _loc3_), &LevHUDSprite_class)))->visible = true;
 		_loc3_++;
 	}
 	_loc4_ = (int32_t)(uint32_t)(((int64_t)(AS3_INT(as3_mod((((int64_t)param1 - 1)), 4))) + 1));
 	_loc5_ = AS3_INT(((Number)(((int64_t)param1 - 1)) / 4));
-	_loc3_ = (_t2 = ((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_hud_health))->length) - 1), _loc6_ = AS3_INT(_t2), _t2);
+	_loc3_ = (_t2 = ((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_hud_health)))) - 1), _loc6_ = AS3_INT(_t2), _t2);
 	while (_loc3_ >= 0) {
 		if (_loc3_ < _loc5_) {
-			FlxSprite_specificFrame((FlxSprite *)((LevHUDSprite *)any_cast(List_get(((As3List *)self->m_hud_health), AS3_INT(_loc3_)), &LevHUDSprite_class)), 4);
+			FlxSprite_specificFrame((FlxSprite *)((LevHUDSprite *)any_cast(List_getN(((As3List *)self->m_hud_health), _loc3_), &LevHUDSprite_class)), 4);
 		} else if (_loc3_ > _loc5_) {
-			FlxSprite_specificFrame((FlxSprite *)((LevHUDSprite *)any_cast(List_get(((As3List *)self->m_hud_health), AS3_INT(_loc3_)), &LevHUDSprite_class)), 0);
+			FlxSprite_specificFrame((FlxSprite *)((LevHUDSprite *)any_cast(List_getN(((As3List *)self->m_hud_health), _loc3_), &LevHUDSprite_class)), 0);
 		} else {
 			FlxSprite_specificFrame((FlxSprite *)((LevHUDSprite *)any_cast(List_get(((As3List *)self->m_hud_health), _loc5_), &LevHUDSprite_class)), AS3_UINT(_loc4_));
 		}
@@ -269,7 +269,7 @@ void LevHUD_updateMaxHP(LevHUD *self, int32_t param1)
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
-	_loc2_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_hud_health))->length) - 1));
+	_loc2_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_hud_health)))) - 1));
 	_loc3_ = AS3_INT(((Number)param1 / 4));
 	while (_loc3_ <= _loc2_) {
 		if (!any_is_null(List_get(((As3List *)self->m_hud_health), _loc3_))) {

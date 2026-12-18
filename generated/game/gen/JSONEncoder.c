@@ -90,7 +90,7 @@ const char *JSONEncoder_arrayToString(JSONEncoder *self, As3List *param1)
 	AS3_SELF(self);
 	_loc2_ = "";
 	_loc3_ = 0;
-	while ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, param1)->length)) {
+	while ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, param1)))) {
 		if (as3_strlen(AS3_NN(const char *, _loc2_)) > 0) {
 			_loc2_ = AS3_CAT(_loc2_, ",");
 		}

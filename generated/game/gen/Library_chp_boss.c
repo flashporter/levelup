@@ -127,6 +127,7 @@ static const As3GcRef Library_chp_boss_gcRefs[] = {
 	{(uint16_t)offsetof(Library_chp_boss, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_chp_boss, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_chp_boss, _clipBd), 0},
+	{(uint16_t)offsetof(Library_chp_boss, _filterBd), 0},
 	{(uint16_t)offsetof(Library_chp_boss, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_chp_boss, _ct), 0},
 	{(uint16_t)offsetof(Library_chp_boss, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_chp_boss_class = {
 	"Library_chp_boss", &BitmapAsset_class, (void *(*)(void))Library_chp_boss_new,
 	.gvt = &Library_chp_boss_gvt,
 	.gcRefs = Library_chp_boss_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_chp_boss *Library_chp_boss_new(void)

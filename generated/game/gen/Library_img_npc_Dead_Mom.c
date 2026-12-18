@@ -127,6 +127,7 @@ static const As3GcRef Library_img_npc_Dead_Mom_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, _ct), 0},
 	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_npc_Dead_Mom_class = {
 	"Library_img_npc_Dead_Mom", &BitmapAsset_class, (void *(*)(void))Library_img_npc_Dead_Mom_new,
 	.gvt = &Library_img_npc_Dead_Mom_gvt,
 	.gcRefs = Library_img_npc_Dead_Mom_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_npc_Dead_Mom *Library_img_npc_Dead_Mom_new(void)

@@ -48,6 +48,7 @@ static const As3GcRef GathGameState_gcRefs[] = {
 	{(uint16_t)offsetof(GathGameState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(GathGameState, scale9Grid), 0},
 	{(uint16_t)offsetof(GathGameState, _clipBd), 0},
+	{(uint16_t)offsetof(GathGameState, _filterBd), 0},
 	{(uint16_t)offsetof(GathGameState, _cacheBd), 0},
 	{(uint16_t)offsetof(GathGameState, _ct), 0},
 	{(uint16_t)offsetof(GathGameState, focusRect), 1},
@@ -81,7 +82,7 @@ const As3Class GathGameState_class = {
 	"GathGameState", &FlxState_class, (void *(*)(void))GathGameState_new,
 	.gvt = &GathGameState_gvt,
 	.gcRefs = GathGameState_gcRefs,
-	.gcRefCount = 42,
+	.gcRefCount = 43,
 };
 
 GathGameState *GathGameState_new(void)
@@ -224,7 +225,7 @@ void GathGameState_decodeKey(GathGameState *self, const char *param1)
 	FlxG_log(any_String(any_obj(_loc7_)));
 	_loc3_ = 0;
 	while (_loc3_ <= 3) {
-		_loc9_ = AS3_INT(any_to_num(any_add(List_get(_loc6_, AS3_INT(((Number)_loc3_ * 8))), List_get(_loc6_, AS3_INT((((Number)_loc3_ * 8) + 1))))));
+		_loc9_ = AS3_INT(any_to_num(any_add(List_getN(_loc6_, ((Number)_loc3_ * 8)), List_getN(_loc6_, (((Number)_loc3_ * 8) + 1)))));
 		_loc10_ = (int32_t)(uint32_t)(((int64_t)_loc9_ + _loc5_));
 		FlxG_log(as3_num_str(_loc10_));
 		while (true) {

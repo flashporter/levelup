@@ -63,6 +63,7 @@ static const As3GcRef LevGameState_gcRefs[] = {
 	{(uint16_t)offsetof(LevGameState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LevGameState, scale9Grid), 0},
 	{(uint16_t)offsetof(LevGameState, _clipBd), 0},
+	{(uint16_t)offsetof(LevGameState, _filterBd), 0},
 	{(uint16_t)offsetof(LevGameState, _cacheBd), 0},
 	{(uint16_t)offsetof(LevGameState, _ct), 0},
 	{(uint16_t)offsetof(LevGameState, focusRect), 1},
@@ -107,7 +108,7 @@ const As3Class LevGameState_class = {
 	"LevGameState", &FlxState_class, (void *(*)(void))LevGameState_new,
 	.gvt = &LevGameState_gvt,
 	.gcRefs = LevGameState_gcRefs,
-	.gcRefCount = 53,
+	.gcRefCount = 54,
 };
 
 LevGameState *LevGameState_new(void)
@@ -394,29 +395,29 @@ void LevGameState_saveGame(LevGameState *self)
 	AS3_STORE_FIELD(const char *, AS3_NN(SavData *, LevGameState_m_save_data), AS3_NN(SavData *, LevGameState_m_save_data)->version, LevGameState_m_version);
 	AS3_NN(SavData *, LevGameState_m_save_data)->good_day = self->m_boss_victory;
 	AS3_NN(SavData *, LevGameState_m_save_data)->story_complete = self->story_complete;
-	_loc1_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_gems))->length) - 1));
+	_loc1_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_gems)))) - 1));
 	_t5 = LevGameState_m_save_data, AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, _t5), AS3_NN(SavData *, _t5)->lev_gems_c, List_newLength(_loc1_));
 	_t6 = LevGameState_m_save_data, AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, _t6), AS3_NN(SavData *, _t6)->lev_gems_d, List_newLength(_loc1_));
 	_loc2_ = _loc1_;
 	while (_loc2_ >= 0) {
-		List_set(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_c, AS3_INT(_loc2_), dyn_get_site(&_dx1, &LevGameState_class, List_get(((As3List *)self->m_gems), AS3_INT(_loc2_)), "collected"));
-		List_set(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_d, AS3_INT(_loc2_), dyn_get_site(&_dx2, &LevGameState_class, List_get(((As3List *)self->m_gems), AS3_INT(_loc2_)), "dead"));
+		List_setN(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_c, _loc2_, dyn_get_site(&_dx1, &LevGameState_class, List_getN(((As3List *)self->m_gems), _loc2_), "collected"));
+		List_setN(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_d, _loc2_, dyn_get_site(&_dx2, &LevGameState_class, List_getN(((As3List *)self->m_gems), _loc2_), "dead"));
 		_loc2_--;
 	}
-	_loc1_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_npcs))->length) - 1));
+	_loc1_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_npcs)))) - 1));
 	_t7 = LevGameState_m_save_data, AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, _t7), AS3_NN(SavData *, _t7)->npc_events, List_newLength(_loc1_));
 	_t8 = LevGameState_m_save_data, AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, _t8), AS3_NN(SavData *, _t8)->npc_scenes, List_newLength(_loc1_));
 	_loc2_ = _loc1_;
 	while (_loc2_ >= 0) {
-		_t9 = AS3_NN(SavData *, LevGameState_m_save_data)->npc_events, _t10 = _loc2_, _t11 = LevEntity_get_event_id((LevEntity *)((LevNPC *)any_cast(List_get(((As3List *)self->m_npcs), AS3_INT(_loc2_)), &LevNPC_class))), List_set(_t9, AS3_INT(_t10), any_num(_t11));
-		_t12 = AS3_NN(SavData *, LevGameState_m_save_data)->npc_scenes, _t13 = _loc2_, _t14 = LevEntity_get_scene_id((LevEntity *)((LevNPC *)any_cast(List_get(((As3List *)self->m_npcs), AS3_INT(_loc2_)), &LevNPC_class))), List_set(_t12, AS3_INT(_t13), any_str(_t14));
+		_t9 = AS3_NN(SavData *, LevGameState_m_save_data)->npc_events, _t10 = _loc2_, _t11 = LevEntity_get_event_id((LevEntity *)((LevNPC *)any_cast(List_getN(((As3List *)self->m_npcs), _loc2_), &LevNPC_class))), List_setN(_t9, _t10, any_num(_t11));
+		_t12 = AS3_NN(SavData *, LevGameState_m_save_data)->npc_scenes, _t13 = _loc2_, _t14 = LevEntity_get_scene_id((LevEntity *)((LevNPC *)any_cast(List_getN(((As3List *)self->m_npcs), _loc2_), &LevNPC_class))), List_setN(_t12, _t13, any_str(_t14));
 		_loc2_--;
 	}
-	_loc1_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_checkpoints))->length) - 1));
+	_loc1_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_checkpoints)))) - 1));
 	_t15 = LevGameState_m_save_data, AS3_STORE_FIELD(As3List *, AS3_NN(SavData *, _t15), AS3_NN(SavData *, _t15)->postboxes, List_newLength(_loc1_));
 	_loc2_ = _loc1_;
 	while (_loc2_ >= 0) {
-		_t16 = AS3_NN(SavData *, LevGameState_m_save_data)->postboxes, _t17 = _loc2_, _t18 = LevCheckpoint_get_enabled(((LevCheckpoint *)any_cast(List_get(((As3List *)self->m_checkpoints), AS3_INT(_loc2_)), &LevCheckpoint_class))), List_set(_t16, AS3_INT(_t17), any_bool(_t18));
+		_t16 = AS3_NN(SavData *, LevGameState_m_save_data)->postboxes, _t17 = _loc2_, _t18 = LevCheckpoint_get_enabled(((LevCheckpoint *)any_cast(List_getN(((As3List *)self->m_checkpoints), _loc2_), &LevCheckpoint_class))), List_setN(_t16, _t17, any_bool(_t18));
 		_loc2_--;
 	}
 	AS3_NN(SavData *, LevGameState_m_save_data)->water = self->m_water_is_on;
@@ -713,7 +714,7 @@ void LevGameState_spawnCheckpoints(LevGameState *self)
 		if (!list_has_item(_l3, _i3))
 			continue;
 		_loc3_ = any_to_xml(List_get(_l3, _i3));
-		List_push(AS3_NN(As3List *, ((As3List *)self->m_hints)), any_obj(LevHint_new(AS3_INT(as3_str_num(Xml_attr(_loc3_, "x"))), AS3_INT(as3_str_num(Xml_attr(_loc3_, "y"))), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_hints))->length) - 1)))));
+		List_push(AS3_NN(As3List *, ((As3List *)self->m_hints)), any_obj(LevHint_new(AS3_INT(as3_str_num(Xml_attr(_loc3_, "x"))), AS3_INT(as3_str_num(Xml_attr(_loc3_, "y"))), (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_hints)))) - 1)))));
 	}
 	_t4 = self, AS3_STORE_FIELD(LevRaceFinish *, AS3_NN(LevGameState *, _t4), AS3_NN(LevGameState *, _t4)->m_race_finish, LevRaceFinish_new(AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ41"), "x")))), AS3_INT((as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ41"), "y"))) - 1))));
 	_t5 = self, AS3_STORE_FIELD(LevRaceStart *, AS3_NN(LevGameState *, _t5), AS3_NN(LevGameState *, _t5)->m_race_start, LevRaceStart_new(AS3_INT((as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ40"), "x"))) - 1)), AS3_INT((as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ40"), "y"))) - 1))));
@@ -1178,7 +1179,7 @@ void LevGameState_update(LevGameState *self)
 	if (AS3_NN(LevDoor *, self->m_door)->exists) {
 		V_FlxCore_collide(self->m_door, (FlxSprite *)LevGameState_get_player(self));
 	}
-	if ((self->m_gems != NULL) && ((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_gems))->length) != (int64_t)0)) {
+	if ((self->m_gems != NULL) && ((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_gems)))) != (int64_t)0)) {
 		for (_l1 = any_values(any_obj(self->m_gems)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
@@ -1307,7 +1308,7 @@ LevCheckpoint *LevGameState_getNextCheckpoint(LevGameState *self, int32_t param1
 	_loc2_ = NULL;
 	_loc3_ = NULL;
 	_loc6_ = 0;
-	_loc4_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_checkpoints))->length) - 1));
+	_loc4_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_checkpoints)))) - 1));
 	_loc5_ = param1;
 	if (((int64_t)param1 + 1) > _loc4_) {
 		param1 = (-1);
@@ -1437,19 +1438,19 @@ void LevGameState_loadGame(LevGameState *self)
 	LevPlayer_loadSkills((LevPlayer *)(LevGameState_get_player(self)), LevCodex_getSkills((LevCodex *)(AS3_NN(LevPlayer *, LevGameState_get_player(self))->codex)));
 	AS3_NN(LevPlayer *, LevGameState_get_player(self))->canLevel = AS3_NN(SavData *, LevGameState_m_save_data)->can_level;
 	self->story_complete = AS3_NN(SavData *, LevGameState_m_save_data)->story_complete;
-	_loc2_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_npcs))->length) - 1));
+	_loc2_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_npcs)))) - 1));
 	_loc1_ = _loc2_;
 	while (_loc1_ >= 0) {
-		V_LevEntity_setEvent(((LevNPC *)any_cast(List_get(((As3List *)self->m_npcs), AS3_INT(_loc1_)), &LevNPC_class)), any_coerce_str(List_get(AS3_NN(SavData *, LevGameState_m_save_data)->npc_scenes, AS3_INT(_loc1_))), AS3_INT(any_to_num(List_get(AS3_NN(SavData *, LevGameState_m_save_data)->npc_events, AS3_INT(_loc1_)))));
+		V_LevEntity_setEvent(((LevNPC *)any_cast(List_getN(((As3List *)self->m_npcs), _loc1_), &LevNPC_class)), any_coerce_str(List_getN(AS3_NN(SavData *, LevGameState_m_save_data)->npc_scenes, _loc1_)), AS3_INT(any_to_num(List_getN(AS3_NN(SavData *, LevGameState_m_save_data)->npc_events, _loc1_))));
 		_loc1_--;
 	}
-	_loc2_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_checkpoints))->length) - 1));
+	_loc2_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_checkpoints)))) - 1));
 	_loc1_ = _loc2_;
 	while (_loc1_ >= 0) {
-		if (any_to_bool(List_get(AS3_NN(SavData *, LevGameState_m_save_data)->postboxes, AS3_INT(_loc1_)))) {
-			LevCheckpoint_activate((LevCheckpoint *)((LevCheckpoint *)any_cast(List_get(((As3List *)self->m_checkpoints), AS3_INT(_loc1_)), &LevCheckpoint_class)));
+		if (any_to_bool(List_getN(AS3_NN(SavData *, LevGameState_m_save_data)->postboxes, _loc1_))) {
+			LevCheckpoint_activate((LevCheckpoint *)((LevCheckpoint *)any_cast(List_getN(((As3List *)self->m_checkpoints), _loc1_), &LevCheckpoint_class)));
 		} else {
-			LevCheckpoint_disable((LevCheckpoint *)((LevCheckpoint *)any_cast(List_get(((As3List *)self->m_checkpoints), AS3_INT(_loc1_)), &LevCheckpoint_class)));
+			LevCheckpoint_disable((LevCheckpoint *)((LevCheckpoint *)any_cast(List_getN(((As3List *)self->m_checkpoints), _loc1_), &LevCheckpoint_class)));
 		}
 		_loc1_--;
 	}
@@ -1458,13 +1459,13 @@ void LevGameState_loadGame(LevGameState *self)
 	} else {
 		LevGameState_deactivatePumps((LevGameState *)self);
 	}
-	_loc2_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_gems))->length) - 1));
+	_loc2_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_gems)))) - 1));
 	_loc1_ = _loc2_;
 	while (_loc1_ >= 0) {
-		AS3_NN(LevGem *, ((LevGem *)any_cast(List_get(((As3List *)self->m_gems), AS3_INT(_loc1_)), &LevGem_class)))->dead = any_to_bool(List_get(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_d, AS3_INT(_loc1_)));
-		AS3_NN(LevGem *, ((LevGem *)any_cast(List_get(((As3List *)self->m_gems), AS3_INT(_loc1_)), &LevGem_class)))->exists = !(any_to_bool(List_get(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_d, AS3_INT(_loc1_))));
-		AS3_NN(LevGem *, ((LevGem *)any_cast(List_get(((As3List *)self->m_gems), AS3_INT(_loc1_)), &LevGem_class)))->collected = any_to_bool(List_get(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_c, AS3_INT(_loc1_)));
-		V_LevGem_load(((LevGem *)any_cast(List_get(((As3List *)self->m_gems), AS3_INT(_loc1_)), &LevGem_class)));
+		AS3_NN(LevGem *, ((LevGem *)any_cast(List_getN(((As3List *)self->m_gems), _loc1_), &LevGem_class)))->dead = any_to_bool(List_getN(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_d, _loc1_));
+		AS3_NN(LevGem *, ((LevGem *)any_cast(List_getN(((As3List *)self->m_gems), _loc1_), &LevGem_class)))->exists = !(any_to_bool(List_getN(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_d, _loc1_)));
+		AS3_NN(LevGem *, ((LevGem *)any_cast(List_getN(((As3List *)self->m_gems), _loc1_), &LevGem_class)))->collected = any_to_bool(List_getN(AS3_NN(SavData *, LevGameState_m_save_data)->lev_gems_c, _loc1_));
+		V_LevGem_load(((LevGem *)any_cast(List_getN(((As3List *)self->m_gems), _loc1_), &LevGem_class)));
 		_loc1_--;
 	}
 	LevHUD_loadhints((LevHUD *)(AS3_NN(LevPlayer *, LevGameState_get_player(self))->hud), AS3_NN(SavData *, LevGameState_m_save_data)->hints);

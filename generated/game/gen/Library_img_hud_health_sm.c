@@ -127,6 +127,7 @@ static const As3GcRef Library_img_hud_health_sm_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_hud_health_sm, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_hud_health_sm, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_hud_health_sm, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_sm, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_health_sm, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_health_sm, _ct), 0},
 	{(uint16_t)offsetof(Library_img_hud_health_sm, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_hud_health_sm_class = {
 	"Library_img_hud_health_sm", &BitmapAsset_class, (void *(*)(void))Library_img_hud_health_sm_new,
 	.gvt = &Library_img_hud_health_sm_gvt,
 	.gcRefs = Library_img_hud_health_sm_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_hud_health_sm *Library_img_hud_health_sm_new(void)

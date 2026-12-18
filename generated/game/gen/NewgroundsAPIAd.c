@@ -50,6 +50,7 @@ static const As3GcRef NewgroundsAPIAd_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsAPIAd, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NewgroundsAPIAd, scale9Grid), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _clipBd), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _filterBd), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _cacheBd), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _ct), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, focusRect), 1},
@@ -66,7 +67,7 @@ const As3Class NewgroundsAPIAd_class = {
 	"NewgroundsAPIAd", &Sprite_class, NULL,
 	.gvt = &NewgroundsAPIAd_gvt,
 	.gcRefs = NewgroundsAPIAd_gcRefs,
-	.gcRefCount = 25,
+	.gcRefCount = 26,
 };
 
 NewgroundsAPIAd *NewgroundsAPIAd_new(const char *param1)

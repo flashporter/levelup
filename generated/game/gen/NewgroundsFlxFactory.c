@@ -47,6 +47,7 @@ static const As3GcRef NewgroundsFlxFactory_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsFlxFactory, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, scale9Grid), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _clipBd), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _filterBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _cacheBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _ct), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, focusRect), 1},
@@ -86,7 +87,7 @@ const As3Class NewgroundsFlxFactory_class = {
 	"NewgroundsFlxFactory", &MovieClip_class, (void *(*)(void))NewgroundsFlxFactory_new,
 	.gvt = &NewgroundsFlxFactory_gvt,
 	.gcRefs = NewgroundsFlxFactory_gcRefs,
-	.gcRefCount = 49,
+	.gcRefCount = 50,
 };
 
 NewgroundsFlxFactory *NewgroundsFlxFactory_new(void)
@@ -299,7 +300,7 @@ void NewgroundsFlxFactory_onEnterFrame(NewgroundsFlxFactory *self, Event *param1
 	} else {
 		_loc5_ = AS3_UINT((((Number)(AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)))->bytesLoaded) / (AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)))->bytesTotal)) * 10));
 		_loc3_ = 0;
-		while (((int64_t)_loc3_ < (int64_t)_loc5_) && ((int64_t)_loc3_ < (int64_t)(AS3_NN(As3List *, self->bits)->length))) {
+		while (((int64_t)_loc3_ < (int64_t)_loc5_) && ((int64_t)_loc3_ < (int64_t)(List_length(AS3_NN(As3List *, self->bits))))) {
 			dyn_set_site(&_dx1, &NewgroundsFlxFactory_class, List_get(self->bits, _loc3_), "visible", any_bool(true));
 			_loc3_++;
 		}
@@ -328,7 +329,7 @@ void NewgroundsFlxFactory_next(NewgroundsFlxFactory *self, Event *param1)
 		_loc4_ = as3_newv(_loc3_, 0, NULL);
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, AS3_AS(any_to_inst(_loc4_), DisplayObject));
 	}
-	_loc2_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->bits)->length) - 1));
+	_loc2_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->bits))) - 1));
 	while (_loc2_ >= 0) {
 		List_pop(AS3_NN(As3List *, self->bits));
 		_loc2_--;

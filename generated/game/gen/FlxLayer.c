@@ -61,9 +61,9 @@ void FlxLayer_render(FlxLayer *self)
 	AS3_SELF(self);
 	SUPER(FlxCore_render((FlxCore *)self));
 	_loc1_ = 0;
-	while (_loc1_ < AS3_NN(As3List *, ((As3List *)self->_children))->length) {
-		if ((!any_is_null(List_get(((As3List *)self->_children), (int32_t)(_loc1_))) && dyn_bool_site(&_dx1, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "exists")) && dyn_bool_site(&_dx2, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "visible")) {
-			dyn_callv_site(&_dx3, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "render", 0, NULL);
+	while (_loc1_ < List_length(AS3_NN(As3List *, ((As3List *)self->_children)))) {
+		if ((!any_is_null(List_getU(((As3List *)self->_children), _loc1_)) && dyn_bool_site(&_dx1, &FlxLayer_class, List_getU(((As3List *)self->_children), _loc1_), "exists")) && dyn_bool_site(&_dx2, &FlxLayer_class, List_getU(((As3List *)self->_children), _loc1_), "visible")) {
+			dyn_callv_site(&_dx3, &FlxLayer_class, List_getU(((As3List *)self->_children), _loc1_), "render", 0, NULL);
 		}
 		_loc1_++;
 	}
@@ -75,9 +75,9 @@ void FlxLayer_update(FlxLayer *self)
 	AS3_SELF(self);
 	SUPER(FlxCore_update((FlxCore *)self));
 	_loc1_ = 0;
-	while (_loc1_ < AS3_NN(As3List *, ((As3List *)self->_children))->length) {
-		if ((!any_is_null(List_get(((As3List *)self->_children), (int32_t)(_loc1_))) && dyn_bool_site(&_dx4, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "exists")) && dyn_bool_site(&_dx5, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "active")) {
-			dyn_callv_site(&_dx6, &FlxLayer_class, List_get(((As3List *)self->_children), (int32_t)(_loc1_)), "update", 0, NULL);
+	while (_loc1_ < List_length(AS3_NN(As3List *, ((As3List *)self->_children)))) {
+		if ((!any_is_null(List_getU(((As3List *)self->_children), _loc1_)) && dyn_bool_site(&_dx4, &FlxLayer_class, List_getU(((As3List *)self->_children), _loc1_), "exists")) && dyn_bool_site(&_dx5, &FlxLayer_class, List_getU(((As3List *)self->_children), _loc1_), "active")) {
+			dyn_callv_site(&_dx6, &FlxLayer_class, List_getU(((As3List *)self->_children), _loc1_), "update", 0, NULL);
 		}
 		_loc1_++;
 	}

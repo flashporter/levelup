@@ -63,23 +63,19 @@ void FlxTilemap_ctor(FlxTilemap *self, const char *param1, const void *param2, u
 	self->heightInTiles = 0;
 	_t1 = self, AS3_STORE_FIELD(FlxArray *, AS3_NN(FlxTilemap *, _t1), AS3_NN(FlxTilemap *, _t1)->_data, FlxArray_new());
 	_loc7_ = as3_str_split(AS3_NN(const char *, param1), "\n", 0x7fffffff);
-	self->heightInTiles = AS3_NN(As3List *, _loc7_)->length;
+	self->heightInTiles = List_length(AS3_NN(As3List *, _loc7_));
 	_loc8_ = 0;
 	while (_loc8_ < self->heightInTiles) {
-		_loc6_ = as3_split_nums(List_get(_loc7_, (int32_t)(_loc8_)), ",", &FlxTilemap_class);
-		if ((int64_t)(AS3_NN(As3List *, _loc6_)->length) <= (int64_t)1) {
+		_loc6_ = as3_split_nums(List_getU(_loc7_, _loc8_), ",", &FlxTilemap_class);
+		if ((int64_t)(List_length(AS3_NN(As3List *, _loc6_))) <= (int64_t)1) {
 			--self->heightInTiles;
 		} else {
 			if ((int64_t)self->widthInTiles == (int64_t)0) {
-				self->widthInTiles = AS3_NN(As3List *, _loc6_)->length;
+				self->widthInTiles = List_length(AS3_NN(As3List *, _loc6_));
 			}
 			_loc5_ = 0;
 			while (_loc5_ < self->widthInTiles) {
-				_loc5_ = List_pushShorts(AS3_NN(As3List *, ((As3List *)self->_data)), _loc6_, _loc5_, self->widthInTiles);
-				if (!(_loc5_ < self->widthInTiles)) {
-					break;
-				}
-				List_push(AS3_NN(As3List *, ((As3List *)self->_data)), any_num(AS3_UINT(any_to_num(List_get(_loc6_, (int32_t)(_loc5_))))));
+				List_push(AS3_NN(As3List *, ((As3List *)self->_data)), any_num(AS3_UINT(any_to_num(List_getU(_loc6_, _loc5_)))));
 				_loc5_++;
 			}
 		}
@@ -94,8 +90,8 @@ void FlxTilemap_ctor(FlxTilemap *self, const char *param1, const void *param2, u
 	_loc9_ = AS3_UINT(((Number)self->widthInTiles * self->heightInTiles));
 	_loc10_ = 0;
 	while (_loc10_ < _loc9_) {
-		if (any_to_num(List_get(((As3List *)self->_data), (int32_t)(_loc10_))) >= param4) {
-			List_pushNewRect(AS3_NN(As3List *, ((As3List *)self->_rects)), (self->_tileSize * any_to_num(List_get(((As3List *)self->_data), (int32_t)(_loc10_)))), 0, (Number)(self->_tileSize), (Number)(self->_tileSize));
+		if (any_to_num(List_getU(((As3List *)self->_data), _loc10_)) >= param4) {
+			List_pushNewRect(AS3_NN(As3List *, ((As3List *)self->_rects)), (self->_tileSize * any_to_num(List_getU(((As3List *)self->_data), _loc10_))), 0, (Number)(self->_tileSize), (Number)(self->_tileSize));
 		} else {
 			List_push(AS3_NN(As3List *, ((As3List *)self->_rects)), any_obj(NULL));
 		}
@@ -132,7 +128,7 @@ void FlxTilemap_collide(FlxTilemap *self, FlxSprite *param1)
 			_loc6_ = 0;
 			while (_loc6_ < _loc4_) {
 				if (!((((int64_t)_loc6_ < (int64_t)0) || (_loc6_ >= self->widthInTiles)))) {
-					if (any_to_num(List_get(((As3List *)self->_data), AS3_INT(((((Number)(((int64_t)_loc3_ + _loc7_)) * self->widthInTiles) + _loc2_) + _loc6_)))) >= self->_ci) {
+					if (any_to_num(List_getN(((As3List *)self->_data), ((((Number)(((int64_t)_loc3_ + _loc7_)) * self->widthInTiles) + _loc2_) + _loc6_))) >= self->_ci) {
 						AS3_NN(FlxBlock *, self->_block)->x = (self->x + ((Number)(((int64_t)_loc2_ + _loc6_)) * self->_tileSize));
 						AS3_NN(FlxBlock *, self->_block)->y = (self->y + ((Number)(((int64_t)_loc3_ + _loc7_)) * self->_tileSize));
 						V_FlxCore_collide(self->_block, param1);
@@ -182,8 +178,8 @@ void FlxTilemap_render(FlxTilemap *self)
 		_loc6_ = AS3_UINT(_loc3_);
 		_loc5_ = 0;
 		while (_loc5_ < self->_screenCols) {
-			if (!any_is_null(List_get(((As3List *)self->_rects), (int32_t)(_loc6_)))) {
-				BitmapData_copyPixels((BitmapData *)FlxG_buffer, (const BitmapData *)self->_pixels, (*(Rectangle *)any_to_obj(List_get(((As3List *)self->_rects), (int32_t)(_loc6_)))), (*self->_p), true);
+			if (!any_is_null(List_getU(((As3List *)self->_rects), _loc6_))) {
+				BitmapData_copyPixels((BitmapData *)FlxG_buffer, (const BitmapData *)self->_pixels, (*(Rectangle *)any_to_obj(List_getU(((As3List *)self->_rects), _loc6_))), (*self->_p), true);
 			}
 			_loc6_++;
 			self->_p->x += self->_tileSize;

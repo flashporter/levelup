@@ -127,6 +127,7 @@ static const As3GcRef NHLogo_nh_logo_gcRefs[] = {
 	{(uint16_t)offsetof(NHLogo_nh_logo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NHLogo_nh_logo, scale9Grid), 0},
 	{(uint16_t)offsetof(NHLogo_nh_logo, _clipBd), 0},
+	{(uint16_t)offsetof(NHLogo_nh_logo, _filterBd), 0},
 	{(uint16_t)offsetof(NHLogo_nh_logo, _cacheBd), 0},
 	{(uint16_t)offsetof(NHLogo_nh_logo, _ct), 0},
 	{(uint16_t)offsetof(NHLogo_nh_logo, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class NHLogo_nh_logo_class = {
 	"NHLogo_nh_logo", &BitmapAsset_class, (void *(*)(void))NHLogo_nh_logo_new,
 	.gvt = &NHLogo_nh_logo_gvt,
 	.gcRefs = NHLogo_nh_logo_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 NHLogo_nh_logo *NHLogo_nh_logo_new(void)

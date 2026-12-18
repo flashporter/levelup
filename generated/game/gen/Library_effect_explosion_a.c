@@ -127,6 +127,7 @@ static const As3GcRef Library_effect_explosion_a_gcRefs[] = {
 	{(uint16_t)offsetof(Library_effect_explosion_a, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_effect_explosion_a, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_effect_explosion_a, _clipBd), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, _filterBd), 0},
 	{(uint16_t)offsetof(Library_effect_explosion_a, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_effect_explosion_a, _ct), 0},
 	{(uint16_t)offsetof(Library_effect_explosion_a, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_effect_explosion_a_class = {
 	"Library_effect_explosion_a", &BitmapAsset_class, (void *(*)(void))Library_effect_explosion_a_new,
 	.gvt = &Library_effect_explosion_a_gvt,
 	.gcRefs = Library_effect_explosion_a_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_effect_explosion_a *Library_effect_explosion_a_new(void)

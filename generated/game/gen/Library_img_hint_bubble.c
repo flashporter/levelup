@@ -127,6 +127,7 @@ static const As3GcRef Library_img_hint_bubble_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_hint_bubble, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_hint_bubble, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_hint_bubble, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_hint_bubble, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_hint_bubble, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_hint_bubble, _ct), 0},
 	{(uint16_t)offsetof(Library_img_hint_bubble, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_hint_bubble_class = {
 	"Library_img_hint_bubble", &BitmapAsset_class, (void *(*)(void))Library_img_hint_bubble_new,
 	.gvt = &Library_img_hint_bubble_gvt,
 	.gcRefs = Library_img_hint_bubble_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_hint_bubble *Library_img_hint_bubble_new(void)

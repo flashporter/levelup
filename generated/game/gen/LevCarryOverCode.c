@@ -44,6 +44,7 @@ static const As3GcRef LevCarryOverCode_gcRefs[] = {
 	{(uint16_t)offsetof(LevCarryOverCode, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LevCarryOverCode, scale9Grid), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _clipBd), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _filterBd), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _cacheBd), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _ct), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, focusRect), 1},
@@ -58,6 +59,7 @@ static const As3GcRef LevCarryOverCode_gcRefs[] = {
 	{(uint16_t)offsetof(LevCarryOverCode, _default), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _autoSize), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _lines), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _runs), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _wasLines), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _was), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _wasBox), 0},
@@ -66,7 +68,7 @@ const As3Class LevCarryOverCode_class = {
 	"LevCarryOverCode", &TextField_class, NULL,
 	.gvt = &LevCarryOverCode_gvt,
 	.gcRefs = LevCarryOverCode_gcRefs,
-	.gcRefCount = 31,
+	.gcRefCount = 33,
 };
 
 LevCarryOverCode *LevCarryOverCode_new(const char *param1)

@@ -147,7 +147,7 @@ Number GathPlayerGun_BASE_DAMAGE(GathPlayerGun *self, Number param1)
 	}
 	_loc7_ = AS3_INT(((Number)(AS3_INT(_loc2_)) / 25));
 	_loc3_ = any_to_num(List_get(self->SF_DAMAGE, _loc7_));
-	_loc5_ = (_loc3_ - any_to_num(List_get(self->SF_DAMAGE, (int32_t)(uint32_t)(((int64_t)_loc7_ + 1)))));
+	_loc5_ = (_loc3_ - any_to_num(List_getN(self->SF_DAMAGE, (Number)(((int64_t)_loc7_ + 1)))));
 	_loc5_ = (_loc5_ * 0.04);
 	_loc5_ = (_loc5_ * (as3_mod(_loc2_, 25)));
 	_loc3_ -= _loc5_;
@@ -179,7 +179,7 @@ Number GathPlayerGun_BASE_CHANCE(GathPlayerGun *self, Number param1)
 	}
 	_loc7_ = AS3_INT(((Number)(AS3_INT(_loc2_)) / 25));
 	_loc3_ = any_to_num(List_get(self->SF_DISTANCE, _loc7_));
-	_loc5_ = (_loc3_ - any_to_num(List_get(self->SF_DISTANCE, (int32_t)(uint32_t)(((int64_t)_loc7_ + 1)))));
+	_loc5_ = (_loc3_ - any_to_num(List_getN(self->SF_DISTANCE, (Number)(((int64_t)_loc7_ + 1)))));
 	_loc5_ = (_loc5_ * 0.04);
 	_loc5_ = (_loc5_ * (as3_mod(_loc2_, 25)));
 	_loc3_ -= _loc5_;

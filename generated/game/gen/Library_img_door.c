@@ -127,6 +127,7 @@ static const As3GcRef Library_img_door_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_door, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_door, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_door, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_door, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_door, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_door, _ct), 0},
 	{(uint16_t)offsetof(Library_img_door, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_door_class = {
 	"Library_img_door", &BitmapAsset_class, (void *(*)(void))Library_img_door_new,
 	.gvt = &Library_img_door_gvt,
 	.gcRefs = Library_img_door_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_door *Library_img_door_new(void)

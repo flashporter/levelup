@@ -75,8 +75,8 @@ bool GathFaces_setFace(GathFaces *self, const char *param1)
 	uint32_t _loc2_ = 0;
 	AS3_SELF(self);
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, ((As3List *)self->_animations))->length) {
-		if (as3_streq(any_to_str(dyn_get_site(&_dx1, NULL, List_get(((As3List *)self->_animations), (int32_t)(_loc2_)), "name")), param1)) {
+	while (_loc2_ < List_length(AS3_NN(As3List *, ((As3List *)self->_animations)))) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx1, NULL, List_getU(((As3List *)self->_animations), _loc2_), "name")), param1)) {
 			FlxSprite_play((FlxSprite *)self, param1, false);
 			return true;
 		}

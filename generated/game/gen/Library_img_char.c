@@ -127,6 +127,7 @@ static const As3GcRef Library_img_char_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_char, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_char, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_char, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_char, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_char, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_char, _ct), 0},
 	{(uint16_t)offsetof(Library_img_char, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_char_class = {
 	"Library_img_char", &BitmapAsset_class, (void *(*)(void))Library_img_char_new,
 	.gvt = &Library_img_char_gvt,
 	.gcRefs = Library_img_char_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_char *Library_img_char_new(void)

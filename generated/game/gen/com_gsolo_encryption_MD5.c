@@ -58,81 +58,81 @@ As3List *com_gsolo_encryption_MD5_binl_md5(As3List *param1, Number param2)
 	_loc10_ = NAN;
 	_loc11_ = NAN;
 	List_set(param1, AS3_SAR(AS3_INT(param2), 5), any_num((AS3_INT(any_to_num(List_get(param1, AS3_SAR(AS3_INT(param2), 5)))) | ((int32_t)((uint32_t)128 << (AS3_INT(as3_mod(param2, 32)) & 31))))));
-	List_set(param1, (int32_t)(uint32_t)(((int64_t)(((int32_t)((uint32_t)(int32_t)(AS3_SHR(AS3_INT((param2 + 64)), 9)) << (4 & 31)))) + 14)), any_num(param2));
+	List_setN(param1, (Number)(((int64_t)(((int32_t)((uint32_t)(int32_t)(AS3_SHR(AS3_INT((param2 + 64)), 9)) << (4 & 31)))) + 14)), any_num(param2));
 	_loc3_ = 1732584193;
 	_loc4_ = (-271733879);
 	_loc5_ = (-1732584194);
 	_loc6_ = 271733878;
 	_loc7_ = 0;
-	while (_loc7_ < AS3_NN(As3List *, param1)->length) {
+	while (_loc7_ < List_length(AS3_NN(As3List *, param1))) {
 		_loc8_ = _loc3_;
 		_loc9_ = _loc4_;
 		_loc10_ = _loc5_;
 		_loc11_ = _loc6_;
-		_loc3_ = com_gsolo_encryption_MD5_md5_ff(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 0)))), 7, (-680876936));
-		_loc6_ = com_gsolo_encryption_MD5_md5_ff(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 1)))), 12, (-389564586));
-		_loc5_ = com_gsolo_encryption_MD5_md5_ff(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 2)))), 17, 606105819);
-		_loc4_ = com_gsolo_encryption_MD5_md5_ff(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 3)))), 22, (-1044525330));
-		_loc3_ = com_gsolo_encryption_MD5_md5_ff(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 4)))), 7, (-176418897));
-		_loc6_ = com_gsolo_encryption_MD5_md5_ff(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 5)))), 12, 1200080426);
-		_loc5_ = com_gsolo_encryption_MD5_md5_ff(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 6)))), 17, (-1473231341));
-		_loc4_ = com_gsolo_encryption_MD5_md5_ff(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 7)))), 22, (-45705983));
-		_loc3_ = com_gsolo_encryption_MD5_md5_ff(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 8)))), 7, 1770035416);
-		_loc6_ = com_gsolo_encryption_MD5_md5_ff(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 9)))), 12, (-1958414417));
-		_loc5_ = com_gsolo_encryption_MD5_md5_ff(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 10)))), 17, (-42063));
-		_loc4_ = com_gsolo_encryption_MD5_md5_ff(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 11)))), 22, (-1990404162));
-		_loc3_ = com_gsolo_encryption_MD5_md5_ff(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 12)))), 7, 1804603682);
-		_loc6_ = com_gsolo_encryption_MD5_md5_ff(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 13)))), 12, (-40341101));
-		_loc5_ = com_gsolo_encryption_MD5_md5_ff(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 14)))), 17, (-1502002290));
-		_loc4_ = com_gsolo_encryption_MD5_md5_ff(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 15)))), 22, 1236535329);
-		_loc3_ = com_gsolo_encryption_MD5_md5_gg(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 1)))), 5, (-165796510));
-		_loc6_ = com_gsolo_encryption_MD5_md5_gg(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 6)))), 9, (-1069501632));
-		_loc5_ = com_gsolo_encryption_MD5_md5_gg(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 11)))), 14, 643717713);
-		_loc4_ = com_gsolo_encryption_MD5_md5_gg(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 0)))), 20, (-373897302));
-		_loc3_ = com_gsolo_encryption_MD5_md5_gg(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 5)))), 5, (-701558691));
-		_loc6_ = com_gsolo_encryption_MD5_md5_gg(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 10)))), 9, 38016083);
-		_loc5_ = com_gsolo_encryption_MD5_md5_gg(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 15)))), 14, (-660478335));
-		_loc4_ = com_gsolo_encryption_MD5_md5_gg(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 4)))), 20, (-405537848));
-		_loc3_ = com_gsolo_encryption_MD5_md5_gg(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 9)))), 5, 568446438);
-		_loc6_ = com_gsolo_encryption_MD5_md5_gg(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 14)))), 9, (-1019803690));
-		_loc5_ = com_gsolo_encryption_MD5_md5_gg(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 3)))), 14, (-187363961));
-		_loc4_ = com_gsolo_encryption_MD5_md5_gg(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 8)))), 20, 1163531501);
-		_loc3_ = com_gsolo_encryption_MD5_md5_gg(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 13)))), 5, (-1444681467));
-		_loc6_ = com_gsolo_encryption_MD5_md5_gg(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 2)))), 9, (-51403784));
-		_loc5_ = com_gsolo_encryption_MD5_md5_gg(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 7)))), 14, 1735328473);
-		_loc4_ = com_gsolo_encryption_MD5_md5_gg(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 12)))), 20, (-1926607734));
-		_loc3_ = com_gsolo_encryption_MD5_md5_hh(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 5)))), 4, (-378558));
-		_loc6_ = com_gsolo_encryption_MD5_md5_hh(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 8)))), 11, (-2022574463));
-		_loc5_ = com_gsolo_encryption_MD5_md5_hh(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 11)))), 16, 1839030562);
-		_loc4_ = com_gsolo_encryption_MD5_md5_hh(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 14)))), 23, (-35309556));
-		_loc3_ = com_gsolo_encryption_MD5_md5_hh(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 1)))), 4, (-1530992060));
-		_loc6_ = com_gsolo_encryption_MD5_md5_hh(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 4)))), 11, 1272893353);
-		_loc5_ = com_gsolo_encryption_MD5_md5_hh(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 7)))), 16, (-155497632));
-		_loc4_ = com_gsolo_encryption_MD5_md5_hh(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 10)))), 23, (-1094730640));
-		_loc3_ = com_gsolo_encryption_MD5_md5_hh(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 13)))), 4, 681279174);
-		_loc6_ = com_gsolo_encryption_MD5_md5_hh(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 0)))), 11, (-358537222));
-		_loc5_ = com_gsolo_encryption_MD5_md5_hh(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 3)))), 16, (-722521979));
-		_loc4_ = com_gsolo_encryption_MD5_md5_hh(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 6)))), 23, 76029189);
-		_loc3_ = com_gsolo_encryption_MD5_md5_hh(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 9)))), 4, (-640364487));
-		_loc6_ = com_gsolo_encryption_MD5_md5_hh(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 12)))), 11, (-421815835));
-		_loc5_ = com_gsolo_encryption_MD5_md5_hh(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 15)))), 16, 530742520);
-		_loc4_ = com_gsolo_encryption_MD5_md5_hh(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 2)))), 23, (-995338651));
-		_loc3_ = com_gsolo_encryption_MD5_md5_ii(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 0)))), 6, (-198630844));
-		_loc6_ = com_gsolo_encryption_MD5_md5_ii(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 7)))), 10, 1126891415);
-		_loc5_ = com_gsolo_encryption_MD5_md5_ii(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 14)))), 15, (-1416354905));
-		_loc4_ = com_gsolo_encryption_MD5_md5_ii(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 5)))), 21, (-57434055));
-		_loc3_ = com_gsolo_encryption_MD5_md5_ii(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 12)))), 6, 1700485571);
-		_loc6_ = com_gsolo_encryption_MD5_md5_ii(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 3)))), 10, (-1894986606));
-		_loc5_ = com_gsolo_encryption_MD5_md5_ii(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 10)))), 15, (-1051523));
-		_loc4_ = com_gsolo_encryption_MD5_md5_ii(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 1)))), 21, (-2054922799));
-		_loc3_ = com_gsolo_encryption_MD5_md5_ii(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 8)))), 6, 1873313359);
-		_loc6_ = com_gsolo_encryption_MD5_md5_ii(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 15)))), 10, (-30611744));
-		_loc5_ = com_gsolo_encryption_MD5_md5_ii(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 6)))), 15, (-1560198380));
-		_loc4_ = com_gsolo_encryption_MD5_md5_ii(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 13)))), 21, 1309151649);
-		_loc3_ = com_gsolo_encryption_MD5_md5_ii(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 4)))), 6, (-145523070));
-		_loc6_ = com_gsolo_encryption_MD5_md5_ii(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 11)))), 10, (-1120210379));
-		_loc5_ = com_gsolo_encryption_MD5_md5_ii(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 2)))), 15, 718787259);
-		_loc4_ = com_gsolo_encryption_MD5_md5_ii(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_get(param1, AS3_INT((_loc7_ + 9)))), 21, (-343485551));
+		_loc3_ = com_gsolo_encryption_MD5_md5_ff(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 0))), 7, (-680876936));
+		_loc6_ = com_gsolo_encryption_MD5_md5_ff(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 1))), 12, (-389564586));
+		_loc5_ = com_gsolo_encryption_MD5_md5_ff(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 2))), 17, 606105819);
+		_loc4_ = com_gsolo_encryption_MD5_md5_ff(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 3))), 22, (-1044525330));
+		_loc3_ = com_gsolo_encryption_MD5_md5_ff(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 4))), 7, (-176418897));
+		_loc6_ = com_gsolo_encryption_MD5_md5_ff(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 5))), 12, 1200080426);
+		_loc5_ = com_gsolo_encryption_MD5_md5_ff(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 6))), 17, (-1473231341));
+		_loc4_ = com_gsolo_encryption_MD5_md5_ff(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 7))), 22, (-45705983));
+		_loc3_ = com_gsolo_encryption_MD5_md5_ff(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 8))), 7, 1770035416);
+		_loc6_ = com_gsolo_encryption_MD5_md5_ff(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 9))), 12, (-1958414417));
+		_loc5_ = com_gsolo_encryption_MD5_md5_ff(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 10))), 17, (-42063));
+		_loc4_ = com_gsolo_encryption_MD5_md5_ff(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 11))), 22, (-1990404162));
+		_loc3_ = com_gsolo_encryption_MD5_md5_ff(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 12))), 7, 1804603682);
+		_loc6_ = com_gsolo_encryption_MD5_md5_ff(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 13))), 12, (-40341101));
+		_loc5_ = com_gsolo_encryption_MD5_md5_ff(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 14))), 17, (-1502002290));
+		_loc4_ = com_gsolo_encryption_MD5_md5_ff(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 15))), 22, 1236535329);
+		_loc3_ = com_gsolo_encryption_MD5_md5_gg(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 1))), 5, (-165796510));
+		_loc6_ = com_gsolo_encryption_MD5_md5_gg(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 6))), 9, (-1069501632));
+		_loc5_ = com_gsolo_encryption_MD5_md5_gg(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 11))), 14, 643717713);
+		_loc4_ = com_gsolo_encryption_MD5_md5_gg(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 0))), 20, (-373897302));
+		_loc3_ = com_gsolo_encryption_MD5_md5_gg(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 5))), 5, (-701558691));
+		_loc6_ = com_gsolo_encryption_MD5_md5_gg(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 10))), 9, 38016083);
+		_loc5_ = com_gsolo_encryption_MD5_md5_gg(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 15))), 14, (-660478335));
+		_loc4_ = com_gsolo_encryption_MD5_md5_gg(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 4))), 20, (-405537848));
+		_loc3_ = com_gsolo_encryption_MD5_md5_gg(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 9))), 5, 568446438);
+		_loc6_ = com_gsolo_encryption_MD5_md5_gg(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 14))), 9, (-1019803690));
+		_loc5_ = com_gsolo_encryption_MD5_md5_gg(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 3))), 14, (-187363961));
+		_loc4_ = com_gsolo_encryption_MD5_md5_gg(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 8))), 20, 1163531501);
+		_loc3_ = com_gsolo_encryption_MD5_md5_gg(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 13))), 5, (-1444681467));
+		_loc6_ = com_gsolo_encryption_MD5_md5_gg(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 2))), 9, (-51403784));
+		_loc5_ = com_gsolo_encryption_MD5_md5_gg(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 7))), 14, 1735328473);
+		_loc4_ = com_gsolo_encryption_MD5_md5_gg(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 12))), 20, (-1926607734));
+		_loc3_ = com_gsolo_encryption_MD5_md5_hh(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 5))), 4, (-378558));
+		_loc6_ = com_gsolo_encryption_MD5_md5_hh(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 8))), 11, (-2022574463));
+		_loc5_ = com_gsolo_encryption_MD5_md5_hh(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 11))), 16, 1839030562);
+		_loc4_ = com_gsolo_encryption_MD5_md5_hh(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 14))), 23, (-35309556));
+		_loc3_ = com_gsolo_encryption_MD5_md5_hh(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 1))), 4, (-1530992060));
+		_loc6_ = com_gsolo_encryption_MD5_md5_hh(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 4))), 11, 1272893353);
+		_loc5_ = com_gsolo_encryption_MD5_md5_hh(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 7))), 16, (-155497632));
+		_loc4_ = com_gsolo_encryption_MD5_md5_hh(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 10))), 23, (-1094730640));
+		_loc3_ = com_gsolo_encryption_MD5_md5_hh(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 13))), 4, 681279174);
+		_loc6_ = com_gsolo_encryption_MD5_md5_hh(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 0))), 11, (-358537222));
+		_loc5_ = com_gsolo_encryption_MD5_md5_hh(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 3))), 16, (-722521979));
+		_loc4_ = com_gsolo_encryption_MD5_md5_hh(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 6))), 23, 76029189);
+		_loc3_ = com_gsolo_encryption_MD5_md5_hh(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 9))), 4, (-640364487));
+		_loc6_ = com_gsolo_encryption_MD5_md5_hh(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 12))), 11, (-421815835));
+		_loc5_ = com_gsolo_encryption_MD5_md5_hh(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 15))), 16, 530742520);
+		_loc4_ = com_gsolo_encryption_MD5_md5_hh(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 2))), 23, (-995338651));
+		_loc3_ = com_gsolo_encryption_MD5_md5_ii(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 0))), 6, (-198630844));
+		_loc6_ = com_gsolo_encryption_MD5_md5_ii(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 7))), 10, 1126891415);
+		_loc5_ = com_gsolo_encryption_MD5_md5_ii(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 14))), 15, (-1416354905));
+		_loc4_ = com_gsolo_encryption_MD5_md5_ii(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 5))), 21, (-57434055));
+		_loc3_ = com_gsolo_encryption_MD5_md5_ii(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 12))), 6, 1700485571);
+		_loc6_ = com_gsolo_encryption_MD5_md5_ii(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 3))), 10, (-1894986606));
+		_loc5_ = com_gsolo_encryption_MD5_md5_ii(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 10))), 15, (-1051523));
+		_loc4_ = com_gsolo_encryption_MD5_md5_ii(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 1))), 21, (-2054922799));
+		_loc3_ = com_gsolo_encryption_MD5_md5_ii(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 8))), 6, 1873313359);
+		_loc6_ = com_gsolo_encryption_MD5_md5_ii(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 15))), 10, (-30611744));
+		_loc5_ = com_gsolo_encryption_MD5_md5_ii(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 6))), 15, (-1560198380));
+		_loc4_ = com_gsolo_encryption_MD5_md5_ii(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 13))), 21, 1309151649);
+		_loc3_ = com_gsolo_encryption_MD5_md5_ii(_loc3_, _loc4_, _loc5_, _loc6_, any_to_num(List_getN(param1, (_loc7_ + 4))), 6, (-145523070));
+		_loc6_ = com_gsolo_encryption_MD5_md5_ii(_loc6_, _loc3_, _loc4_, _loc5_, any_to_num(List_getN(param1, (_loc7_ + 11))), 10, (-1120210379));
+		_loc5_ = com_gsolo_encryption_MD5_md5_ii(_loc5_, _loc6_, _loc3_, _loc4_, any_to_num(List_getN(param1, (_loc7_ + 2))), 15, 718787259);
+		_loc4_ = com_gsolo_encryption_MD5_md5_ii(_loc4_, _loc5_, _loc6_, _loc3_, any_to_num(List_getN(param1, (_loc7_ + 9))), 21, (-343485551));
 		_loc3_ = com_gsolo_encryption_MD5_safe_add(_loc3_, _loc8_);
 		_loc4_ = com_gsolo_encryption_MD5_safe_add(_loc4_, _loc9_);
 		_loc5_ = com_gsolo_encryption_MD5_safe_add(_loc5_, _loc10_);
@@ -172,7 +172,7 @@ const char *com_gsolo_encryption_MD5_binl2rstr(As3List *param1)
 	As3StrOwn _loc2__own = {0};
 	_loc2_ = "";
 	_loc3_ = 0;
-	while (_loc3_ < ((Number)(AS3_NN(As3List *, param1)->length) * 32)) {
+	while (_loc3_ < ((Number)(List_length(AS3_NN(As3List *, param1))) * 32)) {
 		_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, as3_fromCharCode(((int32_t)(AS3_SHR(AS3_INT(any_to_num(List_get(param1, AS3_SAR(AS3_INT(_loc3_), 5)))), AS3_INT(as3_mod(_loc3_, 32)))) & 0xFF)));
 		_loc3_ += 8;
 	}
@@ -202,8 +202,8 @@ As3List *com_gsolo_encryption_MD5_rstr2binl(const char *param1)
 	_loc2_ = 0;
 	_loc3_ = List_newLength(AS3_SAR(as3_strlen(AS3_NN(const char *, param1)), 2));
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, _loc3_)->length) {
-		List_set(_loc3_, AS3_INT(_loc2_), any_num(0));
+	while (_loc2_ < List_length(AS3_NN(As3List *, _loc3_))) {
+		List_setN(_loc3_, _loc2_, any_num(0));
 		_loc2_++;
 	}
 	_loc2_ = 0;
@@ -373,15 +373,15 @@ const char *com_gsolo_encryption_MD5_rstr_hmac_md5(const char *param1, const cha
 	As3List *_t1;
 	As3List *_t2;
 	_loc3_ = com_gsolo_encryption_MD5_rstr2binl(param1);
-	if ((int64_t)(AS3_NN(As3List *, _loc3_)->length) > (int64_t)16) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, _loc3_))) > (int64_t)16) {
 		_loc3_ = com_gsolo_encryption_MD5_binl_md5(_loc3_, ((Number)(as3_strlen(AS3_NN(const char *, param1))) * 8));
 	}
 	_loc4_ = List_newLength(16);
 	_loc5_ = List_newLength(16);
 	_loc6_ = 0;
 	while (_loc6_ < 16) {
-		List_set(_loc4_, AS3_INT(_loc6_), any_num((AS3_INT(any_to_num(List_get(_loc3_, AS3_INT(_loc6_)))) ^ 0x36363636)));
-		List_set(_loc5_, AS3_INT(_loc6_), any_num((AS3_INT(any_to_num(List_get(_loc3_, AS3_INT(_loc6_)))) ^ 0x5C5C5C5C)));
+		List_setN(_loc4_, _loc6_, any_num((AS3_INT(any_to_num(List_getN(_loc3_, _loc6_))) ^ 0x36363636)));
+		List_setN(_loc5_, _loc6_, any_num((AS3_INT(any_to_num(List_getN(_loc3_, _loc6_))) ^ 0x5C5C5C5C)));
 		_loc6_++;
 	}
 	_loc7_ = (_t1 = List_concat(AS3_NN(As3List *, _loc4_), any_obj(com_gsolo_encryption_MD5_rstr2binl(param2))), com_gsolo_encryption_MD5_binl_md5(_t1, (512 + ((Number)(as3_strlen(AS3_NN(const char *, param2))) * 8))));
@@ -427,30 +427,30 @@ const char *com_gsolo_encryption_MD5_rstr2any(const char *param1, const char *pa
 	_loc4_ = List_new();
 	_loc9_ = List_newLength(((Number)(as3_strlen(AS3_NN(const char *, param1))) / 2));
 	_loc5_ = 0;
-	while (_loc5_ < AS3_NN(As3List *, _loc9_)->length) {
-		_t1 = _loc9_, _t2 = _loc5_, _t4 = (_t3 = ((int32_t)((uint32_t)(AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), (_loc5_ * 2)))) << (8 & 31))), (_t3 | AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), ((_loc5_ * 2) + 1))))), List_set(_t1, AS3_INT(_t2), any_num(_t4));
+	while (_loc5_ < List_length(AS3_NN(As3List *, _loc9_))) {
+		_t1 = _loc9_, _t2 = _loc5_, _t4 = (_t3 = ((int32_t)((uint32_t)(AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), (_loc5_ * 2)))) << (8 & 31))), (_t3 | AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), ((_loc5_ * 2) + 1))))), List_setN(_t1, _t2, any_num(_t4));
 		_loc5_++;
 	}
-	while ((int64_t)(AS3_NN(As3List *, _loc9_)->length) > (int64_t)0) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, _loc9_))) > (int64_t)0) {
 		_loc8_ = List_new();
 		_loc7_ = 0;
 		_loc5_ = 0;
-		while (_loc5_ < AS3_NN(As3List *, _loc9_)->length) {
-			_loc7_ = any_to_num(any_add(any_num((((int32_t)((uint32_t)(AS3_INT(_loc7_)) << (16 & 31))))), List_get(_loc9_, AS3_INT(_loc5_))));
+		while (_loc5_ < List_length(AS3_NN(As3List *, _loc9_))) {
+			_loc7_ = any_to_num(any_add(any_num((((int32_t)((uint32_t)(AS3_INT(_loc7_)) << (16 & 31))))), List_getN(_loc9_, _loc5_)));
 			_loc6_ = as3_floor(((Number)_loc7_ / _loc3_));
 			_loc7_ -= (_loc6_ * _loc3_);
-			if (((int64_t)(AS3_NN(As3List *, _loc8_)->length) > (int64_t)0) || (_loc6_ > 0)) {
-				List_set(_loc8_, (int32_t)(AS3_NN(As3List *, _loc8_)->length), any_num(_loc6_));
+			if (((int64_t)(List_length(AS3_NN(As3List *, _loc8_))) > (int64_t)0) || (_loc6_ > 0)) {
+				List_setU(_loc8_, List_length(AS3_NN(As3List *, _loc8_)), any_num(_loc6_));
 			}
 			_loc5_++;
 		}
-		List_set(_loc4_, (int32_t)(AS3_NN(As3List *, _loc4_)->length), any_num(_loc7_));
+		List_setU(_loc4_, List_length(AS3_NN(As3List *, _loc4_)), any_num(_loc7_));
 		_loc9_ = _loc8_;
 	}
 	_loc10_ = "";
-	_loc5_ = (Number)(((int64_t)(AS3_NN(As3List *, _loc4_)->length) - 1));
+	_loc5_ = (Number)(((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 1));
 	while (_loc5_ >= 0) {
-		_loc10_ = AS3_CAT_OWN(&_loc10__own, _loc10_, as3_str_charAt(AS3_NN(const char *, param2), any_to_num(List_get(_loc4_, AS3_INT(_loc5_)))));
+		_loc10_ = AS3_CAT_OWN(&_loc10__own, _loc10_, as3_str_charAt(AS3_NN(const char *, param2), any_to_num(List_getN(_loc4_, _loc5_))));
 		_loc5_--;
 	}
 	return _loc10_;

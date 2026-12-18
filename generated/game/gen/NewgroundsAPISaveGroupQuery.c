@@ -157,25 +157,25 @@ Any NewgroundsAPISaveGroupQuery_toObject(NewgroundsAPISaveGroupQuery *self)
 	if (NewgroundsAPISaveGroupQuery_get_isRandomized(self)) {
 		dyn_set_site(&_dx1, &NewgroundsAPISaveGroupQuery_class, _loc1_, "randomize", any_num(1));
 	}
-	if ((self->_fileConditions != NULL) && ((int64_t)(AS3_NN(As3List *, self->_fileConditions)->length) > (int64_t)0)) {
+	if ((self->_fileConditions != NULL) && ((int64_t)(List_length(AS3_NN(As3List *, self->_fileConditions))) > (int64_t)0)) {
 		dyn_set_site(&_dx2, &NewgroundsAPISaveGroupQuery_class, _loc1_, "file_conditions", any_obj(self->_fileConditions));
 	}
-	if ((self->_keyConditions != NULL) && ((int64_t)(AS3_NN(As3List *, self->_keyConditions)->length) > (int64_t)0)) {
+	if ((self->_keyConditions != NULL) && ((int64_t)(List_length(AS3_NN(As3List *, self->_keyConditions))) > (int64_t)0)) {
 		dyn_set_site(&_dx3, &NewgroundsAPISaveGroupQuery_class, _loc1_, "key_conditions", any_obj(self->_keyConditions));
 	}
-	if ((self->_ratingConditions != NULL) && ((int64_t)(AS3_NN(As3List *, self->_ratingConditions)->length) > (int64_t)0)) {
+	if ((self->_ratingConditions != NULL) && ((int64_t)(List_length(AS3_NN(As3List *, self->_ratingConditions))) > (int64_t)0)) {
 		dyn_set_site(&_dx4, &NewgroundsAPISaveGroupQuery_class, _loc1_, "rating_conditions", any_obj(self->_ratingConditions));
 	}
-	if ((self->_sortConditions != NULL) && ((int64_t)(AS3_NN(As3List *, self->_sortConditions)->length) > (int64_t)0)) {
+	if ((self->_sortConditions != NULL) && ((int64_t)(List_length(AS3_NN(As3List *, self->_sortConditions))) > (int64_t)0)) {
 		dyn_set_site(&_dx5, &NewgroundsAPISaveGroupQuery_class, _loc1_, "sort_conditions", any_obj(self->_sortConditions));
 	}
-	if ((self->_lookupKeys != NULL) && ((int64_t)(AS3_NN(As3List *, self->_lookupKeys)->length) > (int64_t)0)) {
+	if ((self->_lookupKeys != NULL) && ((int64_t)(List_length(AS3_NN(As3List *, self->_lookupKeys))) > (int64_t)0)) {
 		dyn_set_site(&_dx6, &NewgroundsAPISaveGroupQuery_class, _loc1_, "lookup_keys", any_obj(self->_lookupKeys));
 	}
-	if ((self->_lookupRatings != NULL) && ((int64_t)(AS3_NN(As3List *, self->_lookupRatings)->length) > (int64_t)0)) {
+	if ((self->_lookupRatings != NULL) && ((int64_t)(List_length(AS3_NN(As3List *, self->_lookupRatings))) > (int64_t)0)) {
 		dyn_set_site(&_dx7, &NewgroundsAPISaveGroupQuery_class, _loc1_, "lookup_ratings", any_obj(self->_lookupRatings));
 	}
-	if ((self->_groupBy != NULL) && ((int64_t)(AS3_NN(As3List *, self->_groupBy)->length) > (int64_t)0)) {
+	if ((self->_groupBy != NULL) && ((int64_t)(List_length(AS3_NN(As3List *, self->_groupBy))) > (int64_t)0)) {
 		dyn_set_site(&_dx8, &NewgroundsAPISaveGroupQuery_class, _loc1_, "group_by", any_obj(self->_groupBy));
 	}
 	return _loc1_;
@@ -262,8 +262,8 @@ void NewgroundsAPISaveGroupQuery_excludeRating(NewgroundsAPISaveGroupQuery *self
 	AS3_SELF(self);
 	_loc2_ = NewgroundsAPISaveGroup_getRatingByName((NewgroundsAPISaveGroup *)self->_group, param1);
 	_loc3_ = 0;
-	while (_loc3_ < AS3_NN(As3List *, self->_lookupRatings)->length) {
-		if (any_eq(List_get(self->_lookupRatings, (int32_t)(_loc3_)), any_num(NewgroundsAPIRating_get_id(_loc2_)))) {
+	while (_loc3_ < List_length(AS3_NN(As3List *, self->_lookupRatings))) {
+		if (any_eq(List_getU(self->_lookupRatings, _loc3_), any_num(NewgroundsAPIRating_get_id(_loc2_)))) {
 			List_spliceDrop(AS3_NN(As3List *, self->_lookupRatings), (int32_t)(_loc3_), 1, NULL);
 			return;
 		}
@@ -284,8 +284,8 @@ void NewgroundsAPISaveGroupQuery_excludeKey(NewgroundsAPISaveGroupQuery *self, c
 	AS3_SELF(self);
 	_loc2_ = NewgroundsAPISaveGroup_getKeyByName((NewgroundsAPISaveGroup *)self->_group, param1);
 	_loc3_ = 0;
-	while (_loc3_ < AS3_NN(As3List *, self->_lookupKeys)->length) {
-		if (any_eq(List_get(self->_lookupKeys, (int32_t)(_loc3_)), any_num(NewgroundsAPIKey_get_id(_loc2_)))) {
+	while (_loc3_ < List_length(AS3_NN(As3List *, self->_lookupKeys))) {
+		if (any_eq(List_getU(self->_lookupKeys, _loc3_), any_num(NewgroundsAPIKey_get_id(_loc2_)))) {
 			List_spliceDrop(AS3_NN(As3List *, self->_lookupKeys), (int32_t)(_loc3_), 1, NULL);
 			return;
 		}

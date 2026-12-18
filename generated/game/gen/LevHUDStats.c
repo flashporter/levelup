@@ -143,7 +143,7 @@ void LevHUDStats_updateText(LevHUDStats *self)
 	_t1 = _loc6_, _t2 = as3_str_substr(AS3_NN(const char *, as3_num_str((any_to_num((any_add(any_add(any_add(List_get(_loc6_, 0), List_get(_loc6_, 1)), List_get(_loc6_, 2)), List_get(_loc6_, 3)))) * 0.25))), 0, 4), List_set(_t1, 4, any_str(_t2));
 	_loc8_ = 3;
 	while (_loc8_ >= 0) {
-		_t3 = _loc6_, _t4 = _loc8_, _t5 = as3_str_substr(AS3_NN(const char *, any_String(List_get(_loc6_, AS3_INT(_loc8_)))), 0, 4), List_set(_t3, AS3_INT(_t4), any_str(_t5));
+		_t3 = _loc6_, _t4 = _loc8_, _t5 = as3_str_substr(AS3_NN(const char *, any_String(List_getN(_loc6_, _loc8_))), 0, 4), List_setN(_t3, _t4, any_str(_t5));
 		_loc8_--;
 	}
 	if (any_eq(List_get(_loc3_, 8), any_num(INFINITY)) || any_is_str(List_get(_loc3_, 8))) {
@@ -157,10 +157,10 @@ void LevHUDStats_updateText(LevHUDStats *self)
 	V_FlxText_setText(self->m_text_col1, AS3_CAT(NativeText_lang("LevHUDStats.updateText#32", "Red Gems: \t\t"), any_String(List_get(_loc3_, 0)), "/660 \n", NativeText_lang("LevHUDStats.updateText#34", "Blue Gems: \t\t"), any_String(List_get(_loc3_, 1)), "/5 \n", NativeText_lang("LevHUDStats.updateText#36", "Postboxes: \t\t"), any_String(List_get(_loc3_, 2)), "/10 \n", NativeText_lang("LevHUDStats.updateText#38", "Codex: \t\t\t"), any_String(List_get(_loc3_, 3)), "/55 \n", NativeText_lang("LevHUDStats.updateText#40", "Completion Percentage: \t")), false);
 	V_FlxText_setText(self->m_text_col4, AS3_CAT(any_String(List_get(_loc6_, 0)), "% \n", any_String(List_get(_loc6_, 1)), "% \n", any_String(List_get(_loc6_, 2)), "% \n", any_String(List_get(_loc6_, 3)), "% \n", any_String(List_get(_loc6_, 4)), "% \n"), false);
 	V_FlxText_setText(self->m_text_col3, AS3_CAT(NativeText_lang("LevHUDStats.updateText#46", "Collected in a day: \t\t"), any_String(List_get(_loc3_, 4)), "\n", NativeText_lang("LevHUDStats.updateText#48", "Healed in one go: \t\t"), any_String(List_get(_loc3_, 5)), "\n", NativeText_lang("LevHUDStats.updateText#50", "Times hit in a row: \t\t"), any_String(List_get(_loc3_, 6)), "\n", NativeText_lang("LevHUDStats.updateText#52", "Longest Air Time: \t\t"), as3_str_substr(AS3_NN(const char *, any_String(List_get(_loc3_, 7))), 0, 4), "\n", NativeText_lang("LevHUDStats.updateText#54", "Fastest Race Time: \t\t"), as3_String(_loc9_), "\n", NativeText_lang("LevHUDStats.updateText#56", "Times Hit: \t\t\t\t"), any_String(List_get(_loc3_, 9)), "\n", NativeText_lang("LevHUDStats.updateText#58", "Damage Taken: \t\t"), any_String(List_get(_loc3_, 10)), "\n", NativeText_lang("LevHUDStats.updateText#60", "Total Deaths: \t\t\t"), any_String(List_get(_loc3_, 11)), "\n", NativeText_lang("LevHUDStats.updateText#62", "Health Healed: \t\t\t"), any_String(List_get(_loc3_, 12)), "\n", NativeText_lang("LevHUDStats.updateText#64", "Game Days Passed: \t\t"), any_String(List_get(_loc3_, 13)), "\n", NativeText_lang("LevHUDStats.updateText#66", "Boss Defeats: \t\t\t"), any_String(List_get(_loc3_, 14)), "\n", NativeText_lang("LevHUDStats.updateText#68", "Boss Victories : \t\t"), any_String(List_get(_loc3_, 15)), "\n"), false);
-	_loc8_ = (_t6 = ((int64_t)(AS3_NN(As3List *, _loc2_)->length) - 1), _loc10_ = AS3_INT(_t6), _t6);
+	_loc8_ = (_t6 = ((int64_t)(List_length(AS3_NN(As3List *, _loc2_))) - 1), _loc10_ = AS3_INT(_t6), _t6);
 	while (_loc8_ >= 0) {
-		_loc11_ = ((FlxSprite *)any_cast(List_get(((As3List *)self->m_skill_icons), AS3_INT(_loc8_)), &FlxSprite_class));
-		AS3_NN(FlxSprite *, _loc11_)->visible = any_to_bool(List_get(_loc2_, AS3_INT(_loc8_)));
+		_loc11_ = ((FlxSprite *)any_cast(List_getN(((As3List *)self->m_skill_icons), _loc8_), &FlxSprite_class));
+		AS3_NN(FlxSprite *, _loc11_)->visible = any_to_bool(List_getN(_loc2_, _loc8_));
 		FlxSprite_specificFrame((FlxSprite *)_loc11_, AS3_UINT(_loc8_));
 		_loc8_--;
 	}

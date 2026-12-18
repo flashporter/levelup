@@ -326,16 +326,16 @@ bool NewgroundsAPI_isFlashVersion(uint32_t param1, uint32_t param2, uint32_t par
 	_loc6_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx3, &NewgroundsAPI_class, List_get(as3_str_split(AS3_NN(const char *, Capabilities_version), " ", 0x7fffffff), 1), "split", 1, (Any[]){any_str(",")})));
 	_loc7_ = arguments;
 	_loc8_ = 0;
-	while (_loc8_ < AS3_NN(As3List *, _loc7_)->length) {
-		_t1 = _loc6_, _t2 = _loc8_, _t3 = AS3_UINT(any_to_num(List_get(_loc6_, (int32_t)(_loc8_)))), List_set(_t1, (int32_t)(_t2), any_num(_t3));
+	while (_loc8_ < List_length(AS3_NN(As3List *, _loc7_))) {
+		_t1 = _loc6_, _t2 = _loc8_, _t3 = AS3_UINT(any_to_num(List_getU(_loc6_, _loc8_))), List_setU(_t1, _t2, any_num(_t3));
 		_loc8_++;
 	}
 	_loc8_ = 0;
-	while (_loc8_ < AS3_NN(As3List *, _loc7_)->length) {
-		if (any_to_num(List_get(_loc6_, (int32_t)(_loc8_))) > any_to_num(List_get(_loc7_, (int32_t)(_loc8_)))) {
+	while (_loc8_ < List_length(AS3_NN(As3List *, _loc7_))) {
+		if (any_to_num(List_getU(_loc6_, _loc8_)) > any_to_num(List_getU(_loc7_, _loc8_))) {
 			return true;
 		}
-		if (any_to_num(List_get(_loc6_, (int32_t)(_loc8_))) < any_to_num(List_get(_loc7_, (int32_t)(_loc8_)))) {
+		if (any_to_num(List_getU(_loc6_, _loc8_)) < any_to_num(List_getU(_loc7_, _loc8_))) {
 			return false;
 		}
 		_loc8_++;
@@ -512,8 +512,8 @@ void NewgroundsAPI_populateSaveGroups(As3List *param1)
 	_loc3_ = NULL;
 	NewgroundsAPI__saveGroups = List_new();
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, param1)->length) {
-		_loc3_ = NewgroundsAPISaveGroup_createFromObject(List_get(param1, (int32_t)(_loc2_)));
+	while (_loc2_ < List_length(AS3_NN(As3List *, param1))) {
+		_loc3_ = NewgroundsAPISaveGroup_createFromObject(List_getU(param1, _loc2_));
 		List_push(AS3_NN(As3List *, NewgroundsAPI__saveGroups), any_obj(_loc3_));
 		_loc2_++;
 	}
@@ -535,14 +535,14 @@ void NewgroundsAPI_dispatchEvent(Event *param1)
 NewgroundsAPISaveGroup *NewgroundsAPI_getSaveGroupById(uint32_t param1)
 {
 	uint32_t _loc2_ = 0;
-	if (!(NewgroundsAPI__saveGroups != NULL) || ((int64_t)(AS3_NN(As3List *, NewgroundsAPI__saveGroups)->length) < (int64_t)1)) {
+	if (!(NewgroundsAPI__saveGroups != NULL) || ((int64_t)(List_length(AS3_NN(As3List *, NewgroundsAPI__saveGroups))) < (int64_t)1)) {
 		NewgroundsAPI_sendWarning("No save groups found", NULL);
 		return NULL;
 	}
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, NewgroundsAPI__saveGroups)->length) {
-		if (any_eq(dyn_get_site(&_dx17, &NewgroundsAPI_class, List_get(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), "id"), any_num(param1))) {
-			return AS3_ITEM_TO(NewgroundsAPISaveGroup *, List_get(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), List_getObj(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), &NewgroundsAPISaveGroup_class);
+	while (_loc2_ < List_length(AS3_NN(As3List *, NewgroundsAPI__saveGroups))) {
+		if (any_eq(dyn_get_site(&_dx17, &NewgroundsAPI_class, List_getU(NewgroundsAPI__saveGroups, _loc2_), "id"), any_num(param1))) {
+			return AS3_ANY_TO(NewgroundsAPISaveGroup *, List_getU(NewgroundsAPI__saveGroups, _loc2_), &NewgroundsAPISaveGroup_class);
 		}
 		_loc2_++;
 	}
@@ -708,8 +708,8 @@ void NewgroundsAPI_reportAssetFailed(Any param1)
 {
 	uint32_t _loc2_ = 0;
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, NewgroundsAPI__preloadAssets)->length) {
-		if (any_eq(param1, List_get(NewgroundsAPI__preloadAssets, (int32_t)(_loc2_)))) {
+	while (_loc2_ < List_length(AS3_NN(As3List *, NewgroundsAPI__preloadAssets))) {
+		if (any_eq(param1, List_getU(NewgroundsAPI__preloadAssets, _loc2_))) {
 			List_spliceDrop(AS3_NN(As3List *, NewgroundsAPI__preloadAssets), (int32_t)(_loc2_), 1, NULL);
 			return;
 		}
@@ -1025,8 +1025,8 @@ void NewgroundsAPI_onCommandComplete(Event *param1)
 	_loc2_ = ((NewgroundsURLLoader *)any_cast(AS3_NN(Event *, param1)->target, &NewgroundsURLLoader_class));
 	NewgroundsAPI_echo(AS3_CAT("INPUT: \n", any_to_str(NewgroundsURLLoader_get_response(_loc2_)), "\n"));
 	_loc3_ = 0;
-	while (_loc3_ < AS3_NN(As3List *, NewgroundsAPI__preloadAssets)->length) {
-		if (any_eq(List_get(NewgroundsAPI__preloadAssets, (int32_t)(_loc3_)), any_obj(_loc2_))) {
+	while (_loc3_ < List_length(AS3_NN(As3List *, NewgroundsAPI__preloadAssets))) {
+		if (any_eq(List_getU(NewgroundsAPI__preloadAssets, _loc3_), any_obj(_loc2_))) {
 			List_spliceDrop(AS3_NN(As3List *, NewgroundsAPI__preloadAssets), (int32_t)(_loc3_), 1, NULL);
 			break;
 		}
@@ -1067,8 +1067,8 @@ void NewgroundsAPI_populateMedals(As3List *param1)
 	if (NewgroundsAPI__medals == NULL) {
 		NewgroundsAPI__medals = List_new();
 		_loc2_ = 0;
-		while (_loc2_ < AS3_NN(As3List *, param1)->length) {
-			_loc3_ = List_get(param1, (int32_t)(_loc2_));
+		while (_loc2_ < List_length(AS3_NN(As3List *, param1))) {
+			_loc3_ = List_getU(param1, _loc2_);
 			List_push(AS3_NN(As3List *, NewgroundsAPI__medals), any_obj(((NewgroundsAPIMedal_inited ? (void)0 : NewgroundsAPIMedal_static_init()), NewgroundsAPIMedal_createFromObject(_loc3_))));
 			_loc2_++;
 		}
@@ -1371,14 +1371,14 @@ bool NewgroundsAPI_hasEventListener(const char *param1)
 NewgroundsAPISaveGroup *NewgroundsAPI_getSaveGroupByName(const char *param1)
 {
 	uint32_t _loc2_ = 0;
-	if (!(NewgroundsAPI__saveGroups != NULL) || ((int64_t)(AS3_NN(As3List *, NewgroundsAPI__saveGroups)->length) < (int64_t)1)) {
+	if (!(NewgroundsAPI__saveGroups != NULL) || ((int64_t)(List_length(AS3_NN(As3List *, NewgroundsAPI__saveGroups))) < (int64_t)1)) {
 		NewgroundsAPI_sendWarning("No save groups found", NULL);
 		return NULL;
 	}
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, NewgroundsAPI__saveGroups)->length) {
-		if (as3_streq(any_to_str(dyn_get_site(&_dx145, &NewgroundsAPI_class, List_get(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), "name")), param1)) {
-			return AS3_ITEM_TO(NewgroundsAPISaveGroup *, List_get(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), List_getObj(NewgroundsAPI__saveGroups, (int32_t)(_loc2_)), &NewgroundsAPISaveGroup_class);
+	while (_loc2_ < List_length(AS3_NN(As3List *, NewgroundsAPI__saveGroups))) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx145, &NewgroundsAPI_class, List_getU(NewgroundsAPI__saveGroups, _loc2_), "name")), param1)) {
+			return AS3_ANY_TO(NewgroundsAPISaveGroup *, List_getU(NewgroundsAPI__saveGroups, _loc2_), &NewgroundsAPISaveGroup_class);
 		}
 		_loc2_++;
 	}
@@ -1433,8 +1433,8 @@ void NewgroundsAPI_onCommandError(Event *param1)
 	uint32_t _loc3_ = 0;
 	_loc2_ = ((NewgroundsURLLoader *)any_cast(AS3_NN(Event *, param1)->target, &NewgroundsURLLoader_class));
 	_loc3_ = 0;
-	while (_loc3_ < AS3_NN(As3List *, NewgroundsAPI__preloadAssets)->length) {
-		if (any_eq(List_get(NewgroundsAPI__preloadAssets, (int32_t)(_loc3_)), any_obj(_loc2_))) {
+	while (_loc3_ < List_length(AS3_NN(As3List *, NewgroundsAPI__preloadAssets))) {
+		if (any_eq(List_getU(NewgroundsAPI__preloadAssets, _loc3_), any_obj(_loc2_))) {
 			List_spliceDrop(AS3_NN(As3List *, NewgroundsAPI__preloadAssets), (int32_t)(_loc3_), 1, NULL);
 			break;
 		}

@@ -51,6 +51,7 @@ static const As3GcRef NGLogo_gcRefs[] = {
 	{(uint16_t)offsetof(NGLogo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NGLogo, scale9Grid), 0},
 	{(uint16_t)offsetof(NGLogo, _clipBd), 0},
+	{(uint16_t)offsetof(NGLogo, _filterBd), 0},
 	{(uint16_t)offsetof(NGLogo, _cacheBd), 0},
 	{(uint16_t)offsetof(NGLogo, _ct), 0},
 	{(uint16_t)offsetof(NGLogo, focusRect), 1},
@@ -78,7 +79,7 @@ const As3Class NGLogo_class = {
 	"NGLogo", &MovieClip_class, (void *(*)(void))NGLogo_new,
 	.gvt = &NGLogo_gvt,
 	.gcRefs = NGLogo_gcRefs,
-	.gcRefCount = 37,
+	.gcRefCount = 38,
 };
 
 NGLogo *NGLogo_new(void)
@@ -187,7 +188,7 @@ void NGLogo_update(NGLogo *self, Event *param1)
 	}
 	while ((self->m_blocks_left > 0) && (self->m_delay <= 0)) {
 		_loc5_ = false;
-		_loc3_ = AS3_INT(any_to_num(List_get(self->f_blocks, (int32_t)(AS3_NN(As3List *, self->m_fading_blocks)->length))));
+		_loc3_ = AS3_INT(any_to_num(List_getU(self->f_blocks, List_length(AS3_NN(As3List *, self->m_fading_blocks)))));
 		for (_l2 = self->m_fading_blocks, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;

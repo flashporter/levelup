@@ -56,7 +56,7 @@ void PNGEncoder_writeChunk(As3Bytes *param1, uint32_t param2, As3Bytes *param3)
 				}
 				_loc10_++;
 			}
-			List_set(PNGEncoder_crcTable, (int32_t)(_loc9_), any_num(_loc8_));
+			List_setU(PNGEncoder_crcTable, _loc9_, any_num(_loc8_));
 			_loc9_++;
 		}
 	}

@@ -127,6 +127,7 @@ static const As3GcRef FlxGame_ImgKeyMouse_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _clipBd), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _filterBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _ct), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class FlxGame_ImgKeyMouse_class = {
 	"FlxGame_ImgKeyMouse", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgKeyMouse_new,
 	.gvt = &FlxGame_ImgKeyMouse_gvt,
 	.gcRefs = FlxGame_ImgKeyMouse_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 FlxGame_ImgKeyMouse *FlxGame_ImgKeyMouse_new(void)

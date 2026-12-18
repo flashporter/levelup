@@ -41,7 +41,7 @@ Any Lib_eval(const char *volatile param1)
 	_loc3_ = as3_str_split(AS3_NN(const char *, param1), ".", 0x7fffffff);
 	_loc4_ = List_new();
 	_loc5_ = any_obj(NULL);
-	while ((int32_t)(AS3_NN(As3List *, _loc3_)->length) > 0) {
+	while ((int32_t)(List_length(AS3_NN(As3List *, _loc3_))) > 0) {
 		{
 			As3Try _try1;
 			bool _try1_pass = false;
@@ -65,7 +65,7 @@ Any Lib_eval(const char *volatile param1)
 		}
 	}
 	_loc7_ = 0;
-	while (_t2 = _loc7_, (_t2 < (int32_t)(AS3_NN(As3List *, _loc4_)->length))) {
+	while (_t2 = _loc7_, (_t2 < (int32_t)(List_length(AS3_NN(As3List *, _loc4_))))) {
 		_loc8_ = List_get(_loc4_, _loc7_);
 		_loc7_++;
 		if (any_is_null(_loc5_)) {
@@ -103,7 +103,7 @@ MovieClip *Lib_attach(const char *param1)
 	Any _loc2_ = ANY_UNDEF;
 	Any _t1;
 	_loc2_ = any_classref(((_t1 = any_classref(as3_getDefinitionByName(param1))), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL));
-	return AS3_ANY_TO(MovieClip *, as3_newv(any_to_classref(_loc2_), 0, NULL), &MovieClip_class);
+	return AS3_ANY_TO(MovieClip *, as3_new_value(_loc2_, 0, NULL), &MovieClip_class);
 	return NULL;
 }
 

@@ -127,6 +127,7 @@ static const As3GcRef Library_MED_ALL_SKILLS_gcRefs[] = {
 	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, _clipBd), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, _filterBd), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, _ct), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_MED_ALL_SKILLS_class = {
 	"Library_MED_ALL_SKILLS", &BitmapAsset_class, (void *(*)(void))Library_MED_ALL_SKILLS_new,
 	.gvt = &Library_MED_ALL_SKILLS_gvt,
 	.gcRefs = Library_MED_ALL_SKILLS_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_MED_ALL_SKILLS *Library_MED_ALL_SKILLS_new(void)

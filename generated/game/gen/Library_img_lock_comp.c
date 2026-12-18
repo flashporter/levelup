@@ -127,6 +127,7 @@ static const As3GcRef Library_img_lock_comp_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_lock_comp, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_lock_comp, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_lock_comp, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_lock_comp, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_lock_comp, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_lock_comp, _ct), 0},
 	{(uint16_t)offsetof(Library_img_lock_comp, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_lock_comp_class = {
 	"Library_img_lock_comp", &BitmapAsset_class, (void *(*)(void))Library_img_lock_comp_new,
 	.gvt = &Library_img_lock_comp_gvt,
 	.gcRefs = Library_img_lock_comp_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_lock_comp *Library_img_lock_comp_new(void)

@@ -127,6 +127,7 @@ static const As3GcRef Library_chip_temple_gcRefs[] = {
 	{(uint16_t)offsetof(Library_chip_temple, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_chip_temple, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_chip_temple, _clipBd), 0},
+	{(uint16_t)offsetof(Library_chip_temple, _filterBd), 0},
 	{(uint16_t)offsetof(Library_chip_temple, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_chip_temple, _ct), 0},
 	{(uint16_t)offsetof(Library_chip_temple, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_chip_temple_class = {
 	"Library_chip_temple", &BitmapAsset_class, (void *(*)(void))Library_chip_temple_new,
 	.gvt = &Library_chip_temple_gvt,
 	.gcRefs = Library_chip_temple_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_chip_temple *Library_chip_temple_new(void)

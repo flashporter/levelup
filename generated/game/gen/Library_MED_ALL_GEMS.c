@@ -127,6 +127,7 @@ static const As3GcRef Library_MED_ALL_GEMS_gcRefs[] = {
 	{(uint16_t)offsetof(Library_MED_ALL_GEMS, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_MED_ALL_GEMS, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_GEMS, _clipBd), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_GEMS, _filterBd), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_GEMS, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_GEMS, _ct), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_GEMS, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_MED_ALL_GEMS_class = {
 	"Library_MED_ALL_GEMS", &BitmapAsset_class, (void *(*)(void))Library_MED_ALL_GEMS_new,
 	.gvt = &Library_MED_ALL_GEMS_gvt,
 	.gcRefs = Library_MED_ALL_GEMS_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_MED_ALL_GEMS *Library_MED_ALL_GEMS_new(void)

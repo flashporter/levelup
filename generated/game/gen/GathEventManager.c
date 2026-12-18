@@ -232,10 +232,10 @@ void GathEventManager_event_resume(GathEventManager *self)
 void GathEventManager_event_anim(GathEventManager *self, As3List *rest)
 {
 	AS3_SELF(self);
-	As3_traceOn ? as3_trace(as3_num_str(AS3_NN(As3List *, rest)->length)) : (void)0;
-	if ((int64_t)(AS3_NN(As3List *, rest)->length) == (int64_t)3) {
+	As3_traceOn ? as3_trace(as3_num_str(List_length(AS3_NN(As3List *, rest)))) : (void)0;
+	if ((int64_t)(List_length(AS3_NN(As3List *, rest))) == (int64_t)3) {
 		V_GathSprite_triggerAnim(((GathSprite *)any_cast(dyn_index_in(&GathEventManager_class, GathEventManager_entity_index, List_get(rest, 0)), &GathSprite_class)), any_coerce_str(List_get(rest, 1)), "");
-	} else if ((int64_t)(AS3_NN(As3List *, rest)->length) == (int64_t)4) {
+	} else if ((int64_t)(List_length(AS3_NN(As3List *, rest))) == (int64_t)4) {
 		V_GathSprite_triggerAnim(((GathSprite *)any_cast(dyn_index_in(&GathEventManager_class, GathEventManager_entity_index, List_get(rest, 0)), &GathSprite_class)), any_coerce_str(List_get(rest, 1)), any_coerce_str(List_get(rest, 2)));
 	} else {
 		FlxG_log("ERROR, wrong num of args");
@@ -468,9 +468,9 @@ void GathEventManager_loadScript(GathEventManager *self, const char *param1, int
 void GathEventManager_event_function(GathEventManager *self, As3List *rest)
 {
 	AS3_SELF(self);
-	if ((int64_t)(AS3_NN(As3List *, rest)->length) == (int64_t)2) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, rest))) == (int64_t)2) {
 		dyn_callv_site(&_dx4, &GathEventManager_class, dyn_index_in(&GathEventManager_class, dyn_index_in(&GathEventManager_class, GathEventManager_entity_index, List_get(rest, 0)), List_get(rest, 1)), "apply", 0, NULL);
-	} else if ((int64_t)(AS3_NN(As3List *, rest)->length) == (int64_t)1) {
+	} else if ((int64_t)(List_length(AS3_NN(As3List *, rest))) == (int64_t)1) {
 		dyn_callv_site(&_dx5, &GathEventManager_class, dyn_index_in(&GathEventManager_class, any_obj((AS3_AS((void *)FlxG_state, GathGameState))), List_get(rest, 0)), "apply", 0, NULL);
 	} else {
 		FlxG_log("Evt Manager Error: event_function() too many arguements");
@@ -526,9 +526,9 @@ void GathEventManager_event_speak(GathEventManager *self, As3List *rest)
 	face_id = NULL;
 	name = NULL;
 	$args = rest;
-	if ((int64_t)(AS3_NN(As3List *, $args)->length) == (int64_t)1) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, $args))) == (int64_t)1) {
 		GathHUDEvent_setDialog((GathHUDEvent *)(AS3_NN(GathHUD *, AS3_NN(GathPlayer *, GathEventManager_PC)->hud)->events), any_coerce_str(List_get($args, 0)), "");
-	} else if ((int64_t)(AS3_NN(As3List *, $args)->length) == (int64_t)2) {
+	} else if ((int64_t)(List_length(AS3_NN(As3List *, $args))) == (int64_t)2) {
 		_t1 = self->NPC_LIST;
 		_t4 = List_new();
 		for (_t2 = 0; _t1 != NULL && _t2 < _t1->length; _t2++) {
@@ -584,11 +584,11 @@ void GathEventManager_event_fork_value(GathEventManager *self, const char *param
 	_loc2_ = NULL;
 	_loc3_ = 0;
 	_loc2_ = as3_str_split(AS3_NN(const char *, param1), ".", 3);
-	if ((int64_t)(AS3_NN(As3List *, _loc2_)->length) == (int64_t)1) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, _loc2_))) == (int64_t)1) {
 		_loc3_ = AS3_INT(any_to_num(dyn_index_in(&GathEventManager_class, GathEventManager_entity_index, List_get(_loc2_, 0))));
-	} else if ((int64_t)(AS3_NN(As3List *, _loc2_)->length) == (int64_t)2) {
+	} else if ((int64_t)(List_length(AS3_NN(As3List *, _loc2_))) == (int64_t)2) {
 		_loc3_ = AS3_INT(any_to_num(dyn_index_in(&GathEventManager_class, dyn_index_in(&GathEventManager_class, GathEventManager_entity_index, List_get(_loc2_, 0)), List_get(_loc2_, 1))));
-	} else if ((int64_t)(AS3_NN(As3List *, _loc2_)->length) == (int64_t)3) {
+	} else if ((int64_t)(List_length(AS3_NN(As3List *, _loc2_))) == (int64_t)3) {
 		_loc3_ = AS3_INT(any_to_num(dyn_index_in(&GathEventManager_class, dyn_index_in(&GathEventManager_class, dyn_index_in(&GathEventManager_class, GathEventManager_entity_index, List_get(_loc2_, 0)), List_get(_loc2_, 1)), List_get(_loc2_, 3))));
 	}
 	GathEventManager_loadBranch((GathEventManager *)self, _loc3_);

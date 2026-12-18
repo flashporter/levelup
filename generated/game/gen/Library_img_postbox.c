@@ -127,6 +127,7 @@ static const As3GcRef Library_img_postbox_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_postbox, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_postbox, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_postbox, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_postbox, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_postbox, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_postbox, _ct), 0},
 	{(uint16_t)offsetof(Library_img_postbox, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_postbox_class = {
 	"Library_img_postbox", &BitmapAsset_class, (void *(*)(void))Library_img_postbox_new,
 	.gvt = &Library_img_postbox_gvt,
 	.gcRefs = Library_img_postbox_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_postbox *Library_img_postbox_new(void)

@@ -127,6 +127,7 @@ static const As3GcRef Library_img_wasp_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_wasp, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_wasp, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_wasp, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_wasp, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_wasp, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_wasp, _ct), 0},
 	{(uint16_t)offsetof(Library_img_wasp, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_wasp_class = {
 	"Library_img_wasp", &BitmapAsset_class, (void *(*)(void))Library_img_wasp_new,
 	.gvt = &Library_img_wasp_gvt,
 	.gcRefs = Library_img_wasp_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_wasp *Library_img_wasp_new(void)

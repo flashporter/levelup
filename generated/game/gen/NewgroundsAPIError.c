@@ -50,7 +50,7 @@ void NewgroundsAPIError_ctor(NewgroundsAPIError *self, Any param1, const char *p
 	AS3_STORE_FIELD(const char *, self, self->message, param2);
 	AS3_STORE_FIELD(const char *, self, self->name, any_coerce_str(dyn_index_in(&NewgroundsAPIError_class, NewgroundsAPIError_error_names, param1)));
 	As3_traceOn ? as3_trace(self->name) : (void)0;
-	AS3_STORE_FIELD(const char *, self, self->alias, any_coerce_str(dyn_index_in(&NewgroundsAPIError_class, any_obj(NewgroundsAPIError_aliases), param1)));
+	AS3_STORE_FIELD(const char *, self, self->alias, any_coerce_str(List_index_in(&NewgroundsAPIError_class, NewgroundsAPIError_aliases, param1)));
 }
 
 As3List *NewgroundsAPIError_init_names(void)
@@ -76,22 +76,22 @@ As3List *NewgroundsAPIError_init_names(void)
 	_loc5_ = NULL;
 	_loc1_ = List_new();
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, NewgroundsAPIError_aliases)->length) {
-		_loc3_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx2, &NewgroundsAPIError_class, dyn_callv_site(&_dx1, &NewgroundsAPIError_class, List_get(NewgroundsAPIError_aliases, (int32_t)(_loc2_)), "toLowerCase", 0, NULL), "split", 1, (Any[]){any_str("_")})));
+	while (_loc2_ < List_length(AS3_NN(As3List *, NewgroundsAPIError_aliases))) {
+		_loc3_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx2, &NewgroundsAPIError_class, dyn_callv_site(&_dx1, &NewgroundsAPIError_class, List_getU(NewgroundsAPIError_aliases, _loc2_), "toLowerCase", 0, NULL), "split", 1, (Any[]){any_str("_")})));
 		_loc4_ = 0;
-		while (_loc4_ < AS3_NN(As3List *, _loc3_)->length) {
-			_t1 = _loc3_, _t2 = _loc4_, _t3 = any_add(dyn_callv_site(&_dx4, &NewgroundsAPIError_class, dyn_callv_site(&_dx3, &NewgroundsAPIError_class, List_get(_loc3_, (int32_t)(_loc4_)), "substr", 2, (Any[]){any_num(0), any_num(1)}), "toUpperCase", 0, NULL), dyn_callv_site(&_dx5, &NewgroundsAPIError_class, List_get(_loc3_, (int32_t)(_loc4_)), "substr", 2, (Any[]){any_num(1), dyn_get_site(&_dx6, &NewgroundsAPIError_class, List_get(_loc3_, (int32_t)(_loc4_)), "length")})), List_set(_t1, (int32_t)(_t2), _t3);
+		while (_loc4_ < List_length(AS3_NN(As3List *, _loc3_))) {
+			_t1 = _loc3_, _t2 = _loc4_, _t3 = any_add(dyn_callv_site(&_dx4, &NewgroundsAPIError_class, dyn_callv_site(&_dx3, &NewgroundsAPIError_class, List_getU(_loc3_, _loc4_), "substr", 2, (Any[]){any_num(0), any_num(1)}), "toUpperCase", 0, NULL), dyn_callv_site(&_dx5, &NewgroundsAPIError_class, List_getU(_loc3_, _loc4_), "substr", 2, (Any[]){any_num(1), dyn_get_site(&_dx6, &NewgroundsAPIError_class, List_getU(_loc3_, _loc4_), "length")})), List_setU(_t1, _t2, _t3);
 			for (_l4 = NewgroundsAPIError_always_caps, _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 				if (!list_has_item(_l4, _i4))
 					continue;
 				_loc5_ = any_coerce_str(List_get(_l4, _i4));
-				if (as3_streq(any_to_str(dyn_callv_site(&_dx7, &NewgroundsAPIError_class, List_get(_loc3_, (int32_t)(_loc4_)), "toUpperCase", 0, NULL)), _loc5_)) {
-					_t5 = _loc3_, _t6 = _loc4_, _t7 = dyn_callv_site(&_dx8, &NewgroundsAPIError_class, List_get(_loc3_, (int32_t)(_loc4_)), "toUpperCase", 0, NULL), List_set(_t5, (int32_t)(_t6), _t7);
+				if (as3_streq(any_to_str(dyn_callv_site(&_dx7, &NewgroundsAPIError_class, List_getU(_loc3_, _loc4_), "toUpperCase", 0, NULL)), _loc5_)) {
+					_t5 = _loc3_, _t6 = _loc4_, _t7 = dyn_callv_site(&_dx8, &NewgroundsAPIError_class, List_getU(_loc3_, _loc4_), "toUpperCase", 0, NULL), List_setU(_t5, _t6, _t7);
 				}
 			}
 			_loc4_++;
 		}
-		_t8 = _loc1_, _t9 = _loc2_, _t10 = List_join(AS3_NN(As3List *, _loc3_), " "), List_set(_t8, (int32_t)(_t9), any_str(_t10));
+		_t8 = _loc1_, _t9 = _loc2_, _t10 = List_join(AS3_NN(As3List *, _loc3_), " "), List_setU(_t8, _t9, any_str(_t10));
 		_loc2_++;
 	}
 	return _loc1_;
@@ -104,8 +104,8 @@ As3Dict *NewgroundsAPIError_init_codes(void)
 	uint32_t _loc2_ = 0;
 	_loc1_ = Dict_new();
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, NewgroundsAPIError_aliases)->length) {
-		Dict_set(_loc1_, List_get(NewgroundsAPIError_aliases, (int32_t)(_loc2_)), any_num(_loc2_));
+	while (_loc2_ < List_length(AS3_NN(As3List *, NewgroundsAPIError_aliases))) {
+		Dict_set(_loc1_, List_getU(NewgroundsAPIError_aliases, _loc2_), any_num(_loc2_));
 		_loc2_++;
 	}
 	return _loc1_;

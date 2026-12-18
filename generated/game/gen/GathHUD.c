@@ -184,7 +184,7 @@ void GathHUD_update(GathHUD *self)
 			}
 		}
 	}
-	if ((int64_t)(AS3_NN(As3List *, self->m_message_queue)->length) > (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->m_message_queue))) > (int64_t)0) {
 		As3_traceOn ? as3_trace("updating") : (void)0;
 		if (self->m_message_count <= 2) {
 			++self->m_message_count;
@@ -208,9 +208,9 @@ void GathHUD_update(GathHUD *self)
 			self->m_message_timer -= FlxG_elapsed;
 		}
 		if (self->m_message_timer <= 0) {
-			dyn_callv_site(&_dx2, &GathHUD_class, List_get(((As3List *)self->m_message_objects), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_message_objects))->length) - 1))), "kill", 0, NULL);
-			FlxArray_removeAt((FlxArray *)self->m_message_objects, (uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_message_objects))->length) - 1)), true);
-			self->m_message_count = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_message_objects))->length) - 1));
+			dyn_callv_site(&_dx2, &GathHUD_class, List_getN(((As3List *)self->m_message_objects), (Number)(((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_message_objects)))) - 1))), "kill", 0, NULL);
+			FlxArray_removeAt((FlxArray *)self->m_message_objects, (uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_message_objects)))) - 1)), true);
+			self->m_message_count = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_message_objects)))) - 1));
 			self->m_message_timer = self->TIME_MESSAGE;
 		}
 	}

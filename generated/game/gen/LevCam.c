@@ -76,7 +76,7 @@ void LevCam_addNode(LevCam *self, LevCamNode *param1)
 void LevCam_nextNode(LevCam *self)
 {
 	AS3_SELF(self);
-	if ((int64_t)(AS3_NN(As3List *, self->m_nodes)->length) >= (int64_t)2) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->m_nodes))) >= (int64_t)2) {
 		self->m_speed = any_to_num(dyn_get_site(&_dx1, &LevCam_class, List_get(self->m_nodes, 0), "speed"));
 		if (self->m_speed >= 100) {
 			self->x = any_to_num(dyn_get_site(&_dx2, &LevCam_class, List_get(self->m_nodes, 1), "x"));
@@ -89,7 +89,7 @@ void LevCam_nextNode(LevCam *self)
 		self->m_x_targ = any_to_num(dyn_get_site(&_dx9, &LevCam_class, List_get(self->m_nodes, 1), "x"));
 		self->m_y_targ = any_to_num(dyn_get_site(&_dx10, &LevCam_class, List_get(self->m_nodes, 1), "y"));
 		List_shift(AS3_NN(As3List *, self->m_nodes));
-		if ((int64_t)(AS3_NN(As3List *, self->m_nodes)->length) == (int64_t)1) {
+		if ((int64_t)(List_length(AS3_NN(As3List *, self->m_nodes))) == (int64_t)1) {
 			List_shift(AS3_NN(As3List *, self->m_nodes));
 		}
 		return;
@@ -147,7 +147,7 @@ void LevCam_start(LevCam *self)
 	AS3_SELF(self);
 	self->exists = true;
 	self->dead = false;
-	if ((int64_t)(AS3_NN(As3List *, self->m_nodes)->length) <= (int64_t)1) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->m_nodes))) <= (int64_t)1) {
 		return;
 	}
 	self->x = any_to_num(dyn_get_site(&_dx11, &LevCam_class, List_get(self->m_nodes, 0), "x"));

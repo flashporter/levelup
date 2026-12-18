@@ -127,6 +127,7 @@ static const As3GcRef Library_img_tyrant_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_tyrant, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_tyrant, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_tyrant, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_tyrant, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_tyrant, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_tyrant, _ct), 0},
 	{(uint16_t)offsetof(Library_img_tyrant, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_tyrant_class = {
 	"Library_img_tyrant", &BitmapAsset_class, (void *(*)(void))Library_img_tyrant_new,
 	.gvt = &Library_img_tyrant_gvt,
 	.gcRefs = Library_img_tyrant_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_tyrant *Library_img_tyrant_new(void)

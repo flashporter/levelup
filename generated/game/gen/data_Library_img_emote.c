@@ -127,6 +127,7 @@ static const As3GcRef data_Library_img_emote_gcRefs[] = {
 	{(uint16_t)offsetof(data_Library_img_emote, accessibilityProperties), 1},
 	{(uint16_t)offsetof(data_Library_img_emote, scale9Grid), 0},
 	{(uint16_t)offsetof(data_Library_img_emote, _clipBd), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, _filterBd), 0},
 	{(uint16_t)offsetof(data_Library_img_emote, _cacheBd), 0},
 	{(uint16_t)offsetof(data_Library_img_emote, _ct), 0},
 	{(uint16_t)offsetof(data_Library_img_emote, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class data_Library_img_emote_class = {
 	"Library_img_emote", &BitmapAsset_class, (void *(*)(void))data_Library_img_emote_new,
 	.gvt = &data_Library_img_emote_gvt,
 	.gcRefs = data_Library_img_emote_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 data_Library_img_emote *data_Library_img_emote_new(void)

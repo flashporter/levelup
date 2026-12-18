@@ -579,7 +579,7 @@ const char *MD5_hashBinary(As3Bytes *param1)
 	_loc4_ = (-1732584194);
 	_loc5_ = 271733878;
 	_loc10_ = MD5_createBlocks(param1);
-	_loc11_ = (int32_t)(AS3_NN(As3List *, _loc10_)->length);
+	_loc11_ = (int32_t)(List_length(AS3_NN(As3List *, _loc10_)));
 	_loc12_ = 0;
 	while (_loc12_ < _loc11_) {
 		_loc6_ = _loc2_;

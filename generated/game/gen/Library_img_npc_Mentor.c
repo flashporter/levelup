@@ -127,6 +127,7 @@ static const As3GcRef Library_img_npc_Mentor_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_npc_Mentor, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_npc_Mentor, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_npc_Mentor, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_npc_Mentor, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_Mentor, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_Mentor, _ct), 0},
 	{(uint16_t)offsetof(Library_img_npc_Mentor, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_npc_Mentor_class = {
 	"Library_img_npc_Mentor", &BitmapAsset_class, (void *(*)(void))Library_img_npc_Mentor_new,
 	.gvt = &Library_img_npc_Mentor_gvt,
 	.gcRefs = Library_img_npc_Mentor_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_npc_Mentor *Library_img_npc_Mentor_new(void)

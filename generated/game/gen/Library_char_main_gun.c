@@ -127,6 +127,7 @@ static const As3GcRef Library_char_main_gun_gcRefs[] = {
 	{(uint16_t)offsetof(Library_char_main_gun, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_char_main_gun, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_char_main_gun, _clipBd), 0},
+	{(uint16_t)offsetof(Library_char_main_gun, _filterBd), 0},
 	{(uint16_t)offsetof(Library_char_main_gun, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_char_main_gun, _ct), 0},
 	{(uint16_t)offsetof(Library_char_main_gun, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_char_main_gun_class = {
 	"Library_char_main_gun", &BitmapAsset_class, (void *(*)(void))Library_char_main_gun_new,
 	.gvt = &Library_char_main_gun_gvt,
 	.gcRefs = Library_char_main_gun_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_char_main_gun *Library_char_main_gun_new(void)

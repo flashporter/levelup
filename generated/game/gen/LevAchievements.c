@@ -206,15 +206,15 @@ void LevAchievements_restoreMedals(LevAchievements *self)
 		return;
 	}
 	SharedObject_close((SharedObject *)self->portal_save);
-	_loc1_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->portal_data)->length) - 1));
+	_loc1_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->portal_data))) - 1));
 	if (dyn_bool_site(&_dx3, &LevAchievements_class, AS3_NN(FlxKong *, FlxG_kong)->kongregate, "stats")) {
 		_loc2_ = List_new();
 		_loc3_ = _loc1_;
 		while (_loc3_ >= 0) {
-			if (any_to_bool(List_get(self->portal_data, AS3_INT(_loc3_)))) {
-				List_push(AS3_NN(As3List *, _loc2_), any_obj(Dict_of(2, "name", List_get(self->m_portal_titles, AS3_INT(_loc3_)), "value", any_num(1))));
-				FlxG_log(AS3_CAT(any_to_str(List_get(self->m_portal_titles, AS3_INT(_loc3_))), " resent:", any_String(List_get(self->portal_data, AS3_INT(_loc3_)))));
-				_t3 = any_String(List_get(self->m_portal_strings, AS3_INT(_loc3_))), _t4 = any_String(List_get(self->m_portal_titles, AS3_INT(_loc3_))), LevAchievements_addMedalPopup((LevAchievements *)self, _t3, _t4, any_String(List_get(self->m_portal_descriptions, AS3_INT(_loc3_))));
+			if (any_to_bool(List_getN(self->portal_data, _loc3_))) {
+				List_push(AS3_NN(As3List *, _loc2_), any_obj(Dict_of(2, "name", List_getN(self->m_portal_titles, _loc3_), "value", any_num(1))));
+				FlxG_log(AS3_CAT(any_to_str(List_getN(self->m_portal_titles, _loc3_)), " resent:", any_String(List_getN(self->portal_data, _loc3_))));
+				_t3 = any_String(List_getN(self->m_portal_strings, _loc3_)), _t4 = any_String(List_getN(self->m_portal_titles, _loc3_)), LevAchievements_addMedalPopup((LevAchievements *)self, _t3, _t4, any_String(List_getN(self->m_portal_descriptions, _loc3_)));
 			}
 			_loc3_--;
 		}
@@ -223,8 +223,8 @@ void LevAchievements_restoreMedals(LevAchievements *self)
 	if (((NewgroundsAPI_inited ? (void)0 : NewgroundsAPI_static_init()), NewgroundsAPI_isNewgrounds()) && false) {
 		_loc3_ = _loc1_;
 		while (_loc3_ >= 0) {
-			_loc4_ = ((NewgroundsAPI_inited ? (void)0 : NewgroundsAPI_static_init()), NewgroundsAPI_getMedalByName(any_coerce_str(List_get(self->m_portal_titles, AS3_INT(_loc3_)))));
-			if (any_to_bool(List_get(self->portal_data, AS3_INT(_loc3_)))) {
+			_loc4_ = ((NewgroundsAPI_inited ? (void)0 : NewgroundsAPI_static_init()), NewgroundsAPI_getMedalByName(any_coerce_str(List_getN(self->m_portal_titles, _loc3_))));
+			if (any_to_bool(List_getN(self->portal_data, _loc3_))) {
 				(NewgroundsAPI_inited ? (void)0 : NewgroundsAPI_static_init()), NewgroundsAPI_unlockMedal(_loc4_, false);
 			}
 			_loc3_--;
@@ -418,8 +418,8 @@ const char *LevAchievements_generateKey(LevAchievements *self)
 	_loc10_ = LIST(any_num(0), any_num(1), any_num(8), any_num(9), any_num(16), any_num(17), any_num(24), any_num(25));
 	_loc6_ = 0;
 	while (_loc6_ <= 3) {
-		_loc13_ = any_coerce_str(List_get(_loc1_, AS3_INT(_loc6_)));
-		_loc14_ = AS3_INT(any_to_num(any_add(List_get(_loc8_, AS3_INT((_loc6_ * 8))), List_get(_loc8_, AS3_INT(((_loc6_ * 8) + 1))))));
+		_loc13_ = any_coerce_str(List_getN(_loc1_, _loc6_));
+		_loc14_ = AS3_INT(any_to_num(any_add(List_getN(_loc8_, (_loc6_ * 8)), List_getN(_loc8_, ((_loc6_ * 8) + 1)))));
 		_loc15_ = (int32_t)(uint32_t)(((int64_t)_loc14_ + _loc9_));
 		while (true) {
 			for (_l4 = _loc10_, _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {

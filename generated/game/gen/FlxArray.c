@@ -24,7 +24,7 @@ Any FlxArray_getRandom(As3List *param1)
 {
 	As3List *_t1;
 	Number _t2;
-	return (_t1 = param1, _t2 = as3_floor((Math_random() * AS3_NN(As3List *, param1)->length)), List_get(_t1, AS3_INT(_t2)));
+	return (_t1 = param1, _t2 = as3_floor((Math_random() * List_length(AS3_NN(As3List *, param1)))), List_getN(_t1, _t2));
 	return ANY_NULL;
 }
 
@@ -32,16 +32,16 @@ FlxCore *FlxArray_getNonexist(FlxArray *self)
 {
 	uint32_t _loc1_ = 0;
 	AS3_SELF(self);
-	if ((int64_t)(((As3List *)self)->length) <= (int64_t)0) {
+	if ((int64_t)(List_length(((As3List *)self))) <= (int64_t)0) {
 		return NULL;
 	}
 	_loc1_ = 0;
-	while (AS3_NN(FlxCore *, (AS3_AS(any_to_inst(List_get(((As3List *)self), (int32_t)(_loc1_))), FlxCore)))->exists) {
-		if (++_loc1_ >= ((As3List *)self)->length) {
+	while (AS3_NN(FlxCore *, (AS3_AS(any_to_inst(List_getU(((As3List *)self), _loc1_)), FlxCore)))->exists) {
+		if (++_loc1_ >= List_length(((As3List *)self))) {
 			return NULL;
 		}
 	}
-	return AS3_ITEM_TO(FlxCore *, List_get(((As3List *)self), (int32_t)(_loc1_)), List_getObj(((As3List *)self), (int32_t)(_loc1_)), &FlxCore_class);
+	return AS3_ANY_TO(FlxCore *, List_getU(((As3List *)self), _loc1_), &FlxCore_class);
 	return NULL;
 }
 
@@ -51,13 +51,13 @@ Any FlxArray_add(FlxArray *self, Any param1)
 	int64_t _t1;
 	AS3_SELF(self);
 	_loc2_ = 0;
-	while (_loc2_ < ((As3List *)self)->length) {
-		if (any_is_null(List_get(((As3List *)self), (int32_t)(_loc2_)))) {
-			return List_set(((As3List *)self), (int32_t)(_loc2_), param1);
+	while (_loc2_ < List_length(((As3List *)self))) {
+		if (any_is_null(List_getU(((As3List *)self), _loc2_))) {
+			return List_setU(((As3List *)self), _loc2_, param1);
 		}
 		_loc2_++;
 	}
-	return (_t1 = ((int64_t)(List_push(((As3List *)self), param1)) - 1), List_get(((As3List *)self), (int32_t)(uint32_t)(_t1)));
+	return (_t1 = ((int64_t)(List_push(((As3List *)self), param1)) - 1), List_getN(((As3List *)self), (Number)(_t1)));
 	return ANY_NULL;
 }
 
@@ -74,15 +74,15 @@ void FlxArray_removeAt(FlxArray *self, uint32_t param1, bool param2)
 	if (param2) {
 		List_spliceDrop(((As3List *)self), (int32_t)(param1), 1, NULL);
 	} else {
-		List_set(((As3List *)self), (int32_t)(param1), any_obj(NULL));
+		List_setU(((As3List *)self), param1, any_obj(NULL));
 	}
 }
 
 void FlxArray_killAt(FlxArray *self, uint32_t param1)
 {
 	AS3_SELF(self);
-	if (as3_is(any_to_inst(List_get(((As3List *)self), (int32_t)(param1))), &FlxCore_class)) {
-		dyn_callv_site(&_dx1, NULL, List_get(((As3List *)self), (int32_t)(param1)), "kill", 0, NULL);
+	if (as3_is(any_to_inst(List_getU(((As3List *)self), param1)), &FlxCore_class)) {
+		dyn_callv_site(&_dx1, NULL, List_getU(((As3List *)self), param1), "kill", 0, NULL);
 	}
 }
 

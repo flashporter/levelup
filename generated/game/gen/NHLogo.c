@@ -45,6 +45,7 @@ static const As3GcRef NHLogo_gcRefs[] = {
 	{(uint16_t)offsetof(NHLogo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NHLogo, scale9Grid), 0},
 	{(uint16_t)offsetof(NHLogo, _clipBd), 0},
+	{(uint16_t)offsetof(NHLogo, _filterBd), 0},
 	{(uint16_t)offsetof(NHLogo, _cacheBd), 0},
 	{(uint16_t)offsetof(NHLogo, _ct), 0},
 	{(uint16_t)offsetof(NHLogo, focusRect), 1},
@@ -71,7 +72,7 @@ const As3Class NHLogo_class = {
 	"NHLogo", &MovieClip_class, (void *(*)(void))NHLogo_new,
 	.gvt = &NHLogo_gvt,
 	.gcRefs = NHLogo_gcRefs,
-	.gcRefCount = 36,
+	.gcRefCount = 37,
 };
 
 NHLogo *NHLogo_new(void)
@@ -121,7 +122,7 @@ void NHLogo_ctor(NHLogo *self)
 	self->y = 24;
 	_loc1_ = AS3_AS(any_to_inst(as3_newv(self->ng_logo, 0, NULL)), Bitmap);
 	_loc2_ = Rectangle_alloc(0, 0, V_DisplayObject_get_width(_loc1_), V_DisplayObject_get_height(_loc1_));
-	_t1 = (const BitmapData *)AS3_NN(Bitmap *, _loc1_)->bitmapData, _t2 = (*_loc2_), BitmapData_copyPixels((BitmapData *)self->m_cover, _t1, _t2, (*Point_alloc(16, 0)), false);
+	_t1 = (const BitmapData *)AS3_NN(Bitmap *, _loc1_)->bitmapData, _t2 = (*_loc2_), BitmapData_copyPixels((BitmapData *)self->m_cover, _t1, _t2, Point_new(16, 0), false);
 	_t3 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(NHLogo *, _t3), AS3_NN(NHLogo *, _t3)->m_logo, AS3_AS(any_to_inst(as3_newv(self->nh_logo, 0, NULL)), Bitmap));
 	AS3_NN(Bitmap *, self->m_logo)->x += 48;
 	AS3_NN(Bitmap *, self->m_logo)->y += 10;
@@ -137,7 +138,7 @@ void NHLogo_ctor(NHLogo *self)
 		_loc4_->width = 32;
 		_loc4_->height = 32;
 		_loc5_ = BitmapData_new(32, 32, true, 4294967295);
-		_t7 = (const BitmapData *)self->m_cover, _t8 = (*_loc4_), BitmapData_copyPixels((BitmapData *)_loc5_, _t7, _t8, (*Point_alloc(0, 0)), false);
+		_t7 = (const BitmapData *)self->m_cover, _t8 = (*_loc4_), BitmapData_copyPixels((BitmapData *)_loc5_, _t7, _t8, Point_new(0, 0), false);
 		_loc6_ = Sprite_new();
 		Graphics_beginBitmapFill((Graphics *)(Sprite_get_graphics(_loc6_)), _loc5_, NULL, true, false);
 		_t9 = _loc6_, AS3_NN(Sprite *, _t9)->y = ((Number)(AS3_INT(((Number)_loc3_ / 6))) * 32);
@@ -192,7 +193,7 @@ void NHLogo_update(NHLogo *self, Event *param1)
 	while ((self->m_blocks_left > 0) && (self->m_delay <= 0)) {
 		_loc5_ = false;
 		if (self->m_flip) {
-			_loc3_ = (int32_t)(AS3_NN(As3List *, self->m_fading_blocks)->length);
+			_loc3_ = (int32_t)(List_length(AS3_NN(As3List *, self->m_fading_blocks)));
 		} else {
 			_loc3_ = self->m_bottom;
 			--self->m_bottom;

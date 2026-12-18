@@ -43,7 +43,7 @@ void LevCodex_ctor(LevCodex *self, LevHUD *param1)
 	SUPER(FlxCore_ctor((FlxCore *)self));
 	AS3_STORE_FIELD(LevHUD *, self, self->m_hud, param1);
 	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(LevCodex *, _t1), AS3_NN(LevCodex *, _t1)->m_index, List_newLength(Xml_childCount(((Library_inited ? (void)0 : Library_static_init()), Library_get_codex_data()), "*")));
-	self->m_length = (int32_t)(AS3_NN(As3List *, self->m_index)->length);
+	self->m_length = (int32_t)(List_length(AS3_NN(As3List *, self->m_index)));
 }
 
 void LevCodex_add(LevCodex *self, const char *param1, bool param2)
@@ -63,7 +63,7 @@ void LevCodex_add(LevCodex *self, const char *param1, bool param2)
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc4_ = any_to_xml(List_get(_l1, _i1));
-		if (as3_streq(XmlList_toString(Xml_child(_loc4_, "id")), param1)) {
+		if (any_eq(any_obj(Xml_child(_loc4_, "id")), any_str(param1))) {
 			if (any_is_null((_t2 = self->m_index, _t3 = Xml_childIndex(_loc4_), List_get(_t2, _t3)))) {
 				_t4 = self->m_index, _t5 = Xml_childIndex(_loc4_), List_set(_t4, _t5, any_bool(true));
 				if (!as3_streq(param1, "InternetAwareness")) {
@@ -93,7 +93,7 @@ const char *LevCodex_getText(LevCodex *self, int32_t param1)
 	int64_t _t2;
 	AS3_SELF(self);
 	_loc2_ = "";
-	if (((int64_t)param1 <= (int64_t)(AS3_NN(As3List *, self->m_index)->length)) && any_to_bool(List_get(self->m_index, (int32_t)(uint32_t)(((int64_t)param1 - 1))))) {
+	if (((int64_t)param1 <= (int64_t)(List_length(AS3_NN(As3List *, self->m_index)))) && any_to_bool(List_getN(self->m_index, (Number)(((int64_t)param1 - 1))))) {
 		_loc2_ = XmlList_toString(Xml_child((_t1 = Xml_children(((Library_inited ? (void)0 : Library_static_init()), Library_get_codex_data())), _t2 = ((int64_t)param1 - 1), ((As3Xml *)any_to_obj(List_get(_t1, (int32_t)(uint32_t)(_t2))))), "description"));
 	}
 	return _loc2_;
@@ -166,7 +166,7 @@ bool LevCodex_isInCodex(LevCodex *self, const char *param1)
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc3_ = any_to_xml(List_get(_l1, _i1));
-		if (as3_streq(XmlList_toString(Xml_child(_loc3_, "id")), param1)) {
+		if (any_eq(any_obj(Xml_child(_loc3_, "id")), any_str(param1))) {
 			return any_to_bool((_t2 = self->m_index, _t3 = Xml_childIndex(_loc3_), List_get(_t2, _t3)));
 		}
 	}

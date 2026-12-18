@@ -127,6 +127,7 @@ static const As3GcRef FlxGame_ImgKeyX_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_ImgKeyX, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxGame_ImgKeyX, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKeyX, _clipBd), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyX, _filterBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKeyX, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKeyX, _ct), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKeyX, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class FlxGame_ImgKeyX_class = {
 	"FlxGame_ImgKeyX", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgKeyX_new,
 	.gvt = &FlxGame_ImgKeyX_gvt,
 	.gcRefs = FlxGame_ImgKeyX_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 FlxGame_ImgKeyX *FlxGame_ImgKeyX_new(void)

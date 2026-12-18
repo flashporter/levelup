@@ -92,12 +92,12 @@ void FlxG_collideArrays(FlxArray *param1, FlxArray *param2)
 	_loc6_ = NULL;
 	if (param1 == param2) {
 		_loc3_ = 0;
-		while (_loc3_ < AS3_NN(As3List *, ((As3List *)param1))->length) {
-			_loc5_ = AS3_ITEM_TO(FlxCore *, List_get(((As3List *)param1), (int32_t)(_loc3_)), List_getObj(((As3List *)param1), (int32_t)(_loc3_)), &FlxCore_class);
+		while (_loc3_ < List_length(AS3_NN(As3List *, ((As3List *)param1)))) {
+			_loc5_ = AS3_ANY_TO(FlxCore *, List_getU(((As3List *)param1), _loc3_), &FlxCore_class);
 			if (!((((_loc5_ == NULL) || !(AS3_NN(FlxCore *, _loc5_)->exists)) || AS3_NN(FlxCore *, _loc5_)->dead))) {
 				_loc4_ = (uint32_t)(((int64_t)_loc3_ + 1));
-				while (_loc4_ < AS3_NN(As3List *, ((As3List *)param2))->length) {
-					_loc6_ = AS3_ITEM_TO(FlxSprite *, List_get(((As3List *)param2), (int32_t)(_loc4_)), List_getObj(((As3List *)param2), (int32_t)(_loc4_)), &FlxSprite_class);
+				while (_loc4_ < List_length(AS3_NN(As3List *, ((As3List *)param2)))) {
+					_loc6_ = AS3_ANY_TO(FlxSprite *, List_getU(((As3List *)param2), _loc4_), &FlxSprite_class);
 					if (!((((_loc6_ == NULL) || !(AS3_NN(FlxSprite *, _loc6_)->exists)) || AS3_NN(FlxSprite *, _loc6_)->dead))) {
 						V_FlxCore_collide(_loc5_, _loc6_);
 					}
@@ -108,12 +108,12 @@ void FlxG_collideArrays(FlxArray *param1, FlxArray *param2)
 		}
 	} else {
 		_loc3_ = 0;
-		while (_loc3_ < AS3_NN(As3List *, ((As3List *)param1))->length) {
-			_loc5_ = AS3_ITEM_TO(FlxCore *, List_get(((As3List *)param1), (int32_t)(_loc3_)), List_getObj(((As3List *)param1), (int32_t)(_loc3_)), &FlxCore_class);
+		while (_loc3_ < List_length(AS3_NN(As3List *, ((As3List *)param1)))) {
+			_loc5_ = AS3_ANY_TO(FlxCore *, List_getU(((As3List *)param1), _loc3_), &FlxCore_class);
 			if (!((((_loc5_ == NULL) || !(AS3_NN(FlxCore *, _loc5_)->exists)) || AS3_NN(FlxCore *, _loc5_)->dead))) {
 				_loc4_ = 0;
-				while (_loc4_ < AS3_NN(As3List *, ((As3List *)param2))->length) {
-					_loc6_ = AS3_ITEM_TO(FlxSprite *, List_get(((As3List *)param2), (int32_t)(_loc4_)), List_getObj(((As3List *)param2), (int32_t)(_loc4_)), &FlxSprite_class);
+				while (_loc4_ < List_length(AS3_NN(As3List *, ((As3List *)param2)))) {
+					_loc6_ = AS3_ANY_TO(FlxSprite *, List_getU(((As3List *)param2), _loc4_), &FlxSprite_class);
 					if (!((((((void *)_loc5_ == (void *)_loc6_) || (_loc6_ == NULL)) || !(AS3_NN(FlxSprite *, _loc6_)->exists)) || AS3_NN(FlxSprite *, _loc6_)->dead))) {
 						V_FlxCore_collide(_loc5_, _loc6_);
 					}
@@ -209,7 +209,7 @@ BitmapData *FlxG_addBitmap(const void *param1, bool param2)
 
 bool FlxG_pressed(uint32_t param1)
 {
-	return (any_to_num(List_get(FlxG__keys, (int32_t)(param1))) > 0);
+	return (any_to_num(List_getU(FlxG__keys, param1)) > 0);
 	return false;
 }
 
@@ -291,7 +291,7 @@ void FlxG_stopMusic(void)
 
 bool FlxG_justReleased(uint32_t param1)
 {
-	return any_eq(List_get(FlxG__keys, (int32_t)(param1)), any_num((-1)));
+	return any_eq(List_getU(FlxG__keys, param1), any_num((-1)));
 	return false;
 }
 
@@ -319,10 +319,10 @@ void FlxG_log(const char *param1)
 
 void FlxG_pressKey(uint32_t param1)
 {
-	if (any_to_num(List_get(FlxG__keys, (int32_t)(param1))) > 0) {
-		List_set(FlxG__keys, (int32_t)(param1), any_num(1));
+	if (any_to_num(List_getU(FlxG__keys, param1)) > 0) {
+		List_setU(FlxG__keys, param1, any_num(1));
 	} else {
-		List_set(FlxG__keys, (int32_t)(param1), any_num(2));
+		List_setU(FlxG__keys, param1, any_num(2));
 	}
 }
 
@@ -340,8 +340,8 @@ void FlxG_overlapArray(FlxArray *param1, FlxCore *param2, Any param3)
 		return;
 	}
 	_loc5_ = 0;
-	while (_loc5_ < AS3_NN(As3List *, ((As3List *)param1))->length) {
-		_loc4_ = AS3_ITEM_TO(FlxCore *, List_get(((As3List *)param1), (int32_t)(_loc5_)), List_getObj(((As3List *)param1), (int32_t)(_loc5_)), &FlxCore_class);
+	while (_loc5_ < List_length(AS3_NN(As3List *, ((As3List *)param1)))) {
+		_loc4_ = AS3_ANY_TO(FlxCore *, List_getU(((As3List *)param1), _loc5_), &FlxCore_class);
 		if (!(((((_loc4_ == param2) || (_loc4_ == NULL)) || !(AS3_NN(FlxCore *, _loc4_)->exists)) || AS3_NN(FlxCore *, _loc4_)->dead))) {
 			if (FlxCore_overlaps((FlxCore *)_loc4_, param2)) {
 				any_callv(param3, 2, (Any[]){any_obj(_loc4_), any_obj(param2)});
@@ -356,12 +356,12 @@ void FlxG_updateKeys(void)
 	uint32_t _loc1_ = 0;
 	_loc1_ = 0;
 	while ((int64_t)_loc1_ < (int64_t)7) {
-		if (any_eq(List_get(FlxG__oldKeys, (int32_t)(_loc1_)), any_num((-1))) && any_eq(List_get(FlxG__keys, (int32_t)(_loc1_)), any_num((-1)))) {
-			List_set(FlxG__keys, (int32_t)(_loc1_), any_num(0));
-		} else if (any_eq(List_get(FlxG__oldKeys, (int32_t)(_loc1_)), any_num(2)) && any_eq(List_get(FlxG__keys, (int32_t)(_loc1_)), any_num(2))) {
-			List_set(FlxG__keys, (int32_t)(_loc1_), any_num(1));
+		if (any_eq(List_getU(FlxG__oldKeys, _loc1_), any_num((-1))) && any_eq(List_getU(FlxG__keys, _loc1_), any_num((-1)))) {
+			List_setU(FlxG__keys, _loc1_, any_num(0));
+		} else if (any_eq(List_getU(FlxG__oldKeys, _loc1_), any_num(2)) && any_eq(List_getU(FlxG__keys, _loc1_), any_num(2))) {
+			List_setU(FlxG__keys, _loc1_, any_num(1));
 		}
-		List_set(FlxG__oldKeys, (int32_t)(_loc1_), List_get(FlxG__keys, (int32_t)(_loc1_)));
+		List_setU(FlxG__oldKeys, _loc1_, List_getU(FlxG__keys, _loc1_));
 		_loc1_++;
 	}
 	FlxG_mouse->x = (DisplayObject_get_mouseX((DisplayObject *)FlxG_state) - FlxG_scroll->x);
@@ -394,12 +394,12 @@ void FlxG_overlapArrays(FlxArray *param1, FlxArray *param2, Any param3)
 	_loc7_ = NULL;
 	if (param1 == param2) {
 		_loc4_ = 0;
-		while (_loc4_ < AS3_NN(As3List *, ((As3List *)param1))->length) {
-			_loc6_ = AS3_ITEM_TO(FlxCore *, List_get(((As3List *)param1), (int32_t)(_loc4_)), List_getObj(((As3List *)param1), (int32_t)(_loc4_)), &FlxCore_class);
+		while (_loc4_ < List_length(AS3_NN(As3List *, ((As3List *)param1)))) {
+			_loc6_ = AS3_ANY_TO(FlxCore *, List_getU(((As3List *)param1), _loc4_), &FlxCore_class);
 			if (!((((_loc6_ == NULL) || !(AS3_NN(FlxCore *, _loc6_)->exists)) || AS3_NN(FlxCore *, _loc6_)->dead))) {
 				_loc5_ = (uint32_t)(((int64_t)_loc4_ + 1));
-				while (_loc5_ < AS3_NN(As3List *, ((As3List *)param2))->length) {
-					_loc7_ = AS3_ITEM_TO(FlxCore *, List_get(((As3List *)param2), (int32_t)(_loc5_)), List_getObj(((As3List *)param2), (int32_t)(_loc5_)), &FlxCore_class);
+				while (_loc5_ < List_length(AS3_NN(As3List *, ((As3List *)param2)))) {
+					_loc7_ = AS3_ANY_TO(FlxCore *, List_getU(((As3List *)param2), _loc5_), &FlxCore_class);
 					if (!((((_loc7_ == NULL) || !(AS3_NN(FlxCore *, _loc7_)->exists)) || AS3_NN(FlxCore *, _loc7_)->dead))) {
 						if (FlxCore_overlaps((FlxCore *)_loc6_, _loc7_)) {
 							any_callv(param3, 2, (Any[]){any_obj(_loc6_), any_obj(_loc7_)});
@@ -412,12 +412,12 @@ void FlxG_overlapArrays(FlxArray *param1, FlxArray *param2, Any param3)
 		}
 	} else {
 		_loc4_ = 0;
-		while (_loc4_ < AS3_NN(As3List *, ((As3List *)param1))->length) {
-			_loc6_ = AS3_ITEM_TO(FlxCore *, List_get(((As3List *)param1), (int32_t)(_loc4_)), List_getObj(((As3List *)param1), (int32_t)(_loc4_)), &FlxCore_class);
+		while (_loc4_ < List_length(AS3_NN(As3List *, ((As3List *)param1)))) {
+			_loc6_ = AS3_ANY_TO(FlxCore *, List_getU(((As3List *)param1), _loc4_), &FlxCore_class);
 			if (!((((_loc6_ == NULL) || !(AS3_NN(FlxCore *, _loc6_)->exists)) || AS3_NN(FlxCore *, _loc6_)->dead))) {
 				_loc5_ = 0;
-				while (_loc5_ < AS3_NN(As3List *, ((As3List *)param2))->length) {
-					_loc7_ = AS3_ITEM_TO(FlxCore *, List_get(((As3List *)param2), (int32_t)(_loc5_)), List_getObj(((As3List *)param2), (int32_t)(_loc5_)), &FlxCore_class);
+				while (_loc5_ < List_length(AS3_NN(As3List *, ((As3List *)param2)))) {
+					_loc7_ = AS3_ANY_TO(FlxCore *, List_getU(((As3List *)param2), _loc5_), &FlxCore_class);
 					if (!(((((_loc6_ == _loc7_) || (_loc7_ == NULL)) || !(AS3_NN(FlxCore *, _loc7_)->exists)) || AS3_NN(FlxCore *, _loc7_)->dead))) {
 						if (FlxCore_overlaps((FlxCore *)_loc6_, _loc7_)) {
 							any_callv(param3, 2, (Any[]){any_obj(_loc6_), any_obj(_loc7_)});
@@ -459,7 +459,7 @@ bool FlxG_getMute(void)
 
 bool FlxG_justPressed(uint32_t param1)
 {
-	return any_eq(List_get(FlxG__keys, (int32_t)(param1)), any_num(2));
+	return any_eq(List_getU(FlxG__keys, param1), any_num(2));
 	return false;
 }
 
@@ -540,8 +540,8 @@ void FlxG_collideArray(FlxArray *param1, FlxSprite *param2)
 		return;
 	}
 	_loc4_ = 0;
-	while (_loc4_ < AS3_NN(As3List *, ((As3List *)param1))->length) {
-		_loc3_ = AS3_ITEM_TO(FlxCore *, List_get(((As3List *)param1), (int32_t)(_loc4_)), List_getObj(((As3List *)param1), (int32_t)(_loc4_)), &FlxCore_class);
+	while (_loc4_ < List_length(AS3_NN(As3List *, ((As3List *)param1)))) {
+		_loc3_ = AS3_ANY_TO(FlxCore *, List_getU(((As3List *)param1), _loc4_), &FlxCore_class);
 		if (!((((((void *)_loc3_ == (void *)param2) || (_loc3_ == NULL)) || !(AS3_NN(FlxCore *, _loc3_)->exists)) || AS3_NN(FlxCore *, _loc3_)->dead))) {
 			V_FlxCore_collide(_loc3_, param2);
 		}
@@ -600,8 +600,8 @@ void FlxG_collideArray2(FlxCore *param1, FlxArray *param2)
 		return;
 	}
 	_loc4_ = 0;
-	while (_loc4_ < AS3_NN(As3List *, ((As3List *)param2))->length) {
-		_loc3_ = AS3_ITEM_TO(FlxSprite *, List_get(((As3List *)param2), (int32_t)(_loc4_)), List_getObj(((As3List *)param2), (int32_t)(_loc4_)), &FlxSprite_class);
+	while (_loc4_ < List_length(AS3_NN(As3List *, ((As3List *)param2)))) {
+		_loc3_ = AS3_ANY_TO(FlxSprite *, List_getU(((As3List *)param2), _loc4_), &FlxSprite_class);
 		if (!((((((void *)param1 == (void *)_loc3_) || (_loc3_ == NULL)) || !(AS3_NN(FlxSprite *, _loc3_)->exists)) || AS3_NN(FlxSprite *, _loc3_)->dead))) {
 			V_FlxCore_collide(param1, _loc3_);
 		}
@@ -627,10 +627,10 @@ void FlxG_setMusic(const void *param1, Number param2, bool param3)
 
 void FlxG_releaseKey(uint32_t param1)
 {
-	if (any_to_num(List_get(FlxG__keys, (int32_t)(param1))) > 0) {
-		List_set(FlxG__keys, (int32_t)(param1), any_num((-1)));
+	if (any_to_num(List_getU(FlxG__keys, param1)) > 0) {
+		List_setU(FlxG__keys, param1, any_num((-1)));
 	} else {
-		List_set(FlxG__keys, (int32_t)(param1), any_num(0));
+		List_setU(FlxG__keys, param1, any_num(0));
 	}
 }
 
@@ -649,8 +649,8 @@ void FlxG_resetKeys(void)
 	uint32_t _loc1_ = 0;
 	FlxG_kUp = (FlxG_kDown = (FlxG_kLeft = (FlxG_kRight = (FlxG_kA = (FlxG_kB = (FlxG_kMouse = false))))));
 	_loc1_ = 0;
-	while (_loc1_ < AS3_NN(As3List *, FlxG__keys)->length) {
-		List_set(FlxG__keys, (int32_t)(_loc1_), any_num(0));
+	while (_loc1_ < List_length(AS3_NN(As3List *, FlxG__keys))) {
+		List_setU(FlxG__keys, _loc1_, any_num(0));
 		_loc1_++;
 	}
 }

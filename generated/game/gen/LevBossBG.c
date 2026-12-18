@@ -78,7 +78,7 @@ void LevBossBG_update(LevBossBG *self)
 	self->m_timer -= FlxG_elapsed;
 	if (self->m_timer < 0) {
 		_loc2_ = LevBossBG_generateWord((LevBossBG *)self);
-		if ((int64_t)(AS3_NN(As3List *, ((As3List *)self->m_objects))->length) < (int64_t)50) {
+		if ((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->m_objects)))) < (int64_t)50) {
 			FlxLayer_add((FlxLayer *)self, (FlxCore *)_loc2_);
 			FlxArray_add((FlxArray *)self->m_objects, any_obj(_loc2_));
 		}

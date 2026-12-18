@@ -75,11 +75,11 @@ void LevEventManager_event_fork_value(LevEventManager *self, const char *param1)
 	_loc2_ = NULL;
 	_loc3_ = 0;
 	_loc2_ = as3_str_split(AS3_NN(const char *, param1), ".", 3);
-	if ((int64_t)(AS3_NN(As3List *, _loc2_)->length) == (int64_t)1) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, _loc2_))) == (int64_t)1) {
 		_loc3_ = AS3_INT(any_to_num(dyn_index_in(&LevEventManager_class, LevEventManager_entity_index, List_get(_loc2_, 0))));
-	} else if ((int64_t)(AS3_NN(As3List *, _loc2_)->length) == (int64_t)2) {
+	} else if ((int64_t)(List_length(AS3_NN(As3List *, _loc2_))) == (int64_t)2) {
 		_loc3_ = AS3_INT(any_to_num(dyn_index_in(&LevEventManager_class, dyn_index_in(&LevEventManager_class, LevEventManager_entity_index, List_get(_loc2_, 0)), List_get(_loc2_, 1))));
-	} else if ((int64_t)(AS3_NN(As3List *, _loc2_)->length) == (int64_t)3) {
+	} else if ((int64_t)(List_length(AS3_NN(As3List *, _loc2_))) == (int64_t)3) {
 		_loc3_ = AS3_INT(any_to_num(dyn_index_in(&LevEventManager_class, dyn_index_in(&LevEventManager_class, dyn_index_in(&LevEventManager_class, LevEventManager_entity_index, List_get(_loc2_, 0)), List_get(_loc2_, 1)), List_get(_loc2_, 3))));
 	}
 	LevEventManager_loadBranch((LevEventManager *)self, _loc3_);
@@ -556,9 +556,9 @@ void LevEventManager_event_speak(LevEventManager *self, As3List *rest)
 	name = NULL;
 	$args = rest;
 	NPC = (*((Library_inited ? (void)0 : Library_static_init()), &Library_npc_list));
-	if ((int64_t)(AS3_NN(As3List *, $args)->length) == (int64_t)1) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, $args))) == (int64_t)1) {
 		LevHUDEvent_setDialog((LevHUDEvent *)(LevHUD_get_events(AS3_NN(LevPlayer *, LevEventManager_PC)->hud)), any_coerce_str(List_get($args, 0)), "");
-	} else if ((int64_t)(AS3_NN(As3List *, $args)->length) == (int64_t)2) {
+	} else if ((int64_t)(List_length(AS3_NN(As3List *, $args))) == (int64_t)2) {
 		_t1 = (*((Library_inited ? (void)0 : Library_static_init()), &Library_npc_list));
 		_t4 = List_new();
 		for (_t2 = 0; _t1 != NULL && _t2 < _t1->length; _t2++) {

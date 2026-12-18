@@ -56,7 +56,7 @@ const char *BaseN_encode(BaseN *self, Number param1, uint32_t param2)
 	}
 	_loc5_ = as3_str_split(AS3_NN(const char *, _loc3_), ".", 2);
 	_loc4_ = AS3_CAT_OWN(&_loc4__own, _loc4_, BaseN_baseNEncoder((BaseN *)self, AS3_UINT(any_to_num(List_get(_loc5_, 0))), param2));
-	if ((int64_t)(AS3_NN(As3List *, _loc5_)->length) > (int64_t)1) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, _loc5_))) > (int64_t)1) {
 		_loc4_ = AS3_CAT_OWN(&_loc4__own, _loc4_, AS3_CAT(".", BaseN_baseNEncoder((BaseN *)self, AS3_UINT(any_to_num(List_get(_loc5_, 1))), 1)));
 	}
 	return _loc4_;
@@ -94,7 +94,7 @@ Number BaseN_decode(BaseN *self, const char *param1)
 	}
 	_loc3_ = as3_str_split(AS3_NN(const char *, param1), ".", 2);
 	_loc2_ = AS3_CAT(as3_str_or_empty(_loc2_), as3_num_str(BaseN_baseNDecoder((BaseN *)self, any_coerce_str(List_get(_loc3_, 0)))));
-	if ((int64_t)(AS3_NN(As3List *, _loc3_)->length) > (int64_t)1) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, _loc3_))) > (int64_t)1) {
 		_loc2_ = AS3_CAT(_loc2_, ".");
 		_loc2_ = AS3_CAT(as3_str_or_empty(_loc2_), as3_num_str(BaseN_baseNDecoder((BaseN *)self, any_coerce_str(List_get(_loc3_, 1)))));
 	}

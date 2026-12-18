@@ -127,6 +127,7 @@ static const As3GcRef NewgroundsFlxFactory_ImgPlayDown_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, scale9Grid), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _clipBd), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _filterBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _cacheBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, _ct), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgPlayDown, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class NewgroundsFlxFactory_ImgPlayDown_class = {
 	"NewgroundsFlxFactory_ImgPlayDown", &BitmapAsset_class, (void *(*)(void))NewgroundsFlxFactory_ImgPlayDown_new,
 	.gvt = &NewgroundsFlxFactory_ImgPlayDown_gvt,
 	.gcRefs = NewgroundsFlxFactory_ImgPlayDown_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 NewgroundsFlxFactory_ImgPlayDown *NewgroundsFlxFactory_ImgPlayDown_new(void)

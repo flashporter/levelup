@@ -52,6 +52,7 @@ static const As3GcRef LevMusic_gcRefs[] = {
 	{(uint16_t)offsetof(LevMusic, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LevMusic, scale9Grid), 0},
 	{(uint16_t)offsetof(LevMusic, _clipBd), 0},
+	{(uint16_t)offsetof(LevMusic, _filterBd), 0},
 	{(uint16_t)offsetof(LevMusic, _cacheBd), 0},
 	{(uint16_t)offsetof(LevMusic, _ct), 0},
 	{(uint16_t)offsetof(LevMusic, focusRect), 1},
@@ -69,7 +70,7 @@ const As3Class LevMusic_class = {
 	"LevMusic", &Sprite_class, (void *(*)(void))LevMusic_new,
 	.gvt = &LevMusic_gvt,
 	.gcRefs = LevMusic_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 LevMusic *LevMusic_new(void)

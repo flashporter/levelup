@@ -979,7 +979,7 @@ void LevPlayer_gainLevel(LevPlayer *self, int32_t param1)
 	_loc3_ = 0;
 	_loc2_ = 4;
 	while (_loc2_ >= 0) {
-		_loc3_ = AS3_INT(any_to_num(any_add(any_num(_loc3_), List_get(LevPlayer_get_levels(self), AS3_INT(_loc2_)))));
+		_loc3_ = AS3_INT(any_to_num(any_add(any_num(_loc3_), List_getN(LevPlayer_get_levels(self), _loc2_))));
 		_loc2_--;
 	}
 	if (_loc3_ >= 25) {
@@ -1180,7 +1180,7 @@ void LevPlayer_changeLevel(LevPlayer *self, int32_t param1, int32_t param2)
 	_loc5_ = 0;
 	_loc6_ = 9;
 	while (_loc6_ >= 0) {
-		_loc5_ = AS3_INT(any_to_num(any_add(any_num(_loc5_), List_get(LevPlayer_get_levels(self), AS3_INT(_loc6_)))));
+		_loc5_ = AS3_INT(any_to_num(any_add(any_num(_loc5_), List_getN(LevPlayer_get_levels(self), _loc6_))));
 		_loc6_--;
 	}
 	if (_loc5_ >= 50) {

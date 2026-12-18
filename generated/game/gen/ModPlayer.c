@@ -495,8 +495,8 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 	_loc8_ = self->songlength;
 	while (_loc7_ < _loc8_) {
 		_loc9_ = any_num(_loc7_++);
-		if (_t7 = _loc3_, (_t7 < AS3_INT(any_to_num(dyn_index_in(NULL, any_obj(self->order), _loc9_))))) {
-			_loc3_ = AS3_INT(any_to_num(dyn_index_in(NULL, any_obj(self->order), _loc9_)));
+		if (_t7 = _loc3_, (_t7 < AS3_INT(any_to_num(List_index_in(NULL, self->order, _loc9_))))) {
+			_loc3_ = AS3_INT(any_to_num(List_index_in(NULL, self->order, _loc9_)));
 		}
 	}
 	_loc3_ += 1;
@@ -545,7 +545,7 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 						}
 					}
 				}
-				dyn_set_site(&_dx18, NULL, dyn_index_in(NULL, dyn_get_site(&_dx17, NULL, dyn_index_in(NULL, dyn_get_site(&_dx16, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "sample", ((_loc18_ == 0) ? any_obj(NULL) : List_get(self->smp, (int32_t)(uint32_t)(((int64_t)_loc18_ - 1)))));
+				dyn_set_site(&_dx18, NULL, dyn_index_in(NULL, dyn_get_site(&_dx17, NULL, dyn_index_in(NULL, dyn_get_site(&_dx16, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "sample", ((_loc18_ == 0) ? any_obj(NULL) : List_getN(self->smp, (Number)(((int64_t)_loc18_ - 1)))));
 				dyn_set_site(&_dx21, NULL, dyn_index_in(NULL, dyn_get_site(&_dx20, NULL, dyn_index_in(NULL, dyn_get_site(&_dx19, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "period", any_num(_loc19_));
 				dyn_set_site(&_dx24, NULL, dyn_index_in(NULL, dyn_get_site(&_dx23, NULL, dyn_index_in(NULL, dyn_get_site(&_dx22, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "peridx", any_num(_loc21_));
 				dyn_set_site(&_dx27, NULL, dyn_index_in(NULL, dyn_get_site(&_dx26, NULL, dyn_index_in(NULL, dyn_get_site(&_dx25, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "command", any_num((AS3_SAR(_loc20_, 8) & 0x0F)));
@@ -740,7 +740,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 				}
 				if ((AS3_NN(Note *, _loc9_)->period != 0) && (((AS3_NN(ChanState *, _loc3_)->csmp != NULL) && !(AS3_NN(ChanState *, _loc3_)->slidetonote)))) {
 					if (AS3_NN(Note *, _loc9_)->peridx != (-1)) {
-						_t3 = _loc3_, AS3_NN(ChanState *, _t3)->cperiod = AS3_INT(any_to_num(List_get(self->periods, AS3_INT((AS3_NN(Note *, _loc9_)->peridx + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84))))));
+						_t3 = _loc3_, AS3_NN(ChanState *, _t3)->cperiod = AS3_INT(any_to_num(List_getN(self->periods, (AS3_NN(Note *, _loc9_)->peridx + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)))));
 					} else {
 						AS3_NN(ChanState *, _loc3_)->cperiod = AS3_NN(Note *, _loc9_)->period;
 					}
@@ -786,7 +786,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 							AS3_NN(ChanState *, _loc3_)->slideperiodval = AS3_INT(any_to_num(_loc12_));
 						}
 						if (AS3_NN(Note *, _loc9_)->period != 0) {
-							_t5 = _loc3_, AS3_NN(ChanState *, _t5)->slidetonotetarget = ((AS3_NN(Note *, _loc9_)->peridx == 1) ? AS3_NN(Note *, _loc9_)->period : AS3_INT(any_to_num(List_get(self->periods, AS3_INT((AS3_NN(Note *, _loc9_)->peridx + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)))))));
+							_t5 = _loc3_, AS3_NN(ChanState *, _t5)->slidetonotetarget = ((AS3_NN(Note *, _loc9_)->peridx == 1) ? AS3_NN(Note *, _loc9_)->period : AS3_INT(any_to_num(List_getN(self->periods, (AS3_NN(Note *, _loc9_)->peridx + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84))))));
 							if ((AS3_NN(ChanState *, _loc3_)->cperiod > AS3_NN(Note *, _loc9_)->period) && (AS3_NN(ChanState *, _loc3_)->slideperiodval > 0)) {
 								AS3_NN(ChanState *, _loc3_)->slideperiodval = AS3_INT((-(Number)(AS3_NN(ChanState *, _loc3_)->slideperiodval)));
 							} else if ((AS3_NN(ChanState *, _loc3_)->cperiod < AS3_NN(Note *, _loc9_)->period) && (AS3_NN(ChanState *, _loc3_)->slideperiodval < 0)) {
@@ -844,8 +844,8 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 					case 11:
 						if (any_to_num(_loc12_) > self->corder) {
 							self->corder = AS3_INT(any_to_num(_loc12_));
-							if (_t6 = self->corder, (_t6 >= (int32_t)(AS3_NN(As3List *, self->order)->length))) {
-								self->corder = (int32_t)(uint32_t)(((int64_t)(int32_t)(AS3_NN(As3List *, self->order)->length) - 1));
+							if (_t6 = self->corder, (_t6 >= (int32_t)(List_length(AS3_NN(As3List *, self->order))))) {
+								self->corder = (int32_t)(uint32_t)(((int64_t)(int32_t)(List_length(AS3_NN(As3List *, self->order))) - 1));
 								self->crow = 63;
 								self->cpat = AS3_INT(any_to_num(List_get(self->order, self->corder)));
 								AS3_STORE_FIELD(Pattern *, self, self->cpattern, AS3_ITEM_TO(Pattern *, List_get(self->pat, self->cpat), List_getObj(self->pat, self->cpat), &Pattern_class));
@@ -1039,17 +1039,17 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 				}
 				if (AS3_NN(ChanState *, _loc3_)->arpeggio) {
 					if (AS3_NN(ChanState *, _loc3_)->arpeggiotick == 0) {
-						_loc10_ = AS3_INT(any_to_num(List_get(self->periods, AS3_INT((AS3_NN(ChanState *, _loc3_)->arpeggionote + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84))))));
+						_loc10_ = AS3_INT(any_to_num(List_getN(self->periods, (AS3_NN(ChanState *, _loc3_)->arpeggionote + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)))));
 						_loc11_ = ((Number)7159090.5 / (((Number)_loc10_ * 2)));
 						_t17 = _loc3_, AS3_NN(ChanState *, _t17)->cspinc = AS3_INT((((Number)_loc11_ / 44100) * 65536));
 						++AS3_NN(ChanState *, _loc3_)->arpeggiotick;
 					} else if (AS3_NN(ChanState *, _loc3_)->arpeggiotick == 1) {
-						_loc10_ = AS3_INT(any_to_num(List_get(self->periods, AS3_INT(((AS3_NN(ChanState *, _loc3_)->arpeggionote + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)) + AS3_NN(ChanState *, _loc3_)->arpeggiosemi1)))));
+						_loc10_ = AS3_INT(any_to_num(List_getN(self->periods, ((AS3_NN(ChanState *, _loc3_)->arpeggionote + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)) + AS3_NN(ChanState *, _loc3_)->arpeggiosemi1))));
 						_loc11_ = ((Number)7159090.5 / (((Number)_loc10_ * 2)));
 						_t18 = _loc3_, AS3_NN(ChanState *, _t18)->cspinc = AS3_INT((((Number)_loc11_ / 44100) * 65536));
 						++AS3_NN(ChanState *, _loc3_)->arpeggiotick;
 					} else if (AS3_NN(ChanState *, _loc3_)->arpeggiotick == 2) {
-						_loc10_ = AS3_INT(any_to_num(List_get(self->periods, AS3_INT(((AS3_NN(ChanState *, _loc3_)->arpeggionote + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)) + AS3_NN(ChanState *, _loc3_)->arpeggiosemi2)))));
+						_loc10_ = AS3_INT(any_to_num(List_getN(self->periods, ((AS3_NN(ChanState *, _loc3_)->arpeggionote + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)) + AS3_NN(ChanState *, _loc3_)->arpeggiosemi2))));
 						_loc11_ = ((Number)7159090.5 / (((Number)_loc10_ * 2)));
 						_t19 = _loc3_, AS3_NN(ChanState *, _t19)->cspinc = AS3_INT((((Number)_loc11_ / 44100) * 65536));
 						AS3_NN(ChanState *, _loc3_)->arpeggiotick = 0;

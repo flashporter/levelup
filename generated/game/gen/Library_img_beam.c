@@ -127,6 +127,7 @@ static const As3GcRef Library_img_beam_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_beam, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_beam, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_beam, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_beam, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_beam, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_beam, _ct), 0},
 	{(uint16_t)offsetof(Library_img_beam, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_beam_class = {
 	"Library_img_beam", &BitmapAsset_class, (void *(*)(void))Library_img_beam_new,
 	.gvt = &Library_img_beam_gvt,
 	.gcRefs = Library_img_beam_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_beam *Library_img_beam_new(void)

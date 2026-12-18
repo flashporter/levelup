@@ -88,9 +88,9 @@ void FlxBlock_render(FlxBlock *self)
 	V_FlxCore_getScreenXY(self, self->_p);
 	_loc1_ = AS3_INT(self->_p->x);
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, ((As3List *)self->_rects))->length) {
-		if (!any_is_null(List_get(((As3List *)self->_rects), (int32_t)(_loc2_)))) {
-			BitmapData_copyPixels((BitmapData *)FlxG_buffer, (const BitmapData *)self->_pixels, (*(Rectangle *)any_to_obj(List_get(((As3List *)self->_rects), (int32_t)(_loc2_)))), (*self->_p), true);
+	while (_loc2_ < List_length(AS3_NN(As3List *, ((As3List *)self->_rects)))) {
+		if (!any_is_null(List_getU(((As3List *)self->_rects), _loc2_))) {
+			BitmapData_copyPixels((BitmapData *)FlxG_buffer, (const BitmapData *)self->_pixels, (*(Rectangle *)any_to_obj(List_getU(((As3List *)self->_rects), _loc2_))), (*self->_p), true);
 		}
 		self->_p->x += self->_tileSize;
 		if (self->_p->x >= ((int64_t)_loc1_ + self->width)) {

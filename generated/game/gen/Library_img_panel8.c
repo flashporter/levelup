@@ -127,6 +127,7 @@ static const As3GcRef Library_img_panel8_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_panel8, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_panel8, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_panel8, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_panel8, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_panel8, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_panel8, _ct), 0},
 	{(uint16_t)offsetof(Library_img_panel8, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_panel8_class = {
 	"Library_img_panel8", &BitmapAsset_class, (void *(*)(void))Library_img_panel8_new,
 	.gvt = &Library_img_panel8_gvt,
 	.gcRefs = Library_img_panel8_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_panel8 *Library_img_panel8_new(void)

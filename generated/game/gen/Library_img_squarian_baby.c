@@ -127,6 +127,7 @@ static const As3GcRef Library_img_squarian_baby_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_squarian_baby, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_squarian_baby, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_squarian_baby, _clipBd), 0},
+	{(uint16_t)offsetof(Library_img_squarian_baby, _filterBd), 0},
 	{(uint16_t)offsetof(Library_img_squarian_baby, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_squarian_baby, _ct), 0},
 	{(uint16_t)offsetof(Library_img_squarian_baby, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Library_img_squarian_baby_class = {
 	"Library_img_squarian_baby", &BitmapAsset_class, (void *(*)(void))Library_img_squarian_baby_new,
 	.gvt = &Library_img_squarian_baby_gvt,
 	.gcRefs = Library_img_squarian_baby_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Library_img_squarian_baby *Library_img_squarian_baby_new(void)

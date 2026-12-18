@@ -45,6 +45,7 @@ static const As3GcRef FlxSplashState_gcRefs[] = {
 	{(uint16_t)offsetof(FlxSplashState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxSplashState, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxSplashState, _clipBd), 0},
+	{(uint16_t)offsetof(FlxSplashState, _filterBd), 0},
 	{(uint16_t)offsetof(FlxSplashState, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxSplashState, _ct), 0},
 	{(uint16_t)offsetof(FlxSplashState, focusRect), 1},
@@ -61,7 +62,7 @@ const As3Class FlxSplashState_class = {
 	"FlxSplashState", &FlxState_class, (void *(*)(void))FlxSplashState_new,
 	.gvt = &FlxSplashState_gvt,
 	.gcRefs = FlxSplashState_gcRefs,
-	.gcRefCount = 25,
+	.gcRefCount = 26,
 };
 
 FlxSplashState *FlxSplashState_new(void)
@@ -98,7 +99,7 @@ void FlxSplashState_checkRemove(FlxSplashState *self, Event *param1)
 {
 	AS3_SELF(self);
 	V_EventDispatcher_removeEventListener(self->cur_splash, Event_REMOVED_FROM_STAGE, any_fn(self, (void *)FlxSplashState_checkRemove), false);
-	if ((int64_t)(AS3_NN(As3List *, self->m_splashes)->length) == (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->m_splashes))) == (int64_t)0) {
 		FlxG_switchState(&LevGameState_class);
 		return;
 	}
