@@ -35,6 +35,7 @@ const As3Class GathPickupMote_class = {
 	.gvt = &GathPickupMote_gvt,
 	.gcRefs = GathPickupMote_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.GatherUpDemo.effects::GathPickupMote",
 };
 
 GathPickupMote *GathPickupMote_new(void)
@@ -63,7 +64,7 @@ GathPickupMote *GathPickupMote_new(void)
 void GathPickupMote_ctor(GathPickupMote *self)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_effect_mote_pickup)), 0, 0, true, true, 5, 5, 0));
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9)), 30, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7, 8, 9), 30, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	self->visible = false;
 }

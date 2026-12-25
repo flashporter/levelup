@@ -36,6 +36,7 @@ const As3Class LevTyrantShot_class = {
 	.gvt = &LevTyrantShot_gvt,
 	.gcRefs = LevTyrantShot_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.hazards::LevTyrantShot",
 };
 
 LevTyrantShot *LevTyrantShot_new(int32_t param1, int32_t param2, Number param3)
@@ -72,7 +73,7 @@ void LevTyrantShot_ctor(LevTyrantShot *self, int32_t param1, int32_t param2, Num
 	self->thrust = 300;
 	self->drag->x = 50;
 	self->drag->y = 50;
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2, 3, 4), 0, true);
 }
 
 void LevTyrantShot_update(LevTyrantShot *self)

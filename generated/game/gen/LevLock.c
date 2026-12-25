@@ -41,6 +41,7 @@ const As3Class LevLock_class = {
 	.gvt = &LevLock_gvt,
 	.gcRefs = LevLock_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.LevelUp.entities::LevLock",
 };
 
 LevLock *LevLock_new(int32_t param1, int32_t param2)
@@ -75,8 +76,8 @@ void LevLock_ctor(LevLock *self, int32_t param1, int32_t param2)
 	self->offset->x = 0;
 	self->offset->y = 0;
 	self->width = 16;
-	FlxSprite_addAnimation((FlxSprite *)self, "off", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "active", LIST(any_num(0), any_num(1)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "off", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "active", LIST_NUMS(0, 1), 12, true);
 	LevEventManager_registerEntity((LevEntity *)self);
 	FlxSprite_play((FlxSprite *)self, "active", false);
 	self->m_idle = false;

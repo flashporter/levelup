@@ -41,6 +41,7 @@ const As3Class GathPickup_class = {
 	.gvt = &GathPickup_gvt,
 	.gcRefs = GathPickup_gcRefs,
 	.gcRefCount = 19,
+	.qualified = "com.titch.GatherUpDemo.pickups::GathPickup",
 };
 
 GathPickup *GathPickup_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7)

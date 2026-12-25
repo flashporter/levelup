@@ -55,6 +55,7 @@ const As3Class LevPlayer_class = {
 	.gvt = &LevPlayer_gvt,
 	.gcRefs = LevPlayer_gcRefs,
 	.gcRefCount = 32,
+	.qualified = "com.titch.LevelUp::LevPlayer",
 };
 
 LevPlayer *LevPlayer_new(void)
@@ -184,32 +185,32 @@ void LevPlayer_ctor(LevPlayer *self)
 	LevAchievements_generateKey((LevAchievements *)self->m_achivements);
 	_t31 = self, AS3_STORE_FIELD(LevHUD *, AS3_NN(LevPlayer *, _t31), AS3_NN(LevPlayer *, _t31)->hud, LevHUD_new());
 	_t32 = self, AS3_STORE_FIELD(LevCodex *, AS3_NN(LevPlayer *, _t32), AS3_NN(LevPlayer *, _t32)->codex, LevCodex_new(self->hud));
-	AS3_STORE_FIELD(As3List *, self, self->m_exp, LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0)));
-	AS3_STORE_FIELD(As3List *, self, self->m_level, LIST(any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1)));
+	AS3_STORE_FIELD(As3List *, self, self->m_exp, LIST_NUMS(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
+	AS3_STORE_FIELD(As3List *, self, self->m_level, LIST_NUMS(1, 1, 1, 1, 1, 1, 1, 1, 1, 1));
 	self->width = 16;
 	self->height = 28;
 	self->offset->x = 8;
 	self->offset->y = 3;
 	LevPlayer_updateStats((LevPlayer *)self);
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "run", LIST(any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(7), any_num(8), any_num(9)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "super_run", LIST(any_num(96), any_num(97), any_num(98), any_num(99), any_num(100), any_num(101), any_num(102), any_num(103), any_num(104), any_num(105)), 14, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "walk", LIST(any_num(106), any_num(107), any_num(108), any_num(109), any_num(110), any_num(111), any_num(112), any_num(113), any_num(114), any_num(115)), 10, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "jump", LIST(any_num(116), any_num(117), any_num(118)), 12, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "jump_up", LIST(any_num(116), any_num(117), any_num(118)), 12, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "skid_end", LIST(any_num(17), any_num(18), any_num(19), any_num(20)), 12, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "skid", LIST(any_num(21), any_num(22), any_num(23), any_num(24)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "jump_down", LIST(any_num(42), any_num(42), any_num(42), any_num(43), any_num(44), any_num(45), any_num(46), any_num(47), any_num(48), any_num(45), any_num(46), any_num(47), any_num(48), any_num(45), any_num(46), any_num(47), any_num(48), any_num(45), any_num(46), any_num(47), any_num(48), any_num(45), any_num(46), any_num(47), any_num(48), any_num(45), any_num(46), any_num(47), any_num(48)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "double_jump", LIST(any_num(32), any_num(33), any_num(34), any_num(36), any_num(37), any_num(38), any_num(39)), 36, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "hurt", LIST(any_num(25), any_num(26), any_num(27)), 12, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "stun", LIST(any_num(28), any_num(29), any_num(30)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "dash", LIST(any_num(49), any_num(50), any_num(51)), 24, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "dash_jump", LIST(any_num(51), any_num(52), any_num(53), any_num(54), any_num(55), any_num(56), any_num(57), any_num(58), any_num(59)), 24, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "ending_anim", LIST(any_num(60), any_num(61), any_num(62), any_num(63), any_num(64), any_num(65), any_num(66)), 8, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "idle_2", LIST(any_num(89), any_num(90), any_num(91), any_num(92), any_num(93), any_num(94), any_num(95)), 12, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "idle_3", LIST(any_num(82), any_num(83), any_num(84), any_num(85), any_num(86), any_num(87), any_num(85), any_num(86), any_num(87), any_num(85), any_num(86), any_num(87), any_num(83), any_num(82)), 8, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "idle_4", LIST(any_num(74), any_num(75), any_num(76), any_num(77), any_num(78), any_num(79), any_num(80), any_num(76), any_num(77), any_num(78), any_num(79), any_num(80), any_num(81)), 12, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "idle_5", LIST(any_num(67), any_num(68), any_num(69), any_num(70), any_num(71), any_num(70), any_num(69), any_num(71), any_num(72), any_num(73)), 8, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2, 3, 4, 5, 6), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "run", LIST_NUMS(10, 11, 12, 13, 14, 15, 16, 7, 8, 9), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "super_run", LIST_NUMS(96, 97, 98, 99, 100, 101, 102, 103, 104, 105), 14, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "walk", LIST_NUMS(106, 107, 108, 109, 110, 111, 112, 113, 114, 115), 10, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "jump", LIST_NUMS(116, 117, 118), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "jump_up", LIST_NUMS(116, 117, 118), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "skid_end", LIST_NUMS(17, 18, 19, 20), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "skid", LIST_NUMS(21, 22, 23, 24), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "jump_down", LIST_NUMS(42, 42, 42, 43, 44, 45, 46, 47, 48, 45, 46, 47, 48, 45, 46, 47, 48, 45, 46, 47, 48, 45, 46, 47, 48, 45, 46, 47, 48), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "double_jump", LIST_NUMS(32, 33, 34, 36, 37, 38, 39), 36, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "hurt", LIST_NUMS(25, 26, 27), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "stun", LIST_NUMS(28, 29, 30), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "dash", LIST_NUMS(49, 50, 51), 24, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "dash_jump", LIST_NUMS(51, 52, 53, 54, 55, 56, 57, 58, 59), 24, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "ending_anim", LIST_NUMS(60, 61, 62, 63, 64, 65, 66), 8, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle_2", LIST_NUMS(89, 90, 91, 92, 93, 94, 95), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle_3", LIST_NUMS(82, 83, 84, 85, 86, 87, 85, 86, 87, 85, 86, 87, 83, 82), 8, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle_4", LIST_NUMS(74, 75, 76, 77, 78, 79, 80, 76, 77, 78, 79, 80, 81), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle_5", LIST_NUMS(67, 68, 69, 70, 71, 70, 69, 71, 72, 73), 8, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)LevPlayer_anim_callback));
 	_t33 = self, AS3_STORE_FIELD(FlxEmitter *, AS3_NN(LevPlayer *, _t33), AS3_NN(LevPlayer *, _t33)->m_respawn_effect, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new(0, 0, 0, 0, NULL, (-2), (-80), 80, (-80), 80, 0, 0, 0, 10, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_par_respawn_)), 30, true, NULL)), FlxEmitter));
 	_t34 = self, AS3_STORE_FIELD(LevRadar *, AS3_NN(LevPlayer *, _t34), AS3_NN(LevPlayer *, _t34)->radar_object, LevRadar_new(AS3_AS((void *)self, LevSprite)));
@@ -218,7 +219,7 @@ void LevPlayer_ctor(LevPlayer *self)
 void LevPlayer_cheats(LevPlayer *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_FIELD(As3List *, self, self->m_level, LIST(any_num(5), any_num(5), any_num(5), any_num(5), any_num(5), any_num(4), any_num(1), any_num(1), any_num(1), any_num(1)));
+	AS3_STORE_FIELD(As3List *, self, self->m_level, LIST_NUMS(5, 5, 5, 5, 5, 4, 1, 1, 1, 1));
 	self->canLevel = true;
 	LevPlayer_learnSkill((LevPlayer *)self, "DOUBLE");
 	LevPlayer_learnSkill((LevPlayer *)self, "DASH");
@@ -244,7 +245,7 @@ void LevPlayer_hurt(LevPlayer *self, Number param1)
 	const char *_t1;
 	LevPlayer *_t2;
 	AS3_SELF(self);
-	param1 -= AS3_INT((((any_to_num(List_get(self->m_level, self->FORTITUDE)) - 1)) * 1.5));
+	param1 -= AS3_INT((((List_getNum(self->m_level, self->FORTITUDE) - 1)) * 1.5));
 	if (param1 < 0) {
 		param1 = 0;
 	}
@@ -342,7 +343,7 @@ void LevPlayer_gainExp(LevPlayer *self, int32_t param1, int32_t param2)
 	if (!self->canLevel) {
 		return;
 	}
-	if (any_to_num(List_get(self->m_level, param1)) >= 5) {
+	if (List_getNum(self->m_level, param1) >= 5) {
 		return;
 	}
 	_t2 = param1;
@@ -370,15 +371,15 @@ void LevPlayer_gainExp(LevPlayer *self, int32_t param1, int32_t param2)
 		_loc4_ = 350;
 		;
 	}
-	List_set(self->m_exp, param1, any_add(List_get(self->m_exp, param1), any_num((_loc4_ * (((any_to_num(List_get(self->m_level, self->LEARNING)) * 0.5) + 0.5))))));
-	_loc3_ = AS3_INT((((any_to_num(List_get(self->m_level, param1)) * any_to_num(List_get(self->m_level, param1))) * 0.65) * 1000));
-	if (any_to_num(List_get(self->m_exp, param1)) > _loc3_) {
+	List_set(self->m_exp, param1, any_add(List_get(self->m_exp, param1), any_num((_loc4_ * (((List_getNum(self->m_level, self->LEARNING) * 0.5) + 0.5))))));
+	_loc3_ = AS3_INT((((List_getNum(self->m_level, param1) * List_getNum(self->m_level, param1)) * 0.65) * 1000));
+	if (List_getNum(self->m_exp, param1) > _loc3_) {
 		List_set(self->m_exp, param1, any_num(0));
 		LevPlayer_gainLevel((LevPlayer *)self, param1);
 	}
 	if (param1 <= 4) {
-		if (any_to_num(List_get(LevPlayer_get_levels(self), param1)) < 5) {
-			LevHUD_updateEXP((LevHUD *)self->hud, param1, AS3_INT(any_to_num(List_get(self->m_exp, param1))), _loc3_);
+		if (List_getNum(LevPlayer_get_levels(self), param1) < 5) {
+			LevHUD_updateEXP((LevHUD *)self->hud, param1, AS3_INT(List_getNum(self->m_exp, param1)), _loc3_);
 		} else {
 			LevHUD_updateEXP((LevHUD *)self->hud, param1, _loc3_, _loc3_);
 		}
@@ -429,16 +430,16 @@ void LevPlayer_updatePercentage(LevPlayer *self)
 	_loc3_ = ((Number)(LevAchievements_get_stat_giant_gems(self->m_achivements)) * 20);
 	_loc4_ = ((Number)(LevAchievements_get_stat_postboxes(self->m_achivements)) * 10);
 	_loc5_ = (0.25 * ((((_loc1_ + _loc2_) + _loc3_) + _loc4_)));
-	if ((any_to_num(List_get(LevPlayer_get_levels(self), self->LEARNING)) < 2) && (_loc5_ > 25)) {
+	if ((List_getNum(LevPlayer_get_levels(self), self->LEARNING) < 2) && (_loc5_ > 25)) {
 		LevPlayer_gainLevel((LevPlayer *)self, self->LEARNING);
 	}
-	if ((any_to_num(List_get(LevPlayer_get_levels(self), self->LEARNING)) < 3) && (_loc5_ > 50)) {
+	if ((List_getNum(LevPlayer_get_levels(self), self->LEARNING) < 3) && (_loc5_ > 50)) {
 		LevPlayer_gainLevel((LevPlayer *)self, self->LEARNING);
 	}
-	if ((any_to_num(List_get(LevPlayer_get_levels(self), self->LEARNING)) < 4) && (_loc5_ > 75)) {
+	if ((List_getNum(LevPlayer_get_levels(self), self->LEARNING) < 4) && (_loc5_ > 75)) {
 		LevPlayer_gainLevel((LevPlayer *)self, self->LEARNING);
 	}
-	if ((any_to_num(List_get(LevPlayer_get_levels(self), self->LEARNING)) < 5) && (_loc5_ >= 100)) {
+	if ((List_getNum(LevPlayer_get_levels(self), self->LEARNING) < 5) && (_loc5_ >= 100)) {
 		LevPlayer_gainLevel((LevPlayer *)self, self->LEARNING);
 	}
 	if (_loc5_ >= 100) {
@@ -476,10 +477,10 @@ const char *LevPlayer_get_title(LevPlayer *self)
 	_loc3_ = 0;
 	_loc1_ = AS3_INT(((Number)((self->m_alignment - as3_mod(self->m_alignment, 10))) / 10));
 	_loc2_ = 0;
-	for (_l1 = self->m_level, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(self->m_level), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc3_ = AS3_INT(any_to_num(List_get(_l1, _i1)));
+		_loc3_ = AS3_INT(List_getNum(_l1, _i1));
 		_loc2_ += _loc3_;
 	}
 	_loc2_ = AS3_INT((_loc2_ * 0.2));
@@ -767,9 +768,9 @@ void LevPlayer_update(LevPlayer *self)
 			}
 		} else {
 			if ((FlxG_justPressed(FlxG_A) && self->m_isDamage) && (self->m_stun_timer == 0)) {
-				self->velocity->y = (-((70 + (any_to_num(List_get(LevPlayer_get_levels(self), self->JUMP)) * 55))));
+				self->velocity->y = (-((70 + (List_getNum(LevPlayer_get_levels(self), self->JUMP) * 55))));
 				self->velocity->x *= 0.3;
-				self->m_invun_timer = (0.4 + (0.1 * any_to_num(List_get(LevPlayer_get_levels(self), self->JUMP))));
+				self->m_invun_timer = (0.4 + (0.1 * List_getNum(LevPlayer_get_levels(self), self->JUMP)));
 				self->m_air_recover = true;
 				FlxCore_flicker((FlxCore *)self, self->m_invun_timer);
 				self->m_isDamage = false;
@@ -837,9 +838,9 @@ void LevPlayer_update(LevPlayer *self)
 			self->m_heal_session = 0;
 		}
 		if (((self->velocity->x > 0) && FlxG_kRight) || ((self->velocity->x < 0) && FlxG_kLeft)) {
-			if (any_to_num(List_get(self->m_level, self->RUN)) <= 1) {
+			if (List_getNum(self->m_level, self->RUN) <= 1) {
 				FlxSprite_play((FlxSprite *)self, "walk", false);
-			} else if (any_to_num(List_get(self->m_level, self->RUN)) <= 3) {
+			} else if (List_getNum(self->m_level, self->RUN) <= 3) {
 				FlxSprite_play((FlxSprite *)self, "run", false);
 			} else {
 				FlxSprite_play((FlxSprite *)self, "super_run", false);
@@ -855,7 +856,7 @@ void LevPlayer_update(LevPlayer *self)
 		if (self->m_idle_timer < 0) {
 			LevPlayer_gainExp((LevPlayer *)self, self->IDLE, 1);
 			self->m_idle_timer = 2.5;
-			if (any_to_num(List_get(LevPlayer_get_levels(self), self->IDLE)) > 1) {
+			if (List_getNum(LevPlayer_get_levels(self), self->IDLE) > 1) {
 				FlxSprite_play((FlxSprite *)self, AS3_CAT("idle_", any_String(List_get(LevPlayer_get_levels(self), self->IDLE))), false);
 				self->m_idle_anim = true;
 			}
@@ -912,7 +913,7 @@ void LevPlayer_amnesia(LevPlayer *self)
 	AS3_NN(LevAchievements *, self->m_achivements)->MaxLevel = false;
 	self->m_amnesia_count = 0;
 	self->m_amnesia_timer = 0.25;
-	AS3_STORE_FIELD(As3List *, self, self->m_exp, LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0)));
+	AS3_STORE_FIELD(As3List *, self, self->m_exp, LIST_NUMS(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
 	AS3_STORE_FIELD(As3List *, self, self->m_level, LIST(any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), List_get(self->m_level, 7), any_num(1), List_get(self->m_level, 9)));
 	LevPlayer_clearDamage((LevPlayer *)self);
 }
@@ -958,7 +959,7 @@ void LevPlayer_respawn(LevPlayer *self)
 void LevPlayer_addDay(LevPlayer *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_FIELD(As3List *, self, self->m_exp, LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0)));
+	AS3_STORE_FIELD(As3List *, self, self->m_exp, LIST_NUMS(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
 	++AS3_NN(LevAchievements *, self->m_achivements)->stat_game_days;
 	self->m_gems_in_a_day = 0;
 	LevPlayer_changeLevel((LevPlayer *)self, self->SLEEP, 1);
@@ -1015,11 +1016,11 @@ void LevPlayer_disableControl(LevPlayer *self)
 void LevPlayer_updateStats(LevPlayer *self)
 {
 	AS3_SELF(self);
-	self->m_jump_pow = AS3_INT((250 + (any_to_num(List_get(self->m_level, self->JUMP)) * 30)));
-	self->m_run_speed = AS3_INT((100 + (any_to_num(List_get(self->m_level, self->RUN)) * 20)));
-	self->m_max_hp = AS3_INT((12 + (any_to_num(List_get(self->m_level, self->LOVE)) * 4)));
-	self->m_heal_mod = (any_to_num(List_get(self->m_level, self->HEALING)) * 0.02);
-	self->m_drag_dist = AS3_INT((100 + (any_to_num(List_get(self->m_level, self->COLLECT)) * 800)));
+	self->m_jump_pow = AS3_INT((250 + (List_getNum(self->m_level, self->JUMP) * 30)));
+	self->m_run_speed = AS3_INT((100 + (List_getNum(self->m_level, self->RUN) * 20)));
+	self->m_max_hp = AS3_INT((12 + (List_getNum(self->m_level, self->LOVE) * 4)));
+	self->m_heal_mod = (List_getNum(self->m_level, self->HEALING) * 0.02);
+	self->m_drag_dist = AS3_INT((100 + (List_getNum(self->m_level, self->COLLECT) * 800)));
 	if (!self->m_isDamage && !(as3_truthy(self->m_dash_timer))) {
 		self->maxVelocity->x = self->m_run_speed;
 	}
@@ -1173,7 +1174,7 @@ void LevPlayer_changeLevel(LevPlayer *self, int32_t param1, int32_t param2)
 	} else {
 		List_set(self->m_level, param1, any_num(1));
 	}
-	if (any_to_num(List_get(self->m_level, param1)) >= 5) {
+	if (List_getNum(self->m_level, param1) >= 5) {
 		self->m_main_level = param1;
 	}
 	FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t3 = AS3_CAT(_loc3_, NativeText_lang("LevPlayer.changeLevel#13", "\n Lv."), any_String(List_get(self->m_level, param1))), LevFloatingMessage_new(_t3, (FlxSprite *)self, _loc4_, 0, 0)));
@@ -1222,19 +1223,19 @@ int32_t LevPlayer_getLevel(LevPlayer *self, const char *param1)
 	_s1 = as3_streq(_t2, "RUN") ? 0 : as3_streq(_t2, "JUMP") ? 1 : as3_streq(_t2, "HEALING") ? 2 : as3_streq(_t2, "COLLECT") ? 3 : as3_streq(_t2, "FORTITUDE") ? 4 : as3_streq(_t2, "LOVE") ? 5 : as3_streq(_t2, "SLEEP") ? 6 : 7;
 	switch (_s1) {
 	case 0:
-		return AS3_INT(any_to_num(List_get(self->m_level, self->RUN)));
+		return AS3_INT(List_getNum(self->m_level, self->RUN));
 	case 1:
-		return AS3_INT(any_to_num(List_get(self->m_level, self->JUMP)));
+		return AS3_INT(List_getNum(self->m_level, self->JUMP));
 	case 2:
-		return AS3_INT(any_to_num(List_get(self->m_level, self->HEALING)));
+		return AS3_INT(List_getNum(self->m_level, self->HEALING));
 	case 3:
-		return AS3_INT(any_to_num(List_get(self->m_level, self->COLLECT)));
+		return AS3_INT(List_getNum(self->m_level, self->COLLECT));
 	case 4:
-		return AS3_INT(any_to_num(List_get(self->m_level, self->FORTITUDE)));
+		return AS3_INT(List_getNum(self->m_level, self->FORTITUDE));
 	case 5:
-		return AS3_INT(any_to_num(List_get(self->m_level, self->LOVE)));
+		return AS3_INT(List_getNum(self->m_level, self->LOVE));
 	case 6:
-		return AS3_INT(any_to_num(List_get(self->m_level, self->SLEEP)));
+		return AS3_INT(List_getNum(self->m_level, self->SLEEP));
 	case 7:
 		return 0;
 		;

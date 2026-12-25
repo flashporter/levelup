@@ -8,6 +8,7 @@ const As3Class JSONEncoder_class = {
 	"JSONEncoder", NULL, NULL,
 	.gcRefs = JSONEncoder_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "com.adobe.serialization.json::JSONEncoder",
 };
 
 JSONEncoder *JSONEncoder_new(Any param1)
@@ -118,6 +119,8 @@ const char *JSONEncoder_objectToString(JSONEncoder *self, Any param1)
 	As3Xml *classInfo = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	As3List *_t2;
 	uint32_t _t3;
 	As3Xml *_t4;
@@ -132,7 +135,10 @@ const char *JSONEncoder_objectToString(JSONEncoder *self, Any param1)
 	s = "";
 	classInfo = as3_describeType(o);
 	if (as3_streq(as3_str_toString(AS3_NN(const char *, Xml_attr(classInfo, "name"))), "Object")) {
-		for (_l1 = any_keys(o), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = o, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			key = any_coerce_str(List_get(_l1, _i1));
 			value = dyn_index_in(&JSONEncoder_class, o, any_str(key));
 			if (!(as3_is(any_to_inst(value), &As3Closure_class))) {

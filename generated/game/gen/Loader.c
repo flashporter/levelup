@@ -17,33 +17,50 @@ struct Loader_finish_env {
 	DisplayObject *c;
 	As3List *sounds;
 	const void *movie;
+	int32_t document;
+	As3List *size;
 	Loader *self_;
 	uint32_t gen;
 };
 static void Loader_fn2(Loader_finish_env *_penv);
 static Any Loader_fn2_thunk(void *_penv, int argc, const Any *argv);
 
+Any Loader_swfTimeline = {.tag = ANY_T_NULL};
+Any Loader_swfCreate = {.tag = ANY_T_NULL};
+
 static const GameVT Loader_gvt = {
 	.DisplayObject_contentRect = (void *)DisplayObject_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_solidRect = (void *)DisplayObjectContainer_solidRect,
 	.DisplayObject_renderContent = (void *)DisplayObject_renderContent,
 	.DisplayObject_sigOf = (void *)DisplayObjectContainer_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)InteractiveObject_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -60,27 +77,35 @@ static const As3GcRef Loader_gcRefs[] = {
 	{(uint16_t)offsetof(Loader, _parent), 0},
 	{(uint16_t)offsetof(Loader, loadedBy), 0},
 	{(uint16_t)offsetof(Loader, blendMode), 0},
-	{(uint16_t)offsetof(Loader, filters), 0},
+	{(uint16_t)offsetof(Loader, ownFilters), 0},
 	{(uint16_t)offsetof(Loader, scrollRect), 0},
 	{(uint16_t)offsetof(Loader, opaqueBackground), 1},
 	{(uint16_t)offsetof(Loader, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Loader, scale9Grid), 0},
 	{(uint16_t)offsetof(Loader, _clipBd), 0},
 	{(uint16_t)offsetof(Loader, _filterBd), 0},
+	{(uint16_t)offsetof(Loader, _filterSrcBd), 0},
+	{(uint16_t)offsetof(Loader, _filterLocBd), 0},
 	{(uint16_t)offsetof(Loader, _cacheBd), 0},
 	{(uint16_t)offsetof(Loader, _ct), 0},
+	{(uint16_t)offsetof(Loader, _hitBox), 0},
+	{(uint16_t)offsetof(Loader, holder), 0},
 	{(uint16_t)offsetof(Loader, focusRect), 1},
 	{(uint16_t)offsetof(Loader, contextMenu), 1},
+	{(uint16_t)offsetof(Loader, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(Loader, _children), 0},
+	{(uint16_t)offsetof(Loader, _outline), 0},
+	{(uint16_t)offsetof(Loader, _still), 0},
 	{(uint16_t)offsetof(Loader, _info), 0},
 	{(uint16_t)offsetof(Loader, _content), 0},
-	{(uint16_t)offsetof(Loader, uncaughtErrorEvents), 1},
+	{(uint16_t)offsetof(Loader, uncaughtErrorEvents), 0},
 };
 const As3Class Loader_class = {
 	"Loader", &DisplayObjectContainer_class, (void *(*)(void))Loader_new,
 	.gvt = &Loader_gvt,
 	.gcRefs = Loader_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 30,
+	.qualified = "flash.display::Loader",
 };
 
 Loader *Loader_new(void)
@@ -108,10 +133,24 @@ void Loader_cancel(Loader *self)
 	}
 }
 
+/* LoaderContext.parameters: contentLoaderInfo.parameters of what is loaded with it */
+void Loader_begin(Loader *self, Any context)
+{
+	LoaderContext *given = NULL;
+	AS3_SELF(self);
+	Loader_cancel((Loader *)self);
+	AS3_STORE_WB(const char *, AS3_NN(LoaderInfo *, self->_info)->contentType, "application/x-shockwave-flash");
+	given = AS3_AS(any_to_inst(context), LoaderContext);
+	AS3_STORE_WB_ANY(AS3_NN(LoaderInfo *, self->_info)->parameters, (((given != NULL) && !any_is_null(AS3_NN(LoaderContext *, given)->parameters)) ? AS3_NN(LoaderContext *, given)->parameters : any_obj(Dict_new())));
+}
+
 void Loader_ctor(Loader *self)
 {
 	SUPER(DisplayObjectContainer_ctor((DisplayObjectContainer *)self));
 	AS3_STORE_WB_ANY(AS3_NN(LoaderInfo *, self->_info)->loader, any_obj(self));
+	AS3_STORE_WB(const char *, AS3_NN(LoaderInfo *, self->_info)->url, NULL);
+	/* nothing is loaded yet (OpenFL's LoaderInfoTest, which Adobe AIR runs as well) */
+	AS3_STORE_WB(const char *, AS3_NN(LoaderInfo *, self->_info)->contentType, NULL);
 }
 
 DisplayObject *Loader_get_content(Loader *self)
@@ -164,15 +203,21 @@ void Loader_load(Loader *self, URLRequest *request, Any context)
 	const void *movie = NULL;
 	AS3_SELF(self);
 	url = ((request == NULL) ? NULL : AS3_NN(URLRequest *, request)->url);
-	Loader_cancel((Loader *)self);
+	Loader_begin((Loader *)self, context);
 	AS3_STORE_WB(const char *, AS3_NN(LoaderInfo *, self->_info)->url, url);
 	if ((KongregateOffline_inited ? (void)0 : KongregateOffline_static_init()), KongregateOffline_isApiUrl(url)) {
-		Loader_finish((Loader *)self, (DisplayObject *)KongregateOffline_new(), NULL, NULL);
+		Loader_finish((Loader *)self, (DisplayObject *)KongregateOffline_new(), NULL, NULL, (-1), NULL);
 		/* ADAPTATION: KongregateOffline.as */
 		return;
 	}
 	path = ((URLLoader_inited ? (void)0 : URLLoader_static_init()), URLLoader_gameFile(url));
 	/* file:/// of the game's own folder: its own file (URLLoader.as) */
+	movie = Loader_translatedMovie(path);
+	/* also of a site's URL (T_LoaderSiteMovie) */
+	if (movie != NULL) {
+		Loader_finish((Loader *)self, NULL, NULL, movie, (-1), NULL);
+		return;
+	}
 	if ((path != NULL) && (as3_str_indexOf(AS3_NN(const char *, path), "://", 0) > 0)) {
 		Loader_failSoon((Loader *)self, url);
 		return;
@@ -184,15 +229,10 @@ void Loader_load(Loader *self, URLRequest *request, Any context)
 		return;
 	}
 	if (Loader_isPicture(path)) {
-		Loader_finish((Loader *)self, (DisplayObject *)Bitmap_new(NativePicture_load(path), "auto", false), NULL, NULL);
+		Loader_finish((Loader *)self, (DisplayObject *)Bitmap_new(NativePicture_load(path), "auto", false), NULL, NULL, (-1), NULL);
 		return;
 	}
-	movie = Loader_translatedMovie(path);
-	if (movie != NULL) {
-		Loader_finish((Loader *)self, NULL, NULL, movie);
-	} else {
-		Loader_finish((Loader *)self, (DisplayObject *)MovieClip_new(), NULL, NULL);
-	}
+	Loader_finish((Loader *)self, (DisplayObject *)MovieClip_new(), NULL, NULL, (-1), NULL);
 }
 
 /* the class port.py made for a SWF that port.json "movies" names (null: the SWF was not translated) */
@@ -252,21 +292,43 @@ const void *Loader_translatedMovie(const char *volatile url)
 
 void Loader_loadBytes(Loader *self, Any bytes, Any context)
 {
+	As3Bytes *ba = NULL;
 	BitmapData *picture = NULL;
+	As3List *size = NULL;
+	int32_t document = 0;
+	MovieClip *tl = NULL;
 	MovieClip *mc = NULL;
 	DisplayObject *_t1;
+	As3List *_t2;
+	DisplayObject *_t3;
+	As3List *_t4;
 	AS3_SELF(self);
-	/* a PNG becomes a Bitmap, as in Flash (it was an empty MovieClip, 2026-11-22). JPEG and GIF */
-	/* are not decoded here (ADAPTATION: an empty MovieClip, as before) */
-	Loader_cancel((Loader *)self);
-	picture = Loader_decodePng((As3Bytes *)as3_as(any_to_inst(bytes), &As3Bytes_class));
+	/* a PNG or JPEG becomes a Bitmap, as in Flash (it was an empty MovieClip, 2026-11-22). */
+	Loader_begin((Loader *)self, context);
+	ba = (As3Bytes *)as3_as(any_to_inst(bytes), &As3Bytes_class);
+	picture = Loader_decodePng(ba);
+	if (picture == NULL) {
+		picture = NativePicture_decodeJpeg((const As3Bytes *)ba);
+	}
 	if (picture != NULL) {
-		Loader_finish((Loader *)self, (DisplayObject *)Bitmap_new(picture, "auto", false), NULL, NULL);
+		Loader_finish((Loader *)self, (DisplayObject *)Bitmap_new(picture, "auto", false), NULL, NULL, (-1), NULL);
+		return;
+	}
+	size = SwfHeader_size(ba);
+	document = (!any_is_null(Loader_swfCreate) ? SwfHeader_character(ba) : (-1));
+	if (document >= 0) {
+		Loader_finish((Loader *)self, NULL, NULL, NULL, document, size);
+		/* (its timeline starts its sounds) */
+		return;
+	}
+	tl = (!any_is_null(Loader_swfTimeline) ? (AS3_AS(any_to_inst(any_callv(Loader_swfTimeline, 1, (Any[]){any_obj(ba)})), MovieClip)) : NULL);
+	if (tl != NULL) {
+		_t1 = (DisplayObject *)tl, _t2 = SwfSound_read(ba), Loader_finish((Loader *)self, _t1, _t2, NULL, (-1), size);
 		return;
 	}
 	mc = MovieClip_new();
-	MovieClip_setTimeline((MovieClip *)mc, Loader_swfFrames((As3Bytes *)as3_as(any_to_inst(bytes), &As3Bytes_class)));
-	_t1 = (DisplayObject *)mc, Loader_finish((Loader *)self, _t1, SwfSound_read((As3Bytes *)as3_as(any_to_inst(bytes), &As3Bytes_class)), NULL);
+	MovieClip_setTimeline((MovieClip *)mc, Loader_swfFrames(ba));
+	_t3 = (DisplayObject *)mc, _t4 = SwfSound_read(ba), Loader_finish((Loader *)self, _t3, _t4, NULL, (-1), size);
 }
 
 /* A PNG file -> BitmapData (null: not a PNG, or one this cannot read): PngDecoder.as */
@@ -283,9 +345,10 @@ int32_t Loader_swfFrames(As3Bytes *b)
 	return 0;
 }
 
-/* `movie`: a translated SWF's document class, made when the load completes (its constructor runs */
-/* before INIT, off the display list, as a loaded SWF's does) */
-void Loader_finish(Loader *self, DisplayObject *c, As3List *sounds, const void *movie)
+/* `movie`: port.py's class for a translated SWF, whose static `document` is the document class made when the load completes (its constructor runs */
+/* before INIT, off the display list, as a loaded SWF's does); `document`: the same for the timeline's character of */
+/* that number; `size`: the loaded SWF's stage */
+void Loader_finish(Loader *self, DisplayObject *c, As3List *sounds, const void *movie, int32_t document, As3List *size)
 {
 	AS3_SELF(self);
 	Loader_finish_env *_env = as3_alloc_obj(sizeof *_env);
@@ -294,6 +357,8 @@ void Loader_finish(Loader *self, DisplayObject *c, As3List *sounds, const void *
 	_env->c = c;
 	_env->sounds = sounds;
 	_env->movie = movie;
+	_env->document = document;
+	_env->size = size;
 	_env->self_ = NULL;
 	_env->gen = 0;
 	AS3_STORE_WB(Loader *, _env->self_, self);
@@ -309,7 +374,7 @@ void Loader_unload(Loader *self)
 	AS3_STORE_FIELD(DisplayObject *, self, self->_content, NULL);
 	AS3_STORE_WB(DisplayObject *, AS3_NN(LoaderInfo *, self->_info)->content, NULL);
 	/* the old content is not held through contentLoaderInfo (OT-03) */
-	EventDispatcher_dispatchEvent((EventDispatcher *)self->_info, Event_new(Event_UNLOAD, false, false));
+	V_EventDispatcher_dispatchEvent(self->_info, Event_new(Event_UNLOAD, false, false));
 }
 
 void Loader_unloadAndStop(Loader *self, bool gc)
@@ -330,7 +395,7 @@ void Loader_fields(Loader *self)
 	AS3_STORE_FIELD(LoaderInfo *, self, self->_info, LoaderInfo_new());
 	self->_pending = 0;
 	self->_gen = 0;
-	self->uncaughtErrorEvents = ANY_NULL;
+	AS3_STORE_FIELD(UncaughtErrorEvents *, self, self->uncaughtErrorEvents, UncaughtErrorEvents_new());
 }
 
 bool Loader_inited;
@@ -348,7 +413,7 @@ static void Loader_fn1(Loader_failSoon_env *_penv)
 	Loader *self = _penv->self;
 	(void)self;
 	AS3_NN(Loader *, _penv->self_)->_pending = 0;
-	EventDispatcher_dispatchEvent((EventDispatcher *)(AS3_NN(Loader *, _penv->self_)->_info), (Event *)IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, AS3_CAT("Error #2035: URL Not Found. URL: ", _penv->url), 2035));
+	V_EventDispatcher_dispatchEvent(AS3_NN(Loader *, _penv->self_)->_info, (Event *)IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, AS3_CAT("Error #2035: URL Not Found. URL: ", _penv->url), 2035));
 }
 
 static Any Loader_fn1_thunk(void *_penv, int argc, const Any *argv)
@@ -361,15 +426,37 @@ static Any Loader_fn1_thunk(void *_penv, int argc, const Any *argv)
 static void Loader_fn2(Loader_finish_env *_penv)
 {
 	(void)_penv;
-	Bitmap *bm = NULL;
-	SwfSound *s = NULL;
-	uint32_t _i1;
-	As3List *_l1;
+	const void *volatile made = NULL;
+	Bitmap *volatile bm = NULL;
+	SwfSound *volatile s = NULL;
+	Any _t1;
+	uint32_t _i3;
+	As3List *_l3;
 	Loader *self = _penv->self;
 	(void)self;
 	AS3_NN(Loader *, _penv->self_)->_pending = 0;
-	if (_penv->movie != NULL) {
-		AS3_STORE_WB(DisplayObject *, _penv->c, AS3_AS(any_to_inst(as3_newv(_penv->movie, 0, NULL)), DisplayObject));
+	if ((_penv->movie != NULL) || (_penv->document >= 0)) {
+		/* port.py's class for a translated SWF: its static `document` is the SWF's document class */
+		made = (((_penv->movie != NULL) && ((dyn_index_in(&Loader_class, any_classref(_penv->movie), any_str("document"))).tag == ANY_T_CLASS)) ? ((_t1 = dyn_index_in(&Loader_class, any_classref(_penv->movie), any_str("document"))), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL) : _penv->movie);
+		DisplayObject_adoptingInfo = AS3_NN(Loader *, _penv->self_)->_info;
+		DisplayObject_adoptingInfoClass = made;
+		{
+			As3Try _try2;
+			bool _try2_pass = false;
+			as3_try_enter(&_try2);
+			if (setjmp(_try2.jb) == 0) {
+				AS3_STORE_WB(DisplayObject *, _penv->c, AS3_AS(any_to_inst((((made != NULL) ? as3_newv(made, 0, NULL) : any_callv(Loader_swfCreate, 1, (Any[]){any_num(_penv->document)})))), DisplayObject));
+				as3_try_leave();
+			}
+			else
+				_try2_pass = true; /* no catch for this error: on to the next try, after finally */
+			/* finally */ {
+				DisplayObject_adoptingInfo = NULL;
+				DisplayObject_adoptingInfoClass = NULL;
+			}
+			if (_try2_pass)
+				as3_throw(_try2.error);
+		}
 	}
 	if (_penv->c == NULL) {
 		AS3_STORE_WB(DisplayObject *, _penv->c, (DisplayObject *)MovieClip_new());
@@ -377,32 +464,32 @@ static void Loader_fn2(Loader_finish_env *_penv)
 	DisplayObjectContainer_removeChildren((DisplayObjectContainer *)_penv->self_, 0, 2147483647);
 	AS3_STORE_WB(DisplayObject *, AS3_NN(Loader *, _penv->self_)->_content, _penv->c);
 	AS3_STORE_WB(DisplayObject *, AS3_NN(LoaderInfo *, AS3_NN(Loader *, _penv->self_)->_info)->content, _penv->c);
-	/* the size of what was loaded (a picture's; a movie's own, 0 here) (KS-69) */
+	/* the size of what was loaded (a picture's, a SWF's stage) (KS-69) */
 	bm = AS3_AS((void *)_penv->c, Bitmap);
-	AS3_NN(LoaderInfo *, AS3_NN(Loader *, _penv->self_)->_info)->width = (((bm != NULL) && (AS3_NN(Bitmap *, bm)->bitmapData != NULL)) ? (AS3_NN(Bitmap *, bm)->bitmapData)->width : 0);
-	AS3_NN(LoaderInfo *, AS3_NN(Loader *, _penv->self_)->_info)->height = (((bm != NULL) && (AS3_NN(Bitmap *, bm)->bitmapData != NULL)) ? (AS3_NN(Bitmap *, bm)->bitmapData)->height : 0);
+	AS3_NN(LoaderInfo *, AS3_NN(Loader *, _penv->self_)->_info)->width = AS3_INT(any_to_num((((bm != NULL) && (Bitmap_get_bitmapData(bm) != NULL)) ? any_num((Bitmap_get_bitmapData(bm))->width) : ((_penv->size != NULL) ? List_get(_penv->size, 0) : any_num(0)))));
+	AS3_NN(LoaderInfo *, AS3_NN(Loader *, _penv->self_)->_info)->height = AS3_INT(any_to_num((((bm != NULL) && (Bitmap_get_bitmapData(bm) != NULL)) ? any_num((Bitmap_get_bitmapData(bm))->height) : ((_penv->size != NULL) ? List_get(_penv->size, 1) : any_num(0)))));
 	AS3_STORE_WB(LoaderInfo *, AS3_NN(DisplayObject *, _penv->c)->loadedBy, AS3_NN(Loader *, _penv->self_)->_info);
 	/* content.loaderInfo == contentLoaderInfo (OT-03) */
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)_penv->self_, _penv->c);
-	for (_l1 = _penv->sounds, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-		if (!list_has_item(_l1, _i1))
+	for (_l3 = list_values(_penv->sounds), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		if (!list_has_item(_l3, _i3))
 			continue;
-		s = AS3_ITEM_TO(SwfSound *, List_get(_l1, _i1), List_getObj(_l1, _i1), &SwfSound_class);
+		s = AS3_ITEM_TO(SwfSound *, List_get(_l3, _i3), List_getObj(_l3, _i3), &SwfSound_class);
 		SwfSound_start((SwfSound *)s);
 	}
-	EventDispatcher_dispatchEvent((EventDispatcher *)(AS3_NN(Loader *, _penv->self_)->_info), Event_new(Event_OPEN, false, false));
+	V_EventDispatcher_dispatchEvent(AS3_NN(Loader *, _penv->self_)->_info, Event_new(Event_OPEN, false, false));
 	if (AS3_NN(Loader *, _penv->self_)->_gen != _penv->gen) {
 		return;
 	}
-	EventDispatcher_dispatchEvent((EventDispatcher *)(AS3_NN(Loader *, _penv->self_)->_info), (Event *)ProgressEvent_new(ProgressEvent_PROGRESS, false, false, 1, 1));
+	V_EventDispatcher_dispatchEvent(AS3_NN(Loader *, _penv->self_)->_info, (Event *)ProgressEvent_new(ProgressEvent_PROGRESS, false, false, 1, 1));
 	if (AS3_NN(Loader *, _penv->self_)->_gen != _penv->gen) {
 		return;
 	}
-	EventDispatcher_dispatchEvent((EventDispatcher *)(AS3_NN(Loader *, _penv->self_)->_info), Event_new(Event_INIT, false, false));
+	V_EventDispatcher_dispatchEvent(AS3_NN(Loader *, _penv->self_)->_info, Event_new(Event_INIT, false, false));
 	if (AS3_NN(Loader *, _penv->self_)->_gen != _penv->gen) {
 		return;
 	}
-	EventDispatcher_dispatchEvent((EventDispatcher *)(AS3_NN(Loader *, _penv->self_)->_info), Event_new(Event_COMPLETE, false, false));
+	V_EventDispatcher_dispatchEvent(AS3_NN(Loader *, _penv->self_)->_info, Event_new(Event_COMPLETE, false, false));
 }
 
 static Any Loader_fn2_thunk(void *_penv, int argc, const Any *argv)

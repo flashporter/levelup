@@ -53,6 +53,7 @@ const As3Class LevHUD_class = {
 	.gvt = &LevHUD_gvt,
 	.gcRefs = LevHUD_gcRefs,
 	.gcRefCount = 31,
+	.qualified = "com.titch.LevelUp.gui::LevHUD",
 };
 
 LevHUD *LevHUD_new(void)

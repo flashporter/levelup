@@ -9,6 +9,7 @@ const char *ProgressEvent_STANDARD_OUTPUT_DATA = "standardOutputData";
 
 static const GameVT ProgressEvent_gvt = {
 	.Event_clone = (void *)ProgressEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef ProgressEvent_gcRefs[] = {
 	{(uint16_t)offsetof(ProgressEvent, type), 0},
@@ -20,6 +21,7 @@ const As3Class ProgressEvent_class = {
 	.gvt = &ProgressEvent_gvt,
 	.gcRefs = ProgressEvent_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "flash.events::ProgressEvent",
 };
 
 ProgressEvent *ProgressEvent_new(const char *type, bool bubbles, bool cancelable, Number bytesLoaded, Number bytesTotal)

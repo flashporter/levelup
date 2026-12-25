@@ -45,6 +45,7 @@ const As3Class LevComp_class = {
 	.gvt = &LevComp_gvt,
 	.gcRefs = LevComp_gcRefs,
 	.gcRefCount = 22,
+	.qualified = "com.titch.LevelUp.npcs::LevComp",
 };
 
 LevComp *LevComp_new(int32_t param1, int32_t param2)
@@ -93,8 +94,8 @@ void LevComp_ctor(LevComp *self, int32_t param1, int32_t param2)
 	self->height = 64;
 	self->offset->x = 76;
 	self->offset->y = 34;
-	FlxSprite_addAnimation((FlxSprite *)self, "waiting", LIST(any_num(0), any_num(1), any_num(2), any_num(0), any_num(0)), 24, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "stop", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "waiting", LIST_NUMS(0, 1, 2, 0, 0), 24, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "stop", LIST_NUMS(0), 0, true);
 	FlxSprite_play((FlxSprite *)self, "waiting", false);
 	self->m_idle = false;
 	_t1 = self, AS3_STORE_FIELD(FlxArray *, AS3_NN(LevComp *, _t1), AS3_NN(LevComp *, _t1)->m_mini_screens, FlxArray_new());
@@ -128,11 +129,11 @@ void LevComp_update(LevComp *self)
 		if (as3_strlen(AS3_NN(const char *, self->m_anim_dots)) >= 7) {
 			AS3_STORE_FIELD(const char *, self, self->m_anim_dots, "");
 		}
-		_loc2_ = AS3_INT(((Number)(any_to_num(List_get(self->m_level_data, self->m_screen_id))) / 5));
+		_loc2_ = AS3_INT(((Number)(List_getNum(self->m_level_data, self->m_screen_id)) / 5));
 		if (self->m_screen_id <= 4) {
 			V_FlxText_setText(self->m_percentage, AS3_CAT("C:/> \n>Memrest.exe \n>RJHFC Check \n", self->m_anim_dots), true);
 			_loc1_ = AS3_ITEM_TO(FlxSprite *, List_get(((As3List *)self->m_mini_screens), self->m_screen_id), List_getObj(((As3List *)self->m_mini_screens), self->m_screen_id), &FlxSprite_class);
-			if ((AS3_NN(FlxSprite *, _loc1_)->scale)->x < ((Number)(any_to_num(List_get(self->m_level_data, self->m_screen_id))) / 5)) {
+			if ((AS3_NN(FlxSprite *, _loc1_)->scale)->x < ((Number)(List_getNum(self->m_level_data, self->m_screen_id)) / 5)) {
 				(AS3_NN(FlxSprite *, _loc1_)->scale)->x += 0.025;
 			} else {
 				++self->m_screen_id;

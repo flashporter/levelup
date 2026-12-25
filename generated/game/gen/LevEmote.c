@@ -35,6 +35,7 @@ const As3Class LevEmote_class = {
 	.gvt = &LevEmote_gvt,
 	.gcRefs = LevEmote_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.backend::LevEmote",
 };
 
 LevEmote *LevEmote_new(void)
@@ -62,14 +63,14 @@ LevEmote *LevEmote_new(void)
 void LevEmote_ctor(LevEmote *self)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_emote_)), 0, 0, true, false, 0, 0, 0));
-	FlxSprite_addAnimation((FlxSprite *)self, "angry", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(4), any_num(4), any_num(4), any_num(4), any_num(4), any_num(4)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "elipses", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(7), any_num(8), any_num(9), any_num(9), any_num(9), any_num(9), any_num(9), any_num(9), any_num(9)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "...", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(7), any_num(8), any_num(9), any_num(9), any_num(9), any_num(9), any_num(9), any_num(9), any_num(9)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "unhappy", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(10), any_num(11), any_num(12), any_num(13), any_num(13), any_num(13), any_num(13), any_num(13)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "?", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(14), any_num(15), any_num(16), any_num(16), any_num(16), any_num(16), any_num(16), any_num(16), any_num(16)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "!", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(17), any_num(18), any_num(19), any_num(19), any_num(19), any_num(19), any_num(19), any_num(19), any_num(19)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "happy", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(20), any_num(21), any_num(22), any_num(23), any_num(23), any_num(23), any_num(23), any_num(23), any_num(23), any_num(23)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "heart", LIST(any_num(25), any_num(26), any_num(27), any_num(28), any_num(29), any_num(30), any_num(29), any_num(30), any_num(29), any_num(30), any_num(29), any_num(30), any_num(29), any_num(30), any_num(29), any_num(30)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "angry", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 4, 4, 4, 4, 4, 4), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "elipses", LIST_NUMS(0, 1, 2, 3, 7, 8, 9, 9, 9, 9, 9, 9, 9), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "...", LIST_NUMS(0, 1, 2, 3, 7, 8, 9, 9, 9, 9, 9, 9, 9), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "unhappy", LIST_NUMS(0, 1, 2, 3, 10, 11, 12, 13, 13, 13, 13, 13), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "?", LIST_NUMS(0, 1, 2, 3, 14, 15, 16, 16, 16, 16, 16, 16, 16), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "!", LIST_NUMS(0, 1, 2, 3, 17, 18, 19, 19, 19, 19, 19, 19, 19), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "happy", LIST_NUMS(0, 1, 2, 3, 20, 21, 22, 23, 23, 23, 23, 23, 23, 23), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "heart", LIST_NUMS(25, 26, 27, 28, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30), 12, true);
 }
 
 void LevEmote_update(LevEmote *self)

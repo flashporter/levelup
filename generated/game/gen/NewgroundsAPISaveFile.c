@@ -17,6 +17,7 @@ static const GameVT NewgroundsAPISaveFile_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -42,6 +43,7 @@ const As3Class NewgroundsAPISaveFile_class = {
 	.gvt = &NewgroundsAPISaveFile_gvt,
 	.gcRefs = NewgroundsAPISaveFile_gcRefs,
 	.gcRefCount = 11,
+	.qualified = "com.newgrounds::NewgroundsAPISaveFile",
 };
 
 NewgroundsAPISaveFile *NewgroundsAPISaveFile_new(NewgroundsAPISaveGroup *param1)
@@ -342,7 +344,7 @@ void NewgroundsAPISaveFile_onContentsLoaded(NewgroundsAPISaveFile *self, Event *
 	} else {
 		AS3_STORE_WB_ANY(self->_contents, As3Bytes_readObject(_loc2_));
 	}
-	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)NewgroundsAPIEvent_new(NewgroundsAPIEvent_FILE_LOADED, true, NewgroundsAPISaveFile_get_contents(self)));
+	V_EventDispatcher_dispatchEvent(self, (Event *)NewgroundsAPIEvent_new(NewgroundsAPIEvent_FILE_LOADED, true, NewgroundsAPISaveFile_get_contents(self)));
 }
 
 bool NewgroundsAPISaveFile_inited;

@@ -35,6 +35,7 @@ const As3Class LevHUDExp_class = {
 	.gvt = &LevHUDExp_gvt,
 	.gcRefs = LevHUDExp_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.gui::LevHUDExp",
 };
 
 LevHUDExp *LevHUDExp_new(int32_t param1)

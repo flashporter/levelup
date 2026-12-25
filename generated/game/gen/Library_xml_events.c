@@ -3,6 +3,7 @@
 
 const As3Class Library_xml_events_class = {
 	"Library_xml_events", &ByteArrayAsset_class, (void *(*)(void))Library_xml_events_new,
+	.qualified = "com.titch.LevelUp.data::Library_xml_events",
 };
 
 Library_xml_events *Library_xml_events_new(void)

@@ -24,6 +24,7 @@ const As3Class LevHUDText_class = {
 	.gvt = &LevHUDText_gvt,
 	.gcRefs = LevHUDText_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.titch.LevelUp.gui::LevHUDText",
 };
 
 LevHUDText *LevHUDText_new(Number param1, Number param2, uint32_t param3, uint32_t param4, const char *param5, uint32_t param6, const char *param7, uint32_t param8, const char *param9, Number param10, bool param11)

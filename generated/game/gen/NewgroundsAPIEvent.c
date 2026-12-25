@@ -20,6 +20,7 @@ const char *NewgroundsAPIEvent_VOTE_COMPLETE = "voteComplete";
 
 static const GameVT NewgroundsAPIEvent_gvt = {
 	.Event_clone = (void *)Event_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef NewgroundsAPIEvent_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsAPIEvent, type), 0},
@@ -33,6 +34,7 @@ const As3Class NewgroundsAPIEvent_class = {
 	.gvt = &NewgroundsAPIEvent_gvt,
 	.gcRefs = NewgroundsAPIEvent_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.newgrounds::NewgroundsAPIEvent",
 };
 
 NewgroundsAPIEvent *NewgroundsAPIEvent_new(const char *param1, bool param2, Any param3)

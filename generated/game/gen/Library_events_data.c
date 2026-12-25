@@ -3,6 +3,7 @@
 
 const As3Class Library_events_data_class = {
 	"Library_events_data", &ByteArrayAsset_class, (void *(*)(void))Library_events_data_new,
+	.qualified = "data::Library_events_data",
 };
 
 Library_events_data *Library_events_data_new(void)

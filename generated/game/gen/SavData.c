@@ -18,6 +18,7 @@ const As3Class SavData_class = {
 	"SavData", NULL, (void *(*)(void))SavData_new,
 	.gcRefs = SavData_gcRefs,
 	.gcRefCount = 11,
+	.qualified = "com.titch.LevelUp.save::SavData",
 };
 
 SavData *SavData_new(void)

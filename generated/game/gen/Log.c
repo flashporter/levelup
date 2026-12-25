@@ -9,6 +9,7 @@ const As3Class Log_class = {
 	"Log", NULL, (void *(*)(void))Log_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "haxe::Log",
 };
 
 Log *Log_new(void)

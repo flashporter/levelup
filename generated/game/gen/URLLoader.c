@@ -6,6 +6,8 @@ struct URLLoader_load_env {
 	void *up;
 	URLLoader *self;
 	const char *url;
+	bool binary;
+	As3Bytes *bytes;
 	const char *text;
 	URLLoader *self_;
 	int32_t id;
@@ -19,6 +21,7 @@ static const GameVT URLLoader_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -37,6 +40,7 @@ const As3Class URLLoader_class = {
 	.gvt = &URLLoader_gvt,
 	.gcRefs = URLLoader_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "flash.net::URLLoader",
 };
 
 URLLoader *URLLoader_new(URLRequest *request)
@@ -71,8 +75,14 @@ bool URLLoader_isLocal(const char *url)
 /* Flash Player reads such a file from the SWF's folder too. -> the path in the game's files (else the URL) */
 const char *URLLoader_gameFile(const char *url)
 {
+	const char *folder = NULL;
 	if ((url != NULL) && (as3_str_indexOf(AS3_NN(const char *, url), URLLoader_GAME_FOLDER, 0) == 0)) {
 		return as3_str_substr(AS3_NN(const char *, url), as3_strlen(AS3_NN(const char *, URLLoader_GAME_FOLDER)), 0x7fffffff);
+	}
+	/* the folder of the address the game was published at (LoaderInfo.gameUrl) is its own folder too */
+	folder = as3_str_substr(AS3_NN(const char *, LoaderInfo_gameUrl), 0, (Number)(((int64_t)(as3_str_lastIndexOf(AS3_NN(const char *, LoaderInfo_gameUrl), "/", 0x7fffffff)) + 1)));
+	if (((url != NULL) && (as3_strlen(AS3_NN(const char *, folder)) > 0)) && (as3_str_indexOf(AS3_NN(const char *, url), folder, 0) == 0)) {
+		return as3_str_substr(AS3_NN(const char *, url), as3_strlen(AS3_NN(const char *, folder)), 0x7fffffff);
 	}
 	return url;
 	return NULL;
@@ -85,11 +95,15 @@ void URLLoader_load(URLLoader *self, URLRequest *request)
 	_env->up = NULL;
 	_env->self = self;
 	_env->url = NULL;
+	_env->binary = false;
+	_env->bytes = NULL;
 	_env->text = NULL;
 	_env->self_ = NULL;
 	_env->id = 0;
 	AS3_STORE_WB(const char *, _env->url, AS3_NN(URLRequest *, request)->url);
-	AS3_STORE_WB(const char *, _env->text, (URLLoader_isLocal(_env->url) ? NativeFile_read(URLLoader_gameFile(_env->url)) : NULL));
+	_env->binary = as3_streq(self->dataFormat, URLLoaderDataFormat_BINARY);
+	AS3_STORE_WB(As3Bytes *, _env->bytes, ((URLLoader_isLocal(_env->url) && _env->binary) ? NativeFile_readBytes(URLLoader_gameFile(_env->url)) : NULL));
+	AS3_STORE_WB(const char *, _env->text, ((URLLoader_isLocal(_env->url) && !_env->binary) ? NativeFile_read(URLLoader_gameFile(_env->url)) : NULL));
 	AS3_STORE_WB(URLLoader *, _env->self_, self);
 	_env->id = ++self->_loading;
 	(TimerQueue_inited ? (void)0 : TimerQueue_static_init()), TimerQueue_add(any_fn4(_env, (void *)URLLoader_fn1, URLLoader_fn1_thunk, 0), 0, List_new(), false);
@@ -123,40 +137,52 @@ void URLLoader_static_init(void)
 static void URLLoader_fn1(URLLoader_load_env *_penv)
 {
 	(void)_penv;
+	uint32_t len = 0;
 	URLLoader *_t1;
-	Number _t2;
-	Number _t3;
-	URLLoader *_t4;
+	URLLoader *_t2;
 	URLLoader *self = _penv->self;
 	(void)self;
 	if (_penv->id != AS3_NN(URLLoader *, _penv->self_)->_loading) {
 		return;
 	}
 	/* stopped (close) or replaced (load again) */
-	if (_penv->text == NULL) {
-		EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, (Event *)HTTPStatusEvent_new(HTTPStatusEvent_HTTP_STATUS, false, false, 0, false));
-		EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, (Event *)IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, AS3_CAT("Error #2032: Stream Error. URL: ", _penv->url), 2032));
-		return;
+	len = 0;
+	if (_penv->binary) {
+		if (_penv->bytes == NULL) {
+			V_EventDispatcher_dispatchEvent(_penv->self_, (Event *)HTTPStatusEvent_new(HTTPStatusEvent_HTTP_STATUS, false, false, 0, false));
+			V_EventDispatcher_dispatchEvent(_penv->self_, (Event *)IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, AS3_CAT("Error #2032: Stream Error. URL: ", _penv->url), 2032));
+			return;
+		}
+		len = AS3_NN(As3Bytes *, _penv->bytes)->length;
+	} else {
+		if (_penv->text == NULL) {
+			V_EventDispatcher_dispatchEvent(_penv->self_, (Event *)HTTPStatusEvent_new(HTTPStatusEvent_HTTP_STATUS, false, false, 0, false));
+			V_EventDispatcher_dispatchEvent(_penv->self_, (Event *)IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, AS3_CAT("Error #2032: Stream Error. URL: ", _penv->url), 2032));
+			return;
+		}
+		len = AS3_UINT(as3_strlen(AS3_NN(const char *, _penv->text)));
 	}
-	EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, Event_new(Event_OPEN, false, false));
+	V_EventDispatcher_dispatchEvent(_penv->self_, Event_new(Event_OPEN, false, false));
 	if (_penv->id != AS3_NN(URLLoader *, _penv->self_)->_loading) {
 		return;
 	}
-	_t1 = _penv->self_, (_t3 = (_t2 = as3_strlen(AS3_NN(const char *, _penv->text)), AS3_NN(URLLoader *, _penv->self_)->bytesTotal = AS3_UINT(_t2), _t2), AS3_NN(URLLoader *, _t1)->bytesLoaded = AS3_UINT(_t3), _t3);
-	EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, (Event *)ProgressEvent_new(ProgressEvent_PROGRESS, false, false, as3_strlen(AS3_NN(const char *, _penv->text)), as3_strlen(AS3_NN(const char *, _penv->text))));
+	_t1 = _penv->self_, AS3_NN(URLLoader *, _t1)->bytesLoaded = (AS3_NN(URLLoader *, _penv->self_)->bytesTotal = len);
+	V_EventDispatcher_dispatchEvent(_penv->self_, (Event *)ProgressEvent_new(ProgressEvent_PROGRESS, false, false, (Number)(len), (Number)(len)));
 	if (_penv->id != AS3_NN(URLLoader *, _penv->self_)->_loading) {
 		return;
 	}
-	if (as3_streq(AS3_NN(URLLoader *, _penv->self_)->dataFormat, URLLoaderDataFormat_VARIABLES)) {
-		_t4 = _penv->self_, AS3_STORE_WB_ANY(AS3_NN(URLLoader *, _t4)->data, any_obj(URLVariables_new(_penv->text)));
+	if (_penv->binary) {
+		AS3_STORE_WB_ANY(AS3_NN(URLLoader *, _penv->self_)->data, any_obj(_penv->bytes));
+	} else if (as3_streq(AS3_NN(URLLoader *, _penv->self_)->dataFormat, URLLoaderDataFormat_VARIABLES)) {
+		_t2 = _penv->self_, AS3_STORE_WB_ANY(AS3_NN(URLLoader *, _t2)->data, any_obj(URLVariables_new(_penv->text)));
 	} else {
 		AS3_STORE_WB_ANY(AS3_NN(URLLoader *, _penv->self_)->data, any_str(_penv->text));
 	}
-	EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, (Event *)HTTPStatusEvent_new(HTTPStatusEvent_HTTP_STATUS, false, false, 200, false));
+	V_EventDispatcher_dispatchEvent(_penv->self_, (Event *)HTTPStatusEvent_new(HTTPStatusEvent_HTTP_STATUS, false, false, 200, false));
 	if (_penv->id != AS3_NN(URLLoader *, _penv->self_)->_loading) {
 		return;
 	}
-	EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, Event_new(Event_COMPLETE, false, false));
+	V_EventDispatcher_dispatchEvent(_penv->self_, Event_new(Event_COMPLETE, false, false));
 }
 
 static Any URLLoader_fn1_thunk(void *_penv, int argc, const Any *argv)

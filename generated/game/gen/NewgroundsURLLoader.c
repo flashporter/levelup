@@ -8,6 +8,7 @@ static const GameVT NewgroundsURLLoader_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -31,6 +32,7 @@ const As3Class NewgroundsURLLoader_class = {
 	.gvt = &NewgroundsURLLoader_gvt,
 	.gcRefs = NewgroundsURLLoader_gcRefs,
 	.gcRefCount = 9,
+	.qualified = "com.newgrounds::NewgroundsURLLoader",
 };
 
 NewgroundsURLLoader *NewgroundsURLLoader_new(void)
@@ -74,7 +76,7 @@ void NewgroundsURLLoader_set_method(NewgroundsURLLoader *self, const char *param
 void NewgroundsURLLoader_onIOError(NewgroundsURLLoader *self, IOErrorEvent *param1)
 {
 	AS3_SELF(self);
-	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)param1);
+	V_EventDispatcher_dispatchEvent(self, (Event *)param1);
 	NewgroundsURLLoader_dispose((NewgroundsURLLoader *)self);
 }
 
@@ -90,7 +92,7 @@ void NewgroundsURLLoader_addVariable(NewgroundsURLLoader *self, const char *para
 void NewgroundsURLLoader_onSecurityError(NewgroundsURLLoader *self, SecurityErrorEvent *param1)
 {
 	AS3_SELF(self);
-	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)param1);
+	V_EventDispatcher_dispatchEvent(self, (Event *)param1);
 	NewgroundsURLLoader_dispose((NewgroundsURLLoader *)self);
 }
 
@@ -137,7 +139,7 @@ const char *NewgroundsURLLoader_get_responseFormat(NewgroundsURLLoader *self)
 void NewgroundsURLLoader_onComplete(NewgroundsURLLoader *self, Event *param1)
 {
 	AS3_SELF(self);
-	EventDispatcher_dispatchEvent((EventDispatcher *)self, param1);
+	V_EventDispatcher_dispatchEvent(self, param1);
 	NewgroundsURLLoader_dispose((NewgroundsURLLoader *)self);
 }
 
@@ -194,6 +196,8 @@ As3Bytes *NewgroundsURLLoader_buildMultipartData(NewgroundsURLLoader *self, cons
 	As3Bytes *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _i2;
 	As3List *_l2;
 	const char *_t3;
@@ -203,7 +207,10 @@ As3Bytes *NewgroundsURLLoader_buildMultipartData(NewgroundsURLLoader *self, cons
 	_loc2_ = As3Bytes_new();
 	AS3_STORE_WB(const char *, AS3_NN(As3Bytes *, _loc2_)->endian, Endian_BIG_ENDIAN);
 	param1 = AS3_CAT("--", param1);
-	for (_l1 = any_keys(any_obj(self->_variables)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = any_obj(self->_variables), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));
 		As3Bytes_writeUTFBytes(_loc2_, AS3_CAT(param1, NewgroundsURLLoader_CRLF));
 		As3Bytes_writeUTFBytes(_loc2_, AS3_CAT("Content-Disposition: form-data; name=\"", _loc3_, "\"", NewgroundsURLLoader_CRLF));
@@ -248,7 +255,7 @@ void NewgroundsURLLoader_clearVariables(NewgroundsURLLoader *self)
 void NewgroundsURLLoader_onProgress(NewgroundsURLLoader *self, ProgressEvent *param1)
 {
 	AS3_SELF(self);
-	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)param1);
+	V_EventDispatcher_dispatchEvent(self, (Event *)param1);
 }
 
 void NewgroundsURLLoader_load(NewgroundsURLLoader *self, const char *volatile param1)
@@ -261,6 +268,8 @@ void NewgroundsURLLoader_load(NewgroundsURLLoader *self, const char *volatile pa
 	const char *volatile url = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	URLRequest *_t2;
 	AS3_SELF(self);
 	urlVariables = NULL;
@@ -281,7 +290,10 @@ void NewgroundsURLLoader_load(NewgroundsURLLoader *self, const char *volatile pa
 		AS3_STORE_WB(const char *, AS3_NN(URLRequest *, self->_urlRequest)->contentType, "application/x-www-form-urlencoded");
 		if (self->_hasVariables) {
 			urlVariables = URLVariables_new(NULL);
-			for (_l1 = any_keys(any_obj(self->_variables)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			for (_o1 = any_obj(self->_variables), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+				if (any_key_gone(_o1, _l1, _i1, _d1)) {
+					continue;
+				}
 				key = any_coerce_str(List_get(_l1, _i1));
 				dyn_index_set_in(&NewgroundsURLLoader_class, any_obj(urlVariables), any_str(key), Dict_get(self->_variables, any_str(key)));
 			}
@@ -345,7 +357,7 @@ void NewgroundsURLLoader_clearFiles(NewgroundsURLLoader *self)
 void NewgroundsURLLoader_onHTTPStatus(NewgroundsURLLoader *self, HTTPStatusEvent *param1)
 {
 	AS3_SELF(self);
-	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)param1);
+	V_EventDispatcher_dispatchEvent(self, (Event *)param1);
 }
 
 void NewgroundsURLLoader_set_openBrowser(NewgroundsURLLoader *self, bool param1)

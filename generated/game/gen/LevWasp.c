@@ -36,6 +36,7 @@ const As3Class LevWasp_class = {
 	.gvt = &LevWasp_gvt,
 	.gcRefs = LevWasp_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.enemies::LevWasp",
 };
 
 LevWasp *LevWasp_new(int32_t param1, int32_t param2)
@@ -72,7 +73,7 @@ void LevWasp_ctor(LevWasp *self, int32_t param1, int32_t param2)
 {
 	self->m_distance = 96;
 	SUPER(LevPatrolEnemy_ctor((LevPatrolEnemy *)self, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_wasp_)), param1, param2, true, false, 16, 16, 0));
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 32, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2, 1), 32, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	FlxSprite_set_facing((FlxSprite *)self, FlxSprite_LEFT);
 	self->m_power = 9;

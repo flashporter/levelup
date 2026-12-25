@@ -3,6 +3,7 @@
 
 const As3Class Library_mus_night_class = {
 	"Library_mus_night", &ByteArrayAsset_class, (void *(*)(void))Library_mus_night_new,
+	.qualified = "com.titch.LevelUp.data::Library_mus_night",
 };
 
 Library_mus_night *Library_mus_night_new(void)

@@ -21,6 +21,7 @@ const As3Class LevEvent_class = {
 	.gvt = &LevEvent_gvt,
 	.gcRefs = LevEvent_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "com.titch.LevelUp.backend::LevEvent",
 };
 
 LevEvent *LevEvent_new(As3List *param1)

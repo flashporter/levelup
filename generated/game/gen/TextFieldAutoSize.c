@@ -10,6 +10,7 @@ const As3Class TextFieldAutoSize_class = {
 	"TextFieldAutoSize", NULL, (void *(*)(void))TextFieldAutoSize_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.text::TextFieldAutoSize",
 };
 
 TextFieldAutoSize *TextFieldAutoSize_new(void)

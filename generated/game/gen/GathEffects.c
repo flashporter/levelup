@@ -23,6 +23,7 @@ const As3Class GathEffects_class = {
 	.gvt = &GathEffects_gvt,
 	.gcRefs = GathEffects_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.titch.GatherUpDemo.effects::GathEffects",
 };
 
 GathEffects *GathEffects_new(void)

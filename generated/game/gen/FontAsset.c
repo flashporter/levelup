@@ -12,6 +12,7 @@ const As3Class FontAsset_class = {
 	"FontAsset", &Font_class, (void *(*)(void))FontAsset_new,
 	.gcRefs = FontAsset_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "mx.core::FontAsset",
 };
 
 FontAsset *FontAsset_new(void)

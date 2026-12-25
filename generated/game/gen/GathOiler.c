@@ -44,6 +44,7 @@ const As3Class GathOiler_class = {
 	.gvt = &GathOiler_gvt,
 	.gcRefs = GathOiler_gcRefs,
 	.gcRefCount = 21,
+	.qualified = "com.titch.GatherUpDemo.enemies::GathOiler",
 };
 
 GathOiler *GathOiler_new(int32_t param1, int32_t param2)
@@ -90,7 +91,7 @@ void GathOiler_ctor(GathOiler *self, int32_t param1, int32_t param2)
 {
 	SUPER(GathEnemyPatrol_ctor((GathEnemyPatrol *)self, (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_enemy_oiler)), param1, param2, true, true, 48, 16));
 	self->m_dam_colour = (Number)(4278190131u);
-	FlxSprite_addAnimation((FlxSprite *)self, "walking", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6)), 8, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "walking", LIST_NUMS(0, 1, 2, 3, 4, 5, 6), 8, true);
 	FlxSprite_play((FlxSprite *)self, "walking", false);
 	self->offset->y = (-2);
 	self->drag->x = 700;

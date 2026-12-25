@@ -48,6 +48,7 @@ const As3Class GathEnemyPatrol_class = {
 	.gvt = &GathEnemyPatrol_gvt,
 	.gcRefs = GathEnemyPatrol_gcRefs,
 	.gcRefCount = 21,
+	.qualified = "com.titch.GatherUpDemo.enemies::GathEnemyPatrol",
 };
 
 GathEnemyPatrol *GathEnemyPatrol_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7)

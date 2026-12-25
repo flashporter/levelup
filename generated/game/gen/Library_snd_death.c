@@ -5,6 +5,7 @@ static const GameVT Library_snd_death_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -24,6 +25,7 @@ const As3Class Library_snd_death_class = {
 	.gvt = &Library_snd_death_gvt,
 	.gcRefs = Library_snd_death_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.titch.LevelUp.data::Library_snd_death",
 };
 
 Library_snd_death *Library_snd_death_new(void)

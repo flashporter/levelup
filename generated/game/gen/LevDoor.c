@@ -41,6 +41,7 @@ const As3Class LevDoor_class = {
 	.gvt = &LevDoor_gvt,
 	.gcRefs = LevDoor_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.LevelUp.entities::LevDoor",
 };
 
 LevDoor *LevDoor_new(int32_t param1, int32_t param2)
@@ -70,8 +71,8 @@ LevDoor *LevDoor_new(int32_t param1, int32_t param2)
 void LevDoor_ctor(LevDoor *self, int32_t param1, int32_t param2)
 {
 	SUPER(LevEntity_ctor((LevEntity *)self, "Door", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_door_)), AS3_INT(((Number)(((int64_t)param1 + 1)) * 16)), AS3_INT(((Number)param2 * 16)), true, false, 16, 32, 0));
-	FlxSprite_addAnimation((FlxSprite *)self, "off", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "open", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "off", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "open", LIST_NUMS(0, 1, 2, 3, 4, 5), 12, true);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)LevDoor_anim_callback));
 	LevEventManager_registerEntity((LevEntity *)self);
 	FlxSprite_play((FlxSprite *)self, "off", false);

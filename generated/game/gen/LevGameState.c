@@ -21,26 +21,38 @@ bool LevGameState_m_time_running = false;
 
 static const GameVT LevGameState_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
-	.FlxState_update = (void *)LevGameState_update,
 	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.FlxState_update = (void *)LevGameState_update,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -57,21 +69,29 @@ static const As3GcRef LevGameState_gcRefs[] = {
 	{(uint16_t)offsetof(LevGameState, _parent), 0},
 	{(uint16_t)offsetof(LevGameState, loadedBy), 0},
 	{(uint16_t)offsetof(LevGameState, blendMode), 0},
-	{(uint16_t)offsetof(LevGameState, filters), 0},
+	{(uint16_t)offsetof(LevGameState, ownFilters), 0},
 	{(uint16_t)offsetof(LevGameState, scrollRect), 0},
 	{(uint16_t)offsetof(LevGameState, opaqueBackground), 1},
 	{(uint16_t)offsetof(LevGameState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LevGameState, scale9Grid), 0},
 	{(uint16_t)offsetof(LevGameState, _clipBd), 0},
 	{(uint16_t)offsetof(LevGameState, _filterBd), 0},
+	{(uint16_t)offsetof(LevGameState, _filterSrcBd), 0},
+	{(uint16_t)offsetof(LevGameState, _filterLocBd), 0},
 	{(uint16_t)offsetof(LevGameState, _cacheBd), 0},
 	{(uint16_t)offsetof(LevGameState, _ct), 0},
+	{(uint16_t)offsetof(LevGameState, _hitBox), 0},
+	{(uint16_t)offsetof(LevGameState, holder), 0},
 	{(uint16_t)offsetof(LevGameState, focusRect), 1},
 	{(uint16_t)offsetof(LevGameState, contextMenu), 1},
+	{(uint16_t)offsetof(LevGameState, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(LevGameState, _children), 0},
+	{(uint16_t)offsetof(LevGameState, _outline), 0},
+	{(uint16_t)offsetof(LevGameState, _still), 0},
 	{(uint16_t)offsetof(LevGameState, hitArea), 0},
-	{(uint16_t)offsetof(LevGameState, soundTransform), 1},
+	{(uint16_t)offsetof(LevGameState, _soundTransform), 0},
 	{(uint16_t)offsetof(LevGameState, _graphics), 0},
+	{(uint16_t)offsetof(LevGameState, _dropTarget), 0},
 	{(uint16_t)offsetof(LevGameState, _layer), 0},
 	{(uint16_t)offsetof(LevGameState, bg_effects), 0},
 	{(uint16_t)offsetof(LevGameState, m_over_tilemap), 0},
@@ -108,7 +128,8 @@ const As3Class LevGameState_class = {
 	"LevGameState", &FlxState_class, (void *(*)(void))LevGameState_new,
 	.gvt = &LevGameState_gvt,
 	.gcRefs = LevGameState_gcRefs,
-	.gcRefCount = 54,
+	.gcRefCount = 62,
+	.qualified = "com.titch.LevelUp::LevGameState",
 };
 
 LevGameState *LevGameState_new(void)
@@ -640,7 +661,7 @@ LevEventManager *LevGameState_get_event_queue(LevGameState *self)
 const char *LevGameState_getCodexID(LevGameState *self, Any param1)
 {
 	AS3_SELF(self);
-	return any_coerce_str(List_get(as3_str_split(AS3_NN(const char *, any_className(param1)), "::", 0x7fffffff), 1));
+	return any_coerce_str(List_get(as3_str_split(AS3_NN(const char *, any_qualifiedClassName(param1)), "::", 0x7fffffff), 1));
 	return NULL;
 }
 
@@ -992,9 +1013,9 @@ void LevGameState_spawnNPCS(LevGameState *self)
 	AS3_STORE_FIELD(LevBoyfriend *, self, self->m_boyfriend, AS3_ITEM_TO(LevBoyfriend *, List_get(((As3List *)self->m_npcs), 0), List_getObj(((As3List *)self->m_npcs), 0), &LevBoyfriend_class));
 	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Fleet", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_skinny_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ12"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ12"), "y")))), 24, 32, 0, NULL, true)));
 	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Joy", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ13"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ13"), "y")))), 24, 32, 0, NULL, true)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Mama", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_mama_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ14"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ14"), "y")))), 24, 32, 0, LIST(any_num(0), any_num(1), any_num(1), any_num(2), any_num(2), any_num(3), any_num(3), any_num(2), any_num(2), any_num(1), any_num(1), any_num(0)), true)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Mama", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_mama_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ14"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ14"), "y")))), 24, 32, 0, LIST_NUMS(0, 1, 1, 2, 2, 3, 3, 2, 2, 1, 1, 0), true)));
 	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Hulker", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_wrestler_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ15"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ15"), "y")))), 24, 32, 0, NULL, true)));
-	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Nails", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_punk_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ16"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ16"), "y")))), 24, 32, 0, LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0), any_num(0), any_num(0), any_num(2), any_num(0), any_num(0), any_num(3), any_num(0), any_num(0), any_num(0), any_num(2), any_num(0), any_num(0), any_num(1), any_num(0), any_num(0)), true)));
+	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Nails", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_roundite_punk_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ16"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ16"), "y")))), 24, 32, 0, LIST_NUMS(0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 3, 0, 0, 0, 2, 0, 0, 1, 0, 0), true)));
 	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Joe", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_squarian_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ17"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ17"), "y")))), 16, 42, 5, NULL, true)));
 	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Gordon", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_squarian_ghost_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ18"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ18"), "y")))), 16, 42, 5, NULL, true)));
 	List_push(AS3_NN(As3List *, ((As3List *)self->m_npcs)), any_obj(LevNPC_new("Fingers", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_squarian_striped_)), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ19"), "x")))), AS3_INT(as3_str_num(XmlList_toString(XmlList_attrList(Xml_child(_loc1_, "OBJ19"), "y")))), 16, 42, 4, NULL, true)));
@@ -1286,7 +1307,7 @@ void LevGameState_looseToBoss(LevGameState *self)
 	_loc1_ = NULL;
 	++AS3_NN(LevAchievements *, AS3_NN(LevPlayer *, self->m_player)->m_achivements)->stat_lost;
 	self->m_boss_victory = false;
-	LevBoyfriend_dayChange((LevBoyfriend *)self->m_boyfriend, AS3_INT(any_to_num(List_get(LevPlayer_get_levels(LevGameState_get_player(self)), 5))));
+	LevBoyfriend_dayChange((LevBoyfriend *)self->m_boyfriend, AS3_INT(List_getNum(LevPlayer_get_levels(LevGameState_get_player(self)), 5)));
 	LevGameState_launchEvent((LevGameState *)self, "nightmare_loose", 0);
 	LevPlayer_set_hp(self->m_player, LevPlayer_get_max_hp(self->m_player));
 	for (_l1 = any_values(any_obj(self->m_gems)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {

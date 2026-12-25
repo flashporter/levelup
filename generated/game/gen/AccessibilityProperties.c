@@ -10,6 +10,7 @@ const As3Class AccessibilityProperties_class = {
 	"AccessibilityProperties", NULL, (void *(*)(void))AccessibilityProperties_new,
 	.gcRefs = AccessibilityProperties_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "flash.accessibility::AccessibilityProperties",
 };
 
 AccessibilityProperties *AccessibilityProperties_new(void)

@@ -41,6 +41,7 @@ const As3Class LevLever_class = {
 	.gvt = &LevLever_gvt,
 	.gcRefs = LevLever_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.LevelUp.npcs::LevLever",
 };
 
 LevLever *LevLever_new(int32_t param1, int32_t param2)
@@ -71,8 +72,8 @@ LevLever *LevLever_new(int32_t param1, int32_t param2)
 void LevLever_ctor(LevLever *self, int32_t param1, int32_t param2)
 {
 	SUPER(LevNPC_ctor((LevNPC *)self, "Lever", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_lever_)), (int32_t)(uint32_t)(((int64_t)param1 + 3)), param2, 16, 32, 0, NULL, true));
-	FlxSprite_addAnimation((FlxSprite *)self, "off", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "switch", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 6, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "off", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "switch", LIST_NUMS(0, 1, 2, 3), 6, false);
 	FlxSprite_play((FlxSprite *)self, "off", false);
 	self->m_idle = false;
 }

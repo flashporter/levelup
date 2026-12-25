@@ -59,6 +59,7 @@ const As3Class FlxG_class = {
 	"FlxG", NULL, (void *(*)(void))FlxG_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.adamatomic.flixel::FlxG",
 };
 
 FlxG *FlxG_new(void)

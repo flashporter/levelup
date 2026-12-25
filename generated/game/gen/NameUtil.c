@@ -8,6 +8,7 @@ const As3Class NameUtil_class = {
 	"NameUtil", NULL, (void *(*)(void))NameUtil_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "mx.utils::NameUtil",
 };
 
 NameUtil *NameUtil_new(void)
@@ -79,7 +80,7 @@ const char *NameUtil_createUniqueName(Any param1)
 	if (!(any_to_bool(param1))) {
 		return NULL;
 	}
-	_loc2_ = any_className(param1);
+	_loc2_ = any_qualifiedClassName(param1);
 	_loc3_ = as3_str_indexOf(AS3_NN(const char *, _loc2_), "::", 0);
 	if (_loc3_ != (-1)) {
 		_loc2_ = as3_str_substr(AS3_NN(const char *, _loc2_), (Number)(((int64_t)_loc3_ + 2)), 0x7fffffff);

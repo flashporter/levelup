@@ -8,6 +8,7 @@ const As3Class JSONToken_class = {
 	"JSONToken", NULL, NULL,
 	.gcRefs = JSONToken_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "com.adobe.serialization.json::JSONToken",
 };
 
 JSONToken *JSONToken_new(int32_t param1, Any param2)

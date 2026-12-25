@@ -40,6 +40,7 @@ const As3Class GathNPCMentor_class = {
 	.gvt = &GathNPCMentor_gvt,
 	.gcRefs = GathNPCMentor_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.GatherUpDemo.npcs::GathNPCMentor",
 };
 
 GathNPCMentor *GathNPCMentor_new(int32_t param1, int32_t param2)
@@ -76,9 +77,9 @@ void GathNPCMentor_ctor(GathNPCMentor *self, int32_t param1, int32_t param2)
 	self->height = 36;
 	self->offset->y = 16;
 	self->offset->x = 8;
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(2), any_num(1)), 4, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2, 3, 2, 1), 4, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
-	FlxSprite_addAnimation((FlxSprite *)self, "teleport", LIST(any_num(7), any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17)), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "teleport", LIST_NUMS(7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17), 12, false);
 }
 
 void GathNPCMentor_static_init(void)

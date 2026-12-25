@@ -28,6 +28,7 @@ const As3Class LevHUDMainMenu_class = {
 	.gvt = &LevHUDMainMenu_gvt,
 	.gcRefs = LevHUDMainMenu_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "com.titch.LevelUp.gui.menu::LevHUDMainMenu",
 };
 
 LevHUDMainMenu *LevHUDMainMenu_new(void)
@@ -72,7 +73,7 @@ void LevHUDMainMenu_ctor(LevHUDMainMenu *self)
 	_loc1_ = "";
 	self->m_length = (int32_t)(List_length(AS3_NN(As3List *, self->m_sub_menus)));
 	_loc2_ = self->m_length;
-	for (_l8 = self->m_sub_menus, _i8 = 0; _l8 != NULL && _i8 < _l8->length; _i8++) {
+	for (_l8 = list_values(self->m_sub_menus), _i8 = 0; _l8 != NULL && _i8 < _l8->length; _i8++) {
 		if (!list_has_item(_l8, _i8))
 			continue;
 		_loc3_ = List_get(_l8, _i8);

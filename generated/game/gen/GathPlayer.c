@@ -50,6 +50,7 @@ const As3Class GathPlayer_class = {
 	.gvt = &GathPlayer_gvt,
 	.gcRefs = GathPlayer_gcRefs,
 	.gcRefCount = 22,
+	.qualified = "com.titch.GatherUpDemo::GathPlayer",
 };
 
 GathPlayer *GathPlayer_new(GathHUD *param1)
@@ -105,15 +106,15 @@ void GathPlayer_ctor(GathPlayer *self, GathHUD *param1)
 	self->height = 26;
 	self->offset->y = 3;
 	self->offset->x = 9;
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(5), any_num(6), any_num(7)), 8, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "run", LIST(any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15), any_num(16)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "jump", LIST(any_num(12)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "climb", LIST(any_num(17), any_num(18), any_num(19), any_num(20), any_num(21), any_num(22)), 16, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "hang", LIST(any_num(17)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "combat_idle", LIST(any_num(23), any_num(24), any_num(25), any_num(26), any_num(27), any_num(28), any_num(29), any_num(30)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "combat_run", LIST(any_num(31), any_num(32), any_num(33), any_num(34), any_num(35), any_num(36), any_num(37), any_num(38)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "combat_run_reverse", LIST(any_num(39), any_num(40), any_num(41), any_num(42), any_num(43), any_num(44), any_num(45), any_num(46)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "backflip", LIST(any_num(47), any_num(48), any_num(49), any_num(50), any_num(51), any_num(52), any_num(53), any_num(54), any_num(55), any_num(56), any_num(57), any_num(58)), 18, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2, 3, 5, 6, 7), 8, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "run", LIST_NUMS(8, 9, 10, 11, 12, 13, 14, 15, 16), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "jump", LIST_NUMS(12), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "climb", LIST_NUMS(17, 18, 19, 20, 21, 22), 16, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "hang", LIST_NUMS(17), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "combat_idle", LIST_NUMS(23, 24, 25, 26, 27, 28, 29, 30), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "combat_run", LIST_NUMS(31, 32, 33, 34, 35, 36, 37, 38), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "combat_run_reverse", LIST_NUMS(39, 40, 41, 42, 43, 44, 45, 46), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "backflip", LIST_NUMS(47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58), 18, false);
 	self->maxVelocity->x = 200;
 	self->maxVelocity->y = 600;
 	self->drag->x = 500;

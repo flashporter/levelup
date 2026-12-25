@@ -21,6 +21,7 @@ const As3Class GathEvent_class = {
 	.gvt = &GathEvent_gvt,
 	.gcRefs = GathEvent_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "com.titch.GatherUpDemo.backend::GathEvent",
 };
 
 GathEvent *GathEvent_new(As3List *param1)

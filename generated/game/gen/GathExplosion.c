@@ -35,6 +35,7 @@ const As3Class GathExplosion_class = {
 	.gvt = &GathExplosion_gvt,
 	.gcRefs = GathExplosion_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.GatherUpDemo.effects::GathExplosion",
 };
 
 GathExplosion *GathExplosion_new(Number param1, Number param2)
@@ -62,7 +63,7 @@ GathExplosion *GathExplosion_new(Number param1, Number param2)
 void GathExplosion_ctor(GathExplosion *self, Number param1, Number param2)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_effect_explosion_a)), AS3_INT((param1 - 16)), AS3_INT((param2 - 16)), true, false, 0, 0, 0));
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2, 3, 4, 5), 12, false);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)GathExplosion_anim_callback));
 }

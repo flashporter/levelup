@@ -36,6 +36,7 @@ const As3Class LevTyrant_class = {
 	.gvt = &LevTyrant_gvt,
 	.gcRefs = LevTyrant_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.enemies::LevTyrant",
 };
 
 LevTyrant *LevTyrant_new(int32_t param1, int32_t param2)
@@ -66,8 +67,8 @@ void LevTyrant_ctor(LevTyrant *self, int32_t param1, int32_t param2)
 {
 	SUPER(LevEnemy_ctor((LevEnemy *)self, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_tyrant_)), AS3_INT(((Number)(((int64_t)param1 - 1)) * 16)), AS3_INT(((Number)param2 * 16)), true, false, 32, 48, 0));
 	self->m_power = 24;
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 4, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "shoot", LIST(any_num(5), any_num(6), any_num(7), any_num(8), any_num(9)), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2, 3, 4), 4, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "shoot", LIST_NUMS(5, 6, 7, 8, 9), 12, false);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)LevTyrant_anim_callback));
 }

@@ -9,6 +9,7 @@ const As3Class FlxAnim_class = {
 	"FlxAnim", NULL, NULL,
 	.gcRefs = FlxAnim_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "com.adamatomic.flixel.data::FlxAnim",
 };
 
 FlxAnim *FlxAnim_new(const char *param1, As3List *param2, Number param3, bool param4)

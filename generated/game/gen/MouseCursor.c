@@ -11,6 +11,7 @@ const As3Class MouseCursor_class = {
 	"MouseCursor", NULL, (void *(*)(void))MouseCursor_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.ui::MouseCursor",
 };
 
 MouseCursor *MouseCursor_new(void)

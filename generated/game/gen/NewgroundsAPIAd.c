@@ -9,25 +9,37 @@ Number NewgroundsAPIAd__adResetTime = 0;
 
 static const GameVT NewgroundsAPIAd_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -44,21 +56,29 @@ static const As3GcRef NewgroundsAPIAd_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsAPIAd, _parent), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, loadedBy), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, blendMode), 0},
-	{(uint16_t)offsetof(NewgroundsAPIAd, filters), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, ownFilters), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, scrollRect), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, opaqueBackground), 1},
 	{(uint16_t)offsetof(NewgroundsAPIAd, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NewgroundsAPIAd, scale9Grid), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _clipBd), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _filterBd), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _filterSrcBd), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _filterLocBd), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _cacheBd), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _ct), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _hitBox), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, holder), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, focusRect), 1},
 	{(uint16_t)offsetof(NewgroundsAPIAd, contextMenu), 1},
+	{(uint16_t)offsetof(NewgroundsAPIAd, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _children), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _outline), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _still), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, hitArea), 0},
-	{(uint16_t)offsetof(NewgroundsAPIAd, soundTransform), 1},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _soundTransform), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _graphics), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, _dropTarget), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _adURLLoader), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _ad), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, NewgroundsAPIAd___mask), 0},
@@ -67,7 +87,8 @@ const As3Class NewgroundsAPIAd_class = {
 	"NewgroundsAPIAd", &Sprite_class, NULL,
 	.gvt = &NewgroundsAPIAd_gvt,
 	.gcRefs = NewgroundsAPIAd_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 34,
+	.qualified = "com.newgrounds::NewgroundsAPIAd",
 };
 
 NewgroundsAPIAd *NewgroundsAPIAd_new(const char *param1)
@@ -159,7 +180,7 @@ void NewgroundsAPIAd_adLoadedHandler(NewgroundsAPIAd *self, Event *param1)
 {
 	AS3_SELF(self);
 	As3_traceOn ? as3_trace("[NewgroundsAPI] :: Ad loaded!") : (void)0;
-	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)NewgroundsAPIEvent_new(NewgroundsAPIEvent_AD_ATTACHED, true, ANY_UNDEF));
+	V_EventDispatcher_dispatchEvent(self, (Event *)NewgroundsAPIEvent_new(NewgroundsAPIEvent_AD_ATTACHED, true, ANY_UNDEF));
 }
 
 void NewgroundsAPIAd_removeAdHandler(NewgroundsAPIAd *self, Event *param1)
@@ -172,7 +193,7 @@ void NewgroundsAPIAd_adErrorHandler(NewgroundsAPIAd *self, Event *param1)
 {
 	const char *_t1;
 	AS3_SELF(self);
-	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)(_t1 = NewgroundsAPIEvent_AD_ATTACHED, NewgroundsAPIEvent_new(_t1, false, any_obj(NewgroundsAPIError_new(any_str("FLASH_ADS_NOT_APPROVED"), "Unable to render ad")))));
+	V_EventDispatcher_dispatchEvent(self, (Event *)(_t1 = NewgroundsAPIEvent_AD_ATTACHED, NewgroundsAPIEvent_new(_t1, false, any_obj(NewgroundsAPIError_new(any_str("FLASH_ADS_NOT_APPROVED"), "Unable to render ad")))));
 	NewgroundsAPIAd_removeAd((NewgroundsAPIAd *)self);
 }
 
@@ -271,7 +292,7 @@ void NewgroundsAPIAd_adURLHandler(NewgroundsAPIAd *self, Event *param1)
 	if (any_to_bool(AS3_NN(URLLoader *, _loc2_)->data)) {
 		NewgroundsAPIAd_loadAd((NewgroundsAPIAd *)self, any_String(AS3_NN(URLLoader *, _loc2_)->data));
 	} else {
-		EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)(_t1 = NewgroundsAPIEvent_AD_ATTACHED, NewgroundsAPIEvent_new(_t1, false, any_obj(NewgroundsAPIError_new(any_str("FLASH_ADS_NOT_APPROVED"), "Unable to render ad")))));
+		V_EventDispatcher_dispatchEvent(self, (Event *)(_t1 = NewgroundsAPIEvent_AD_ATTACHED, NewgroundsAPIEvent_new(_t1, false, any_obj(NewgroundsAPIError_new(any_str("FLASH_ADS_NOT_APPROVED"), "Unable to render ad")))));
 	}
 }
 
@@ -279,7 +300,7 @@ bool NewgroundsAPIAd_get_hasAdElapsed(NewgroundsAPIAd *self)
 {
 	Date *_loc1_ = NULL;
 	AS3_SELF(self);
-	_loc1_ = Date_new(any_obj(NULL), NAN, 1, 0, 0, 0, 0);
+	_loc1_ = Date_new(ANY_UNDEF, ANY_UNDEF, 1, 0, 0, 0, 0);
 	if (Date_getTime((Date *)_loc1_) >= NewgroundsAPIAd__adResetTime) {
 		NewgroundsAPIAd__adResetTime = (Date_getTime((Date *)_loc1_) + (((Number)1000 * 60) * 5));
 		return true;

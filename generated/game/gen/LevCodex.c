@@ -22,6 +22,7 @@ const As3Class LevCodex_class = {
 	.gvt = &LevCodex_gvt,
 	.gcRefs = LevCodex_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "com.titch.LevelUp.backend::LevCodex",
 };
 
 LevCodex *LevCodex_new(LevHUD *param1)

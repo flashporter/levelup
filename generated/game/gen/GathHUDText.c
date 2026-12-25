@@ -24,6 +24,7 @@ const As3Class GathHUDText_class = {
 	.gvt = &GathHUDText_gvt,
 	.gcRefs = GathHUDText_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.titch.GatherUpDemo.gui::GathHUDText",
 };
 
 GathHUDText *GathHUDText_new(Number param1, Number param2, uint32_t param3, uint32_t param4, const char *param5, uint32_t param6, const char *param7, uint32_t param8, const char *param9, Number param10, bool param11)

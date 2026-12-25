@@ -26,6 +26,7 @@ const As3Class FlxEmitter_class = {
 	.gvt = &FlxEmitter_gvt,
 	.gcRefs = FlxEmitter_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.adamatomic.flixel::FlxEmitter",
 };
 
 FlxEmitter *FlxEmitter_new(Number param1, Number param2, uint32_t param3, uint32_t param4, FlxArray *param5, Number param6, Number param7, Number param8, Number param9, Number param10, Number param11, Number param12, Number param13, Number param14, const void *param15, uint32_t param16, bool param17, FlxLayer *param18)
@@ -98,32 +99,42 @@ void FlxEmitter_emit(FlxEmitter *self)
 {
 	FlxSprite *_loc1_ = NULL;
 	FlxSprite *_t1;
+	Number _t2;
+	FlxSprite *_t3;
+	Number _t4;
+	Point *_t5;
+	Number _t6;
+	Point *_t7;
+	Number _t8;
+	FlxSprite *_t9;
+	Number _t10;
+	FlxSprite *_t11;
 	AS3_SELF(self);
 	_loc1_ = AS3_ANY_TO(FlxSprite *, List_getU(((As3List *)self->_sprites), self->_particle), &FlxSprite_class);
 	AS3_NN(FlxSprite *, _loc1_)->exists = true;
 	AS3_NN(FlxSprite *, _loc1_)->x = (self->x - (AS3_SAR((int32_t)(AS3_NN(FlxSprite *, _loc1_)->width), 1)));
 	if ((int64_t)self->width != (int64_t)0) {
-		AS3_NN(FlxSprite *, _loc1_)->x += (Math_random() * self->width);
+		_t1 = _loc1_, AS3_NN(FlxSprite *, _t1)->x = (_t2 = AS3_NN(FlxSprite *, _loc1_)->x, (_t2 + (Math_random() * self->width)));
 	}
 	AS3_NN(FlxSprite *, _loc1_)->y = (self->y - (AS3_SAR((int32_t)(AS3_NN(FlxSprite *, _loc1_)->height), 1)));
 	if ((int64_t)self->height != (int64_t)0) {
-		AS3_NN(FlxSprite *, _loc1_)->y += (Math_random() * self->height);
+		_t3 = _loc1_, AS3_NN(FlxSprite *, _t3)->y = (_t4 = AS3_NN(FlxSprite *, _loc1_)->y, (_t4 + (Math_random() * self->height)));
 	}
 	(AS3_NN(FlxSprite *, _loc1_)->velocity)->x = self->minVelocity->x;
 	if (self->minVelocity->x != self->maxVelocity->x) {
-		(AS3_NN(FlxSprite *, _loc1_)->velocity)->x += (Math_random() * ((self->maxVelocity->x - self->minVelocity->x)));
+		_t5 = AS3_NN(FlxSprite *, _loc1_)->velocity, _t5->x = (_t6 = (AS3_NN(FlxSprite *, _loc1_)->velocity)->x, (_t6 + (Math_random() * ((self->maxVelocity->x - self->minVelocity->x)))));
 	}
 	(AS3_NN(FlxSprite *, _loc1_)->velocity)->y = self->minVelocity->y;
 	if (self->minVelocity->y != self->maxVelocity->y) {
-		(AS3_NN(FlxSprite *, _loc1_)->velocity)->y += (Math_random() * ((self->maxVelocity->y - self->minVelocity->y)));
+		_t7 = AS3_NN(FlxSprite *, _loc1_)->velocity, _t7->y = (_t8 = (AS3_NN(FlxSprite *, _loc1_)->velocity)->y, (_t8 + (Math_random() * ((self->maxVelocity->y - self->minVelocity->y)))));
 	}
 	(AS3_NN(FlxSprite *, _loc1_)->acceleration)->y = self->_gravity;
 	AS3_NN(FlxSprite *, _loc1_)->angularVelocity = self->_minRotation;
 	if (self->_minRotation != self->_maxRotation) {
-		AS3_NN(FlxSprite *, _loc1_)->angularVelocity += (Math_random() * ((self->_maxRotation - self->_minRotation)));
+		_t9 = _loc1_, AS3_NN(FlxSprite *, _t9)->angularVelocity = (_t10 = AS3_NN(FlxSprite *, _loc1_)->angularVelocity, (_t10 + (Math_random() * ((self->_maxRotation - self->_minRotation)))));
 	}
 	if (AS3_NN(FlxSprite *, _loc1_)->angularVelocity != 0) {
-		_t1 = _loc1_, AS3_NN(FlxSprite *, _t1)->angle = ((Math_random() * 360) - 180);
+		_t11 = _loc1_, AS3_NN(FlxSprite *, _t11)->angle = ((Math_random() * 360) - 180);
 	}
 	(AS3_NN(FlxSprite *, _loc1_)->drag)->x = self->_drag;
 	(AS3_NN(FlxSprite *, _loc1_)->drag)->y = self->_drag;

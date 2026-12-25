@@ -36,6 +36,7 @@ const As3Class LevBossBeam_class = {
 	.gvt = &LevBossBeam_gvt,
 	.gcRefs = LevBossBeam_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.hazards::LevBossBeam",
 };
 
 LevBossBeam *LevBossBeam_new(int32_t param1, bool param2, int32_t param3)
@@ -64,7 +65,7 @@ LevBossBeam *LevBossBeam_new(int32_t param1, bool param2, int32_t param3)
 void LevBossBeam_ctor(LevBossBeam *self, int32_t param1, bool param2, int32_t param3)
 {
 	SUPER(LevEnemy_ctor((LevEnemy *)self, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_beam_)), AS3_INT(((Number)param1 * 16)), 0, true, true, 16, 464, 0));
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(9), any_num(8), any_num(7), any_num(6), any_num(5), any_num(4), any_num(3), any_num(2), any_num(1), any_num(0), any_num(3), any_num(2), any_num(1), any_num(0), any_num(3), any_num(2), any_num(1), any_num(0), any_num(3), any_num(2), any_num(1), any_num(0), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9)), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 3, 2, 1, 0, 3, 2, 1, 0, 3, 2, 1, 0, 3, 4, 5, 6, 7, 8, 9), 12, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)LevBossBeam_anim_callback));
 	self->m_isPassive = true;
 	self->m_dir = param2;

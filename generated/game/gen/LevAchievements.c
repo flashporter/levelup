@@ -61,6 +61,7 @@ const As3Class LevAchievements_class = {
 	.gvt = &LevAchievements_gvt,
 	.gcRefs = LevAchievements_gcRefs,
 	.gcRefCount = 23,
+	.qualified = "com.titch.LevelUp.backend::LevAchievements",
 };
 
 LevAchievements *LevAchievements_new(void)
@@ -160,22 +161,22 @@ int32_t LevAchievements_get_stat_postboxes(LevAchievements *self)
 void LevAchievements_load(LevAchievements *self, As3List *param1)
 {
 	AS3_SELF(self);
-	LevAchievements_set_stat_gems(self, AS3_INT(any_to_num(List_get(param1, 0))));
-	LevAchievements_set_stat_giant_gems(self, AS3_INT(any_to_num(List_get(param1, 1))));
-	LevAchievements_set_stat_postboxes(self, AS3_INT(any_to_num(List_get(param1, 2))));
-	LevAchievements_set_stat_codex_items(self, AS3_INT(any_to_num(List_get(param1, 3))));
-	self->m_stat_best_gems = AS3_INT(any_to_num(List_get(param1, 4)));
-	self->m_stat_heal_session = AS3_INT(any_to_num(List_get(param1, 5)));
-	self->m_stat_chain_hits = AS3_INT(any_to_num(List_get(param1, 6)));
-	self->m_stat_air_time = any_to_num(List_get(param1, 7));
-	self->m_stat_race_time = any_to_num(List_get(param1, 8));
-	self->stat_total_hits = AS3_INT(any_to_num(List_get(param1, 9)));
-	self->stat_total_damage = AS3_INT(any_to_num(List_get(param1, 10)));
-	self->stat_total_deaths = AS3_INT(any_to_num(List_get(param1, 11)));
-	self->stat_total_healed = AS3_INT(any_to_num(List_get(param1, 12)));
-	self->stat_game_days = AS3_INT(any_to_num(List_get(param1, 13)));
-	self->stat_lost = AS3_INT(any_to_num(List_get(param1, 14)));
-	self->stat_won = AS3_INT(any_to_num(List_get(param1, 15)));
+	LevAchievements_set_stat_gems(self, AS3_INT(List_getNum(param1, 0)));
+	LevAchievements_set_stat_giant_gems(self, AS3_INT(List_getNum(param1, 1)));
+	LevAchievements_set_stat_postboxes(self, AS3_INT(List_getNum(param1, 2)));
+	LevAchievements_set_stat_codex_items(self, AS3_INT(List_getNum(param1, 3)));
+	self->m_stat_best_gems = AS3_INT(List_getNum(param1, 4));
+	self->m_stat_heal_session = AS3_INT(List_getNum(param1, 5));
+	self->m_stat_chain_hits = AS3_INT(List_getNum(param1, 6));
+	self->m_stat_air_time = List_getNum(param1, 7);
+	self->m_stat_race_time = List_getNum(param1, 8);
+	self->stat_total_hits = AS3_INT(List_getNum(param1, 9));
+	self->stat_total_damage = AS3_INT(List_getNum(param1, 10));
+	self->stat_total_deaths = AS3_INT(List_getNum(param1, 11));
+	self->stat_total_healed = AS3_INT(List_getNum(param1, 12));
+	self->stat_game_days = AS3_INT(List_getNum(param1, 13));
+	self->stat_lost = AS3_INT(List_getNum(param1, 14));
+	self->stat_won = AS3_INT(List_getNum(param1, 15));
 	self->RanThroughTheLevelQuickly = any_to_bool(List_get(param1, 16));
 	self->StayedAirbourne = any_to_bool(List_get(param1, 17));
 	self->DamagePerSecond = any_to_bool(List_get(param1, 18));
@@ -375,9 +376,9 @@ const char *LevAchievements_generateKey(LevAchievements *self)
 	int32_t _loc9_ = 0;
 	As3List *_loc10_ = NULL;
 	int32_t _loc11_ = 0;
-	Any _t1;
-	Any _t2;
-	Any _t3;
+	Number _t1;
+	Number _t2;
+	Number _t3;
 	uint32_t _i4;
 	As3List *_l4;
 	AS3_SELF(self);
@@ -387,8 +388,8 @@ const char *LevAchievements_generateKey(LevAchievements *self)
 	_loc14_ = 0;
 	_loc15_ = 0;
 	_loc16_ = 0;
-	_loc1_ = (_t1 = any_num((int32_t)((LevAchievements_get_stat_gems(self) >= 660))), _t2 = any_num((int32_t)((LevAchievements_get_stat_codex_items(self) >= 55))), _t3 = any_num(AS3_INT(any_to_num(List_get(self->portal_data, 5)))), LIST(_t1, _t2, _t3, any_num((int32_t)(LevAchievements_get_stat_everything_done(self)))));
-	_loc2_ = Date_new(any_obj(NULL), NAN, 1, 0, 0, 0, 0);
+	_loc1_ = (_t1 = (int32_t)((LevAchievements_get_stat_gems(self) >= 660)), _t2 = (int32_t)((LevAchievements_get_stat_codex_items(self) >= 55)), _t3 = AS3_INT(List_getNum(self->portal_data, 5)), LIST_NUMS(_t1, _t2, _t3, (int32_t)(LevAchievements_get_stat_everything_done(self))));
+	_loc2_ = Date_new(ANY_UNDEF, ANY_UNDEF, 1, 0, 0, 0, 0);
 	_loc3_ = Date_toDateString((Date *)_loc2_);
 	_loc4_ = com_gsolo_encryption_MD5_new();
 	_loc5_ = "";
@@ -415,17 +416,17 @@ const char *LevAchievements_generateKey(LevAchievements *self)
 	List_set(_loc8_, 24, List_get(_loc7_, 3));
 	List_set(_loc8_, 25, List_get(_loc7_, 4));
 	_loc9_ = 0;
-	_loc10_ = LIST(any_num(0), any_num(1), any_num(8), any_num(9), any_num(16), any_num(17), any_num(24), any_num(25));
+	_loc10_ = LIST_NUMS(0, 1, 8, 9, 16, 17, 24, 25);
 	_loc6_ = 0;
 	while (_loc6_ <= 3) {
 		_loc13_ = any_coerce_str(List_getN(_loc1_, _loc6_));
 		_loc14_ = AS3_INT(any_to_num(any_add(List_getN(_loc8_, (_loc6_ * 8)), List_getN(_loc8_, ((_loc6_ * 8) + 1)))));
 		_loc15_ = (int32_t)(uint32_t)(((int64_t)_loc14_ + _loc9_));
 		while (true) {
-			for (_l4 = _loc10_, _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+			for (_l4 = list_values(_loc10_), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 				if (!list_has_item(_l4, _i4))
 					continue;
-				_loc16_ = AS3_INT(any_to_num(List_get(_l4, _i4)));
+				_loc16_ = AS3_INT(List_getNum(_l4, _i4));
 				if (_loc15_ == _loc16_) {
 					_loc15_++;
 				}
@@ -569,7 +570,7 @@ void LevAchievements_onMedalUnlocked(LevAchievements *self, NewgroundsAPIEvent *
 	AS3_SELF(self);
 	_loc2_ = 0;
 	_loc3_ = NULL;
-	for (_l1 = self->m_portal_titles, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(self->m_portal_titles), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));

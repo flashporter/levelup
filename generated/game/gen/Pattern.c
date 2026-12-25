@@ -8,6 +8,7 @@ const As3Class Pattern_class = {
 	"Pattern", NULL, (void *(*)(void))Pattern_new,
 	.gcRefs = Pattern_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "_ModPlayer::Pattern",
 };
 
 Pattern *Pattern_new(void)

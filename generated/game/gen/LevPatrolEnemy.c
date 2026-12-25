@@ -36,6 +36,7 @@ const As3Class LevPatrolEnemy_class = {
 	.gvt = &LevPatrolEnemy_gvt,
 	.gcRefs = LevPatrolEnemy_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.enemies::LevPatrolEnemy",
 };
 
 LevPatrolEnemy *LevPatrolEnemy_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7, uint32_t param8)

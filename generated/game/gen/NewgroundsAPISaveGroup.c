@@ -38,6 +38,7 @@ const As3Class NewgroundsAPISaveGroup_class = {
 	"NewgroundsAPISaveGroup", NULL, NULL,
 	.gcRefs = NewgroundsAPISaveGroup_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.newgrounds::NewgroundsAPISaveGroup",
 };
 
 NewgroundsAPISaveGroup *NewgroundsAPISaveGroup_new(uint32_t param1, const char *param2, uint32_t param3)

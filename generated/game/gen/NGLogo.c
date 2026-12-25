@@ -9,25 +9,37 @@ static const Number _table2[37] = {
 
 static const GameVT NGLogo_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)MovieClip_sigOf,
+	.DisplayObject_dropPictures = (void *)MovieClip_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -45,28 +57,40 @@ static const As3GcRef NGLogo_gcRefs[] = {
 	{(uint16_t)offsetof(NGLogo, _parent), 0},
 	{(uint16_t)offsetof(NGLogo, loadedBy), 0},
 	{(uint16_t)offsetof(NGLogo, blendMode), 0},
-	{(uint16_t)offsetof(NGLogo, filters), 0},
+	{(uint16_t)offsetof(NGLogo, ownFilters), 0},
 	{(uint16_t)offsetof(NGLogo, scrollRect), 0},
 	{(uint16_t)offsetof(NGLogo, opaqueBackground), 1},
 	{(uint16_t)offsetof(NGLogo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NGLogo, scale9Grid), 0},
 	{(uint16_t)offsetof(NGLogo, _clipBd), 0},
 	{(uint16_t)offsetof(NGLogo, _filterBd), 0},
+	{(uint16_t)offsetof(NGLogo, _filterSrcBd), 0},
+	{(uint16_t)offsetof(NGLogo, _filterLocBd), 0},
 	{(uint16_t)offsetof(NGLogo, _cacheBd), 0},
 	{(uint16_t)offsetof(NGLogo, _ct), 0},
+	{(uint16_t)offsetof(NGLogo, _hitBox), 0},
+	{(uint16_t)offsetof(NGLogo, holder), 0},
 	{(uint16_t)offsetof(NGLogo, focusRect), 1},
 	{(uint16_t)offsetof(NGLogo, contextMenu), 1},
+	{(uint16_t)offsetof(NGLogo, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(NGLogo, _children), 0},
+	{(uint16_t)offsetof(NGLogo, _outline), 0},
+	{(uint16_t)offsetof(NGLogo, _still), 0},
 	{(uint16_t)offsetof(NGLogo, hitArea), 0},
-	{(uint16_t)offsetof(NGLogo, soundTransform), 1},
+	{(uint16_t)offsetof(NGLogo, _soundTransform), 0},
 	{(uint16_t)offsetof(NGLogo, _graphics), 0},
+	{(uint16_t)offsetof(NGLogo, _dropTarget), 0},
 	{(uint16_t)offsetof(NGLogo, _swfShow), 1},
 	{(uint16_t)offsetof(NGLogo, _swfDraw), 1},
 	{(uint16_t)offsetof(NGLogo, _labelNames), 0},
 	{(uint16_t)offsetof(NGLogo, _labelFrames), 0},
+	{(uint16_t)offsetof(NGLogo, _labelNow), 0},
 	{(uint16_t)offsetof(NGLogo, _scripts), 1},
-	{(uint16_t)offsetof(NGLogo, currentScene), 1},
-	{(uint16_t)offsetof(NGLogo, scenes), 0},
+	{(uint16_t)offsetof(NGLogo, _sceneNames), 0},
+	{(uint16_t)offsetof(NGLogo, _swfDrop), 1},
+	{(uint16_t)offsetof(NGLogo, _swfStream), 0},
+	{(uint16_t)offsetof(NGLogo, _scenes), 0},
+	{(uint16_t)offsetof(NGLogo, _sceneFrom), 0},
 	{(uint16_t)offsetof(NGLogo, logo), 0},
 	{(uint16_t)offsetof(NGLogo, sound), 0},
 	{(uint16_t)offsetof(NGLogo, sound_channel), 0},
@@ -79,7 +103,8 @@ const As3Class NGLogo_class = {
 	"NGLogo", &MovieClip_class, (void *(*)(void))NGLogo_new,
 	.gvt = &NGLogo_gvt,
 	.gcRefs = NGLogo_gcRefs,
-	.gcRefCount = 38,
+	.gcRefCount = 50,
+	.qualified = "com.titch.LevelUp.data::NGLogo",
 };
 
 NGLogo *NGLogo_new(void)
@@ -119,10 +144,10 @@ void NGLogo_ctor(NGLogo *self)
 	_loc3_ = 0;
 	_loc4_ = NULL;
 	Sound_play((Sound *)self->sound_channel, 0, 0, NULL);
-	self->x = 64;
-	self->y = 24;
+	as3_shown_num(&self->x, offsetof(NGLogo, x), 64);
+	as3_shown_num(&self->y, offsetof(NGLogo, y), 24);
 	_t1 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(NGLogo *, _t1), AS3_NN(NGLogo *, _t1)->m_logo, AS3_AS(any_to_inst(as3_newv(self->logo, 0, NULL)), Bitmap));
-	AS3_NN(Bitmap *, self->m_logo)->x += 16;
+	as3_shown_num(&AS3_NN(Bitmap *, self->m_logo)->x, offsetof(Bitmap, x), (AS3_NN(Bitmap *, self->m_logo)->x + 16));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->m_logo);
 	SUPER(MovieClip_ctor((MovieClip *)self));
 	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(NGLogo *, _t2), AS3_NN(NGLogo *, _t2)->m_fading_blocks, List_new());
@@ -138,8 +163,8 @@ void NGLogo_ctor(NGLogo *self)
 			_loc3_++;
 		}
 		_loc4_ = Sprite_new();
-		_t4 = _loc4_, AS3_NN(Sprite *, _t4)->y = ((Number)(AS3_INT(((Number)_loc1_ / 6))) * 32);
-		AS3_NN(Sprite *, _loc4_)->x = (as3_mod(_loc1_, 6) * 32);
+		_t4 = _loc4_, as3_shown_num(&AS3_NN(Sprite *, _t4)->y, offsetof(Sprite, y), ((Number)(AS3_INT(((Number)_loc1_ / 6))) * 32));
+		as3_shown_num(&AS3_NN(Sprite *, _loc4_)->x, offsetof(Sprite, x), (as3_mod(_loc1_, 6) * 32));
 		Graphics_lineStyle((Graphics *)(Sprite_get_graphics(_loc4_)), 0, 0, 0, false, "normal", NULL, NULL, 3);
 		if (_loc2_) {
 			Graphics_beginFill((Graphics *)(Sprite_get_graphics(_loc4_)), 16777215, 1);
@@ -177,22 +202,22 @@ void NGLogo_update(NGLogo *self, Event *param1)
 		DisplayObjectContainer_removeChild((DisplayObjectContainer *)(DisplayObject_get_parent((DisplayObject *)self)), (DisplayObject *)self);
 		return;
 	}
-	for (_l1 = self->m_fading_blocks, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(self->m_fading_blocks), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = AS3_INT(any_to_num(List_get(_l1, _i1)));
+		_loc2_ = AS3_INT(List_getNum(_l1, _i1));
 		_loc4_ = ((Sprite *)any_cast(List_get(self->m_blocks, _loc2_), &Sprite_class));
-		if (AS3_NN(Sprite *, _loc4_)->alpha > 0) {
-			AS3_NN(Sprite *, _loc4_)->alpha -= 0.05;
+		if (DisplayObject_get_alpha((DisplayObject *)_loc4_) > 0) {
+			DisplayObject_set_alpha((DisplayObject *)_loc4_, (DisplayObject_get_alpha((DisplayObject *)_loc4_) - 0.05));
 		}
 	}
 	while ((self->m_blocks_left > 0) && (self->m_delay <= 0)) {
 		_loc5_ = false;
 		_loc3_ = AS3_INT(any_to_num(List_getU(self->f_blocks, List_length(AS3_NN(As3List *, self->m_fading_blocks)))));
-		for (_l2 = self->m_fading_blocks, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		for (_l2 = list_values(self->m_fading_blocks), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
-			_loc2_ = AS3_INT(any_to_num(List_get(_l2, _i2)));
+			_loc2_ = AS3_INT(List_getNum(_l2, _i2));
 			if (_loc3_ == _loc2_) {
 				_loc5_ = true;
 			}

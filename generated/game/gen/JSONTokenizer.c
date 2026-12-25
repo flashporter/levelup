@@ -10,6 +10,7 @@ const As3Class JSONTokenizer_class = {
 	"JSONTokenizer", NULL, NULL,
 	.gcRefs = JSONTokenizer_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "com.adobe.serialization.json::JSONTokenizer",
 };
 
 JSONTokenizer *JSONTokenizer_new(const char *param1)

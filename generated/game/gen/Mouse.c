@@ -10,6 +10,7 @@ const As3Class Mouse_class = {
 	"Mouse", NULL, (void *(*)(void))Mouse_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.ui::Mouse",
 };
 
 Mouse *Mouse_new(void)

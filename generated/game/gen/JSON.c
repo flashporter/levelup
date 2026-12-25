@@ -50,9 +50,14 @@ Any JSON_walk(Any holder, const char *key, Any reviver)
 	Any v = ANY_UNDEF;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	value = dyn_index_in(&JSON_class, holder, any_str(key));
 	if (!any_is_null(value) && as3_streq(any_typeof(value), "object")) {
-		for (_l1 = any_keys(value), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = value, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			k = any_coerce_str(List_get(_l1, _i1));
 			v = JSON_walk(value, k, reviver);
 			if (any_strict_eq(v, ANY_UNDEF)) {
@@ -186,6 +191,8 @@ Any JSON_writeObject(Any value, Any fn, As3List *keys, const char *indent, const
 	As3List *_l9;
 	uint32_t _i10;
 	As3List *_l10;
+	Any _o10;
+	uint32_t _d10;
 	inner = AS3_CAT(gap, indent);
 	parts = List_new();
 	if (as3_is(any_to_inst(value), &As3List_class)) {
@@ -207,7 +214,7 @@ Any JSON_writeObject(Any value, Any fn, As3List *keys, const char *indent, const
 		/* an object of a class: its public variables (the base class's first) and getters, then its dynamic */
 		/* properties, as Flash writes them (Ruffle's json_stringify_order test; T_JsonClass). for-in alone */
 		/* gives only the dynamic properties: a game's save object came out as {} */
-		className = any_className(value);
+		className = any_qualifiedClassName(value);
 		/* Point and Rectangle have no reflection table here (they came out as {}): their variables, then their */
 		/* getters (T_JsonPoint) */
 		if (as3_streq(className, "flash.geom::Point") || as3_streq(className, "Point")) {
@@ -229,7 +236,10 @@ Any JSON_writeObject(Any value, Any fn, As3List *keys, const char *indent, const
 				List_push(AS3_NN(As3List *, names), any_str(as3_String(Xml_attr(g, "name"))));
 			}
 		}
-		for (_l10 = any_keys(value), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+		for (_o10 = value, _d10 = as3_dictDeletes, _l10 = any_keys(_o10), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+			if (any_key_gone(_o10, _l10, _i10, _d10)) {
+				continue;
+			}
 			k = any_coerce_str(List_get(_l10, _i10));
 			List_push(AS3_NN(As3List *, names), any_str(k));
 		}

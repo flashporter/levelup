@@ -37,6 +37,7 @@ const As3Class LevSprite_class = {
 	.gvt = &LevSprite_gvt,
 	.gcRefs = LevSprite_gcRefs,
 	.gcRefCount = 16,
+	.qualified = "com.titch.LevelUp::LevSprite",
 };
 
 LevSprite *LevSprite_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7, uint32_t param8)

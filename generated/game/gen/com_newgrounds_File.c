@@ -11,6 +11,7 @@ const As3Class com_newgrounds_File_class = {
 	"File", NULL, NULL,
 	.gcRefs = com_newgrounds_File_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.newgrounds::File",
 };
 
 com_newgrounds_File *com_newgrounds_File_new(const char *param1, As3Bytes *param2, const char *param3, const char *param4)

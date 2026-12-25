@@ -380,7 +380,7 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 	Number _loc3_ = NAN;
 	As3List *_t1;
 	int32_t _t2;
-	Sample *_t3;
+	_ModPlayer_Sample *_t3;
 	As3List *_t4;
 	int32_t _t5;
 	uint32_t _t6;
@@ -468,7 +468,7 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 		if (_loc10_ > 7) {
 			_loc10_ -= 16;
 		}
-		_t1 = self->smp, _t2 = _loc8_, _t3 = Sample_new(), List_set(_t1, _t2, any_obj(_t3));
+		_t1 = self->smp, _t2 = _loc8_, _t3 = _ModPlayer_Sample_new(), List_set(_t1, _t2, any_obj(_t3));
 		dyn_set_site(&_dx5, NULL, List_get(self->smp, _loc8_), "length", _loc9_);
 		dyn_set_site(&_dx6, NULL, List_get(self->smp, _loc8_), "fine", any_num(_loc10_));
 		dyn_set_site(&_dx7, NULL, List_get(self->smp, _loc8_), "volume", any_num(_loc11_));
@@ -484,7 +484,7 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 	_loc7_ = 0;
 	while (_loc7_ < 128) {
 		_loc8_ = _loc7_++;
-		_t4 = self->order, _t5 = _loc8_, _t6 = As3Bytes_readUnsignedByte(param1), List_set(_t4, _t5, any_num(_t6));
+		_t4 = self->order, _t5 = _loc8_, _t6 = As3Bytes_readUnsignedByte(param1), List_setNum(_t4, _t5, (Number)(_t6));
 	}
 	if (_loc2_ != 15) {
 		As3Bytes_readInt(param1);
@@ -539,9 +539,9 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 					_loc23_ = 672;
 					while (_loc23_ < 756) {
 						_loc24_ = _loc23_++;
-						if (Math_abs((Number)((_t19 = _loc19_, ((int64_t)_t19 - (AS3_INT(any_to_num(List_get(_loc5_, _loc24_)))))))) < _loc22_) {
+						if (Math_abs((Number)((_t19 = _loc19_, ((int64_t)_t19 - (AS3_INT(List_getNum(_loc5_, _loc24_))))))) < _loc22_) {
 							_loc21_ = _loc24_;
-							_loc22_ = AS3_INT(Math_abs((Number)((_t20 = _loc19_, ((int64_t)_t20 - (AS3_INT(any_to_num(List_get(_loc5_, _loc24_)))))))));
+							_loc22_ = AS3_INT(Math_abs((Number)((_t20 = _loc19_, ((int64_t)_t20 - (AS3_INT(List_getNum(_loc5_, _loc24_))))))));
 						}
 					}
 				}
@@ -595,7 +595,7 @@ void ModPlayer_genWaveform(ModPlayer *self, Any param1)
 	_loc3_ = 0;
 	_loc4_ = 0;
 	self->corder = 0;
-	self->cpat = AS3_INT(any_to_num(List_get(self->order, self->corder)));
+	self->cpat = AS3_INT(List_getNum(self->order, self->corder));
 	AS3_STORE_FIELD(Pattern *, self, self->cpattern, AS3_ITEM_TO(Pattern *, List_get(self->pat, self->cpat), List_getObj(self->pat, self->cpat), &Pattern_class));
 	AS3_STORE_FIELD(As3List *, self, self->states, List_new());
 	self->rowspermin = 500;
@@ -706,7 +706,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 						if ((self->corder = (int32_t)(uint32_t)(((int64_t)self->corder + 1))) == self->songlength) {
 							break;
 						}
-						self->cpat = AS3_INT(any_to_num(List_get(self->order, self->corder)));
+						self->cpat = AS3_INT(List_getNum(self->order, self->corder));
 						AS3_STORE_FIELD(Pattern *, self, self->cpattern, AS3_ITEM_TO(Pattern *, List_get(self->pat, self->cpat), List_getObj(self->pat, self->cpat), &Pattern_class));
 						self->breakpatonrow = false;
 						self->delaypattern = 0;
@@ -733,14 +733,14 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 				AS3_NN(ChanState *, _loc3_)->vibrato = ((AS3_NN(Note *, _loc9_)->command == 4) || (AS3_NN(Note *, _loc9_)->command == 6));
 				AS3_NN(ChanState *, _loc3_)->tremolo = false;
 				if (AS3_NN(Note *, _loc9_)->sample != NULL) {
-					AS3_STORE_FIELD(Sample *, AS3_NN(ChanState *, _loc3_), AS3_NN(ChanState *, _loc3_)->csmp, AS3_NN(Note *, _loc9_)->sample);
-					_t2 = _loc3_, AS3_NN(ChanState *, _t2)->cvolume = (AS3_NN(ChanState *, _loc3_)->rvolume = AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->volume);
-					AS3_NN(ChanState *, _loc3_)->cslength = ((int32_t)((uint32_t)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->length) << (16 & 31)));
+					AS3_STORE_FIELD(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_), AS3_NN(ChanState *, _loc3_)->csmp, AS3_NN(Note *, _loc9_)->sample);
+					_t2 = _loc3_, AS3_NN(ChanState *, _t2)->cvolume = (AS3_NN(ChanState *, _loc3_)->rvolume = AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->volume);
+					AS3_NN(ChanState *, _loc3_)->cslength = ((int32_t)((uint32_t)(AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->length) << (16 & 31)));
 					AS3_NN(ChanState *, _loc3_)->cslooplen = AS3_NN(ChanState *, _loc3_)->cslength;
 				}
 				if ((AS3_NN(Note *, _loc9_)->period != 0) && (((AS3_NN(ChanState *, _loc3_)->csmp != NULL) && !(AS3_NN(ChanState *, _loc3_)->slidetonote)))) {
 					if (AS3_NN(Note *, _loc9_)->peridx != (-1)) {
-						_t3 = _loc3_, AS3_NN(ChanState *, _t3)->cperiod = AS3_INT(any_to_num(List_getN(self->periods, (AS3_NN(Note *, _loc9_)->peridx + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)))));
+						_t3 = _loc3_, AS3_NN(ChanState *, _t3)->cperiod = AS3_INT(any_to_num(List_getN(self->periods, (AS3_NN(Note *, _loc9_)->peridx + ((Number)(AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)))));
 					} else {
 						AS3_NN(ChanState *, _loc3_)->cperiod = AS3_NN(Note *, _loc9_)->period;
 					}
@@ -786,7 +786,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 							AS3_NN(ChanState *, _loc3_)->slideperiodval = AS3_INT(any_to_num(_loc12_));
 						}
 						if (AS3_NN(Note *, _loc9_)->period != 0) {
-							_t5 = _loc3_, AS3_NN(ChanState *, _t5)->slidetonotetarget = ((AS3_NN(Note *, _loc9_)->peridx == 1) ? AS3_NN(Note *, _loc9_)->period : AS3_INT(any_to_num(List_getN(self->periods, (AS3_NN(Note *, _loc9_)->peridx + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84))))));
+							_t5 = _loc3_, AS3_NN(ChanState *, _t5)->slidetonotetarget = ((AS3_NN(Note *, _loc9_)->peridx == 1) ? AS3_NN(Note *, _loc9_)->period : AS3_INT(any_to_num(List_getN(self->periods, (AS3_NN(Note *, _loc9_)->peridx + ((Number)(AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84))))));
 							if ((AS3_NN(ChanState *, _loc3_)->cperiod > AS3_NN(Note *, _loc9_)->period) && (AS3_NN(ChanState *, _loc3_)->slideperiodval > 0)) {
 								AS3_NN(ChanState *, _loc3_)->slideperiodval = AS3_INT((-(Number)(AS3_NN(ChanState *, _loc3_)->slideperiodval)));
 							} else if ((AS3_NN(ChanState *, _loc3_)->cperiod < AS3_NN(Note *, _loc9_)->period) && (AS3_NN(ChanState *, _loc3_)->slideperiodval < 0)) {
@@ -835,8 +835,8 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 					case 9:
 						if (!any_eq(_loc12_, any_num(0))) {
 							_loc12_ = any_num(((int32_t)((uint32_t)(AS3_INT(any_to_num(_loc12_))) << (8 & 31))));
-							if (any_to_num(_loc12_) >= AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->length) {
-								_loc12_ = any_num(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->length);
+							if (any_to_num(_loc12_) >= AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->length) {
+								_loc12_ = any_num(AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->length);
 							}
 							AS3_NN(ChanState *, _loc3_)->csp = ((int32_t)((uint32_t)(AS3_INT(any_to_num(_loc12_))) << (16 & 31)));
 						}
@@ -847,7 +847,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 							if (_t6 = self->corder, (_t6 >= (int32_t)(List_length(AS3_NN(As3List *, self->order))))) {
 								self->corder = (int32_t)(uint32_t)(((int64_t)(int32_t)(List_length(AS3_NN(As3List *, self->order))) - 1));
 								self->crow = 63;
-								self->cpat = AS3_INT(any_to_num(List_get(self->order, self->corder)));
+								self->cpat = AS3_INT(List_getNum(self->order, self->corder));
 								AS3_STORE_FIELD(Pattern *, self, self->cpattern, AS3_ITEM_TO(Pattern *, List_get(self->pat, self->cpat), List_getObj(self->pat, self->cpat), &Pattern_class));
 							} else {
 								self->crow = 0;
@@ -992,7 +992,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 				if (self->rowtick > 0) {
 					if (AS3_NN(ChanState *, _loc3_)->cutsample && (AS3_NN(ChanState *, _loc3_)->cutsampleticks <= self->rowtick)) {
 						_t13 = _loc3_, AS3_NN(ChanState *, _t13)->cvolume = (AS3_NN(ChanState *, _loc3_)->rvolume = 0);
-						AS3_STORE_FIELD(Sample *, AS3_NN(ChanState *, _loc3_), AS3_NN(ChanState *, _loc3_)->csmp, NULL);
+						AS3_STORE_FIELD(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_), AS3_NN(ChanState *, _loc3_)->csmp, NULL);
 						AS3_NN(ChanState *, _loc3_)->cutsample = false;
 					}
 					if (AS3_NN(ChanState *, _loc3_)->delaynote && (AS3_NN(ChanState *, _loc3_)->delaynoteticks <= self->rowtick)) {
@@ -1002,7 +1002,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 					if (AS3_NN(ChanState *, _loc3_)->retriggersample) {
 						if (((_t14 = _loc3_, AS3_NN(ChanState *, _t14)->retriggersamplectr = (int32_t)(uint32_t)(((int64_t)(AS3_NN(ChanState *, _loc3_)->retriggersamplectr) + 1)))) == AS3_NN(ChanState *, _loc3_)->retriggersampleticks) {
 							AS3_NN(ChanState *, _loc3_)->csp = 0;
-							AS3_NN(ChanState *, _loc3_)->cslength = ((int32_t)((uint32_t)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->length) << (16 & 31)));
+							AS3_NN(ChanState *, _loc3_)->cslength = ((int32_t)((uint32_t)(AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->length) << (16 & 31)));
 							AS3_NN(ChanState *, _loc3_)->cslooplen = AS3_NN(ChanState *, _loc3_)->cslength;
 							AS3_NN(ChanState *, _loc3_)->retriggersamplectr = 0;
 						}
@@ -1039,24 +1039,24 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 				}
 				if (AS3_NN(ChanState *, _loc3_)->arpeggio) {
 					if (AS3_NN(ChanState *, _loc3_)->arpeggiotick == 0) {
-						_loc10_ = AS3_INT(any_to_num(List_getN(self->periods, (AS3_NN(ChanState *, _loc3_)->arpeggionote + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)))));
+						_loc10_ = AS3_INT(any_to_num(List_getN(self->periods, (AS3_NN(ChanState *, _loc3_)->arpeggionote + ((Number)(AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)))));
 						_loc11_ = ((Number)7159090.5 / (((Number)_loc10_ * 2)));
 						_t17 = _loc3_, AS3_NN(ChanState *, _t17)->cspinc = AS3_INT((((Number)_loc11_ / 44100) * 65536));
 						++AS3_NN(ChanState *, _loc3_)->arpeggiotick;
 					} else if (AS3_NN(ChanState *, _loc3_)->arpeggiotick == 1) {
-						_loc10_ = AS3_INT(any_to_num(List_getN(self->periods, ((AS3_NN(ChanState *, _loc3_)->arpeggionote + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)) + AS3_NN(ChanState *, _loc3_)->arpeggiosemi1))));
+						_loc10_ = AS3_INT(any_to_num(List_getN(self->periods, ((AS3_NN(ChanState *, _loc3_)->arpeggionote + ((Number)(AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)) + AS3_NN(ChanState *, _loc3_)->arpeggiosemi1))));
 						_loc11_ = ((Number)7159090.5 / (((Number)_loc10_ * 2)));
 						_t18 = _loc3_, AS3_NN(ChanState *, _t18)->cspinc = AS3_INT((((Number)_loc11_ / 44100) * 65536));
 						++AS3_NN(ChanState *, _loc3_)->arpeggiotick;
 					} else if (AS3_NN(ChanState *, _loc3_)->arpeggiotick == 2) {
-						_loc10_ = AS3_INT(any_to_num(List_getN(self->periods, ((AS3_NN(ChanState *, _loc3_)->arpeggionote + ((Number)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)) + AS3_NN(ChanState *, _loc3_)->arpeggiosemi2))));
+						_loc10_ = AS3_INT(any_to_num(List_getN(self->periods, ((AS3_NN(ChanState *, _loc3_)->arpeggionote + ((Number)(AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->fine) * 84)) + AS3_NN(ChanState *, _loc3_)->arpeggiosemi2))));
 						_loc11_ = ((Number)7159090.5 / (((Number)_loc10_ * 2)));
 						_t19 = _loc3_, AS3_NN(ChanState *, _t19)->cspinc = AS3_INT((((Number)_loc11_ / 44100) * 65536));
 						AS3_NN(ChanState *, _loc3_)->arpeggiotick = 0;
 					}
 				}
 				if (AS3_NN(ChanState *, _loc3_)->vibrato) {
-					_loc10_ = AS3_SAR(AS3_INT((_t20 = AS3_NN(ChanState *, _loc3_)->vibratodepth, ((Number)_t20 * (AS3_INT(any_to_num(List_get(self->sinewave, (AS3_NN(ChanState *, _loc3_)->vibratopos & 0x3F)))))))), 7);
+					_loc10_ = AS3_SAR(AS3_INT((_t20 = AS3_NN(ChanState *, _loc3_)->vibratodepth, ((Number)_t20 * (AS3_INT(List_getNum(self->sinewave, (AS3_NN(ChanState *, _loc3_)->vibratopos & 0x3F))))))), 7);
 					_loc11_ = ((Number)7159090.5 / (((Number)(((int64_t)(AS3_NN(ChanState *, _loc3_)->cperiod) + _loc10_)) * 2)));
 					_t21 = _loc3_, AS3_NN(ChanState *, _t21)->cspinc = AS3_INT((((Number)_loc11_ / 44100) * 65536));
 					if (self->rowtick > 0) {
@@ -1064,7 +1064,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 					}
 				}
 				if (AS3_NN(ChanState *, _loc3_)->tremolo) {
-					_loc10_ = AS3_SAR(AS3_INT((_t22 = AS3_NN(ChanState *, _loc3_)->tremolodepth, ((Number)_t22 * (AS3_INT(any_to_num(List_get(self->sinewave, (AS3_NN(ChanState *, _loc3_)->tremolopos & 0x3F)))))))), 6);
+					_loc10_ = AS3_SAR(AS3_INT((_t22 = AS3_NN(ChanState *, _loc3_)->tremolodepth, ((Number)_t22 * (AS3_INT(List_getNum(self->sinewave, (AS3_NN(ChanState *, _loc3_)->tremolopos & 0x3F))))))), 6);
 					AS3_NN(ChanState *, _loc3_)->rvolume = (int32_t)(uint32_t)(((int64_t)(AS3_NN(ChanState *, _loc3_)->cvolume) + _loc10_));
 					if (AS3_NN(ChanState *, _loc3_)->rvolume < 0) {
 						AS3_NN(ChanState *, _loc3_)->rvolume = 0;
@@ -1078,15 +1078,15 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 			}
 			if (!(((AS3_NN(ChanState *, _loc3_)->csmp == NULL) || (AS3_NN(ChanState *, _loc3_)->rvolume == 0)))) {
 				if (!(AS3_NN(ChanState *, _loc3_)->delaynote)) {
-					_loc5_ += ((Number)(AS3_INT(any_to_num(List_get(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->wave, AS3_SAR(AS3_NN(ChanState *, _loc3_)->csp, 16))))) * (AS3_NN(ChanState *, _loc3_)->rvolume));
+					_loc5_ += ((Number)(AS3_INT(List_getNum(AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->wave, AS3_SAR(AS3_NN(ChanState *, _loc3_)->csp, 16)))) * (AS3_NN(ChanState *, _loc3_)->rvolume));
 				}
 				AS3_NN(ChanState *, _loc3_)->csp += AS3_NN(ChanState *, _loc3_)->cspinc;
 				if (AS3_NN(ChanState *, _loc3_)->csp >= AS3_NN(ChanState *, _loc3_)->cslooplen) {
-					if (AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->looplen < 2) {
-						AS3_STORE_FIELD(Sample *, AS3_NN(ChanState *, _loc3_), AS3_NN(ChanState *, _loc3_)->csmp, NULL);
+					if (AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->looplen < 2) {
+						AS3_STORE_FIELD(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_), AS3_NN(ChanState *, _loc3_)->csmp, NULL);
 					} else {
-						AS3_NN(ChanState *, _loc3_)->csp = ((int32_t)((uint32_t)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->loopstart) << (16 & 31)));
-						AS3_NN(ChanState *, _loc3_)->cslooplen = (int32_t)(uint32_t)(((int64_t)(AS3_NN(ChanState *, _loc3_)->csp) + (((int32_t)((uint32_t)(AS3_NN(Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->looplen) << (16 & 31))))));
+						AS3_NN(ChanState *, _loc3_)->csp = ((int32_t)((uint32_t)(AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->loopstart) << (16 & 31)));
+						AS3_NN(ChanState *, _loc3_)->cslooplen = (int32_t)(uint32_t)(((int64_t)(AS3_NN(ChanState *, _loc3_)->csp) + (((int32_t)((uint32_t)(AS3_NN(_ModPlayer_Sample *, AS3_NN(ChanState *, _loc3_)->csmp)->looplen) << (16 & 31))))));
 					}
 				}
 			}

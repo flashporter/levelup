@@ -5,6 +5,7 @@ const As3Class pkgfn_clearInterval_class = {
 	"pkgfn_clearInterval", NULL, (void *(*)(void))pkgfn_clearInterval_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.utils::pkgfn_clearInterval",
 };
 
 pkgfn_clearInterval *pkgfn_clearInterval_new(void)

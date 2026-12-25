@@ -40,6 +40,7 @@ const As3Class GathShotSpike_class = {
 	.gvt = &GathShotSpike_gvt,
 	.gcRefs = GathShotSpike_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.GatherUpDemo.hazards::GathShotSpike",
 };
 
 GathShotSpike *GathShotSpike_new(int32_t param1, int32_t param2, Number param3)

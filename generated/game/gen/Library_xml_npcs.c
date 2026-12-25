@@ -3,6 +3,7 @@
 
 const As3Class Library_xml_npcs_class = {
 	"Library_xml_npcs", &ByteArrayAsset_class, (void *(*)(void))Library_xml_npcs_new,
+	.qualified = "com.titch.LevelUp.data::Library_xml_npcs",
 };
 
 Library_xml_npcs *Library_xml_npcs_new(void)

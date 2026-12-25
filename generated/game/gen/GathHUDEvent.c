@@ -31,6 +31,7 @@ const As3Class GathHUDEvent_class = {
 	.gvt = &GathHUDEvent_gvt,
 	.gcRefs = GathHUDEvent_gcRefs,
 	.gcRefCount = 12,
+	.qualified = "com.titch.GatherUpDemo.gui::GathHUDEvent",
 };
 
 GathHUDEvent *GathHUDEvent_new(GathEventManager *param1)
@@ -106,7 +107,7 @@ void GathHUDEvent_setChoice(GathHUDEvent *self, As3List *param1)
 	_loc10_ = 0;
 	_loc3_ = 0;
 	_loc5_ = "";
-	for (_l1 = param1, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
@@ -126,7 +127,7 @@ void GathHUDEvent_setChoice(GathHUDEvent *self, As3List *param1)
 	_t2 = self, AS3_STORE_FIELD(GathHUDSprite *, AS3_NN(GathHUDEvent *, _t2), AS3_NN(GathHUDEvent *, _t2)->m_choice_bg, GathHUDSprite_new(NULL, _loc9_, _loc10_, false, false, AS3_UINT(_loc8_), AS3_UINT(_loc7_), 1711289207));
 	_t3 = self, AS3_STORE_FIELD(GathHUDText *, AS3_NN(GathHUDEvent *, _t3), AS3_NN(GathHUDEvent *, _t3)->m_choice_text, GathHUDText_new((Number)(((int64_t)_loc9_ + 2)), (Number)(((int64_t)_loc10_ + 2)), (uint32_t)(((int64_t)_loc8_ - _loc6_)), (uint32_t)(((int64_t)_loc7_ - _loc6_)), _loc5_, 16777215, "ProFont", 9, "left", 0, false));
 	_t4 = self, AS3_STORE_FIELD(GathHUDSprite *, AS3_NN(GathHUDEvent *, _t4), AS3_NN(GathHUDEvent *, _t4)->m_choice_pointer, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_pointer_)), (int32_t)(uint32_t)(((int64_t)_loc9_ - 15)), (int32_t)(uint32_t)(((int64_t)_loc10_ + 4)), true, false, 0, 0, 0));
-	FlxSprite_addAnimation((FlxSprite *)self->m_choice_pointer, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self->m_choice_pointer, "idle", LIST_NUMS(0, 1, 2, 1), 12, true);
 	FlxSprite_play((FlxSprite *)self->m_choice_pointer, "idle", false);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_choice_bg);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_choice_text);
@@ -254,8 +255,8 @@ void GathHUDEvent_open(GathHUDEvent *self, const char *param1, const char *param
 	_t2 = self, AS3_STORE_FIELD(GathHUDSprite *, AS3_NN(GathHUDEvent *, _t2), AS3_NN(GathHUDEvent *, _t2)->m_bg, GathHUDSprite_new(NULL, self->X, self->Y, false, false, AS3_UINT(self->WIDTH), AS3_UINT(self->HEIGHT), 2281714551u));
 	_t3 = self, AS3_STORE_FIELD(GathFaces *, AS3_NN(GathHUDEvent *, _t3), AS3_NN(GathHUDEvent *, _t3)->m_face_pic, GathFaces_new());
 	_t4 = self, AS3_STORE_FIELD(GathHUDSprite *, AS3_NN(GathHUDEvent *, _t4), AS3_NN(GathHUDEvent *, _t4)->m_next_indicator, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_x_icon)), (int32_t)(uint32_t)(((int64_t)((int64_t)self->X + self->WIDTH) - 16)), (int32_t)(uint32_t)(((int64_t)((int64_t)self->Y + self->HEIGHT) - 16)), true, false, 9, 15, 0));
-	FlxSprite_addAnimation((FlxSprite *)self->m_next_indicator, "idle", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self->m_next_indicator, "press", LIST(any_num(0), any_num(1), any_num(1), any_num(2), any_num(0), any_num(0), any_num(0), any_num(0)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self->m_next_indicator, "idle", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self->m_next_indicator, "press", LIST_NUMS(0, 1, 1, 2, 0, 0, 0, 0), 12, true);
 	self->visible = true;
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_bg);
 	GathHUDEvent_setDialog((GathHUDEvent *)self, param1, param2);

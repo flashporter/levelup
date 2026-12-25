@@ -10,6 +10,7 @@ const As3Class IllegalOperationError_class = {
 	"IllegalOperationError", &Error_class, NULL,
 	.gcRefs = IllegalOperationError_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "flash.errors::IllegalOperationError",
 };
 
 IllegalOperationError *IllegalOperationError_new(const char *message, int32_t id)

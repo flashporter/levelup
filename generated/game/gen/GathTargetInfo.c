@@ -24,6 +24,7 @@ const As3Class GathTargetInfo_class = {
 	.gvt = &GathTargetInfo_gvt,
 	.gcRefs = GathTargetInfo_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.titch.GatherUpDemo.gui::GathTargetInfo",
 };
 
 GathTargetInfo *GathTargetInfo_new(GathEnemy *param1)

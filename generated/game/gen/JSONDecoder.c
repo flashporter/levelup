@@ -10,6 +10,7 @@ const As3Class JSONDecoder_class = {
 	"JSONDecoder", NULL, NULL,
 	.gcRefs = JSONDecoder_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "com.adobe.serialization.json::JSONDecoder",
 };
 
 JSONDecoder *JSONDecoder_new(const char *param1)

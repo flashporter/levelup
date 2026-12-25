@@ -41,6 +41,7 @@ const As3Class GathTrigger_class = {
 	.gvt = &GathTrigger_gvt,
 	.gcRefs = GathTrigger_gcRefs,
 	.gcRefCount = 16,
+	.qualified = "com.titch.GatherUpDemo.entities::GathTrigger",
 };
 
 GathTrigger *GathTrigger_new(int32_t param1, int32_t param2, Number param3, const void *param4, int32_t param5, int32_t param6)

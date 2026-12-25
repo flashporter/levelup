@@ -24,6 +24,7 @@ const As3Class NewgroundsAPIError_class = {
 	"NewgroundsAPIError", NULL, NULL,
 	.gcRefs = NewgroundsAPIError_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "com.newgrounds::NewgroundsAPIError",
 };
 
 NewgroundsAPIError *NewgroundsAPIError_new(Any param1, const char *param2)
@@ -81,7 +82,7 @@ As3List *NewgroundsAPIError_init_names(void)
 		_loc4_ = 0;
 		while (_loc4_ < List_length(AS3_NN(As3List *, _loc3_))) {
 			_t1 = _loc3_, _t2 = _loc4_, _t3 = any_add(dyn_callv_site(&_dx4, &NewgroundsAPIError_class, dyn_callv_site(&_dx3, &NewgroundsAPIError_class, List_getU(_loc3_, _loc4_), "substr", 2, (Any[]){any_num(0), any_num(1)}), "toUpperCase", 0, NULL), dyn_callv_site(&_dx5, &NewgroundsAPIError_class, List_getU(_loc3_, _loc4_), "substr", 2, (Any[]){any_num(1), dyn_get_site(&_dx6, &NewgroundsAPIError_class, List_getU(_loc3_, _loc4_), "length")})), List_setU(_t1, _t2, _t3);
-			for (_l4 = NewgroundsAPIError_always_caps, _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+			for (_l4 = list_values(NewgroundsAPIError_always_caps), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 				if (!list_has_item(_l4, _i4))
 					continue;
 				_loc5_ = any_coerce_str(List_get(_l4, _i4));

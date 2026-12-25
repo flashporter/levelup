@@ -4,12 +4,16 @@
 static const GameVT LevCarryOverCode_gvt = {
 	.DisplayObject_contentRect = (void *)TextField_contentRect,
 	.DisplayObject_contentBox = (void *)TextField_contentBox,
+	.DisplayObject_solidRect = (void *)DisplayObject_solidRect,
 	.DisplayObject_renderContent = (void *)TextField_renderContent,
-	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.DisplayObject_sigOf = (void *)TextField_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)TextField_get_width,
 	.DisplayObject_set_width = (void *)TextField_set_width,
 	.DisplayObject_get_height = (void *)TextField_get_height,
@@ -17,11 +21,19 @@ static const GameVT LevCarryOverCode_gvt = {
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)TextField_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)TextField_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
+	.InteractiveObject_tabByItself = (void *)TextField_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -38,23 +50,30 @@ static const As3GcRef LevCarryOverCode_gcRefs[] = {
 	{(uint16_t)offsetof(LevCarryOverCode, _parent), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, loadedBy), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, blendMode), 0},
-	{(uint16_t)offsetof(LevCarryOverCode, filters), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, ownFilters), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, scrollRect), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, opaqueBackground), 1},
 	{(uint16_t)offsetof(LevCarryOverCode, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LevCarryOverCode, scale9Grid), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _clipBd), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _filterBd), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _filterSrcBd), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _filterLocBd), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _cacheBd), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _ct), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _hitBox), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, holder), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, focusRect), 1},
 	{(uint16_t)offsetof(LevCarryOverCode, contextMenu), 1},
+	{(uint16_t)offsetof(LevCarryOverCode, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, antiAliasType), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, gridFitType), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, type), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, restrict_), 0},
-	{(uint16_t)offsetof(LevCarryOverCode, styleSheet), 1},
 	{(uint16_t)offsetof(LevCarryOverCode, _text), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _sheet), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _html), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, _read), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _format), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _default), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _autoSize), 0},
@@ -68,7 +87,8 @@ const As3Class LevCarryOverCode_class = {
 	"LevCarryOverCode", &TextField_class, NULL,
 	.gvt = &LevCarryOverCode_gvt,
 	.gcRefs = LevCarryOverCode_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 40,
+	.qualified = "com.titch.LevelUp.backend::LevCarryOverCode",
 };
 
 LevCarryOverCode *LevCarryOverCode_new(const char *param1)
@@ -96,8 +116,8 @@ void LevCarryOverCode_ctor(LevCarryOverCode *self, const char *param1)
 	self->borderColor = 16777215;
 	V_DisplayObject_set_width((TextField *)self, 280);
 	V_DisplayObject_set_height((TextField *)self, 17);
-	self->x = 20;
-	self->y = 120;
+	as3_shown_num(&self->x, offsetof(LevCarryOverCode, x), 20);
+	as3_shown_num(&self->y, offsetof(LevCarryOverCode, y), 120);
 }
 
 bool LevCarryOverCode_inited;

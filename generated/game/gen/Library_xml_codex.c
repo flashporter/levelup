@@ -3,6 +3,7 @@
 
 const As3Class Library_xml_codex_class = {
 	"Library_xml_codex", &ByteArrayAsset_class, (void *(*)(void))Library_xml_codex_new,
+	.qualified = "com.titch.LevelUp.data::Library_xml_codex",
 };
 
 Library_xml_codex *Library_xml_codex_new(void)

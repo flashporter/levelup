@@ -78,25 +78,37 @@ bool Boot_skip_constructor = false;
 
 static const GameVT Boot_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)MovieClip_sigOf,
+	.DisplayObject_dropPictures = (void *)MovieClip_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -114,34 +126,47 @@ static const As3GcRef Boot_gcRefs[] = {
 	{(uint16_t)offsetof(Boot, _parent), 0},
 	{(uint16_t)offsetof(Boot, loadedBy), 0},
 	{(uint16_t)offsetof(Boot, blendMode), 0},
-	{(uint16_t)offsetof(Boot, filters), 0},
+	{(uint16_t)offsetof(Boot, ownFilters), 0},
 	{(uint16_t)offsetof(Boot, scrollRect), 0},
 	{(uint16_t)offsetof(Boot, opaqueBackground), 1},
 	{(uint16_t)offsetof(Boot, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Boot, scale9Grid), 0},
 	{(uint16_t)offsetof(Boot, _clipBd), 0},
 	{(uint16_t)offsetof(Boot, _filterBd), 0},
+	{(uint16_t)offsetof(Boot, _filterSrcBd), 0},
+	{(uint16_t)offsetof(Boot, _filterLocBd), 0},
 	{(uint16_t)offsetof(Boot, _cacheBd), 0},
 	{(uint16_t)offsetof(Boot, _ct), 0},
+	{(uint16_t)offsetof(Boot, _hitBox), 0},
+	{(uint16_t)offsetof(Boot, holder), 0},
 	{(uint16_t)offsetof(Boot, focusRect), 1},
 	{(uint16_t)offsetof(Boot, contextMenu), 1},
+	{(uint16_t)offsetof(Boot, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(Boot, _children), 0},
+	{(uint16_t)offsetof(Boot, _outline), 0},
+	{(uint16_t)offsetof(Boot, _still), 0},
 	{(uint16_t)offsetof(Boot, hitArea), 0},
-	{(uint16_t)offsetof(Boot, soundTransform), 1},
+	{(uint16_t)offsetof(Boot, _soundTransform), 0},
 	{(uint16_t)offsetof(Boot, _graphics), 0},
+	{(uint16_t)offsetof(Boot, _dropTarget), 0},
 	{(uint16_t)offsetof(Boot, _swfShow), 1},
 	{(uint16_t)offsetof(Boot, _swfDraw), 1},
 	{(uint16_t)offsetof(Boot, _labelNames), 0},
 	{(uint16_t)offsetof(Boot, _labelFrames), 0},
+	{(uint16_t)offsetof(Boot, _labelNow), 0},
 	{(uint16_t)offsetof(Boot, _scripts), 1},
-	{(uint16_t)offsetof(Boot, currentScene), 1},
-	{(uint16_t)offsetof(Boot, scenes), 0},
+	{(uint16_t)offsetof(Boot, _sceneNames), 0},
+	{(uint16_t)offsetof(Boot, _swfDrop), 1},
+	{(uint16_t)offsetof(Boot, _swfStream), 0},
+	{(uint16_t)offsetof(Boot, _scenes), 0},
+	{(uint16_t)offsetof(Boot, _sceneFrom), 0},
 };
 const As3Class Boot_class = {
 	"Boot", &MovieClip_class, NULL,
 	.gvt = &Boot_gvt,
 	.gcRefs = Boot_gcRefs,
-	.gcRefCount = 31,
+	.gcRefCount = 43,
+	.qualified = "flash::Boot",
 };
 
 Boot *Boot_new(MovieClip *param1)
@@ -345,6 +370,8 @@ const char *Boot___string_rec(Any param1, const char *param2)
 	const char *_loc3_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	Number _t2;
 	Number _t3;
 	_loc4_ = any_as_prim(any_obj(NULL), 's');
@@ -357,13 +384,16 @@ const char *Boot___string_rec(Any param1, const char *param2)
 	_loc11_ = 0;
 	_loc12_ = 0;
 	_loc13_ = any_as_prim(any_obj(NULL), 's');
-	_loc3_ = any_className(param1);
+	_loc3_ = any_qualifiedClassName(param1);
 	_loc4_ = any_str(_loc3_);
 	if (as3_streq(any_to_str(_loc4_), "Object")) {
 		_loc7_ = any_num(0);
 		_loc6_ = any_obj(List_new());
 		_loc8_ = param1;
-		for (_l1 = any_keys(_loc8_), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = _loc8_, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc7_ = List_get(_l1, _i1);
 			dyn_callv_site(&_dx31, NULL, _loc6_, "push", 1, (Any[]){_loc7_});
 		}

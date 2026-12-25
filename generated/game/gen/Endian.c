@@ -8,6 +8,7 @@ const As3Class Endian_class = {
 	"Endian", NULL, (void *(*)(void))Endian_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.utils::Endian",
 };
 
 Endian *Endian_new(void)

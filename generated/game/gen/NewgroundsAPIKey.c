@@ -13,6 +13,7 @@ const As3Class NewgroundsAPIKey_class = {
 	"NewgroundsAPIKey", NULL, NULL,
 	.gcRefs = NewgroundsAPIKey_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "com.newgrounds::NewgroundsAPIKey",
 };
 
 NewgroundsAPIKey *NewgroundsAPIKey_new(uint32_t param1, const char *param2, uint32_t param3)

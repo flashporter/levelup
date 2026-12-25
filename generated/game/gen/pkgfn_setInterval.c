@@ -5,6 +5,7 @@ const As3Class pkgfn_setInterval_class = {
 	"pkgfn_setInterval", NULL, (void *(*)(void))pkgfn_setInterval_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.utils::pkgfn_setInterval",
 };
 
 pkgfn_setInterval *pkgfn_setInterval_new(void)

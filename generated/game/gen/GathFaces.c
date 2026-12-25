@@ -37,6 +37,7 @@ const As3Class GathFaces_class = {
 	.gvt = &GathFaces_gvt,
 	.gcRefs = GathFaces_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.GatherUpDemo.gui::GathFaces",
 };
 
 GathFaces *GathFaces_new(void)
@@ -64,9 +65,9 @@ GathFaces *GathFaces_new(void)
 void GathFaces_ctor(GathFaces *self)
 {
 	SUPER(GathHUDSprite_ctor((GathHUDSprite *)self, (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_faces)), 12, (int32_t)(uint32_t)(((int64_t)200 - 26)), true, false, 0, 0, 0));
-	FlxSprite_addAnimation((FlxSprite *)self, "face_hero", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_mentor", LIST(any_num(1)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_sabel", LIST(any_num(2)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_hero", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_mentor", LIST_NUMS(1), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_sabel", LIST_NUMS(2), 0, true);
 	FlxSprite_play((FlxSprite *)self, "face_boy", false);
 }
 

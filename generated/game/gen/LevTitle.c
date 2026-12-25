@@ -35,6 +35,7 @@ const As3Class LevTitle_class = {
 	.gvt = &LevTitle_gvt,
 	.gcRefs = LevTitle_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.gui::LevTitle",
 };
 
 LevTitle *LevTitle_new(void)

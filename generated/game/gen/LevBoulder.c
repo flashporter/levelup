@@ -38,6 +38,7 @@ const As3Class LevBoulder_class = {
 	.gvt = &LevBoulder_gvt,
 	.gcRefs = LevBoulder_gcRefs,
 	.gcRefCount = 17,
+	.qualified = "com.titch.LevelUp.hazards::LevBoulder",
 };
 
 LevBoulder *LevBoulder_new(int32_t param1, int32_t param2)
@@ -71,7 +72,7 @@ void LevBoulder_ctor(LevBoulder *self, int32_t param1, int32_t param2)
 	self->m_power = 14;
 	_t1 = self, AS3_STORE_FIELD(FlxEmitter *, AS3_NN(LevBoulder *, _t1), AS3_NN(LevBoulder *, _t1)->m_shrapnel, AS3_AS((void *)FlxState_add((FlxState *)FlxG_state, (FlxCore *)FlxEmitter_new((-20), (-20), 20, 20, NULL, (-20), (-50), 50, (-150), (-80), 0, 0, 300, 0, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_boulder_bits_)), 20, true, NULL)), FlxEmitter));
 	_t2 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(LevBoulder *, _t2), AS3_NN(LevBoulder *, _t2)->m_shadow, FlxSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_boulder_shadow_)), AS3_INT(((Number)param1 * 16)), 464, true, false, 48, 4, 0));
-	FlxSprite_addAnimation((FlxSprite *)self->m_shadow, "idle", LIST(any_num(0), any_num(0), any_num(1), any_num(1), any_num(2), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6)), 8, false);
+	FlxSprite_addAnimation((FlxSprite *)self->m_shadow, "idle", LIST_NUMS(0, 0, 1, 1, 2, 2, 3, 4, 5, 6), 8, false);
 	FlxSprite_play((FlxSprite *)self->m_shadow, "idle", false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self->m_shadow, any_fn(self, (void *)LevBoulder_shadowDone));
 	FlxLayer_add((FlxLayer *)(AS3_NN(LevGameState *, ((LevGameState *)as3_cast((void *)FlxG_state, &LevGameState_class)))->m_layer_game), (FlxCore *)self->m_shadow);

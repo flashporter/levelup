@@ -12,6 +12,7 @@ const As3Class com_gsolo_encryption_MD5_class = {
 	"MD5", NULL, (void *(*)(void))com_gsolo_encryption_MD5_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.gsolo.encryption::MD5",
 };
 
 com_gsolo_encryption_MD5 *com_gsolo_encryption_MD5_new(void)
@@ -57,7 +58,7 @@ As3List *com_gsolo_encryption_MD5_binl_md5(As3List *param1, Number param2)
 	_loc9_ = NAN;
 	_loc10_ = NAN;
 	_loc11_ = NAN;
-	List_set(param1, AS3_SAR(AS3_INT(param2), 5), any_num((AS3_INT(any_to_num(List_get(param1, AS3_SAR(AS3_INT(param2), 5)))) | ((int32_t)((uint32_t)128 << (AS3_INT(as3_mod(param2, 32)) & 31))))));
+	List_set(param1, AS3_SAR(AS3_INT(param2), 5), any_num((AS3_INT(List_getNum(param1, AS3_SAR(AS3_INT(param2), 5))) | ((int32_t)((uint32_t)128 << (AS3_INT(as3_mod(param2, 32)) & 31))))));
 	List_setN(param1, (Number)(((int64_t)(((int32_t)((uint32_t)(int32_t)(AS3_SHR(AS3_INT((param2 + 64)), 9)) << (4 & 31)))) + 14)), any_num(param2));
 	_loc3_ = 1732584193;
 	_loc4_ = (-271733879);
@@ -139,7 +140,7 @@ As3List *com_gsolo_encryption_MD5_binl_md5(As3List *param1, Number param2)
 		_loc6_ = com_gsolo_encryption_MD5_safe_add(_loc6_, _loc11_);
 		_loc7_ += 16;
 	}
-	return LIST(any_num(_loc3_), any_num(_loc4_), any_num(_loc5_), any_num(_loc6_));
+	return LIST_NUMS(_loc3_, _loc4_, _loc5_, _loc6_);
 	return NULL;
 }
 
@@ -173,7 +174,7 @@ const char *com_gsolo_encryption_MD5_binl2rstr(As3List *param1)
 	_loc2_ = "";
 	_loc3_ = 0;
 	while (_loc3_ < ((Number)(List_length(AS3_NN(As3List *, param1))) * 32)) {
-		_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, as3_fromCharCode(((int32_t)(AS3_SHR(AS3_INT(any_to_num(List_get(param1, AS3_SAR(AS3_INT(_loc3_), 5)))), AS3_INT(as3_mod(_loc3_, 32)))) & 0xFF)));
+		_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, as3_fromCharCode(((int32_t)(AS3_SHR(AS3_INT(List_getNum(param1, AS3_SAR(AS3_INT(_loc3_), 5))), AS3_INT(as3_mod(_loc3_, 32)))) & 0xFF)));
 		_loc3_ += 8;
 	}
 	return _loc2_;
@@ -208,7 +209,7 @@ As3List *com_gsolo_encryption_MD5_rstr2binl(const char *param1)
 	}
 	_loc2_ = 0;
 	while (_loc2_ < ((Number)(as3_strlen(AS3_NN(const char *, param1))) * 8)) {
-		_t1 = _loc3_, _t2 = AS3_SAR(AS3_INT(_loc2_), 5), _t3 = (AS3_INT(any_to_num(List_get(_loc3_, AS3_SAR(AS3_INT(_loc2_), 5)))) | ((int32_t)((uint32_t)((AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), ((Number)_loc2_ / 8))) & 0xFF)) << (AS3_INT(as3_mod(_loc2_, 32)) & 31)))), List_set(_t1, _t2, any_num(_t3));
+		_t1 = _loc3_, _t2 = AS3_SAR(AS3_INT(_loc2_), 5), _t3 = (AS3_INT(List_getNum(_loc3_, AS3_SAR(AS3_INT(_loc2_), 5))) | ((int32_t)((uint32_t)((AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), ((Number)_loc2_ / 8))) & 0xFF)) << (AS3_INT(as3_mod(_loc2_, 32)) & 31)))), List_setNum(_t1, _t2, _t3);
 		_loc2_ += 8;
 	}
 	return _loc3_;

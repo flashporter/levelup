@@ -23,6 +23,7 @@ const As3Class LevHUDMenu_class = {
 	.gvt = &LevHUDMenu_gvt,
 	.gcRefs = LevHUDMenu_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "com.titch.LevelUp.gui.menu::LevHUDMenu",
 };
 
 LevHUDMenu *LevHUDMenu_new(const char *param1)

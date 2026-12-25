@@ -36,6 +36,7 @@ const As3Class LevSpiker_class = {
 	.gvt = &LevSpiker_gvt,
 	.gcRefs = LevSpiker_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.enemies::LevSpiker",
 };
 
 LevSpiker *LevSpiker_new(int32_t param1, int32_t param2)
@@ -65,7 +66,7 @@ void LevSpiker_ctor(LevSpiker *self, int32_t param1, int32_t param2)
 {
 	SUPER(LevEnemy_ctor((LevEnemy *)self, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_spiker_)), AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)param2 * 16)), true, false, 0, 0, 0));
 	self->m_power = 15;
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(1), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(2), any_num(3), any_num(4), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(1)), 6, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 4, 0, 0, 0, 0, 0, 0, 1, 1), 6, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 }
 

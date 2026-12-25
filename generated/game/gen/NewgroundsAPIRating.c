@@ -8,6 +8,7 @@ const As3Class NewgroundsAPIRating_class = {
 	"NewgroundsAPIRating", NULL, NULL,
 	.gcRefs = NewgroundsAPIRating_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "com.newgrounds::NewgroundsAPIRating",
 };
 
 NewgroundsAPIRating *NewgroundsAPIRating_new(uint32_t param1, const char *param2, bool param3, Number param4, Number param5)

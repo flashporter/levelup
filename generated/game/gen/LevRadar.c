@@ -41,6 +41,7 @@ const As3Class LevRadar_class = {
 	.gvt = &LevRadar_gvt,
 	.gcRefs = LevRadar_gcRefs,
 	.gcRefCount = 20,
+	.qualified = "com.titch.LevelUp::LevRadar",
 };
 
 LevRadar *LevRadar_new(LevSprite *param1)
@@ -76,8 +77,8 @@ void LevRadar_ctor(LevRadar *self, LevSprite *param1)
 	_t1 = self->drag, _t1->x = (self->drag->y = 50);
 	_t2 = self->maxVelocity, _t2->x = (self->maxVelocity->y = 150);
 	AS3_STORE_FIELD(LevSprite *, self, self->m_start_object, param1);
-	FlxSprite_addAnimation((FlxSprite *)self, "targ", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(0), any_num(2)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "targ", LIST_NUMS(0, 1, 2, 3), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 0, 2), 12, true);
 	FlxLayer_add((FlxLayer *)(AS3_NN(LevGameState *, ((LevGameState *)as3_cast((void *)FlxG_state, &LevGameState_class)))->m_layer_hud), (FlxCore *)self);
 	LevRadar_setTarget((LevRadar *)self, param1);
 	self->drag->x = 1000;

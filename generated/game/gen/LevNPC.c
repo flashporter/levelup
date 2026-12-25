@@ -41,6 +41,7 @@ const As3Class LevNPC_class = {
 	.gvt = &LevNPC_gvt,
 	.gcRefs = LevNPC_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.LevelUp.npcs::LevNPC",
 };
 
 LevNPC *LevNPC_new(const char *param1, const void *param2, int32_t param3, int32_t param4, int32_t param5, int32_t param6, int32_t param7, As3List *param8, bool param9)
@@ -76,7 +77,7 @@ void LevNPC_ctor(LevNPC *self, const char *param1, const void *param2, int32_t p
 	self->offset->x = (-16);
 	self->height = 30;
 	if (param8 == NULL) {
-		param8 = LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(2), any_num(1));
+		param8 = LIST_NUMS(0, 1, 2, 3, 2, 1);
 	}
 	FlxSprite_addAnimation((FlxSprite *)self, "idle", param8, 6, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);

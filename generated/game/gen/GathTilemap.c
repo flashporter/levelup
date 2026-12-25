@@ -28,6 +28,7 @@ const As3Class GathTilemap_class = {
 	.gvt = &GathTilemap_gvt,
 	.gcRefs = GathTilemap_gcRefs,
 	.gcRefCount = 9,
+	.qualified = "com.titch.GatherUpDemo::GathTilemap",
 };
 
 GathTilemap *GathTilemap_new(const char *param1, const void *param2, int32_t param3, uint32_t param4, uint32_t param5)

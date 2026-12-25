@@ -8,6 +8,7 @@ const As3Class ChanState_class = {
 	"ChanState", NULL, (void *(*)(void))ChanState_new,
 	.gcRefs = ChanState_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "_ModPlayer::ChanState",
 };
 
 ChanState *ChanState_new(void)

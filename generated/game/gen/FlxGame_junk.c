@@ -10,6 +10,7 @@ const As3Class FlxGame_junk_class = {
 	"FlxGame_junk", &FontAsset_class, (void *(*)(void))FlxGame_junk_new,
 	.gcRefs = FlxGame_junk_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "com.adamatomic.flixel::FlxGame_junk",
 };
 
 FlxGame_junk *FlxGame_junk_new(void)

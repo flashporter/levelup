@@ -32,6 +32,7 @@ const As3Class LevEventManager_class = {
 	.gvt = &LevEventManager_gvt,
 	.gcRefs = LevEventManager_gcRefs,
 	.gcRefCount = 6,
+	.qualified = "com.titch.LevelUp.backend::LevEventManager",
 };
 
 LevEventManager *LevEventManager_new(As3List *param1, Any param2)
@@ -598,7 +599,7 @@ void LevEventManager_event_camera(LevEventManager *self, As3List *param1)
 			continue;
 		_loc3_ = any_to_xml(List_get(_l1, _i1));
 		_loc4_ = as3_str_split(AS3_NN(const char *, any_String(any_obj(_loc3_))), ",", 0x7fffffff);
-		_t2 = AS3_NN(LevGameState *, ((LevGameState *)as3_cast((void *)FlxG_state, &LevGameState_class)))->camera, LevCam_addNode((LevCam *)_t2, (_t3 = ((Number)(AS3_INT(any_to_num(List_get(_loc4_, 0)))) * 16), _t4 = ((Number)(AS3_INT(any_to_num(List_get(_loc4_, 1)))) * 16), LevCamNode_new(_t3, _t4, any_to_num(List_get(_loc4_, 2)), any_to_num(List_get(_loc4_, 3)))));
+		_t2 = AS3_NN(LevGameState *, ((LevGameState *)as3_cast((void *)FlxG_state, &LevGameState_class)))->camera, LevCam_addNode((LevCam *)_t2, (_t3 = ((Number)(AS3_INT(List_getNum(_loc4_, 0))) * 16), _t4 = ((Number)(AS3_INT(List_getNum(_loc4_, 1))) * 16), LevCamNode_new(_t3, _t4, List_getNum(_loc4_, 2), List_getNum(_loc4_, 3))));
 	}
 	LevCam_start((LevCam *)(AS3_NN(LevGameState *, ((LevGameState *)as3_cast((void *)FlxG_state, &LevGameState_class)))->camera));
 	LevEventManager_run((LevEventManager *)self);

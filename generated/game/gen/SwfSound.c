@@ -5,6 +5,7 @@ const As3Class SwfSound_class = {
 	"SwfSound", NULL, NULL,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.media::SwfSound",
 };
 
 SwfSound *SwfSound_new(int32_t id, int32_t loops)
@@ -146,7 +147,7 @@ As3List *SwfSound_tags(As3Bytes *b, uint32_t at, As3List *found)
 		}
 		/* End, ShowFrame, or not a SWF's tag */
 		if (((int64_t)tag == (int64_t)14) && ((int64_t)size >= (int64_t)7)) {
-			_t2 = defined, _t3 = SwfSound_u16(b, at), _t4 = LIST(any_num(at), any_num(size)), dyn_index_set_in(&SwfSound_class, _t2, any_num(_t3), any_obj(_t4));
+			_t2 = defined, _t3 = SwfSound_u16(b, at), _t4 = LIST_NUMS((Number)(at), (Number)(size)), dyn_index_set_in(&SwfSound_class, _t2, any_num(_t3), any_obj(_t4));
 		}
 		if ((((int64_t)tag == (int64_t)15) && ((int64_t)size >= (int64_t)3)) && !any_eq((_t5 = defined, _t6 = SwfSound_u16(b, at), dyn_index_in(&SwfSound_class, _t5, any_num(_t6))), ANY_UNDEF)) {
 			info = AS3_UINT(As3Bytes_get(b, (int32_t)(uint32_t)(((int64_t)at + 2))));
@@ -157,7 +158,7 @@ As3List *SwfSound_tags(As3Bytes *b, uint32_t at, As3List *found)
 				loops = SwfSound_u16(b, p);
 			}
 			where = ((As3List *)any_to_obj((_t7 = defined, _t8 = SwfSound_u16(b, at), dyn_index_in(&SwfSound_class, _t7, any_num(_t8)))));
-			id = (((((int32_t)(info) & 32)) != 0) ? (-1) : SwfSound_make(b, AS3_UINT(any_to_num(List_get(where, 0))), AS3_UINT(any_to_num(List_get(where, 1)))));
+			id = (((((int32_t)(info) & 32)) != 0) ? (-1) : SwfSound_make(b, AS3_UINT(List_getNum(where, 0)), AS3_UINT(List_getNum(where, 1))));
 			/* 32: it stops the sound */
 			if (id >= 0) {
 				List_push(AS3_NN(As3List *, found), any_obj(SwfSound_new(id, AS3_INT((((int64_t)loops > (int64_t)1) ? (Number)(((int64_t)loops - 1)) : 0)))));
@@ -188,7 +189,7 @@ int32_t SwfSound_make(As3Bytes *b, uint32_t at, uint32_t size)
 	}
 	bits = (((((int32_t)(how) & 2)) != 0) ? 16 : 8);
 	channels = (int32_t)(uint32_t)(((int64_t)(((int32_t)(how) & 1)) + 1));
-	rate = AS3_INT(any_to_num(List_get(LIST(any_num(5512), any_num(11025), any_num(22050), any_num(44100)), ((AS3_SAR((int32_t)(how), 2)) & 3))));
+	rate = AS3_INT(List_getNum(LIST_NUMS(5512, 11025, 22050, 44100), ((AS3_SAR((int32_t)(how), 2)) & 3)));
 	bytes = Math_min((Number)(((int64_t)size - 7)), ((Number)(((Number)(SwfSound_u32(b, (uint32_t)(((int64_t)at + 3)))) * channels) * bits) / 8));
 	return (_t1 = b, _t2 = (uint32_t)(((int64_t)at + 7)), _t3 = AS3_UINT(bytes), SoundBackend_fromBytes(_t1, _t2, _t3, bits, channels, rate));
 	return 0;

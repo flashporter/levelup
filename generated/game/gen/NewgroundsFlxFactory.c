@@ -5,25 +5,37 @@ static As3DynSite _dx1; /* a dynamic access's site */
 
 static const GameVT NewgroundsFlxFactory_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)MovieClip_sigOf,
+	.DisplayObject_dropPictures = (void *)MovieClip_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -41,28 +53,40 @@ static const As3GcRef NewgroundsFlxFactory_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _parent), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, loadedBy), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, blendMode), 0},
-	{(uint16_t)offsetof(NewgroundsFlxFactory, filters), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, ownFilters), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, scrollRect), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, opaqueBackground), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, scale9Grid), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _clipBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _filterBd), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _filterSrcBd), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _filterLocBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _cacheBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _ct), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _hitBox), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, holder), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, focusRect), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, contextMenu), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _children), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _outline), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _still), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, hitArea), 0},
-	{(uint16_t)offsetof(NewgroundsFlxFactory, soundTransform), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _soundTransform), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _graphics), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _dropTarget), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _swfShow), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _swfDraw), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _labelNames), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _labelFrames), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _labelNow), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _scripts), 1},
-	{(uint16_t)offsetof(NewgroundsFlxFactory, currentScene), 1},
-	{(uint16_t)offsetof(NewgroundsFlxFactory, scenes), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _sceneNames), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _swfDrop), 1},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _swfStream), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _scenes), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, _sceneFrom), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, bits), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, playButton), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, bmp_button_up), 0},
@@ -87,7 +111,8 @@ const As3Class NewgroundsFlxFactory_class = {
 	"NewgroundsFlxFactory", &MovieClip_class, (void *(*)(void))NewgroundsFlxFactory_new,
 	.gvt = &NewgroundsFlxFactory_gvt,
 	.gcRefs = NewgroundsFlxFactory_gcRefs,
-	.gcRefCount = 50,
+	.gcRefCount = 62,
+	.qualified = "com.newgrounds.flx::NewgroundsFlxFactory",
 };
 
 NewgroundsFlxFactory *NewgroundsFlxFactory_new(void)
@@ -141,8 +166,8 @@ void NewgroundsFlxFactory_ctor(NewgroundsFlxFactory *self)
 		self->advert_y = 52;
 	}
 	_t1 = &FlxG_class, AS3_STORE_WB(FlxKong *, FlxG_kong, FlxKong_new(DisplayObject_get_stage((DisplayObject *)self)));
-	_t2 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(NewgroundsFlxFactory *, _t2), AS3_NN(NewgroundsFlxFactory *, _t2)->bmp_button_up, AS3_NN(Bitmap *, (AS3_AS(any_to_inst(as3_newv(self->ImgPlayUp, 0, NULL)), Bitmap)))->bitmapData);
-	_t3 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(NewgroundsFlxFactory *, _t3), AS3_NN(NewgroundsFlxFactory *, _t3)->bmp_button_down, AS3_NN(Bitmap *, (AS3_AS(any_to_inst(as3_newv(self->ImgPlayDown, 0, NULL)), Bitmap)))->bitmapData);
+	_t2 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(NewgroundsFlxFactory *, _t2), AS3_NN(NewgroundsFlxFactory *, _t2)->bmp_button_up, Bitmap_get_bitmapData((AS3_AS(any_to_inst(as3_newv(self->ImgPlayUp, 0, NULL)), Bitmap))));
+	_t3 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(NewgroundsFlxFactory *, _t3), AS3_NN(NewgroundsFlxFactory *, _t3)->bmp_button_down, Bitmap_get_bitmapData((AS3_AS(any_to_inst(as3_newv(self->ImgPlayDown, 0, NULL)), Bitmap))));
 	if (!as3_streq(self->ng_id, "")) {
 		(NewgroundsAPI_inited ? (void)0 : NewgroundsAPI_static_init()), NewgroundsAPI_connectMovie((DisplayObject *)DisplayObject_get_stage((DisplayObject *)self), self->ng_id, self->ng_encryption);
 	}
@@ -166,7 +191,7 @@ void NewgroundsFlxFactory_ctor(NewgroundsFlxFactory *self)
 		_loc6_ = TextField_new();
 		V_DisplayObject_set_width(_loc6_, (V_DisplayObject_get_width(_loc1_) - 16));
 		V_DisplayObject_set_height(_loc6_, (V_DisplayObject_get_height(_loc1_) - 16));
-		AS3_NN(TextField *, _loc6_)->y = 8;
+		as3_shown_num(&AS3_NN(TextField *, _loc6_)->y, offsetof(TextField, y), 8);
 		TextField_set_multiline(_loc6_, true);
 		TextField_set_wordWrap(_loc6_, true);
 		TextField_set_defaultTextFormat(_loc6_, _loc5_);
@@ -177,8 +202,8 @@ void NewgroundsFlxFactory_ctor(NewgroundsFlxFactory *self)
 	_t4 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(NewgroundsFlxFactory *, _t4), AS3_NN(NewgroundsFlxFactory *, _t4)->Buffer, Sprite_new());
 	V_DisplayObject_set_width((DisplayObject *)self->Buffer, 640);
 	V_DisplayObject_set_height((DisplayObject *)self->Buffer, 480);
-	AS3_NN(Sprite *, self->Buffer)->scaleX = 1;
-	AS3_NN(Sprite *, self->Buffer)->scaleY = 1;
+	as3_shown_num(&AS3_NN(Sprite *, self->Buffer)->scaleX, offsetof(Sprite, scaleX), 1);
+	as3_shown_num(&AS3_NN(Sprite *, self->Buffer)->scaleY, offsetof(Sprite, scaleY), 1);
 	Graphics_beginFill((Graphics *)(Sprite_get_graphics(self->Buffer)), 4276545, 1);
 	Graphics_drawRect((Graphics *)(Sprite_get_graphics(self->Buffer)), 0, 0, 320, 240);
 	Graphics_endFill((Graphics *)(Sprite_get_graphics(self->Buffer)));
@@ -188,28 +213,28 @@ void NewgroundsFlxFactory_ctor(NewgroundsFlxFactory *self)
 	} else {
 		_loc2_ = AS3_AS(any_to_inst(as3_newv(self->background, 0, NULL)), Bitmap);
 	}
-	_t5 = _loc2_, AS3_NN(Bitmap *, _t5)->scaleX = (AS3_NN(Bitmap *, _loc2_)->scaleY = 2);
+	_t5 = _loc2_, as3_shown_num(&AS3_NN(Bitmap *, _t5)->scaleX, offsetof(Bitmap, scaleX), (as3_shown_num(&AS3_NN(Bitmap *, _loc2_)->scaleY, offsetof(Bitmap, scaleY), 2)));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->Buffer, (DisplayObject *)_loc2_);
 	_t6 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(NewgroundsFlxFactory *, _t6), AS3_NN(NewgroundsFlxFactory *, _t6)->bmpBar, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgBar, 0, NULL), &Bitmap_class));
-	_t7 = self->bmpBar, AS3_NN(Bitmap *, _t7)->scaleX = (AS3_NN(Bitmap *, self->bmpBar)->scaleY = 2);
-	AS3_NN(Bitmap *, self->bmpBar)->x = (self->advert_x + ((Number)((280 - V_DisplayObject_get_width(self->bmpBar))) / 2));
-	AS3_NN(Bitmap *, self->bmpBar)->y = (Number)(((int64_t)self->advert_y + 374));
+	_t7 = self->bmpBar, as3_shown_num(&AS3_NN(Bitmap *, _t7)->scaleX, offsetof(Bitmap, scaleX), (as3_shown_num(&AS3_NN(Bitmap *, self->bmpBar)->scaleY, offsetof(Bitmap, scaleY), 2)));
+	as3_shown_num(&AS3_NN(Bitmap *, self->bmpBar)->x, offsetof(Bitmap, x), (self->advert_x + ((Number)((280 - V_DisplayObject_get_width(self->bmpBar))) / 2)));
+	as3_shown_num(&AS3_NN(Bitmap *, self->bmpBar)->y, offsetof(Bitmap, y), (Number)(((int64_t)self->advert_y + 374)));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->Buffer, (DisplayObject *)self->bmpBar);
 	_t8 = self, AS3_STORE_FIELD(As3List *, AS3_NN(NewgroundsFlxFactory *, _t8), AS3_NN(NewgroundsFlxFactory *, _t8)->bits, List_new());
 	_loc3_ = 0;
 	while ((int64_t)_loc3_ < (int64_t)11) {
 		_loc1_ = AS3_ANY_TO(Bitmap *, as3_newv(self->ImgBit, 0, NULL), &Bitmap_class);
-		AS3_NN(Bitmap *, _loc1_)->visible = false;
-		AS3_NN(Bitmap *, _loc1_)->x = (AS3_NN(Bitmap *, self->bmpBar)->x + ((Number)_loc3_ * 18));
-		AS3_NN(Bitmap *, _loc1_)->y = AS3_NN(Bitmap *, self->bmpBar)->y;
-		_t9 = _loc1_, AS3_NN(Bitmap *, _t9)->scaleX = (AS3_NN(Bitmap *, _loc1_)->scaleY = 2);
+		as3_shown_bool(&AS3_NN(Bitmap *, _loc1_)->visible, offsetof(Bitmap, visible), false);
+		as3_shown_num(&AS3_NN(Bitmap *, _loc1_)->x, offsetof(Bitmap, x), (AS3_NN(Bitmap *, self->bmpBar)->x + ((Number)_loc3_ * 18)));
+		as3_shown_num(&AS3_NN(Bitmap *, _loc1_)->y, offsetof(Bitmap, y), AS3_NN(Bitmap *, self->bmpBar)->y);
+		_t9 = _loc1_, as3_shown_num(&AS3_NN(Bitmap *, _t9)->scaleX, offsetof(Bitmap, scaleX), (as3_shown_num(&AS3_NN(Bitmap *, _loc1_)->scaleY, offsetof(Bitmap, scaleY), 2)));
 		List_push(AS3_NN(As3List *, self->bits), any_obj(_loc1_));
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self->Buffer, (DisplayObject *)_loc1_);
 		_loc3_++;
 	}
 	_loc4_ = AS3_AS(any_to_inst(as3_newv(self->ImgText, 0, NULL)), Bitmap);
-	AS3_NN(Bitmap *, _loc4_)->x = (self->advert_x + ((Number)((300 - V_DisplayObject_get_width(_loc4_))) / 2));
-	AS3_NN(Bitmap *, _loc4_)->y = (Number)(((int64_t)self->advert_y + 326));
+	as3_shown_num(&AS3_NN(Bitmap *, _loc4_)->x, offsetof(Bitmap, x), (self->advert_x + ((Number)((300 - V_DisplayObject_get_width(_loc4_))) / 2)));
+	as3_shown_num(&AS3_NN(Bitmap *, _loc4_)->y, offsetof(Bitmap, y), (Number)(((int64_t)self->advert_y + 326)));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->Buffer, (DisplayObject *)_loc4_);
 	if (!((NewgroundsAPI_inited ? (void)0 : NewgroundsAPI_static_init()), NewgroundsAPI_isNewgrounds())) {
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)(DisplayObject_get_stage((DisplayObject *)self)), (DisplayObject *)NGLinker_new());
@@ -248,8 +273,8 @@ void NewgroundsFlxFactory_onAdsApproved(NewgroundsFlxFactory *self, NewgroundsAP
 	AS3_SELF(self);
 	if (self->enableAds) {
 		_t1 = self, AS3_STORE_FIELD(NewgroundsAPIAd *, AS3_NN(NewgroundsFlxFactory *, _t1), AS3_NN(NewgroundsFlxFactory *, _t1)->advert, ((NewgroundsAPI_inited ? (void)0 : NewgroundsAPI_static_init()), NewgroundsAPI_createAd()));
-		AS3_NN(NewgroundsAPIAd *, self->advert)->x = self->advert_x;
-		AS3_NN(NewgroundsAPIAd *, self->advert)->y = self->advert_y;
+		as3_shown_num(&AS3_NN(NewgroundsAPIAd *, self->advert)->x, offsetof(NewgroundsAPIAd, x), self->advert_x);
+		as3_shown_num(&AS3_NN(NewgroundsAPIAd *, self->advert)->y, offsetof(NewgroundsAPIAd, y), self->advert_y);
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->advert);
 	}
 }
@@ -273,28 +298,28 @@ void NewgroundsFlxFactory_onEnterFrame(NewgroundsFlxFactory *self, Event *param1
 	_loc5_ = 0;
 	Graphics_clear((Graphics *)(Sprite_get_graphics((Sprite *)self)));
 	if (self->animateButton < 200) {
-		AS3_NN(Sprite *, self->playButton)->scaleY = ((Number)self->animateButton / 100);
+		as3_shown_num(&AS3_NN(Sprite *, self->playButton)->scaleY, offsetof(Sprite, scaleY), ((Number)self->animateButton / 100));
 		_t1 = DisplayObject_get_transform((DisplayObject *)self->playButton), Transform_set_colorTransform(_t1, (_t2 = as3_copy((ColorTransform[]){{1, 1, 1, 1, (Number)(((int64_t)200 - self->animateButton)), (Number)(((int64_t)200 - self->animateButton)), (Number)(((int64_t)200 - self->animateButton)), 0}}, sizeof(ColorTransform))));
 		self->animateButton += 5;
 	}
 	if ((MovieClip_get_framesLoaded((MovieClip *)self) == MovieClip_get_totalFrames((MovieClip *)self)) && (self->buttonAdded == false)) {
-		for (_l3 = self->bits, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		for (_l3 = list_values(self->bits), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 			if (!list_has_item(_l3, _i3))
 				continue;
 			_loc4_ = AS3_ITEM_TO(Bitmap *, List_get(_l3, _i3), List_getObj(_l3, _i3), &Bitmap_class);
-			AS3_NN(Bitmap *, _loc4_)->visible = true;
+			as3_shown_bool(&AS3_NN(Bitmap *, _loc4_)->visible, offsetof(Bitmap, visible), true);
 		}
 		_t4 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(NewgroundsFlxFactory *, _t4), AS3_NN(NewgroundsFlxFactory *, _t4)->playButton, Sprite_new());
-		_t5 = self->playButton, AS3_NN(Sprite *, _t5)->scaleX = (AS3_NN(Sprite *, self->playButton)->scaleY = 2);
+		_t5 = self->playButton, as3_shown_num(&AS3_NN(Sprite *, _t5)->scaleX, offsetof(Sprite, scaleX), (as3_shown_num(&AS3_NN(Sprite *, self->playButton)->scaleY, offsetof(Sprite, scaleY), 2)));
 		Graphics_beginBitmapFill((Graphics *)(Sprite_get_graphics(self->playButton)), self->bmp_button_up, NULL, false, false);
 		Graphics_drawRect((Graphics *)(Sprite_get_graphics(self->playButton)), 0, 0, self->bmp_button_up->width, self->bmp_button_up->height);
-		AS3_NN(Sprite *, self->playButton)->x = (AS3_NN(Bitmap *, self->bmpBar)->x + 18);
-		AS3_NN(Sprite *, self->playButton)->y = (AS3_NN(Bitmap *, self->bmpBar)->y - 90);
+		as3_shown_num(&AS3_NN(Sprite *, self->playButton)->x, offsetof(Sprite, x), (AS3_NN(Bitmap *, self->bmpBar)->x + 18));
+		as3_shown_num(&AS3_NN(Sprite *, self->playButton)->y, offsetof(Sprite, y), (AS3_NN(Bitmap *, self->bmpBar)->y - 90));
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self->Buffer, (DisplayObject *)self->playButton);
 		V_EventDispatcher_addEventListener(self->playButton, MouseEvent_MOUSE_DOWN, any_fn(self, (void *)NewgroundsFlxFactory_click), false, 0, false);
 		V_EventDispatcher_addEventListener(self->playButton, MouseEvent_MOUSE_OUT, any_fn(self, (void *)NewgroundsFlxFactory_unclick), false, 0, false);
 		V_EventDispatcher_addEventListener(self->playButton, MouseEvent_MOUSE_UP, any_fn(self, (void *)NewgroundsFlxFactory_load), false, 0, false);
-		AS3_NN(Sprite *, self->playButton)->scaleY = 0.01;
+		as3_shown_num(&AS3_NN(Sprite *, self->playButton)->scaleY, offsetof(Sprite, scaleY), 0.01);
 		self->buttonAdded = true;
 		self->animateButton = 0;
 	} else {

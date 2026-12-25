@@ -3,25 +3,37 @@
 
 static const GameVT NGLinker_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -38,28 +50,37 @@ static const As3GcRef NGLinker_gcRefs[] = {
 	{(uint16_t)offsetof(NGLinker, _parent), 0},
 	{(uint16_t)offsetof(NGLinker, loadedBy), 0},
 	{(uint16_t)offsetof(NGLinker, blendMode), 0},
-	{(uint16_t)offsetof(NGLinker, filters), 0},
+	{(uint16_t)offsetof(NGLinker, ownFilters), 0},
 	{(uint16_t)offsetof(NGLinker, scrollRect), 0},
 	{(uint16_t)offsetof(NGLinker, opaqueBackground), 1},
 	{(uint16_t)offsetof(NGLinker, accessibilityProperties), 1},
 	{(uint16_t)offsetof(NGLinker, scale9Grid), 0},
 	{(uint16_t)offsetof(NGLinker, _clipBd), 0},
 	{(uint16_t)offsetof(NGLinker, _filterBd), 0},
+	{(uint16_t)offsetof(NGLinker, _filterSrcBd), 0},
+	{(uint16_t)offsetof(NGLinker, _filterLocBd), 0},
 	{(uint16_t)offsetof(NGLinker, _cacheBd), 0},
 	{(uint16_t)offsetof(NGLinker, _ct), 0},
+	{(uint16_t)offsetof(NGLinker, _hitBox), 0},
+	{(uint16_t)offsetof(NGLinker, holder), 0},
 	{(uint16_t)offsetof(NGLinker, focusRect), 1},
 	{(uint16_t)offsetof(NGLinker, contextMenu), 1},
+	{(uint16_t)offsetof(NGLinker, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(NGLinker, _children), 0},
+	{(uint16_t)offsetof(NGLinker, _outline), 0},
+	{(uint16_t)offsetof(NGLinker, _still), 0},
 	{(uint16_t)offsetof(NGLinker, hitArea), 0},
-	{(uint16_t)offsetof(NGLinker, soundTransform), 1},
+	{(uint16_t)offsetof(NGLinker, _soundTransform), 0},
 	{(uint16_t)offsetof(NGLinker, _graphics), 0},
+	{(uint16_t)offsetof(NGLinker, _dropTarget), 0},
 	{(uint16_t)offsetof(NGLinker, imgData), 0},
 };
 const As3Class NGLinker_class = {
 	"NGLinker", &Sprite_class, (void *(*)(void))NGLinker_new,
 	.gvt = &NGLinker_gvt,
 	.gcRefs = NGLinker_gcRefs,
-	.gcRefCount = 24,
+	.gcRefCount = 32,
+	.qualified = "com.titch.LevelUp.data::NGLinker",
 };
 
 NGLinker *NGLinker_new(void)
@@ -83,11 +104,11 @@ void NGLinker_ctor(NGLinker *self)
 	AS3_STORE_FIELD(const void *, self, self->imgData, &NGLinker_imgData_class);
 	SUPER(Sprite_ctor((Sprite *)self));
 	_loc1_ = AS3_AS(any_to_inst(as3_newv(self->imgData, 0, NULL)), Bitmap);
-	Graphics_beginBitmapFill((Graphics *)(Sprite_get_graphics((Sprite *)self)), AS3_NN(Bitmap *, _loc1_)->bitmapData, NULL, false, false);
+	Graphics_beginBitmapFill((Graphics *)(Sprite_get_graphics((Sprite *)self)), Bitmap_get_bitmapData(_loc1_), NULL, false, false);
 	Graphics_drawRect((Graphics *)(Sprite_get_graphics((Sprite *)self)), 0, 0, V_DisplayObject_get_width(_loc1_), V_DisplayObject_get_height(_loc1_));
 	Graphics_endFill((Graphics *)(Sprite_get_graphics((Sprite *)self)));
-	self->x = ((640 - V_DisplayObject_get_width(self)) - 2);
-	self->y = ((480 - V_DisplayObject_get_height(self)) - 2);
+	as3_shown_num(&self->x, offsetof(NGLinker, x), ((640 - V_DisplayObject_get_width(self)) - 2));
+	as3_shown_num(&self->y, offsetof(NGLinker, y), ((480 - V_DisplayObject_get_height(self)) - 2));
 	V_EventDispatcher_addEventListener(self, MouseEvent_CLICK, any_fn(self, (void *)NGLinker_clicked), false, 0, false);
 	V_EventDispatcher_addEventListener(self, MouseEvent_MOUSE_OVER, any_fn(self, (void *)NGLinker_over), false, 0, false);
 	V_EventDispatcher_addEventListener(self, MouseEvent_MOUSE_OUT, any_fn(self, (void *)NGLinker_out), false, 0, false);

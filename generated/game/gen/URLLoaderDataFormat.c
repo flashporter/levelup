@@ -9,6 +9,7 @@ const As3Class URLLoaderDataFormat_class = {
 	"URLLoaderDataFormat", NULL, (void *(*)(void))URLLoaderDataFormat_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.net::URLLoaderDataFormat",
 };
 
 URLLoaderDataFormat *URLLoaderDataFormat_new(void)

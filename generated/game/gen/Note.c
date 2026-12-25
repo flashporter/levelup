@@ -8,6 +8,7 @@ const As3Class Note_class = {
 	"Note", NULL, (void *(*)(void))Note_new,
 	.gcRefs = Note_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "_ModPlayer::Note",
 };
 
 Note *Note_new(void)

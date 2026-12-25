@@ -36,6 +36,7 @@ const As3Class LevBossMine_class = {
 	.gvt = &LevBossMine_gvt,
 	.gcRefs = LevBossMine_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.hazards::LevBossMine",
 };
 
 LevBossMine *LevBossMine_new(int32_t param1, int32_t param2)
@@ -69,9 +70,9 @@ void LevBossMine_ctor(LevBossMine *self, int32_t param1, int32_t param2)
 	self->height = 18;
 	self->offset->y = (-6);
 	self->m_power = (int32_t)(uint32_t)(((int64_t)2 + param2));
-	FlxSprite_addAnimation((FlxSprite *)self, "start", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 24, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(8), any_num(9), any_num(10), any_num(11)), 24, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "end", LIST(any_num(12), any_num(13), any_num(14), any_num(15)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "start", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7), 24, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(8, 9, 10, 11), 24, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "end", LIST_NUMS(12, 13, 14, 15), 12, true);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)LevBossMine_anim_callback));
 	self->m_isPassive = true;
 	FlxSprite_play((FlxSprite *)self, "start", false);

@@ -8,6 +8,7 @@ const As3Class RC4_class = {
 	"RC4", NULL, (void *(*)(void))RC4_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.newgrounds::RC4",
 };
 
 RC4 *RC4_new(void)

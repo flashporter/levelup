@@ -1,6 +1,7 @@
 /* flash/net/FileReference.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static Number FileReference__FileReference_get_size(void *self);
 typedef struct FileReference_cancelSoon_env FileReference_cancelSoon_env;
 struct FileReference_cancelSoon_env {
 	void *up;
@@ -14,12 +15,14 @@ static const GameVT FileReference_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+	.FileReference_get_size = (void *)FileReference__FileReference_get_size,
 };
 static const As3GcRef FileReference_gcRefs[] = {
 	{(uint16_t)offsetof(FileReference, _listeners), 1},
@@ -37,6 +40,7 @@ const As3Class FileReference_class = {
 	.gvt = &FileReference_gvt,
 	.gcRefs = FileReference_gcRefs,
 	.gcRefCount = 9,
+	.qualified = "flash.net::FileReference",
 };
 
 FileReference *FileReference_new(void)
@@ -120,12 +124,16 @@ void FileReference_static_init(void)
 	EventDispatcher_static_init();
 }
 
+static Number FileReference__FileReference_get_size(void *self)
+{
+	return ((FileReference *)self)->size;
+}
 static void FileReference_fn1(FileReference_cancelSoon_env *_penv)
 {
 	(void)_penv;
 	FileReference *self = _penv->self;
 	(void)self;
-	EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, Event_new(Event_CANCEL, false, false));
+	V_EventDispatcher_dispatchEvent(_penv->self_, Event_new(Event_CANCEL, false, false));
 }
 
 static Any FileReference_fn1_thunk(void *_penv, int argc, const Any *argv)

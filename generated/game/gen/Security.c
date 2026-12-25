@@ -7,12 +7,13 @@ const char *Security_LOCAL_WITH_FILE = "localWithFile";
 const char *Security_LOCAL_WITH_NETWORK = "localWithNetwork";
 const char *Security_REMOTE = "remote";
 bool Security_exactSettings = true;
-const char *Security_sandboxType = "localTrusted";
+bool Security_disableAVM1Loading = false;
 
 const As3Class Security_class = {
 	"Security", NULL, (void *(*)(void))Security_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.system::Security",
 };
 
 Security *Security_new(void)
@@ -26,6 +27,21 @@ Security *Security_new(void)
 
 void Security_ctor(Security *self)
 {
+}
+
+const char *Security_get_sandboxType(void)
+{
+	return (as3_streq(((LoaderInfo_inited ? (void)0 : LoaderInfo_static_init()), LoaderInfo_gameHost()), "") ? Security_LOCAL_TRUSTED : Security_REMOTE);
+	return NULL;
+}
+
+/* the page the SWF is in: the site's own, null for a local file */
+const char *Security_get_pageDomain(void)
+{
+	const char *host = NULL;
+	host = ((LoaderInfo_inited ? (void)0 : LoaderInfo_static_init()), LoaderInfo_gameHost());
+	return (as3_streq(host, "") ? NULL : AS3_CAT(any_to_str(List_get(as3_str_split(AS3_NN(const char *, LoaderInfo_gameUrl), "://", 0x7fffffff), 0)), "://", host, "/"));
+	return NULL;
 }
 
 void Security_allowDomain(As3List *domains)

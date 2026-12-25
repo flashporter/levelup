@@ -11,6 +11,7 @@ const As3Class GathMap_class = {
 	"GathMap", NULL, NULL,
 	.gcRefs = GathMap_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.titch.GatherUpDemo.maps::GathMap",
 };
 
 GathMap *GathMap_new(const void *param1, const void *param2, const char *param3, const void *param4)

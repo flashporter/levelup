@@ -7,6 +7,7 @@ const As3Class Lib_class = {
 	"Lib", NULL, (void *(*)(void))Lib_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash::Lib",
 };
 
 Lib *Lib_new(void)
@@ -23,7 +24,7 @@ void Lib_ctor(Lib *self)
 
 int32_t Lib_getTimer(void)
 {
-	return Lib_getTimer();
+	return as3_getTimer();
 	return 0;
 }
 
@@ -90,7 +91,7 @@ void Lib_getURL(URLRequest *param1, const char *param2)
 
 void Lib_fscommand(const char *param1, const char *param2)
 {
-	Lib_fscommand(param1, ((param2 == NULL) ? "" : param2));
+	pkgfn_fscommand_call(param1, ((param2 == NULL) ? "" : param2));
 }
 
 void Lib_trace(Any param1)

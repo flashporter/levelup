@@ -36,6 +36,7 @@ const As3Class LevOiler_class = {
 	.gvt = &LevOiler_gvt,
 	.gcRefs = LevOiler_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.enemies::LevOiler",
 };
 
 LevOiler *LevOiler_new(int32_t param1, int32_t param2)
@@ -70,7 +71,7 @@ void LevOiler_ctor(LevOiler *self, int32_t param1, int32_t param2)
 	self->offset->y = (-1);
 	self->m_power = 8;
 	FlxSprite_set_facing((FlxSprite *)self, FlxSprite_RIGHT);
-	FlxSprite_addAnimation((FlxSprite *)self, "walking", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "walking", LIST_NUMS(0, 1, 2, 3), 12, true);
 	FlxSprite_play((FlxSprite *)self, "walking", false);
 }
 

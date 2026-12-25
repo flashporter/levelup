@@ -35,6 +35,7 @@ const As3Class LevParGem_class = {
 	.gvt = &LevParGem_gvt,
 	.gcRefs = LevParGem_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.particles::LevParGem",
 };
 
 LevParGem *LevParGem_new(Number param1, Number param2)
@@ -62,7 +63,7 @@ LevParGem *LevParGem_new(Number param1, Number param2)
 void LevParGem_ctor(LevParGem *self, Number param1, Number param2)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_spark_)), AS3_INT(param1), AS3_INT(param2), true, false, 5, 5, 0));
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(3), any_num(4), any_num(6), any_num(7), any_num(8), any_num(9)), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 3, 4, 6, 7, 8, 9), 12, false);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	self->acceleration->y = 80;
 	self->velocity->y = (-30);

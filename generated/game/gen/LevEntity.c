@@ -41,6 +41,7 @@ const As3Class LevEntity_class = {
 	.gvt = &LevEntity_gvt,
 	.gcRefs = LevEntity_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.LevelUp.entities::LevEntity",
 };
 
 LevEntity *LevEntity_new(const char *param1, const void *param2, int32_t param3, int32_t param4, bool param5, bool param6, uint32_t param7, uint32_t param8, uint32_t param9)

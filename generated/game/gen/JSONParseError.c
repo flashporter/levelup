@@ -11,6 +11,7 @@ const As3Class JSONParseError_class = {
 	"JSONParseError", &Error_class, NULL,
 	.gcRefs = JSONParseError_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.adobe.serialization.json::JSONParseError",
 };
 
 JSONParseError *JSONParseError_new(const char *param1, int32_t param2, const char *param3)

@@ -7,6 +7,7 @@ const As3Class IntUtil_class = {
 	"IntUtil", NULL, (void *(*)(void))IntUtil_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.adobe.utils::IntUtil",
 };
 
 IntUtil *IntUtil_new(void)

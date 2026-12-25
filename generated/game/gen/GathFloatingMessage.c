@@ -24,6 +24,7 @@ const As3Class GathFloatingMessage_class = {
 	.gvt = &GathFloatingMessage_gvt,
 	.gcRefs = GathFloatingMessage_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.titch.GatherUpDemo::GathFloatingMessage",
 };
 
 GathFloatingMessage *GathFloatingMessage_new(const char *param1, GathSprite *param2, const char *param3, int32_t param4, int32_t param5)

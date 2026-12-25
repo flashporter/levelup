@@ -29,6 +29,7 @@ static const GameVT NewgroundsAPISaveGroupQuery_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -53,6 +54,7 @@ const As3Class NewgroundsAPISaveGroupQuery_class = {
 	.gvt = &NewgroundsAPISaveGroupQuery_gvt,
 	.gcRefs = NewgroundsAPISaveGroupQuery_gcRefs,
 	.gcRefCount = 10,
+	.qualified = "com.newgrounds::NewgroundsAPISaveGroupQuery",
 };
 
 NewgroundsAPISaveGroupQuery *NewgroundsAPISaveGroupQuery_new(NewgroundsAPISaveGroup *param1)

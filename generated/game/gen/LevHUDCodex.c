@@ -29,6 +29,7 @@ const As3Class LevHUDCodex_class = {
 	.gvt = &LevHUDCodex_gvt,
 	.gcRefs = LevHUDCodex_gcRefs,
 	.gcRefCount = 9,
+	.qualified = "com.titch.LevelUp.gui.menu::LevHUDCodex",
 };
 
 LevHUDCodex *LevHUDCodex_new(void)

@@ -24,6 +24,7 @@ const As3Class LevFloatingMessage_class = {
 	.gvt = &LevFloatingMessage_gvt,
 	.gcRefs = LevFloatingMessage_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.titch.LevelUp::LevFloatingMessage",
 };
 
 LevFloatingMessage *LevFloatingMessage_new(const char *param1, FlxSprite *param2, const char *param3, int32_t param4, int32_t param5)

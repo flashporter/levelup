@@ -1,36 +1,56 @@
 as2c report
-classes written: 501
+classes written: 549
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 211
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 303
   AbstractShadowService
   Accessibility
+  ActivityEvent
   AsyncErrorEvent
   AudioPlaybackMode
-  BevelFilter
+  Avm1Flash
   BitmapDataChannel
   BitmapFilterQuality
   BitmapFilterType
   BlendMode
-  BlurFilter
   Border
+  BreakOpportunity
+  CFFHinting
+  CSMSettings
   CSSStyleDeclaration
+  Camera
   CapsStyle
-  ColorMatrixFilter
+  Clipboard
+  ClipboardFormats
+  Collator
+  CollatorMode
   ColorUtil
-  Context3DCompareMode
-  Context3DTextureFormat
+  ContentElement
+  Context3DBufferUsage
+  Context3DClearMask
+  Context3DFillMode
+  Context3DRenderMode
   ContextMenu
   ContextMenuBuiltInItems
+  ContextMenuClipboardItems
   ContextMenuEvent
   ContextMenuItem
-  ConvolutionFilter
+  CurrencyFormatter
+  CurrencyParseResult
+  DataEvent
   DatagramSocket
+  DateTimeFormatter
+  DateTimeNameContext
+  DateTimeNameStyle
+  DateTimeStyle
   DefaultAPIConnector
   DefaultMedalPopup
   DefinitionError
+  DeleteObjectSample
+  DigitCase
+  DigitWidth
   DisplacementMapFilter
-  DropShadowFilter
+  EastAsianJustifier
   EdgeMetrics
   ElementFormat
   EvalError
@@ -39,23 +59,23 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FactoryInfo
   FileFilter
   FileMode
+  FileReferenceList
   FileStream
   FlexLoader
   FlexShape
   FlexVersion
-  FocusEvent
   FontDescription
   FontLookup
+  FontMetrics
   FontPosture
   FontStyle
   FontType
   FontWeight
+  FullScreenEvent
   GameInput
-  GlowFilter
-  GradientBevelFilter
-  GradientGlowFilter
-  GradientType
+  GraphicElement
   GraphicsUtil
+  GroupElement
   HaloBorder
   HaloFocusRect
   HighScoreServiceShadow
@@ -82,7 +102,9 @@ classes not linked (nothing the document classes reach names them; the Flash com
   IResourceModule
   ISWFBridgeGroup
   ISWFBridgeProvider
+  ISearchableText
   ISimpleStyleClient
+  ISimpleTextSelection
   IStatServices
   IStyleClient
   IStyleManager
@@ -92,100 +114,132 @@ classes not linked (nothing the document classes reach names them; the Flash com
   IUIComponent
   IUserServices
   IntIter
-  InterpolationMethod
   InvalidSWFError
+  JPEGLoaderContext
   JointStyle
+  JustificationStyle
+  Kerning
+  KeyboardType
   KongregateAPI
   KongregateEvent
   KongregateServiceShadow
+  LastOperationStatus
+  LigatureLevel
+  LineJustification
   LineScaleMode
   LivePreviewParent
   LocalConnection
+  LocaleData
   LocaleID
   LocaleRegistry
   LocaleSorter
   MainTimeline
   MemoryError
+  Microphone
+  MicrophoneEnhancedMode
   ModuleEvent
   ModuleInfo
   ModuleInfoProxy
   ModuleManager
   ModuleManagerGlobals
   ModuleManagerImpl
-  MorphShape
   MouseCursorData
   Multitouch
   MultitouchInputMode
+  NationalDigitsType
   NativeApplication
   NativeProcess
   NativeProcessExitEvent
   NativeProcessStartupInfo
+  NetConnection
   NetStatusEvent
+  NetStream
+  NewObjectSample
   NewgroundsAPIDefaultMedalIcon
   NewgroundsAPI_Ad_Unit_8
+  NumberFormatter
+  NumberParseResult
   ObjectEncoding
-  Orientation3D
   PixelSnapping
+  PrintJob
+  PrintJobOptions
+  PrintJobOrientation
   ProgrammaticSkin
   Proxy
   QName
   RectangularBorder
   RectangularDropShadow
+  RenderingMode
   ResourceBundle
   ResourceEvent
   ResourceEventDispatcher
   ResourceManager
   ResourceManagerImpl
   ResourceModuleInfo
+  Responder
   ScriptTimeoutError
-  SecurityDomain
+  SecureSocket
+  SecurityPanel
   ShaderFilter
-  ShaderInput
   ShaderJob
-  ShaderParameter
-  SimpleButton
+  ShaderPrecision
   Singleton
-  SpreadMethod
+  Socket
+  SoundCodec
+  SpaceJustifier
+  StackFrame
   StackOverflowError
   StageDisplayState
   StageOrientation
   StageOrientationEvent
   StageQuality
+  StageVideoEvent
   StatServiceShadow
-  StaticText
   StatusEvent
+  StringTools
   StringUtil
   StyleEvent
   StyleEventDispatcher
   StyleManager
   StyleManagerImpl
   StyleModuleInfo
-  SwfCharacter
-  SwfChunk
-  SwfClip
-  SwfLive
-  SwfPlace
-  SwfShape
-  SwfTimeline
+  SyncEvent
   System
   SystemIdleMode
   SystemManagerGlobals
+  TabAlignment
+  TabStop
   TestMedalButton_10
+  TextBaseline
   TextBlock
+  TextColorType
+  TextDisplayMode
   TextElement
   TextFormatAlign
+  TextJustifier
   TextLine
+  TextLineCreationResult
+  TextLineLetters
+  TextLineMirrorRegion
+  TextLineValidity
+  TextRenderer
+  TextRotation
   TouchEvent
   TransformGestureEvent
   TriangleCulling
+  TypographicCase
   UIComponentGlobals
   URLRequestHeader
   URLStream
   UserServiceShadow
   Utils3D
   VerifyError
-  Video
+  VideoEvent
+  VideoStatus
+  XMLDocument
   XMLNode
+  XMLNodeType
+  XMLSocket
   _activeButtonStyleStyle
   _activeTabStyleStyle
   _alertButtonStyleStyle
@@ -211,14 +265,52 @@ classes not linked (nothing the document classes reach names them; the Flash com
   en_US$core_properties
   en_US$skins_properties
   en_US$styles_properties
+  mx_resources_LocaleID
+  pkgfn_casi32
+  pkgfn_clearSamples
   pkgfn_clearTimeout
+  pkgfn_enterDebugger
+  pkgfn_getClassByAlias
+  pkgfn_getGetterInvocationCount
+  pkgfn_getInvocationCount
+  pkgfn_getLexicalScopes
+  pkgfn_getMasterString
+  pkgfn_getMemberNames
+  pkgfn_getSampleCount
+  pkgfn_getSamples
+  pkgfn_getSavedThis
+  pkgfn_getSetterInvocationCount
+  pkgfn_getSize
+  pkgfn_isGetterSetter
+  pkgfn_lf32
+  pkgfn_lf64
+  pkgfn_li16
+  pkgfn_li32
+  pkgfn_li8
+  pkgfn_mfence
+  pkgfn_nameAt
+  pkgfn_nextIndex
+  pkgfn_pauseSampling
+  pkgfn_sampleInternalAllocs
   pkgfn_sendToURL
-  pkgfn_setTimeout
+  pkgfn_setSamplerCallback
+  pkgfn_sf32
+  pkgfn_sf64
+  pkgfn_si16
+  pkgfn_si32
+  pkgfn_si8
+  pkgfn_startSampling
+  pkgfn_stopSampling
+  pkgfn_sxi1
+  pkgfn_sxi16
+  pkgfn_sxi8
+  pkgfn_valueAt
+  pkgvar__lists
 
 class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 6
-  Loader.as:130: return getDefinitionByName(name) as Class;
-  ApplicationDomain.as:25: return getDefinitionByName(name);
-  ApplicationDomain.as:31: return getDefinitionByName(name) != null;
+  Loader.as:145: return getDefinitionByName(name) as Class;
+  ApplicationDomain.as:26: return getDefinitionByName(name);
+  ApplicationDomain.as:32: return getDefinitionByName(name) != null;
   NewgroundsFlxFactory.as:265: var _loc3_:Class = Class(getDefinitionByName(this.className));
   Lib.as:35: _loc5_ = getDefinitionByName(_loc3_.join("."));
   Lib.as:85: var _loc2_:* = getDefinitionByName(param1) as Class;
@@ -233,5 +325,22 @@ texts by id (port/lang): 171 of 171 named ids are in the code
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 276
-  A B C COLLECT D DELETE E F FORTITUDE GET HEAD HEALING IDLE INTERACT JUMP L LEARNING LEFT LOAD LOVE NEGATIVE_INFINITY NaN NewgroundsAPI_PublisherID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName OPTIONS POSITIVE_INFINITY POST PUT R RANGE RUN SLASH SLEEP T TOP_LEFT UTC V Void X Z __constructs__ activate active ad_status ad_url alias align alpha apply as_version bitmapData block bytesLoaded bytesTotal call camera can_read can_write cancel channel charCodeAt child clear click close cmdarg collected color command command_id connect connectMovie content copy cperiod csmp csp cspinc current_page cvolume damage deactivate dead debug deny_host description dispatchEvent enable enabled enterFrame error_code error_msg event exists extra f fade file fileName file_conditions file_url filename files fine finish fire float folder font g getAlltimeScores getScores getThisMonthsScores getThisWeeksScores getThisYearsScores getTodaysScores getYesterdaysScores get_score group_by group_id group_name group_type h height hurt i icon id id3 idle indent index indexOf init input insert iterator join keyDown key_conditions keys kill kongregate_api_path leading length lineNumber loadCustomLink loadMySite loadNewgrounds logCustomEvent lookup_keys lookup_ratings looplen loopstart m main max medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals min mini_screens mouseDown mouseMove mouseUp movie_name movie_url movie_version name newSaveFile note object open overwrite owner params peridx period play playBytes postScore preload press publisher_id push randomize rateSaveFile rating_conditions rating_id ratings remove render request_page_count request_portal_url response round run rvolume sample saveFile save_file_path save_groups save_id score scores screen_text scroll secure seed sendSecureCommand services session_id setPropertyIsEnumerable shoot size slash sleep slice slideperiod sort_conditions speed splice split start stats stop stun submit submitArray substr success tag target text thumb thumbnail toJSON toLocaleUpperCase toLowerCase toUpperCase total_pages tracker_id tremolowave trigger type unload unloadAndStop unlockMedal untrigger update user user_email user_id user_name val value vibratowave visible volume votes w wait walk wave width writeBytes x xtrace y z
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 334
+  A ALPHANUMERIC_FULL ALPHANUMERIC_HALF B C CHINESE COLLECT D DELETE E F FORTITUDE GET HEAD HEALING IDLE INTERACT JAPANESE_HIRAGANA JAPANESE_KATAKANA_FULL JAPANESE_KATAKANA_HALF JUMP KOREAN L LEARNING LEFT LOAD LOVE M NEGATIVE_INFINITY NaN NewgroundsAPI_PublisherID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName OPTIONS POSITIVE_INFINITY POST PUT R RANGE RUN SLASH SLEEP T TOP_LEFT UNKNOWN UTC V Void X Z __constructs__ a activate active ad_status ad_url add alias align alpha apply as_version b bitmapData block bold bottom bubbles bytesLoaded bytesTotal c call camera can_read can_write cancel cancelable channel charCodeAt child clamp clear click close cmdarg collected color command command_id connect connectMovie constructor content copy cperiod csmp csp cspinc current_page cut cvolume d damage deactivate dead debug deny_host description dispatchEvent display enable enabled end enterFrame error error_code error_msg event eventPhase exists extra f face fade file fileName file_conditions file_url filename files fine finish fire float folder font fontFamily fontSize fontStyle fontWeight g getAlltimeScores getScores getThisMonthsScores getThisWeeksScores getThisYearsScores getTodaysScores getYesterdaysScores get_score group_by group_id group_name group_type h height hurt i icon id id3 idle indent index indexOf init inner input insert interpolationMethod invert italic iterator join keep kerning keyDown key_conditions keys kill kongregate_api_path leading left length letterSpacing lineNumber loadCustomLink loadMySite loadNewgrounds logCustomEvent lookup_keys lookup_ratings looplen loopstart m main marginLeft marginRight max medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals min mini_screens mouseDown mouseMove mouseUp movie_name movie_url movie_version name nativePath nearest newSaveFile note object one open overwrite owner params peridx period picture play playBytes postScore preload press publisher_id push randomize rateSaveFile rating_conditions rating_id ratings remove removed render repeat request_page_count request_portal_url response right round run rvolume sample saveFile save_file_path save_groups save_id score scores screen_text scroll secure seed sendSecureCommand services session_id setPropertyIsEnumerable shoot size slash sleep slice slideperiod sort_conditions sound space speed splice split spreadMethod start stats stop string stun submit submitArray substr subtract success tag target text textAlign textDecoration textIndent thumb thumbnail toJSON toLocaleUpperCase toLowerCase toUpperCase top total_pages tracker_id tremolowave trigger type underline unload unloadAndStop unlockMedal untrigger update user user_email user_id user_name val value vibratowave visible volume votes w wait waiting walk wave width writeBytes x xtrace y z
+
+faults on the 3DS (faults.py): 0 will be wrong or slow, 16 to look at
+  SPEED
+     * new picture: com/adamatomic/flixel/FlxGame.as:780  BitmapData, loops 1, ifs 3: a new picture each time: memory, an upload (and 8 more there)
+          ENTER_FRAME > FlxGame.onEnterFrame
+  WAITING
+     * load without a way out: com/adamatomic/flixel/FlxKong.as:33  Loader.load: listens to its end, not to its failure
+     * looks at its own address: ModPlayer.as:111  url: a site lock? port.json "url" is NOT set
+  NOT LIKE FLASH
+     * no such property: flash/Boot.as:23  Math.NaN
+     * no such property: flash/Boot.as:24  Math.NEGATIVE_INFINITY
+     * no such property: flash/Boot.as:25  Math.POSITIVE_INFINITY
+  TEXT
+     * small text: com/adamatomic/flixel/FlxGame.as:641  size 8 is 4.0 pixels on the upper screen (5 places)
+          ENTER_FRAME > FlxGame.onEnterFrame
+     * small text: com/titch/LevelUp/backend/LevMedalPopup.as:40  size 10 is 5.0 pixels on the upper screen (2 places)
+          ENTER_FRAME > LevGameState.update > LevAchievements.restoreMedals > LevAchievements.addMedalPopup > LevMedalPopup.LevMedalPopup

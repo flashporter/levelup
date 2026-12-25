@@ -38,6 +38,7 @@ const As3Class GathHUD_class = {
 	.gvt = &GathHUD_gvt,
 	.gcRefs = GathHUD_gcRefs,
 	.gcRefCount = 16,
+	.qualified = "com.titch.GatherUpDemo.gui::GathHUD",
 };
 
 GathHUD *GathHUD_new(void)
@@ -79,7 +80,7 @@ void GathHUD_ctor(GathHUD *self)
 	_t1 = self, AS3_STORE_FIELD(GathHUDSprite *, AS3_NN(GathHUD *, _t1), AS3_NN(GathHUD *, _t1)->m_hp_bar, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_health_big)), self->X_HEALTH, self->Y_HEALTH, true, false, 50, 7, 0));
 	_t2 = self, AS3_STORE_FIELD(GathHUDSprite *, AS3_NN(GathHUD *, _t2), AS3_NN(GathHUD *, _t2)->m_karma_bg, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_karma_bar)), self->X_HEALTH, (int32_t)(uint32_t)(((int64_t)self->Y_HEALTH + 8)), true, false, 50, 7, 0));
 	_t3 = self, AS3_STORE_FIELD(GathHUDSprite *, AS3_NN(GathHUD *, _t3), AS3_NN(GathHUD *, _t3)->m_karma_bar, GathHUDSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_hud_karma_mask)), (int32_t)(uint32_t)(((int64_t)self->X_HEALTH + 1)), (int32_t)(uint32_t)(((int64_t)self->Y_HEALTH + 9)), true, false, 48, 5, 0));
-	FlxSprite_addAnimation((FlxSprite *)self->m_karma_bg, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self->m_karma_bg, "idle", LIST_NUMS(0, 1, 2, 3, 4, 5, 6), 12, true);
 	FlxSprite_play((FlxSprite *)self->m_karma_bg, "idle", false);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_hp_bar);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_karma_bg);

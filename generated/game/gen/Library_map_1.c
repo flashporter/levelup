@@ -3,6 +3,7 @@
 
 const As3Class Library_map_1_class = {
 	"Library_map_1", &ByteArrayAsset_class, (void *(*)(void))Library_map_1_new,
+	.qualified = "data::Library_map_1",
 };
 
 Library_map_1 *Library_map_1_new(void)

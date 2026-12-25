@@ -20,6 +20,7 @@ const As3Class FlxCore_class = {
 	.gvt = &FlxCore_gvt,
 	.gcRefs = FlxCore_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "com.adamatomic.flixel::FlxCore",
 };
 
 FlxCore *FlxCore_new(void)

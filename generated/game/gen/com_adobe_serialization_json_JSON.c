@@ -5,6 +5,7 @@ const As3Class com_adobe_serialization_json_JSON_class = {
 	"JSON", NULL, (void *(*)(void))com_adobe_serialization_json_JSON_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.adobe.serialization.json::JSON",
 };
 
 com_adobe_serialization_json_JSON *com_adobe_serialization_json_JSON_new(void)

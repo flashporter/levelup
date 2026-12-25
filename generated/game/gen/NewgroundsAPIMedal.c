@@ -21,6 +21,7 @@ const As3Class NewgroundsAPIMedal_class = {
 	"NewgroundsAPIMedal", NULL, NULL,
 	.gcRefs = NewgroundsAPIMedal_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.newgrounds::NewgroundsAPIMedal",
 };
 
 NewgroundsAPIMedal *NewgroundsAPIMedal_new(uint32_t param1, const char *param2, uint32_t param3, uint32_t param4, bool param5, const char *param6)
@@ -68,7 +69,7 @@ void NewgroundsAPIMedal_ctor(NewgroundsAPIMedal *self, uint32_t volatile param1,
 			bool _try1_pass = false;
 			as3_try_enter(&_try1);
 			if (setjmp(_try1.jb) == 0) {
-				_t2 = self->_iconUrl, Loader_load((Loader *)self->_iconLoader, _t2, any_obj(LoaderContext_new(true, NULL, any_obj(NULL))));
+				_t2 = self->_iconUrl, Loader_load((Loader *)self->_iconLoader, _t2, any_obj(LoaderContext_new(true, NULL, NULL)));
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
@@ -124,7 +125,7 @@ void NewgroundsAPIMedal_onIconLoaderComplete(NewgroundsAPIMedal *self, Event *pa
 	AS3_SELF(self);
 	_t1 = AS3_CAT("[NewgroundsAPI] :: Successfully loaded medal icon for ", NewgroundsAPIMedal_get_name(self), " (", any_to_str(List_pop(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, AS3_NN(URLRequest *, self->_iconUrl)->url), "/", 0x7fffffff)))), ")"), (As3_traceOn ? as3_trace(_t1) : (void)0);
 	_loc2_ = AS3_AS((void *)Loader_get_content(self->_iconLoader), Bitmap);
-	AS3_STORE_FIELD(BitmapData *, self, self->_icon, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+	AS3_STORE_FIELD(BitmapData *, self, self->_icon, Bitmap_get_bitmapData(_loc2_));
 	Loader_unload((Loader *)self->_iconLoader);
 	AS3_STORE_FIELD(Loader *, self, self->_iconLoader, NULL);
 }

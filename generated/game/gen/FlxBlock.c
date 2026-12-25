@@ -23,6 +23,7 @@ const As3Class FlxBlock_class = {
 	.gvt = &FlxBlock_gvt,
 	.gcRefs = FlxBlock_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.adamatomic.flixel::FlxBlock",
 };
 
 FlxBlock *FlxBlock_new(int32_t param1, int32_t param2, uint32_t param3, uint32_t param4, const void *param5, uint32_t param6)

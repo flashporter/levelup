@@ -5,6 +5,7 @@ const char *SecurityErrorEvent_SECURITY_ERROR = "securityError";
 
 static const GameVT SecurityErrorEvent_gvt = {
 	.Event_clone = (void *)SecurityErrorEvent_clone,
+	.Event_toString = (void *)Event_toString,
 };
 static const As3GcRef SecurityErrorEvent_gcRefs[] = {
 	{(uint16_t)offsetof(SecurityErrorEvent, type), 0},
@@ -17,6 +18,7 @@ const As3Class SecurityErrorEvent_class = {
 	.gvt = &SecurityErrorEvent_gvt,
 	.gcRefs = SecurityErrorEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "flash.events::SecurityErrorEvent",
 };
 
 SecurityErrorEvent *SecurityErrorEvent_new(const char *type, bool bubbles, bool cancelable, const char *text, int32_t id)

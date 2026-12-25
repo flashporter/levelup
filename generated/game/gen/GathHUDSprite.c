@@ -35,6 +35,7 @@ const As3Class GathHUDSprite_class = {
 	.gvt = &GathHUDSprite_gvt,
 	.gcRefs = GathHUDSprite_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.GatherUpDemo.gui::GathHUDSprite",
 };
 
 GathHUDSprite *GathHUDSprite_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7, uint32_t param8)

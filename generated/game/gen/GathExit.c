@@ -37,6 +37,7 @@ const As3Class GathExit_class = {
 	.gvt = &GathExit_gvt,
 	.gcRefs = GathExit_gcRefs,
 	.gcRefCount = 16,
+	.qualified = "com.titch.GatherUpDemo.entities::GathExit",
 };
 
 GathExit *GathExit_new(int32_t param1, int32_t param2, int32_t param3)

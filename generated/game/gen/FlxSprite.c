@@ -40,6 +40,7 @@ const As3Class FlxSprite_class = {
 	.gvt = &FlxSprite_gvt,
 	.gcRefs = FlxSprite_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.adamatomic.flixel::FlxSprite",
 };
 
 FlxSprite *FlxSprite_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7, uint32_t param8)
@@ -248,10 +249,14 @@ void FlxSprite_update(FlxSprite *self)
 	Point *_loc1_ = NULL;
 	Point *_loc2_ = NULL;
 	FlxSprite *_t1;
-	Point *_t2;
-	Point *_t3;
+	Number _t2;
+	FlxSprite *_t3;
 	Point *_t4;
 	Point *_t5;
+	Number _t6;
+	Point *_t7;
+	Number _t8;
+	Point *_t9;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = NULL;
@@ -274,17 +279,17 @@ void FlxSprite_update(FlxSprite *self)
 			FlxSprite_calcFrame((FlxSprite *)self);
 		}
 	}
-	self->angle += (((_t1 = self, AS3_NN(FlxSprite *, _t1)->angularVelocity = FlxG_computeVelocity(self->angularVelocity, self->angularAcceleration, self->angularDrag, self->maxAngular))) * FlxG_elapsed);
+	_t1 = self, AS3_NN(FlxSprite *, _t1)->angle = (_t2 = self->angle, (_t2 + (((_t3 = self, AS3_NN(FlxSprite *, _t3)->angularVelocity = FlxG_computeVelocity(self->angularVelocity, self->angularAcceleration, self->angularDrag, self->maxAngular))) * FlxG_elapsed)));
 	if (self->thrust != 0) {
 		_loc1_ = FlxG_rotatePoint((-self->thrust), 0, 0, 0, self->angle);
 		_loc2_ = FlxG_rotatePoint((-self->maxThrust), 0, 0, 0, self->angle);
-		_t2 = self->maxVelocity, _t2->x = Math_abs(_loc2_->x);
-		_t3 = self->maxVelocity, _t3->y = Math_abs(_loc2_->y);
+		_t4 = self->maxVelocity, _t4->x = Math_abs(_loc2_->x);
+		_t5 = self->maxVelocity, _t5->y = Math_abs(_loc2_->y);
 	} else {
 		_loc1_ = self->_pZero;
 	}
-	self->x += (((_t4 = self->velocity, _t4->x = FlxG_computeVelocity(self->velocity->x, (self->acceleration->x + _loc1_->x), self->drag->x, self->maxVelocity->x))) * FlxG_elapsed);
-	self->y += (((_t5 = self->velocity, _t5->y = FlxG_computeVelocity(self->velocity->y, (self->acceleration->y + _loc1_->y), self->drag->y, self->maxVelocity->y))) * FlxG_elapsed);
+	self->x = (_t6 = self->x, (_t6 + (((_t7 = self->velocity, _t7->x = FlxG_computeVelocity(self->velocity->x, (self->acceleration->x + _loc1_->x), self->drag->x, self->maxVelocity->x))) * FlxG_elapsed)));
+	self->y = (_t8 = self->y, (_t8 + (((_t9 = self->velocity, _t9->y = FlxG_computeVelocity(self->velocity->y, (self->acceleration->y + _loc1_->y), self->drag->y, self->maxVelocity->y))) * FlxG_elapsed)));
 }
 
 void FlxSprite_set_alpha(FlxSprite *self, Number param1)
@@ -363,7 +368,7 @@ bool FlxSprite_overlapsPoint(FlxSprite *self, Number param1, Number param2, bool
 		_loc5_ -= as3_floor((FlxG_scroll->y * self->scrollFactor->y));
 	}
 	if (param3) {
-		return (_t1 = Point_new(0, 0), BitmapData_hitTest((BitmapData *)self->_pixels, _t1, 255, Point_new((param1 - _loc4_), (param2 - _loc5_))));
+		return (_t1 = Point_new(0, 0), BitmapData_hitTest((BitmapData *)self->_pixels, _t1, 255, any_point(Point_alloc((param1 - _loc4_), (param2 - _loc5_))), (Point){0}, 0));
 	}
 	if ((((param1 <= _loc4_) || (param1 >= (_loc4_ + self->width))) || (param2 <= _loc5_)) || (param2 >= (_loc5_ + self->height))) {
 		return false;

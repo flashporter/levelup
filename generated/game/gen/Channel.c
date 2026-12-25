@@ -8,6 +8,7 @@ const As3Class Channel_class = {
 	"Channel", NULL, (void *(*)(void))Channel_new,
 	.gcRefs = Channel_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "_ModPlayer::Channel",
 };
 
 Channel *Channel_new(void)

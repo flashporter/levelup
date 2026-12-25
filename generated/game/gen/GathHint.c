@@ -41,6 +41,7 @@ const As3Class GathHint_class = {
 	.gvt = &GathHint_gvt,
 	.gcRefs = GathHint_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.GatherUpDemo.entities::GathHint",
 };
 
 GathHint *GathHint_new(int32_t param1, int32_t param2, int32_t param3)
@@ -98,7 +99,7 @@ void GathHint_showHint(GathHint *self)
 	}
 	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(GathHint *, _t1), AS3_NN(GathHint *, _t1)->m_hint, FlxSprite_new((*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_down_icon)), AS3_INT((self->x + 4)), AS3_INT((self->y - 10)), true, false, 9, 15, 0));
 	FlxLayer_add((FlxLayer *)(AS3_NN(GathGameState *, (AS3_AS((void *)FlxG_state, GathGameState)))->layer_main), (FlxCore *)self->m_hint);
-	FlxSprite_addAnimation((FlxSprite *)self->m_hint, "idle", LIST(any_num(0), any_num(1), any_num(1), any_num(2), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self->m_hint, "idle", LIST_NUMS(0, 1, 1, 2, 0, 0, 0, 0, 0, 0), 12, true);
 	FlxSprite_play((FlxSprite *)self->m_hint, "idle", false);
 }
 

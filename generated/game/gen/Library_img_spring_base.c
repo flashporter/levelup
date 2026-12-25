@@ -10,35 +10,33 @@ static void Library_img_spring_base__IFlexDisplayObject_set_scaleX(void *self, N
 static void Library_img_spring_base__IFlexDisplayObject_set_scaleY(void *self, Number v);
 static AccessibilityProperties *Library_img_spring_base__IFlexDisplayObject_get_accessibilityProperties(void *self);
 static void Library_img_spring_base__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v);
-static bool Library_img_spring_base__IFlexDisplayObject_get_cacheAsBitmap(void *self);
 static void Library_img_spring_base__IFlexDisplayObject_set_blendMode(void *self, const char *v);
 static Any Library_img_spring_base__IFlexDisplayObject_get_opaqueBackground(void *self);
 static void Library_img_spring_base__IFlexDisplayObject_set_scale9Grid(void *self, Rectangle *v);
-static void Library_img_spring_base__IFlexDisplayObject_set_alpha(void *self, Number v);
 static void Library_img_spring_base__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v);
-static void Library_img_spring_base__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v);
 static Number Library_img_spring_base__IFlexDisplayObject_get_scaleX(void *self);
 static Number Library_img_spring_base__IFlexDisplayObject_get_scaleY(void *self);
 static Rectangle *Library_img_spring_base__IFlexDisplayObject_get_scrollRect(void *self);
-static Number Library_img_spring_base__IFlexDisplayObject_get_alpha(void *self);
 static void Library_img_spring_base__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
 static void Library_img_spring_base__IFlexDisplayObject_set_visible(void *self, bool v);
 static void Library_img_spring_base__IFlexDisplayObject_set_x(void *self, Number v);
 static void Library_img_spring_base__IFlexDisplayObject_set_y(void *self, Number v);
-static void Library_img_spring_base__IFlexDisplayObject_set_filters(void *self, As3List *v);
 static Number Library_img_spring_base__IFlexDisplayObject_get_x(void *self);
 static Number Library_img_spring_base__IFlexDisplayObject_get_y(void *self);
-static As3List *Library_img_spring_base__IFlexDisplayObject_get_filters(void *self);
 
 static const GameVT Library_img_spring_base_gvt = {
 	.DisplayObject_contentRect = (void *)Bitmap_contentRect,
 	.DisplayObject_contentBox = (void *)Bitmap_contentBox,
+	.DisplayObject_solidRect = (void *)Bitmap_solidRect,
 	.DisplayObject_renderContent = (void *)Bitmap_renderContent,
-	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.DisplayObject_sigOf = (void *)Bitmap_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
@@ -46,11 +44,18 @@ static const GameVT Library_img_spring_base_gvt = {
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -71,7 +76,7 @@ static const GameVT Library_img_spring_base_gvt = {
 	.IFlexDisplayObject_get_measuredWidth = (void *)BitmapAsset_get_measuredWidth,
 	.IFlexDisplayObject_get_accessibilityProperties = (void *)Library_img_spring_base__IFlexDisplayObject_get_accessibilityProperties,
 	.IFlexDisplayObject_set_scrollRect = (void *)Library_img_spring_base__IFlexDisplayObject_set_scrollRect,
-	.IFlexDisplayObject_get_cacheAsBitmap = (void *)Library_img_spring_base__IFlexDisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)DisplayObject_get_cacheAsBitmap,
 	.IFlexDisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
 	.IFlexDisplayObject_get_height = (void *)DisplayObject_get_height,
 	.IFlexDisplayObject_set_blendMode = (void *)Library_img_spring_base__IFlexDisplayObject_set_blendMode,
@@ -80,11 +85,11 @@ static const GameVT Library_img_spring_base_gvt = {
 	.IFlexDisplayObject_get_opaqueBackground = (void *)Library_img_spring_base__IFlexDisplayObject_get_opaqueBackground,
 	.IFlexDisplayObject_set_scale9Grid = (void *)Library_img_spring_base__IFlexDisplayObject_set_scale9Grid,
 	.IFlexDisplayObject_setActualSize = (void *)BitmapAsset_setActualSize,
-	.IFlexDisplayObject_set_alpha = (void *)Library_img_spring_base__IFlexDisplayObject_set_alpha,
+	.IFlexDisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
 	.IFlexDisplayObject_set_accessibilityProperties = (void *)Library_img_spring_base__IFlexDisplayObject_set_accessibilityProperties,
 	.IFlexDisplayObject_get_width = (void *)DisplayObject_get_width,
 	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
-	.IFlexDisplayObject_set_cacheAsBitmap = (void *)Library_img_spring_base__IFlexDisplayObject_set_cacheAsBitmap,
+	.IFlexDisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.IFlexDisplayObject_get_scaleX = (void *)Library_img_spring_base__IFlexDisplayObject_get_scaleX,
 	.IFlexDisplayObject_get_scaleY = (void *)Library_img_spring_base__IFlexDisplayObject_get_scaleY,
 	.IFlexDisplayObject_get_scrollRect = (void *)Library_img_spring_base__IFlexDisplayObject_get_scrollRect,
@@ -93,7 +98,7 @@ static const GameVT Library_img_spring_base_gvt = {
 	.IFlexDisplayObject_set_height = (void *)DisplayObject_set_height,
 	.IFlexDisplayObject_set_mask = (void *)DisplayObject_set_mask,
 	.IFlexDisplayObject_getRect = (void *)DisplayObject_getRect,
-	.IFlexDisplayObject_get_alpha = (void *)Library_img_spring_base__IFlexDisplayObject_get_alpha,
+	.IFlexDisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
 	.IFlexDisplayObject_set_transform = (void *)DisplayObject_set_transform,
 	.IFlexDisplayObject_move = (void *)BitmapAsset_move,
 	.IFlexDisplayObject_get_loaderInfo = (void *)DisplayObject_get_loaderInfo,
@@ -105,10 +110,10 @@ static const GameVT Library_img_spring_base_gvt = {
 	.IFlexDisplayObject_set_x = (void *)Library_img_spring_base__IFlexDisplayObject_set_x,
 	.IFlexDisplayObject_set_y = (void *)Library_img_spring_base__IFlexDisplayObject_set_y,
 	.IFlexDisplayObject_get_transform = (void *)DisplayObject_get_transform,
-	.IFlexDisplayObject_set_filters = (void *)Library_img_spring_base__IFlexDisplayObject_set_filters,
+	.IFlexDisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.IFlexDisplayObject_get_x = (void *)Library_img_spring_base__IFlexDisplayObject_get_x,
 	.IFlexDisplayObject_get_y = (void *)Library_img_spring_base__IFlexDisplayObject_get_y,
-	.IFlexDisplayObject_get_filters = (void *)Library_img_spring_base__IFlexDisplayObject_get_filters,
+	.IFlexDisplayObject_get_filters = (void *)DisplayObject_get_filters,
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
@@ -121,23 +126,28 @@ static const As3GcRef Library_img_spring_base_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_spring_base, _parent), 0},
 	{(uint16_t)offsetof(Library_img_spring_base, loadedBy), 0},
 	{(uint16_t)offsetof(Library_img_spring_base, blendMode), 0},
-	{(uint16_t)offsetof(Library_img_spring_base, filters), 0},
+	{(uint16_t)offsetof(Library_img_spring_base, ownFilters), 0},
 	{(uint16_t)offsetof(Library_img_spring_base, scrollRect), 0},
 	{(uint16_t)offsetof(Library_img_spring_base, opaqueBackground), 1},
 	{(uint16_t)offsetof(Library_img_spring_base, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Library_img_spring_base, scale9Grid), 0},
 	{(uint16_t)offsetof(Library_img_spring_base, _clipBd), 0},
 	{(uint16_t)offsetof(Library_img_spring_base, _filterBd), 0},
+	{(uint16_t)offsetof(Library_img_spring_base, _filterSrcBd), 0},
+	{(uint16_t)offsetof(Library_img_spring_base, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_spring_base, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_spring_base, _ct), 0},
-	{(uint16_t)offsetof(Library_img_spring_base, bitmapData), 0},
+	{(uint16_t)offsetof(Library_img_spring_base, _hitBox), 0},
+	{(uint16_t)offsetof(Library_img_spring_base, holder), 0},
+	{(uint16_t)offsetof(Library_img_spring_base, _bitmapData), 0},
 	{(uint16_t)offsetof(Library_img_spring_base, pixelSnapping), 0},
 };
 const As3Class Library_img_spring_base_class = {
 	"Library_img_spring_base", &BitmapAsset_class, (void *(*)(void))Library_img_spring_base_new,
 	.gvt = &Library_img_spring_base_gvt,
 	.gcRefs = Library_img_spring_base_gcRefs,
-	.gcRefCount = 19,
+	.gcRefCount = 23,
+	.qualified = "com.titch.LevelUp.data::Library_img_spring_base",
 };
 
 Library_img_spring_base *Library_img_spring_base_new(void)
@@ -156,7 +166,7 @@ Library_img_spring_base *Library_img_spring_base_new(void)
 void Library_img_spring_base_ctor(Library_img_spring_base *self)
 {
 	SUPER(BitmapAsset_ctor((BitmapAsset *)self, NULL, "auto", false));
-	((Bitmap *)self)->bitmapData = Embed_bitmapData("_assets/189_com.titch.LevelUp.data.Library_img_spring_base.png");
+	Bitmap_set_bitmapData((Bitmap *)self, Embed_bitmapData("_assets/189_com.titch.LevelUp.data.Library_img_spring_base.png"));
 }
 
 bool Library_img_spring_base_inited;
@@ -204,10 +214,6 @@ static void Library_img_spring_base__IFlexDisplayObject_set_scrollRect(void *sel
 {
 	AS3_STORE_WB(Rectangle *, ((DisplayObject *)self)->scrollRect, v);
 }
-static bool Library_img_spring_base__IFlexDisplayObject_get_cacheAsBitmap(void *self)
-{
-	return ((DisplayObject *)self)->cacheAsBitmap;
-}
 static void Library_img_spring_base__IFlexDisplayObject_set_blendMode(void *self, const char *v)
 {
 	AS3_STORE_WB(const char *, ((DisplayObject *)self)->blendMode, v);
@@ -220,17 +226,9 @@ static void Library_img_spring_base__IFlexDisplayObject_set_scale9Grid(void *sel
 {
 	AS3_STORE_WB(Rectangle *, ((DisplayObject *)self)->scale9Grid, v);
 }
-static void Library_img_spring_base__IFlexDisplayObject_set_alpha(void *self, Number v)
-{
-	((DisplayObject *)self)->alpha = v;
-}
 static void Library_img_spring_base__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v)
 {
 	AS3_STORE_WB_ANY(((DisplayObject *)self)->accessibilityProperties, any_obj(v));
-}
-static void Library_img_spring_base__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v)
-{
-	((DisplayObject *)self)->cacheAsBitmap = v;
 }
 static Number Library_img_spring_base__IFlexDisplayObject_get_scaleX(void *self)
 {
@@ -243,10 +241,6 @@ static Number Library_img_spring_base__IFlexDisplayObject_get_scaleY(void *self)
 static Rectangle *Library_img_spring_base__IFlexDisplayObject_get_scrollRect(void *self)
 {
 	return ((DisplayObject *)self)->scrollRect;
-}
-static Number Library_img_spring_base__IFlexDisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
 }
 static void Library_img_spring_base__IFlexDisplayObject_set_opaqueBackground(void *self, Any v)
 {
@@ -264,10 +258,6 @@ static void Library_img_spring_base__IFlexDisplayObject_set_y(void *self, Number
 {
 	((DisplayObject *)self)->y = v;
 }
-static void Library_img_spring_base__IFlexDisplayObject_set_filters(void *self, As3List *v)
-{
-	AS3_STORE_WB(As3List *, ((DisplayObject *)self)->filters, v);
-}
 static Number Library_img_spring_base__IFlexDisplayObject_get_x(void *self)
 {
 	return ((DisplayObject *)self)->x;
@@ -275,8 +265,4 @@ static Number Library_img_spring_base__IFlexDisplayObject_get_x(void *self)
 static Number Library_img_spring_base__IFlexDisplayObject_get_y(void *self)
 {
 	return ((DisplayObject *)self)->y;
-}
-static As3List *Library_img_spring_base__IFlexDisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
 }

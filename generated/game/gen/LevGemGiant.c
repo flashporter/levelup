@@ -42,6 +42,7 @@ const As3Class LevGemGiant_class = {
 	.gvt = &LevGemGiant_gvt,
 	.gcRefs = LevGemGiant_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.LevelUp::LevGemGiant",
 };
 
 LevGemGiant *LevGemGiant_new(int32_t param1, int32_t param2)

@@ -23,6 +23,7 @@ const As3Class FlxText_class = {
 	.gvt = &FlxText_gvt,
 	.gcRefs = FlxText_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "com.adamatomic.flixel::FlxText",
 };
 
 FlxText *FlxText_new(Number param1, Number param2, uint32_t param3, uint32_t param4, const char *param5, uint32_t param6, const char *param7, uint32_t param8, const char *param9, Number param10)

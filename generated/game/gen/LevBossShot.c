@@ -36,6 +36,7 @@ const As3Class LevBossShot_class = {
 	.gvt = &LevBossShot_gvt,
 	.gcRefs = LevBossShot_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.hazards::LevBossShot",
 };
 
 LevBossShot *LevBossShot_new(int32_t param1, int32_t param2, Number param3)
@@ -64,7 +65,7 @@ LevBossShot *LevBossShot_new(int32_t param1, int32_t param2, Number param3)
 void LevBossShot_ctor(LevBossShot *self, int32_t param1, int32_t param2, Number param3)
 {
 	SUPER(LevEnemy_ctor((LevEnemy *)self, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_shot_)), param1, param2, true, true, 48, 48, 0));
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10)), 40, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10), 40, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	self->m_power = 10;
 	self->angle = param3;

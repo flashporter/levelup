@@ -188,6 +188,7 @@ const As3Class NewgroundsAPI_class = {
 	"NewgroundsAPI", NULL, (void *(*)(void))NewgroundsAPI_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.newgrounds::NewgroundsAPI",
 };
 
 NewgroundsAPI *NewgroundsAPI_new(void)
@@ -350,7 +351,7 @@ NewgroundsAPIMedal *NewgroundsAPI_getMedalByName(const char *param1)
 	uint32_t _i1;
 	As3List *_l1;
 	_loc2_ = NULL;
-	for (_l1 = NewgroundsAPI__medals, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(NewgroundsAPI__medals), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc2_ = AS3_ITEM_TO(NewgroundsAPIMedal *, List_get(_l1, _i1), List_getObj(_l1, _i1), &NewgroundsAPIMedal_class);
@@ -385,7 +386,7 @@ Any NewgroundsAPI_loadLocal(const char *volatile param1)
 			if (!(any_to_bool(dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_sharedObjects, any_str(save_id))))) {
 				_t2 = NewgroundsAPI_sharedObjects, _t3 = save_id, _t4 = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(AS3_CAT("ng_ap_secure_", NewgroundsAPI_movie_id, "_", save_id), NULL, false)), dyn_index_set_in(&NewgroundsAPI_class, _t2, any_str(_t3), any_obj(_t4));
 			}
-			sharedObj = AS3_ANY_TO(SharedObject *, dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_sharedObjects, any_str(save_id)), &SharedObject_class);
+			sharedObj = ((SharedObject *)any_cast(dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_sharedObjects, any_str(save_id)), &SharedObject_class));
 			if (((sharedObj != NULL) && any_to_bool(AS3_NN(SharedObject *, sharedObj)->data)) && any_to_bool(dyn_index_in(&NewgroundsAPI_class, AS3_NN(SharedObject *, sharedObj)->data, any_str(save_id)))) {
 				{ Any _ret = NewgroundsAPI_decodeData(any_coerce_str(dyn_index_in(&NewgroundsAPI_class, AS3_NN(SharedObject *, sharedObj)->data, any_str(save_id))));
 				as3_try_leave();
@@ -528,7 +529,7 @@ NewgroundsAPIAd *NewgroundsAPI_createAd(void)
 
 void NewgroundsAPI_dispatchEvent(Event *param1)
 {
-	EventDispatcher_dispatchEvent((EventDispatcher *)NewgroundsAPI__eventDispatcher, param1);
+	V_EventDispatcher_dispatchEvent(NewgroundsAPI__eventDispatcher, param1);
 	NewgroundsAPI_echo(AS3_CAT("Fired Event: ", AS3_NN(Event *, param1)->type));
 }
 
@@ -577,9 +578,14 @@ Any NewgroundsAPI_getPeriodAliases(void)
 	Any _loc1_ = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc2_ = NULL;
 	_loc1_ = any_obj(Dict_new());
-	for (_l1 = any_keys(NewgroundsAPI_period_aliases), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = NewgroundsAPI_period_aliases, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&NewgroundsAPI_class, _loc1_, dyn_get_site(&_dx18, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_period_aliases, any_str(_loc2_)), "alias"), any_str(_loc2_));
 	}
@@ -684,7 +690,7 @@ uint32_t NewgroundsAPI_get_bytesLoaded(void)
 	_loc2_ = ANY_UNDEF;
 	_loc1_ = AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(NewgroundsAPI_root))->bytesLoaded;
 	if (NewgroundsAPI__preload) {
-		for (_l1 = NewgroundsAPI__preloadAssets, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_l1 = list_values(NewgroundsAPI__preloadAssets), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
 			_loc2_ = List_get(_l1, _i1);
@@ -821,7 +827,7 @@ uint32_t NewgroundsAPI_get_bytesTotal(void)
 	_loc2_ = ANY_UNDEF;
 	_loc1_ = AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(NewgroundsAPI_root))->bytesTotal;
 	if (NewgroundsAPI__preload) {
-		for (_l1 = NewgroundsAPI__preloadAssets, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_l1 = list_values(NewgroundsAPI__preloadAssets), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
 			_loc2_ = List_get(_l1, _i1);
@@ -878,7 +884,7 @@ NewgroundsAPIMedal *NewgroundsAPI_getMedalById(uint32_t param1)
 	uint32_t _i1;
 	As3List *_l1;
 	_loc2_ = NULL;
-	for (_l1 = NewgroundsAPI__medals, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(NewgroundsAPI__medals), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc2_ = AS3_ITEM_TO(NewgroundsAPIMedal *, List_get(_l1, _i1), List_getObj(_l1, _i1), &NewgroundsAPIMedal_class);
@@ -960,8 +966,12 @@ void NewgroundsAPI_sendCommand(const char *param1, Any param2, bool param3, Any 
 	NewgroundsURLLoader *_loc6_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	_loc7_ = NULL;
 	_loc8_ = NULL;
 	_loc9_ = NULL;
@@ -979,13 +989,19 @@ void NewgroundsAPI_sendCommand(const char *param1, Any param2, bool param3, Any 
 		NewgroundsURLLoader_addVariable((NewgroundsURLLoader *)_loc6_, "preload", any_num(1));
 	}
 	if (any_to_bool(param2)) {
-		for (_l1 = any_keys(param2), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = param2, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc8_ = any_coerce_str(List_get(_l1, _i1));
 			NewgroundsURLLoader_addVariable((NewgroundsURLLoader *)_loc6_, _loc8_, dyn_index_in(&NewgroundsAPI_class, param2, any_str(_loc8_)));
 		}
 	}
 	if (any_to_bool(param4)) {
-		for (_l2 = any_keys(param4), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		for (_o2 = param4, _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			if (any_key_gone(_o2, _l2, _i2, _d2)) {
+				continue;
+			}
 			_loc9_ = any_coerce_str(List_get(_l2, _i2));
 			NewgroundsURLLoader_addFile((NewgroundsURLLoader *)_loc6_, _loc9_, ((As3Bytes *)any_to_obj(dyn_index_in(&NewgroundsAPI_class, param4, any_str(_loc9_)))), _loc9_, "application/octect-stream");
 		}
@@ -1080,8 +1096,13 @@ const char *NewgroundsAPI_getPeriodAlias(const char *param1)
 	const char *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc2_ = NULL;
-	for (_l1 = any_keys(NewgroundsAPI_period_aliases), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = NewgroundsAPI_period_aliases, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		if (as3_streq(_loc2_, param1)) {
 			return any_coerce_str(dyn_get_site(&_dx39, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_period_aliases, any_str(_loc2_)), "alias"));
@@ -1130,7 +1151,7 @@ void NewgroundsAPI_saveLocal(const char *volatile param1, Any volatile param2, u
 			if (!(any_to_bool(dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_sharedObjects, any_str(save_id))))) {
 				_t2 = NewgroundsAPI_sharedObjects, _t3 = save_id, _t4 = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(AS3_CAT("ng_ap_secure_", NewgroundsAPI_movie_id, "_", save_id), NULL, false)), dyn_index_set_in(&NewgroundsAPI_class, _t2, any_str(_t3), any_obj(_t4));
 			}
-			sharedObj = AS3_ANY_TO(SharedObject *, dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_sharedObjects, any_str(save_id)), &SharedObject_class);
+			sharedObj = ((SharedObject *)any_cast(dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_sharedObjects, any_str(save_id)), &SharedObject_class));
 			_t5 = AS3_NN(SharedObject *, sharedObj)->data, _t6 = save_id, _t7 = NewgroundsAPI_encodeData(save_data), dyn_index_set_in(&NewgroundsAPI_class, _t5, any_str(_t6), any_str(_t7));
 			SharedObject_flush((SharedObject *)sharedObj, 0);
 			as3_try_leave();
@@ -1173,6 +1194,8 @@ void NewgroundsAPI_doEvent(Any param1)
 	Any _t9;
 	uint32_t _i10;
 	As3List *_l10;
+	Any _o10;
+	uint32_t _d10;
 	Any _t11;
 	_loc2_ = NULL;
 	_loc3_ = any_obj(NULL);
@@ -1249,7 +1272,10 @@ void NewgroundsAPI_doEvent(Any param1)
 				NewgroundsAPI_echo("Checking for SharedObject Medals...");
 				_loc8_ = NewgroundsAPI_loadLocal("medals_unlocked");
 				if (any_to_bool(_loc8_)) {
-					for (_l10 = any_keys(_loc8_), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+					for (_o10 = _loc8_, _d10 = as3_dictDeletes, _l10 = any_keys(_o10), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+						if (any_key_gone(_o10, _l10, _i10, _d10)) {
+							continue;
+						}
 						_loc9_ = any_coerce_str(List_get(_l10, _i10));
 						if (any_to_bool(dyn_index_in(&NewgroundsAPI_class, _loc8_, any_str(_loc9_)))) {
 							_loc10_ = NewgroundsAPI_getMedalById(AS3_UINT(as3_str_num(_loc9_)));
@@ -1349,7 +1375,7 @@ void NewgroundsAPI_doEvent(Any param1)
 		if (dyn_bool_site(&_dx127, &NewgroundsAPI_class, param1, "success")) {
 			NewgroundsAPISaveFile_setRating((NewgroundsAPISaveFile *)_loc13_, dyn_get_site(&_dx128, &NewgroundsAPI_class, param1, "rating_id"), any_to_num(dyn_get_site(&_dx129, &NewgroundsAPI_class, param1, "votes")), any_to_num(dyn_get_site(&_dx130, &NewgroundsAPI_class, param1, "score")));
 		}
-		EventDispatcher_dispatchEvent((EventDispatcher *)_loc13_, (Event *)NewgroundsAPIEvent_new(NewgroundsAPIEvent_VOTE_COMPLETE, dyn_bool_site(&_dx131, &NewgroundsAPI_class, param1, "success"), param1));
+		V_EventDispatcher_dispatchEvent(_loc13_, (Event *)NewgroundsAPIEvent_new(NewgroundsAPIEvent_VOTE_COMPLETE, dyn_bool_site(&_dx131, &NewgroundsAPI_class, param1, "success"), param1));
 		break;
 	case 9:
 		_loc3_ = any_obj(Dict_of(5, "save_id", dyn_get_site(&_dx132, &NewgroundsAPI_class, param1, "save_id"), "filename", dyn_get_site(&_dx133, &NewgroundsAPI_class, param1, "filename"), "file_url", dyn_get_site(&_dx134, &NewgroundsAPI_class, param1, "file_url"), "thumbnail", dyn_get_site(&_dx135, &NewgroundsAPI_class, param1, "thumbnail"), "icon", dyn_get_site(&_dx136, &NewgroundsAPI_class, param1, "icon")));
@@ -1408,8 +1434,13 @@ const char *NewgroundsAPI_getPeriodName(const char *param1)
 	const char *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc2_ = NULL;
-	for (_l1 = any_keys(NewgroundsAPI_period_aliases), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = NewgroundsAPI_period_aliases, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		if (as3_streq(_loc2_, param1)) {
 			return any_coerce_str(dyn_get_site(&_dx146, &NewgroundsAPI_class, dyn_index_in(&NewgroundsAPI_class, NewgroundsAPI_period_aliases, any_str(_loc2_)), "name"));

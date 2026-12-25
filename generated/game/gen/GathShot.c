@@ -40,6 +40,7 @@ const As3Class GathShot_class = {
 	.gvt = &GathShot_gvt,
 	.gcRefs = GathShot_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.GatherUpDemo.hazards::GathShot",
 };
 
 GathShot *GathShot_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7)

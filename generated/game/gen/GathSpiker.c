@@ -44,6 +44,7 @@ const As3Class GathSpiker_class = {
 	.gvt = &GathSpiker_gvt,
 	.gcRefs = GathSpiker_gcRefs,
 	.gcRefCount = 21,
+	.qualified = "com.titch.GatherUpDemo.enemies::GathSpiker",
 };
 
 GathSpiker *GathSpiker_new(int32_t param1, int32_t param2)
@@ -91,7 +92,7 @@ void GathSpiker_ctor(GathSpiker *self, int32_t param1, int32_t param2)
 	self->width = 28;
 	self->offset->x = 6;
 	self->offset->y = 4;
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2)), 4, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2), 4, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	FlxArray_add((FlxArray *)self->m_spoils, any_obj(GathExpPickup_new()));
 	FlxArray_add((FlxArray *)self->m_spoils, any_obj(GathExpPickup_new()));

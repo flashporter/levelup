@@ -36,6 +36,7 @@ const As3Class LevCheckpoint_class = {
 	.gvt = &LevCheckpoint_gvt,
 	.gcRefs = LevCheckpoint_gcRefs,
 	.gcRefCount = 16,
+	.qualified = "com.titch.LevelUp.entities::LevCheckpoint",
 };
 
 LevCheckpoint *LevCheckpoint_new(int32_t param1, int32_t param2)
@@ -66,9 +67,9 @@ void LevCheckpoint_ctor(LevCheckpoint *self, int32_t param1, int32_t param2)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_postbox_)), AS3_INT(((Number)param1 * 16)), AS3_INT((((Number)param2 * 16) - 16)), true, false, 16, 32, 0));
 	(void)self->offset->y;
-	FlxSprite_addAnimation((FlxSprite *)self, "disabled", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "enable", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11)), 12, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "enabled", LIST(any_num(11)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "disabled", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "enable", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "enabled", LIST_NUMS(11), 0, true);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)LevCheckpoint_checkActivateDone));
 }
 

@@ -6,12 +6,13 @@ uint32_t ApplicationDomain_MIN_DOMAIN_MEMORY_LENGTH = 1024;
 
 static const As3GcRef ApplicationDomain_gcRefs[] = {
 	{(uint16_t)offsetof(ApplicationDomain, parentDomain), 0},
-	{(uint16_t)offsetof(ApplicationDomain, domainMemory), 1},
+	{(uint16_t)offsetof(ApplicationDomain, _domainMemory), 0},
 };
 const As3Class ApplicationDomain_class = {
 	"ApplicationDomain", NULL, NULL,
 	.gcRefs = ApplicationDomain_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "flash.system::ApplicationDomain",
 };
 
 ApplicationDomain *ApplicationDomain_new(ApplicationDomain *parentDomain)
@@ -85,10 +86,26 @@ As3List *ApplicationDomain_getQualifiedDefinitionNames(ApplicationDomain *self)
 	return NULL;
 }
 
+As3Bytes *ApplicationDomain_get_domainMemory(ApplicationDomain *self)
+{
+	AS3_SELF(self);
+	return self->_domainMemory;
+	return NULL;
+}
+
+/* the operators of avm2.intrinsics.memory work on it */
+void ApplicationDomain_set_domainMemory(ApplicationDomain *self, As3Bytes *value)
+{
+	AS3_SELF(self);
+	AS3_STORE_FIELD(As3Bytes *, self, self->_domainMemory, value);
+	if (self == ApplicationDomain__current) {
+		NativeMemory_use(value);
+	}
+}
+
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void ApplicationDomain_fields(ApplicationDomain *self)
 {
-	self->domainMemory = ANY_NULL;
 }
 
 void ApplicationDomain_static_init(void)

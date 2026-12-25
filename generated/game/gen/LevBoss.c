@@ -41,6 +41,7 @@ const As3Class LevBoss_class = {
 	.gvt = &LevBoss_gvt,
 	.gcRefs = LevBoss_gcRefs,
 	.gcRefCount = 21,
+	.qualified = "com.titch.LevelUp::LevBoss",
 };
 
 LevBoss *LevBoss_new(LevPlayer *param1)
@@ -107,25 +108,25 @@ void LevBoss_ctor(LevBoss *self, LevPlayer *param1)
 	AS3_STORE_FIELD(LevPlayer *, self, self->m_target, param1);
 	self->maxVelocity->x = 200;
 	self->maxVelocity->y = 500;
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "run", LIST(any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11)), 18, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "slash", LIST(any_num(14), any_num(15), any_num(16), any_num(17)), 12, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "jump", LIST(any_num(18), any_num(19), any_num(20), any_num(21), any_num(22), any_num(23), any_num(24), any_num(25)), 18, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "fall", LIST(any_num(66), any_num(67), any_num(68)), 18, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "land", LIST(any_num(69)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "dash", LIST(any_num(26), any_num(27), any_num(28), any_num(29), any_num(30), any_num(28), any_num(29), any_num(30), any_num(31), any_num(32)), 24, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "fade", LIST(any_num(33), any_num(34), any_num(35), any_num(36), any_num(37), any_num(38), any_num(39)), 24, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "pop", LIST(any_num(39), any_num(38), any_num(37), any_num(36), any_num(35), any_num(34), any_num(33)), 24, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "cast", LIST(any_num(40), any_num(41), any_num(42), any_num(43), any_num(44), any_num(45), any_num(46), any_num(47), any_num(48), any_num(49), any_num(50), any_num(51), any_num(52), any_num(53), any_num(54), any_num(55), any_num(56), any_num(57), any_num(55), any_num(56), any_num(57), any_num(58), any_num(59), any_num(60), any_num(61), any_num(62)), 6, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "damage", LIST(any_num(70), any_num(71), any_num(72), any_num(73), any_num(74), any_num(75), any_num(76)), 18, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "shoot", LIST(any_num(14), any_num(15), any_num(77), any_num(78), any_num(79), any_num(80)), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2, 3, 4, 5), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "run", LIST_NUMS(6, 7, 8, 9, 10, 11), 18, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "slash", LIST_NUMS(14, 15, 16, 17), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "jump", LIST_NUMS(18, 19, 20, 21, 22, 23, 24, 25), 18, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "fall", LIST_NUMS(66, 67, 68), 18, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "land", LIST_NUMS(69), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "dash", LIST_NUMS(26, 27, 28, 29, 30, 28, 29, 30, 31, 32), 24, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "fade", LIST_NUMS(33, 34, 35, 36, 37, 38, 39), 24, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "pop", LIST_NUMS(39, 38, 37, 36, 35, 34, 33), 24, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "cast", LIST_NUMS(40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 55, 56, 57, 58, 59, 60, 61, 62), 6, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "damage", LIST_NUMS(70, 71, 72, 73, 74, 75, 76), 18, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "shoot", LIST_NUMS(14, 15, 77, 78, 79, 80), 12, false);
 	self->m_state = self->STATE_RUN;
 	self->m_next_phase = self->PHASE_SUMMON;
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	self->drag->x = 300;
 	self->acceleration->y = 450;
-	AS3_STORE_FIELD(As3List *, self, self->m_level, LIST(any_num(1), any_num(1), any_num(1), any_num(1)));
-	AS3_STORE_FIELD(As3List *, self, self->m_exp, LIST(any_num(0), any_num(0), any_num(0), any_num(0)));
+	AS3_STORE_FIELD(As3List *, self, self->m_level, LIST_NUMS(1, 1, 1, 1));
+	AS3_STORE_FIELD(As3List *, self, self->m_exp, LIST_NUMS(0, 0, 0, 0));
 	LevBoss_updateStats((LevBoss *)self);
 }
 
@@ -219,7 +220,7 @@ void LevBoss_gainExp(LevBoss *self, int32_t param1)
 	int32_t _t2;
 	AS3_SELF(self);
 	_loc2_ = 0;
-	if (any_to_num(List_get(self->m_level, param1)) >= 5) {
+	if (List_getNum(self->m_level, param1) >= 5) {
 		return;
 	}
 	_t2 = param1;
@@ -238,8 +239,8 @@ void LevBoss_gainExp(LevBoss *self, int32_t param1)
 		List_set(self->m_exp, param1, any_add(List_get(self->m_exp, param1), any_num(625)));
 		;
 	}
-	_loc2_ = AS3_INT((((any_to_num(List_get(self->m_level, param1)) * any_to_num(List_get(self->m_level, param1))) * 0.65) * 1000));
-	if (any_to_num(List_get(self->m_exp, param1)) > _loc2_) {
+	_loc2_ = AS3_INT((((List_getNum(self->m_level, param1) * List_getNum(self->m_level, param1)) * 0.65) * 1000));
+	if (List_getNum(self->m_exp, param1) > _loc2_) {
 		List_set(self->m_exp, param1, any_num(0));
 		LevBoss_gainLevel((LevBoss *)self, param1);
 	}
@@ -353,7 +354,7 @@ void LevBoss_spawnBGEffect(LevBoss *self, int32_t param1)
 	while (_loc4_ >= 0) {
 		_loc2_ = (_t1 = (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_boulder_bg_)), _t2 = AS3_INT((20 + (_loc3_ * _loc4_))), _t3 = AS3_INT((480 + (Math_random() * 40))), FlxSprite_new(_t1, _t2, _t3, true, false, 16, 32, 0));
 		_t4 = AS3_NN(FlxSprite *, _loc2_)->acceleration, _t4->y = (_t5 = (-150), (_t5 + (Math_random() * 20)));
-		FlxSprite_addAnimation((FlxSprite *)_loc2_, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3)), 12, true);
+		FlxSprite_addAnimation((FlxSprite *)_loc2_, "idle", LIST_NUMS(0, 1, 2, 3), 12, true);
 		FlxSprite_play((FlxSprite *)_loc2_, "idle", false);
 		FlxLayer_add((FlxLayer *)(AS3_NN(LevGameState *, ((LevGameState *)as3_cast((void *)FlxG_state, &LevGameState_class)))->bg_effects), (FlxCore *)_loc2_);
 		_loc4_--;
@@ -538,10 +539,10 @@ void LevBoss_update(LevBoss *self)
 void LevBoss_updateStats(LevBoss *self)
 {
 	AS3_SELF(self);
-	self->m_power = AS3_INT((3 + (3 * any_to_num(List_get(self->m_level, self->EXP_SLASH)))));
-	self->m_magic = AS3_INT((0.5 + (1.5 * any_to_num(List_get(self->m_level, self->EXP_MAGIC)))));
-	self->m_fort = AS3_INT((7 - any_to_num(List_get(self->m_level, self->EXP_FORTITUDE))));
-	self->m_range = AS3_INT(any_to_num(List_get(self->m_level, self->EXP_RANGE)));
+	self->m_power = AS3_INT((3 + (3 * List_getNum(self->m_level, self->EXP_SLASH))));
+	self->m_magic = AS3_INT((0.5 + (1.5 * List_getNum(self->m_level, self->EXP_MAGIC))));
+	self->m_fort = AS3_INT((7 - List_getNum(self->m_level, self->EXP_FORTITUDE)));
+	self->m_range = AS3_INT(List_getNum(self->m_level, self->EXP_RANGE));
 }
 
 void LevBoss_summon(LevBoss *self)

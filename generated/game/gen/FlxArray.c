@@ -5,6 +5,7 @@ static As3DynSite _dx1; /* a dynamic access's site */
 
 const As3Class FlxArray_class = {
 	"FlxArray", &Array_class, (void *(*)(void))FlxArray_new,
+	.qualified = "com.adamatomic.flixel::FlxArray",
 };
 
 FlxArray *FlxArray_new(void)

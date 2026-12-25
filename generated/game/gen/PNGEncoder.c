@@ -8,6 +8,7 @@ const As3Class PNGEncoder_class = {
 	"PNGEncoder", NULL, (void *(*)(void))PNGEncoder_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.adobe.images::PNGEncoder",
 };
 
 PNGEncoder *PNGEncoder_new(void)
@@ -75,7 +76,7 @@ void PNGEncoder_writeChunk(As3Bytes *param1, uint32_t param2, As3Bytes *param3)
 	_loc8_ = 4294967295u;
 	_loc7_ = 0;
 	while (_loc7_ < ((int64_t)_loc6_ - _loc5_)) {
-		_loc8_ = AS3_UINT((AS3_INT(any_to_num((_t2 = PNGEncoder_crcTable, _t5 = (_t4 = ((_t3 = _loc8_, ((int32_t)(_t3) ^ (int32_t)(As3Bytes_readUnsignedByte(param1))))), (_t4 & 255)), List_get(_t2, _t5)))) ^ (int32_t)(AS3_SHR((int32_t)(_loc8_), 8))));
+		_loc8_ = AS3_UINT((AS3_INT((_t2 = PNGEncoder_crcTable, _t5 = (_t4 = ((_t3 = _loc8_, ((int32_t)(_t3) ^ (int32_t)(As3Bytes_readUnsignedByte(param1))))), (_t4 & 255)), List_getNum(_t2, _t5))) ^ (int32_t)(AS3_SHR((int32_t)(_loc8_), 8))));
 		_loc7_++;
 	}
 	_loc8_ = AS3_UINT((_t6 = _loc8_, ((int32_t)(_t6) ^ (int32_t)(4294967295u))));

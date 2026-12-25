@@ -35,6 +35,7 @@ const As3Class GathDamageDust_class = {
 	.gvt = &GathDamageDust_gvt,
 	.gcRefs = GathDamageDust_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.GatherUpDemo.effects::GathDamageDust",
 };
 
 GathDamageDust *GathDamageDust_new(int32_t param1, int32_t param2, Number param3, Number param4)

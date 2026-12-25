@@ -5,6 +5,7 @@ static const GameVT data_Library_snd_talk_blip_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -24,6 +25,7 @@ const As3Class data_Library_snd_talk_blip_class = {
 	.gvt = &data_Library_snd_talk_blip_gvt,
 	.gcRefs = data_Library_snd_talk_blip_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "data::Library_snd_talk_blip",
 };
 
 data_Library_snd_talk_blip *data_Library_snd_talk_blip_new(void)

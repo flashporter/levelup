@@ -37,6 +37,7 @@ const As3Class LevFaces_class = {
 	.gvt = &LevFaces_gvt,
 	.gcRefs = LevFaces_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.gui::LevFaces",
 };
 
 LevFaces *LevFaces_new(void)
@@ -64,21 +65,21 @@ LevFaces *LevFaces_new(void)
 void LevFaces_ctor(LevFaces *self)
 {
 	SUPER(LevHUDSprite_ctor((LevHUDSprite *)self, (*((Library_inited ? (void)0 : Library_static_init()), &Library_lev_faces_)), 12, (int32_t)(uint32_t)(((int64_t)200 - 26)), true, false, 0, 0, 0));
-	FlxSprite_addAnimation((FlxSprite *)self, "face_boy", LIST(any_num(1)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_girl", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_round_1", LIST(any_num(2)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_round_2", LIST(any_num(3)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_round_punk", LIST(any_num(4)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_round_wrestler", LIST(any_num(5)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_round_mama", LIST(any_num(6)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_square", LIST(any_num(7)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_square_striped", LIST(any_num(8)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_square_ghost", LIST(any_num(9)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_square_wide", LIST(any_num(10)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_square_baby", LIST(any_num(11)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_shadow", LIST(any_num(12)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_comp", LIST(any_num(13)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "face_lever", LIST(any_num(14)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_boy", LIST_NUMS(1), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_girl", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_round_1", LIST_NUMS(2), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_round_2", LIST_NUMS(3), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_round_punk", LIST_NUMS(4), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_round_wrestler", LIST_NUMS(5), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_round_mama", LIST_NUMS(6), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_square", LIST_NUMS(7), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_square_striped", LIST_NUMS(8), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_square_ghost", LIST_NUMS(9), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_square_wide", LIST_NUMS(10), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_square_baby", LIST_NUMS(11), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_shadow", LIST_NUMS(12), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_comp", LIST_NUMS(13), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "face_lever", LIST_NUMS(14), 0, true);
 	FlxSprite_play((FlxSprite *)self, "face_boy", false);
 }
 

@@ -42,6 +42,7 @@ const As3Class LevGemDark_class = {
 	.gvt = &LevGemDark_gvt,
 	.gcRefs = LevGemDark_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.LevelUp::LevGemDark",
 };
 
 LevGemDark *LevGemDark_new(int32_t param1, int32_t param2)

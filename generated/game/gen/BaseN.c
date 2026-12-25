@@ -9,6 +9,7 @@ const As3Class BaseN_class = {
 	"BaseN", NULL, NULL,
 	.gcRefs = BaseN_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "com.newgrounds::BaseN",
 };
 
 BaseN *BaseN_new(const char *param1)
@@ -55,9 +56,9 @@ const char *BaseN_encode(BaseN *self, Number param1, uint32_t param2)
 		_loc3_ = as3_str_substring(AS3_NN(const char *, _loc3_), 1, 0x7fffffff);
 	}
 	_loc5_ = as3_str_split(AS3_NN(const char *, _loc3_), ".", 2);
-	_loc4_ = AS3_CAT_OWN(&_loc4__own, _loc4_, BaseN_baseNEncoder((BaseN *)self, AS3_UINT(any_to_num(List_get(_loc5_, 0))), param2));
+	_loc4_ = AS3_CAT_OWN(&_loc4__own, _loc4_, BaseN_baseNEncoder((BaseN *)self, AS3_UINT(List_getNum(_loc5_, 0)), param2));
 	if ((int64_t)(List_length(AS3_NN(As3List *, _loc5_))) > (int64_t)1) {
-		_loc4_ = AS3_CAT_OWN(&_loc4__own, _loc4_, AS3_CAT(".", BaseN_baseNEncoder((BaseN *)self, AS3_UINT(any_to_num(List_get(_loc5_, 1))), 1)));
+		_loc4_ = AS3_CAT_OWN(&_loc4__own, _loc4_, AS3_CAT(".", BaseN_baseNEncoder((BaseN *)self, AS3_UINT(List_getNum(_loc5_, 1)), 1)));
 	}
 	return _loc4_;
 	return NULL;

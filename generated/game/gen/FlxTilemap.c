@@ -25,6 +25,7 @@ const As3Class FlxTilemap_class = {
 	.gvt = &FlxTilemap_gvt,
 	.gcRefs = FlxTilemap_gcRefs,
 	.gcRefCount = 6,
+	.qualified = "com.adamatomic.flixel::FlxTilemap",
 };
 
 FlxTilemap *FlxTilemap_new(const char *param1, const void *param2, uint32_t param3, uint32_t param4)

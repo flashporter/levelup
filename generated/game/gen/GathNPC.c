@@ -40,6 +40,7 @@ const As3Class GathNPC_class = {
 	.gvt = &GathNPC_gvt,
 	.gcRefs = GathNPC_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.GatherUpDemo.npcs::GathNPC",
 };
 
 GathNPC *GathNPC_new(const char *param1, int32_t param2, int32_t param3, int32_t param4, int32_t param5, As3List *param6, int32_t param7, int32_t param8, bool param9)

@@ -39,6 +39,7 @@ const As3Class LevCam_class = {
 	.gvt = &LevCam_gvt,
 	.gcRefs = LevCam_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.titch.LevelUp.entities::LevCam",
 };
 
 LevCam *LevCam_new(void)

@@ -41,6 +41,7 @@ const As3Class LevBoyfriend_class = {
 	.gvt = &LevBoyfriend_gvt,
 	.gcRefs = LevBoyfriend_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.LevelUp.npcs::LevBoyfriend",
 };
 
 LevBoyfriend *LevBoyfriend_new(int32_t param1, int32_t param2)
@@ -74,9 +75,9 @@ LevBoyfriend *LevBoyfriend_new(int32_t param1, int32_t param2)
 void LevBoyfriend_ctor(LevBoyfriend *self, int32_t param1, int32_t param2)
 {
 	SUPER(LevNPC_ctor((LevNPC *)self, "Boy", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_boy_)), param1, param2, 0, 0, 0, NULL, true));
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6)), 6, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "daze", LIST(any_num(7), any_num(8), any_num(9), any_num(10)), 8, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "get up", LIST(any_num(11), any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17)), 6, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2, 3, 4, 5, 6), 6, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "daze", LIST_NUMS(7, 8, 9, 10), 8, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "get up", LIST_NUMS(11, 12, 13, 14, 15, 16, 17), 6, false);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	self->offset->y = (-1);
 	FlxSprite_set_facing((FlxSprite *)self, FlxSprite_LEFT);

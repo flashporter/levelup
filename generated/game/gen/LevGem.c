@@ -45,6 +45,7 @@ const As3Class LevGem_class = {
 	.gvt = &LevGem_gvt,
 	.gcRefs = LevGem_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.LevelUp::LevGem",
 };
 
 LevGem *LevGem_new(const void *param1, int32_t param2, int32_t param3)
@@ -81,7 +82,7 @@ void LevGem_ctor(LevGem *self, const void *param1, int32_t param2, int32_t param
 	self->health = 10;
 	self->m_start_x = AS3_INT(self->x);
 	self->m_start_y = AS3_INT(self->y);
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 0, 0, 0, 0, 1, 2, 3, 4), 12, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	LevGem_gibs_array = NULL;
 }

@@ -44,6 +44,7 @@ const As3Class GathEnemy_class = {
 	.gvt = &GathEnemy_gvt,
 	.gcRefs = GathEnemy_gcRefs,
 	.gcRefCount = 21,
+	.qualified = "com.titch.GatherUpDemo.enemies::GathEnemy",
 };
 
 GathEnemy *GathEnemy_new(const void *param1, int32_t param2, int32_t param3, bool param4, bool param5, uint32_t param6, uint32_t param7, uint32_t param8)

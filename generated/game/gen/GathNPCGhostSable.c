@@ -40,6 +40,7 @@ const As3Class GathNPCGhostSable_class = {
 	.gvt = &GathNPCGhostSable_gvt,
 	.gcRefs = GathNPCGhostSable_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.GatherUpDemo.npcs::GathNPCGhostSable",
 };
 
 GathNPCGhostSable *GathNPCGhostSable_new(int32_t param1, int32_t param2)
@@ -72,8 +73,8 @@ GathNPCGhostSable *GathNPCGhostSable_new(int32_t param1, int32_t param2)
 void GathNPCGhostSable_ctor(GathNPCGhostSable *self, int32_t param1, int32_t param2)
 {
 	SUPER(GathNPC_ctor((GathNPC *)self, "GhostSable", (int32_t)(uint32_t)(((int64_t)param1 - 1)), (int32_t)(uint32_t)(((int64_t)param2 - 2)), 48, 48, NULL, 0, 0, false));
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "slash", LIST(any_num(0), any_num(1), any_num(2), any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "slash", LIST_NUMS(0, 1, 2, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9), 12, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	FlxSprite_set_alpha((FlxSprite *)self, 0.5);
 	self->visible = false;

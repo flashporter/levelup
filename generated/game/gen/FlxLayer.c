@@ -28,6 +28,7 @@ const As3Class FlxLayer_class = {
 	.gvt = &FlxLayer_gvt,
 	.gcRefs = FlxLayer_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "com.adamatomic.flixel::FlxLayer",
 };
 
 FlxLayer *FlxLayer_new(void)

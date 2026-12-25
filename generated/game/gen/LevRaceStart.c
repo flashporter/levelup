@@ -37,6 +37,7 @@ const As3Class LevRaceStart_class = {
 	.gvt = &LevRaceStart_gvt,
 	.gcRefs = LevRaceStart_gcRefs,
 	.gcRefCount = 16,
+	.qualified = "com.titch.LevelUp.entities::LevRaceStart",
 };
 
 LevRaceStart *LevRaceStart_new(int32_t param1, int32_t param2)
@@ -67,9 +68,9 @@ void LevRaceStart_ctor(LevRaceStart *self, int32_t param1, int32_t param2)
 	SUPER(LevSprite_ctor((LevSprite *)self, (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_race_start_)), AS3_INT(((Number)param1 * 16)), AS3_INT(((Number)param2 * 16)), true, false, 32, 32, 0));
 	self->offset->x = 8;
 	self->width = 20;
-	FlxSprite_addAnimation((FlxSprite *)self, "trigger", LIST(any_num(0), any_num(2), any_num(5), any_num(3), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 8, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "triggered", LIST(any_num(5)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "trigger", LIST_NUMS(0, 2, 5, 3, 1, 2, 3, 4, 5), 8, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "triggered", LIST_NUMS(5), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0), 0, true);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)LevRaceStart_anim_finished));
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	AS3_STORE_FIELD(const char *, self, self->m_name, "start");

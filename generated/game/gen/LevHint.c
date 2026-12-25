@@ -35,6 +35,7 @@ const As3Class LevHint_class = {
 	.gvt = &LevHint_gvt,
 	.gcRefs = LevHint_gcRefs,
 	.gcRefCount = 15,
+	.qualified = "com.titch.LevelUp.entities::LevHint",
 };
 
 LevHint *LevHint_new(int32_t param1, int32_t param2, int32_t param3)

@@ -5,6 +5,7 @@ const As3Class LevCamNode_class = {
 	"LevCamNode", NULL, NULL,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.titch.LevelUp.backend::LevCamNode",
 };
 
 LevCamNode *LevCamNode_new(Number param1, Number param2, Number param3, Number param4)

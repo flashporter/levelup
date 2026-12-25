@@ -30,6 +30,7 @@ const As3Class LevHUDEvent_class = {
 	.gvt = &LevHUDEvent_gvt,
 	.gcRefs = LevHUDEvent_gcRefs,
 	.gcRefCount = 11,
+	.qualified = "com.titch.LevelUp.gui::LevHUDEvent",
 };
 
 LevHUDEvent *LevHUDEvent_new(void)
@@ -104,7 +105,7 @@ void LevHUDEvent_setChoice(LevHUDEvent *self, As3List *param1)
 	_loc10_ = 0;
 	_loc3_ = 0;
 	_loc5_ = "";
-	for (_l1 = param1, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
@@ -123,7 +124,7 @@ void LevHUDEvent_setChoice(LevHUDEvent *self, As3List *param1)
 	_t2 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUDEvent *, _t2), AS3_NN(LevHUDEvent *, _t2)->m_choice_bg, LevHUDSprite_new(NULL, _loc9_, _loc10_, false, false, AS3_UINT(_loc8_), (uint32_t)(((int64_t)_loc7_ - 6)), 1711289207));
 	_t3 = self, AS3_STORE_FIELD(LevHUDText *, AS3_NN(LevHUDEvent *, _t3), AS3_NN(LevHUDEvent *, _t3)->m_choice_text, LevHUDText_new((Number)(((int64_t)_loc9_ + 2)), (Number)(((int64_t)_loc10_ + 2)), (uint32_t)(((int64_t)_loc8_ - _loc6_)), (uint32_t)(((int64_t)_loc7_ - _loc6_)), _loc5_, 16777215, NULL, 8, "left", 0, false));
 	_t4 = self, AS3_STORE_FIELD(LevHUDSprite *, AS3_NN(LevHUDEvent *, _t4), AS3_NN(LevHUDEvent *, _t4)->m_choice_pointer, LevHUDSprite_new((*((Library_inited ? (void)0 : Library_static_init()), &Library_img_hud_pointer_)), (int32_t)(uint32_t)(((int64_t)_loc9_ - 15)), (int32_t)(uint32_t)(((int64_t)_loc10_ + 4)), true, false, 0, 0, 0));
-	FlxSprite_addAnimation((FlxSprite *)self->m_choice_pointer, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self->m_choice_pointer, "idle", LIST_NUMS(0, 1, 2, 1), 12, true);
 	FlxSprite_play((FlxSprite *)self->m_choice_pointer, "idle", false);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_choice_bg);
 	FlxLayer_add((FlxLayer *)self, (FlxCore *)self->m_choice_text);

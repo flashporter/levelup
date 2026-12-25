@@ -41,6 +41,7 @@ const As3Class GathExpPickup_class = {
 	.gvt = &GathExpPickup_gvt,
 	.gcRefs = GathExpPickup_gcRefs,
 	.gcRefCount = 19,
+	.qualified = "com.titch.GatherUpDemo.pickups::GathExpPickup",
 };
 
 GathExpPickup *GathExpPickup_new(void)
@@ -73,7 +74,7 @@ void GathExpPickup_ctor(GathExpPickup *self)
 {
 	SUPER(GathPickup_ctor((GathPickup *)self, (*((data_Library_inited ? (void)0 : data_Library_static_init()), &data_Library_img_pickup_exp)), 0, 0, true, false, 0, 0));
 	self->offset->y = (-2);
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 18, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0, 1, 2, 3, 4), 18, true);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 }
 

@@ -5,6 +5,7 @@ const As3Class pkgfn_registerClassAlias_class = {
 	"pkgfn_registerClassAlias", NULL, (void *(*)(void))pkgfn_registerClassAlias_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.net::pkgfn_registerClassAlias",
 };
 
 pkgfn_registerClassAlias *pkgfn_registerClassAlias_new(void)

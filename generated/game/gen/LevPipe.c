@@ -41,6 +41,7 @@ const As3Class LevPipe_class = {
 	.gvt = &LevPipe_gvt,
 	.gcRefs = LevPipe_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.titch.LevelUp.entities::LevPipe",
 };
 
 LevPipe *LevPipe_new(int32_t param1, int32_t param2)
@@ -70,9 +71,9 @@ LevPipe *LevPipe_new(int32_t param1, int32_t param2)
 void LevPipe_ctor(LevPipe *self, int32_t param1, int32_t param2)
 {
 	SUPER(LevEntity_ctor((LevEntity *)self, "Pipe", (*((Library_inited ? (void)0 : Library_static_init()), &Library_img_pipe_)), AS3_INT(((Number)(((int64_t)param1 + 1)) * 16)), AS3_INT(((Number)(((int64_t)param2 + 1)) * 16)), true, false, 32, 16, 0));
-	FlxSprite_addAnimation((FlxSprite *)self, "off", LIST(any_num(7)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "open", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 12, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "on", LIST(any_num(1), any_num(0)), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "off", LIST_NUMS(7), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "open", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7), 12, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "on", LIST_NUMS(1, 0), 12, true);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)LevPipe_anim_callback));
 	LevEventManager_registerEntity((LevEntity *)self);
 	FlxSprite_play((FlxSprite *)self, "on", false);

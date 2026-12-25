@@ -28,6 +28,7 @@ const As3Class haxe_Timer_class = {
 	"Timer", NULL, NULL,
 	.gcRefs = haxe_Timer_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "haxe::Timer",
 };
 
 haxe_Timer *haxe_Timer_new(int32_t param1)

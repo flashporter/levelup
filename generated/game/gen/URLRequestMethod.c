@@ -12,6 +12,7 @@ const As3Class URLRequestMethod_class = {
 	"URLRequestMethod", NULL, (void *(*)(void))URLRequestMethod_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.net::URLRequestMethod",
 };
 
 URLRequestMethod *URLRequestMethod_new(void)
