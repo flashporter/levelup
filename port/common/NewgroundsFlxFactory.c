@@ -5,13 +5,13 @@
 
 NewgroundsFlxFactory *Lev_loading;
 
-/* as2c-base: 5a248ea76b96 */
+/* as2c-base: 6962b6c7aa50 */
 void NewgroundsFlxFactory_onEnterFrame(NewgroundsFlxFactory *self, Event *param1)
 {
 	Lev_loading = self;
 	NewgroundsFlxFactory_onEnterFrame__base(self, param1);
 	if (self->playButton != NULL) {
-		self->playButton->alpha = 0;
+		DisplayObject_set_alpha((DisplayObject *)self->playButton, 0);
 		/* the word LOADING, which the button covered, is the picture just under it */
 		DisplayObjectContainer *b = (DisplayObjectContainer *)self->Buffer;
 		int32_t n = DisplayObjectContainer_get_numChildren(b);

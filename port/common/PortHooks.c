@@ -44,7 +44,7 @@ static void ground(BitmapData *dst, bool board)
 {
 	static BitmapData *pictures[2];
 	if (pictures[board] == NULL) {
-		const BitmapData *art = ((Bitmap *)any_to_obj(as3_newv(&Preloader_bg_class, 0, NULL)))->bitmapData;
+		const BitmapData *art = Bitmap_get_bitmapData((Bitmap *)any_to_obj(as3_newv(&Preloader_bg_class, 0, NULL)));
 		BitmapData *b = pictures[board] = BitmapData_new(320, 240, false, SKY);
 		copy(b, art, 0, 0, 320, 240, 0, 0);
 		PortHooks_rect(b, 66, 8, 190, 144, SKY);
