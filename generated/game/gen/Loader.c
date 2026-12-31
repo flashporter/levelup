@@ -59,6 +59,7 @@ static const GameVT Loader_gvt = {
 	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.EventDispatcher_nativeHears = (void *)DisplayObjectContainer_nativeHears,
 	.DisplayObjectContainer_mouseArea = (void *)DisplayObjectContainer_mouseArea,
 	.InteractiveObject_tabByItself = (void *)InteractiveObject_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
