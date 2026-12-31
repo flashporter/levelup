@@ -241,7 +241,7 @@ void LevBoss_gainExp(LevBoss *self, int32_t param1)
 	}
 	_loc2_ = AS3_INT((((List_getNum(self->m_level, param1) * List_getNum(self->m_level, param1)) * 0.65) * 1000));
 	if (List_getNum(self->m_exp, param1) > _loc2_) {
-		List_set(self->m_exp, param1, any_num(0));
+		List_setNum(self->m_exp, param1, 0);
 		LevBoss_gainLevel((LevBoss *)self, param1);
 	}
 }
@@ -281,12 +281,12 @@ void LevBoss_changeLevel(LevBoss *self, int32_t param1, int32_t param2)
 	}
 	if (any_to_num(any_add(List_get(self->m_level, param1), any_num(param2))) > 0) {
 		if (any_to_num(any_add(List_get(self->m_level, param1), any_num(param2))) > 5) {
-			List_set(self->m_level, param1, any_num(5));
+			List_setNum(self->m_level, param1, 5);
 		} else {
 			List_set(self->m_level, param1, any_add(List_get(self->m_level, param1), any_num(param2)));
 		}
 	} else {
-		List_set(self->m_level, param1, any_num(1));
+		List_setNum(self->m_level, param1, 1);
 	}
 	FlxState_add((FlxState *)FlxG_state, (FlxCore *)(_t3 = AS3_CAT(_loc3_, NativeText_lang("LevBoss.changeLevel#7", "\n Lv."), any_String(List_get(self->m_level, param1))), LevFloatingMessage_new(_t3, (FlxSprite *)self, _loc4_, 0, 0)));
 	LevBoss_updateStats((LevBoss *)self);

@@ -374,7 +374,7 @@ void LevPlayer_gainExp(LevPlayer *self, int32_t param1, int32_t param2)
 	List_set(self->m_exp, param1, any_add(List_get(self->m_exp, param1), any_num((_loc4_ * (((List_getNum(self->m_level, self->LEARNING) * 0.5) + 0.5))))));
 	_loc3_ = AS3_INT((((List_getNum(self->m_level, param1) * List_getNum(self->m_level, param1)) * 0.65) * 1000));
 	if (List_getNum(self->m_exp, param1) > _loc3_) {
-		List_set(self->m_exp, param1, any_num(0));
+		List_setNum(self->m_exp, param1, 0);
 		LevPlayer_gainLevel((LevPlayer *)self, param1);
 	}
 	if (param1 <= 4) {
@@ -1167,12 +1167,12 @@ void LevPlayer_changeLevel(LevPlayer *self, int32_t param1, int32_t param2)
 	}
 	if (any_to_num(any_add(List_get(self->m_level, param1), any_num(param2))) > 0) {
 		if (any_to_num(any_add(List_get(self->m_level, param1), any_num(param2))) > 5) {
-			List_set(self->m_level, param1, any_num(5));
+			List_setNum(self->m_level, param1, 5);
 		} else {
 			List_set(self->m_level, param1, any_add(List_get(self->m_level, param1), any_num(param2)));
 		}
 	} else {
-		List_set(self->m_level, param1, any_num(1));
+		List_setNum(self->m_level, param1, 1);
 	}
 	if (List_getNum(self->m_level, param1) >= 5) {
 		self->m_main_level = param1;

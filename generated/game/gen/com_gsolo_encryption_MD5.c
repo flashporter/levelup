@@ -58,7 +58,7 @@ As3List *com_gsolo_encryption_MD5_binl_md5(As3List *param1, Number param2)
 	_loc9_ = NAN;
 	_loc10_ = NAN;
 	_loc11_ = NAN;
-	List_set(param1, AS3_SAR(AS3_INT(param2), 5), any_num((AS3_INT(List_getNum(param1, AS3_SAR(AS3_INT(param2), 5))) | ((int32_t)((uint32_t)128 << (AS3_INT(as3_mod(param2, 32)) & 31))))));
+	List_setNum(param1, AS3_SAR(AS3_INT(param2), 5), (AS3_INT(List_getNum(param1, AS3_SAR(AS3_INT(param2), 5))) | ((int32_t)((uint32_t)128 << (AS3_INT(as3_mod(param2, 32)) & 31)))));
 	List_setN(param1, (Number)(((int64_t)(((int32_t)((uint32_t)(int32_t)(AS3_SHR(AS3_INT((param2 + 64)), 9)) << (4 & 31)))) + 14)), any_num(param2));
 	_loc3_ = 1732584193;
 	_loc4_ = (-271733879);
