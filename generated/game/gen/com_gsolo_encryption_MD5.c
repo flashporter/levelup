@@ -151,9 +151,12 @@ const char *com_gsolo_encryption_MD5_str2rstr_utf16le(const char *param1)
 	As3StrOwn _loc2__own = {0};
 	_loc2_ = "";
 	_loc3_ = 0;
-	while (_loc3_ < as3_strlen(AS3_NN(const char *, param1))) {
-		_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, AS3_CAT(as3_fromCharCode((AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), _loc3_)) & 0xFF)), as3_fromCharCode(((int32_t)(AS3_SHR(AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), _loc3_)), 8)) & 0xFF))));
-		_loc3_++;
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (_loc3_ < Text_lengthNN(&_tx1)) {
+			_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, AS3_CAT(as3_fromCharCode((AS3_INT(Text_codeNN(&_tx1, _loc3_)) & 0xFF)), as3_fromCharCode(((int32_t)(AS3_SHR(AS3_INT(Text_codeNN(&_tx1, _loc3_)), 8)) & 0xFF))));
+			_loc3_++;
+		}
 	}
 	return _loc2_;
 	return NULL;
@@ -208,9 +211,12 @@ As3List *com_gsolo_encryption_MD5_rstr2binl(const char *param1)
 		_loc2_++;
 	}
 	_loc2_ = 0;
-	while (_loc2_ < ((Number)(as3_strlen(AS3_NN(const char *, param1))) * 8)) {
-		_t1 = _loc3_, _t2 = AS3_SAR(AS3_INT(_loc2_), 5), _t3 = (AS3_INT(List_getNum(_loc3_, AS3_SAR(AS3_INT(_loc2_), 5))) | ((int32_t)((uint32_t)((AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), ((Number)_loc2_ / 8))) & 0xFF)) << (AS3_INT(as3_mod(_loc2_, 32)) & 31)))), List_setNum(_t1, _t2, _t3);
-		_loc2_ += 8;
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (_loc2_ < ((Number)(Text_lengthNN(&_tx1)) * 8)) {
+			_t1 = _loc3_, _t2 = AS3_SAR(AS3_INT(_loc2_), 5), _t3 = (AS3_INT(List_getNum(_loc3_, AS3_SAR(AS3_INT(_loc2_), 5))) | ((int32_t)((uint32_t)((AS3_INT(Text_codeNN(&_tx1, ((Number)_loc2_ / 8))) & 0xFF)) << (AS3_INT(as3_mod(_loc2_, 32)) & 31)))), List_setNum(_t1, _t2, _t3);
+			_loc2_ += 8;
+		}
 	}
 	return _loc3_;
 	return NULL;
@@ -272,10 +278,14 @@ const char *com_gsolo_encryption_MD5_rstr2hex(const char *param1)
 	_loc2_ = ((com_gsolo_encryption_MD5_hexcase != 0) ? "0123456789ABCDEF" : "0123456789abcdef");
 	_loc3_ = "";
 	_loc5_ = 0;
-	while (_loc5_ < as3_strlen(AS3_NN(const char *, param1))) {
-		_loc4_ = as3_str_charCodeAt(AS3_NN(const char *, param1), _loc5_);
-		_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, AS3_CAT(as3_str_charAt(AS3_NN(const char *, _loc2_), ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 4)) & 0x0F)), as3_str_charAt(AS3_NN(const char *, _loc2_), (AS3_INT(_loc4_) & 0x0F))));
-		_loc5_++;
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		As3Text _tx2 = {_loc2_, -1, false, 0, 0, 0};
+		while (_loc5_ < Text_lengthNN(&_tx1)) {
+			_loc4_ = Text_codeNN(&_tx1, _loc5_);
+			_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, AS3_CAT(Text_atNN(&_tx2, ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 4)) & 0x0F)), Text_atNN(&_tx2, (AS3_INT(_loc4_) & 0x0F))));
+			_loc5_++;
+		}
 	}
 	return _loc3_;
 	return NULL;
@@ -305,18 +315,22 @@ const char *com_gsolo_encryption_MD5_rstr2b64(const char *param1)
 	_loc3_ = "";
 	_loc4_ = as3_strlen(AS3_NN(const char *, param1));
 	_loc5_ = 0;
-	while (_loc5_ < _loc4_) {
-		_loc6_ = (_t2 = (_t1 = ((int32_t)((uint32_t)(AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), _loc5_))) << (16 & 31))), (_t1 | ((((_loc5_ + 1) < _loc4_) ? ((int32_t)((uint32_t)(AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), (_loc5_ + 1)))) << (8 & 31))) : 0)))), (_t2 | AS3_INT(((((_loc5_ + 2) < _loc4_) ? as3_str_charCodeAt(AS3_NN(const char *, param1), (_loc5_ + 2)) : 0)))));
-		_loc7_ = 0;
-		while (_loc7_ < 4) {
-			if (((_loc5_ * 8) + (_loc7_ * 6)) > ((Number)(as3_strlen(AS3_NN(const char *, param1))) * 8)) {
-				_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, com_gsolo_encryption_MD5_b64pad);
-			} else {
-				_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, as3_str_charAt(AS3_NN(const char *, _loc2_), ((int32_t)(AS3_SHR(AS3_INT(_loc6_), AS3_INT((6 * ((3 - _loc7_)))))) & 0x3F)));
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		As3Text _tx2 = {_loc2_, -1, false, 0, 0, 0};
+		while (_loc5_ < _loc4_) {
+			_loc6_ = (_t2 = (_t1 = ((int32_t)((uint32_t)(AS3_INT(Text_codeNN(&_tx1, _loc5_))) << (16 & 31))), (_t1 | ((((_loc5_ + 1) < _loc4_) ? ((int32_t)((uint32_t)(AS3_INT(Text_codeNN(&_tx1, (_loc5_ + 1)))) << (8 & 31))) : 0)))), (_t2 | AS3_INT(((((_loc5_ + 2) < _loc4_) ? Text_codeNN(&_tx1, (_loc5_ + 2)) : 0)))));
+			_loc7_ = 0;
+			while (_loc7_ < 4) {
+				if (((_loc5_ * 8) + (_loc7_ * 6)) > ((Number)(Text_lengthNN(&_tx1)) * 8)) {
+					_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, com_gsolo_encryption_MD5_b64pad);
+				} else {
+					_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, Text_atNN(&_tx2, ((int32_t)(AS3_SHR(AS3_INT(_loc6_), AS3_INT((6 * ((3 - _loc7_)))))) & 0x3F)));
+				}
+				_loc7_++;
 			}
-			_loc7_++;
+			_loc5_ += 3;
 		}
-		_loc5_ += 3;
 	}
 	return _loc3_;
 	return NULL;
@@ -343,21 +357,24 @@ const char *com_gsolo_encryption_MD5_str2rstr_utf8(const char *param1)
 	_loc5_ = NAN;
 	_loc2_ = "";
 	_loc3_ = (-1);
-	while (++_loc3_ < as3_strlen(AS3_NN(const char *, param1))) {
-		_loc4_ = as3_str_charCodeAt(AS3_NN(const char *, param1), _loc3_);
-		_loc5_ = (((_loc3_ + 1) < as3_strlen(AS3_NN(const char *, param1))) ? as3_str_charCodeAt(AS3_NN(const char *, param1), (_loc3_ + 1)) : 0);
-		if ((((55296 <= _loc4_) && (_loc4_ <= 56319)) && (56320 <= _loc5_)) && (_loc5_ <= 57343)) {
-			_loc4_ = (Number)(((int64_t)((int64_t)65536 + (((int32_t)((uint32_t)((AS3_INT(_loc4_) & 0x03FF)) << (10 & 31))))) + ((AS3_INT(_loc5_) & 0x03FF))));
-			_loc3_++;
-		}
-		if (_loc4_ <= 127) {
-			_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, as3_fromCharCode(AS3_INT(_loc4_)));
-		} else if (_loc4_ <= 2047) {
-			_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, AS3_CAT(as3_fromCharCode((0xC0 | ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 6)) & 0x1F))), as3_fromCharCode((0x80 | (AS3_INT(_loc4_) & 0x3F)))));
-		} else if (_loc4_ <= 65535) {
-			_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, AS3_CAT(as3_fromCharCode((0xE0 | ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 12)) & 0x0F))), as3_fromCharCode((0x80 | ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 6)) & 0x3F))), as3_fromCharCode((0x80 | (AS3_INT(_loc4_) & 0x3F)))));
-		} else if (_loc4_ <= 2097151) {
-			_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, AS3_CAT(as3_fromCharCode((0xF0 | ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 18)) & 7))), as3_fromCharCode((0x80 | ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 12)) & 0x3F))), as3_fromCharCode((0x80 | ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 6)) & 0x3F))), as3_fromCharCode((0x80 | (AS3_INT(_loc4_) & 0x3F)))));
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (++_loc3_ < Text_lengthNN(&_tx1)) {
+			_loc4_ = Text_codeNN(&_tx1, _loc3_);
+			_loc5_ = (((_loc3_ + 1) < Text_lengthNN(&_tx1)) ? Text_codeNN(&_tx1, (_loc3_ + 1)) : 0);
+			if ((((55296 <= _loc4_) && (_loc4_ <= 56319)) && (56320 <= _loc5_)) && (_loc5_ <= 57343)) {
+				_loc4_ = (Number)(((int64_t)((int64_t)65536 + (((int32_t)((uint32_t)((AS3_INT(_loc4_) & 0x03FF)) << (10 & 31))))) + ((AS3_INT(_loc5_) & 0x03FF))));
+				_loc3_++;
+			}
+			if (_loc4_ <= 127) {
+				_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, as3_fromCharCode(AS3_INT(_loc4_)));
+			} else if (_loc4_ <= 2047) {
+				_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, AS3_CAT(as3_fromCharCode((0xC0 | ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 6)) & 0x1F))), as3_fromCharCode((0x80 | (AS3_INT(_loc4_) & 0x3F)))));
+			} else if (_loc4_ <= 65535) {
+				_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, AS3_CAT(as3_fromCharCode((0xE0 | ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 12)) & 0x0F))), as3_fromCharCode((0x80 | ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 6)) & 0x3F))), as3_fromCharCode((0x80 | (AS3_INT(_loc4_) & 0x3F)))));
+			} else if (_loc4_ <= 2097151) {
+				_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, AS3_CAT(as3_fromCharCode((0xF0 | ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 18)) & 7))), as3_fromCharCode((0x80 | ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 12)) & 0x3F))), as3_fromCharCode((0x80 | ((int32_t)(AS3_SHR(AS3_INT(_loc4_), 6)) & 0x3F))), as3_fromCharCode((0x80 | (AS3_INT(_loc4_) & 0x3F)))));
+			}
 		}
 	}
 	return _loc2_;
@@ -397,9 +414,12 @@ const char *com_gsolo_encryption_MD5_str2rstr_utf16be(const char *param1)
 	As3StrOwn _loc2__own = {0};
 	_loc2_ = "";
 	_loc3_ = 0;
-	while (_loc3_ < as3_strlen(AS3_NN(const char *, param1))) {
-		_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, AS3_CAT(as3_fromCharCode(((int32_t)(AS3_SHR(AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), _loc3_)), 8)) & 0xFF)), as3_fromCharCode((AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), _loc3_)) & 0xFF))));
-		_loc3_++;
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (_loc3_ < Text_lengthNN(&_tx1)) {
+			_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, AS3_CAT(as3_fromCharCode(((int32_t)(AS3_SHR(AS3_INT(Text_codeNN(&_tx1, _loc3_)), 8)) & 0xFF)), as3_fromCharCode((AS3_INT(Text_codeNN(&_tx1, _loc3_)) & 0xFF))));
+			_loc3_++;
+		}
 	}
 	return _loc2_;
 	return NULL;
@@ -428,9 +448,12 @@ const char *com_gsolo_encryption_MD5_rstr2any(const char *param1, const char *pa
 	_loc4_ = List_new();
 	_loc9_ = List_newLength(((Number)(as3_strlen(AS3_NN(const char *, param1))) / 2));
 	_loc5_ = 0;
-	while (_loc5_ < List_length(AS3_NN(As3List *, _loc9_))) {
-		_t1 = _loc9_, _t2 = _loc5_, _t4 = (_t3 = ((int32_t)((uint32_t)(AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), (_loc5_ * 2)))) << (8 & 31))), (_t3 | AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), ((_loc5_ * 2) + 1))))), List_setN(_t1, _t2, any_num(_t4));
-		_loc5_++;
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (_loc5_ < List_length(AS3_NN(As3List *, _loc9_))) {
+			_t1 = _loc9_, _t2 = _loc5_, _t4 = (_t3 = ((int32_t)((uint32_t)(AS3_INT(Text_codeNN(&_tx1, (_loc5_ * 2)))) << (8 & 31))), (_t3 | AS3_INT(Text_codeNN(&_tx1, ((_loc5_ * 2) + 1))))), List_setN(_t1, _t2, any_num(_t4));
+			_loc5_++;
+		}
 	}
 	while ((int64_t)(List_length(AS3_NN(As3List *, _loc9_))) > (int64_t)0) {
 		_loc8_ = List_new();
@@ -450,9 +473,12 @@ const char *com_gsolo_encryption_MD5_rstr2any(const char *param1, const char *pa
 	}
 	_loc10_ = "";
 	_loc5_ = (Number)(((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 1));
-	while (_loc5_ >= 0) {
-		_loc10_ = AS3_CAT_OWN(&_loc10__own, _loc10_, as3_str_charAt(AS3_NN(const char *, param2), any_to_num(List_getN(_loc4_, _loc5_))));
-		_loc5_--;
+	{
+		As3Text _tx2 = {param2, -1, false, 0, 0, 0};
+		while (_loc5_ >= 0) {
+			_loc10_ = AS3_CAT_OWN(&_loc10__own, _loc10_, Text_atNN(&_tx2, any_to_num(List_getN(_loc4_, _loc5_))));
+			_loc5_--;
+		}
 	}
 	return _loc10_;
 	return NULL;

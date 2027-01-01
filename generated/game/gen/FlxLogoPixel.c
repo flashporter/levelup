@@ -132,8 +132,8 @@ void FlxLogoPixel_update(FlxLogoPixel *self)
 	if ((int64_t)self->_curLayer == (int64_t)0) {
 		return;
 	}
-	if (any_to_num(dyn_get_site(&_dx1, &FlxLogoPixel_class, List_getU(self->_layers, self->_curLayer), "alpha")) >= 0.1) {
-		dyn_set_site(&_dx2, &FlxLogoPixel_class, List_getU(self->_layers, self->_curLayer), "alpha", any_num((any_to_num(dyn_get_site(&_dx2, &FlxLogoPixel_class, List_getU(self->_layers, self->_curLayer), "alpha")) - 0.1)));
+	if (dyn_num_site(&_dx1, &FlxLogoPixel_class, List_getU(self->_layers, self->_curLayer), "alpha") >= 0.1) {
+		dyn_set_site(&_dx2, &FlxLogoPixel_class, List_getU(self->_layers, self->_curLayer), "alpha", any_num((dyn_num_site(&_dx2, &FlxLogoPixel_class, List_getU(self->_layers, self->_curLayer), "alpha") - 0.1)));
 	} else {
 		dyn_set_site(&_dx3, &FlxLogoPixel_class, List_getU(self->_layers, self->_curLayer), "alpha", any_num(0));
 		--self->_curLayer;

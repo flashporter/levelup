@@ -34,15 +34,21 @@ const char *IntUtil_toHex(int32_t param1, bool param2)
 	_loc3_ = "";
 	if (param2) {
 		_loc4_ = 0;
-		while (_loc4_ < 4) {
-			_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, AS3_CAT(as3_str_charAt(AS3_NN(const char *, IntUtil_hexChars), (AS3_SAR(param1, AS3_INT((((Number)(((int64_t)3 - _loc4_)) * 8) + 4))) & 0x0F)), as3_str_charAt(AS3_NN(const char *, IntUtil_hexChars), (AS3_SAR(param1, AS3_INT(((Number)(((int64_t)3 - _loc4_)) * 8))) & 0x0F))));
-			_loc4_++;
+		{
+			As3Text _tx1 = {IntUtil_hexChars, -1, false, 0, 0, 0};
+			while (_loc4_ < 4) {
+				_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, AS3_CAT(Text_atNN(&_tx1, (AS3_SAR(param1, AS3_INT((((Number)(((int64_t)3 - _loc4_)) * 8) + 4))) & 0x0F)), Text_atNN(&_tx1, (AS3_SAR(param1, AS3_INT(((Number)(((int64_t)3 - _loc4_)) * 8))) & 0x0F))));
+				_loc4_++;
+			}
 		}
 	} else {
 		_loc5_ = 0;
-		while (_loc5_ < 4) {
-			_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, AS3_CAT(as3_str_charAt(AS3_NN(const char *, IntUtil_hexChars), (AS3_SAR(param1, AS3_INT((((Number)_loc5_ * 8) + 4))) & 0x0F)), as3_str_charAt(AS3_NN(const char *, IntUtil_hexChars), (AS3_SAR(param1, AS3_INT(((Number)_loc5_ * 8))) & 0x0F))));
-			_loc5_++;
+		{
+			As3Text _tx2 = {IntUtil_hexChars, -1, false, 0, 0, 0};
+			while (_loc5_ < 4) {
+				_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, AS3_CAT(Text_atNN(&_tx2, (AS3_SAR(param1, AS3_INT((((Number)_loc5_ * 8) + 4))) & 0x0F)), Text_atNN(&_tx2, (AS3_SAR(param1, AS3_INT(((Number)_loc5_ * 8))) & 0x0F))));
+				_loc5_++;
+			}
 		}
 	}
 	return _loc3_;

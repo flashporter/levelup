@@ -122,7 +122,7 @@ const char *URLVariables_toString(URLVariables *self)
 		v = dyn_index_in(&URLVariables_class, any_obj(self), any_str(k));
 		if (as3_is(any_to_inst(v), &As3List_class)) {
 			for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, ((As3List *)as3_as(any_to_inst(v), &As3List_class))))); i++) {
-				List_push(AS3_NN(As3List *, out), any_str(AS3_CAT(pkgfn_encodeURIComponent_call(k), "=", pkgfn_encodeURIComponent_call(any_String(dyn_index_in(&URLVariables_class, v, any_num(i)))))));
+				List_push(AS3_NN(As3List *, out), any_str(AS3_CAT(pkgfn_encodeURIComponent_call(k), "=", pkgfn_encodeURIComponent_call(any_String(dyn_index_n(&URLVariables_class, v, i))))));
 			}
 		} else {
 			List_push(AS3_NN(As3List *, out), any_str(AS3_CAT(pkgfn_encodeURIComponent_call(k), "=", pkgfn_encodeURIComponent_call(any_String(v)))));

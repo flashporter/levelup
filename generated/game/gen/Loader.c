@@ -253,9 +253,12 @@ const char *Loader_movieClassName(const char *url)
 		u = as3_str_substr(AS3_NN(const char *, u), 2, 0x7fffffff);
 	}
 	out = "LoadedMovie_";
-	for (i = 0; i < as3_strlen(AS3_NN(const char *, u)); i++) {
-		c = as3_str_charAt(AS3_NN(const char *, u), i);
-		out = AS3_CAT_OWN(&out_own, out, ((((((as3_str_compare(c, "a") >= 0) && (as3_str_compare(c, "z") <= 0))) || (((as3_str_compare(c, "A") >= 0) && (as3_str_compare(c, "Z") <= 0)))) || (((as3_str_compare(c, "0") >= 0) && (as3_str_compare(c, "9") <= 0)))) ? c : "_"));
+	{
+		As3Text _tx1 = {u, -1, false, 0, 0, 0};
+		for (i = 0; i < Text_lengthNN(&_tx1); i++) {
+			c = Text_atNN(&_tx1, i);
+			out = AS3_CAT_OWN(&out_own, out, ((((((as3_str_compare(c, "a") >= 0) && (as3_str_compare(c, "z") <= 0))) || (((as3_str_compare(c, "A") >= 0) && (as3_str_compare(c, "Z") <= 0)))) || (((as3_str_compare(c, "0") >= 0) && (as3_str_compare(c, "9") <= 0)))) ? c : "_"));
+		}
 	}
 	return out;
 	return NULL;

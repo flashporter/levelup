@@ -42,43 +42,46 @@ const char *JSONEncoder_escapeString(JSONEncoder *self, const char *param1)
 	_loc2_ = "";
 	_loc4_ = as3_strlen(AS3_NN(const char *, param1));
 	_loc5_ = 0;
-	while (_loc5_ < _loc4_) {
-		_loc3_ = as3_str_charAt(AS3_NN(const char *, param1), _loc5_);
-		_t2 = _loc3_;
-		_s1 = as3_streq(_t2, "\"") ? 0 : as3_streq(_t2, "\\") ? 1 : as3_streq(_t2, "\010") ? 2 : as3_streq(_t2, "\014") ? 3 : as3_streq(_t2, "\n") ? 4 : as3_streq(_t2, "\r") ? 5 : as3_streq(_t2, "\t") ? 6 : 7;
-		switch (_s1) {
-		case 0:
-			_loc2_ = AS3_CAT(_loc2_, "\\\"");
-			break;
-		case 1:
-			_loc2_ = AS3_CAT(_loc2_, "\\\\");
-			break;
-		case 2:
-			_loc2_ = AS3_CAT(_loc2_, "\\b");
-			break;
-		case 3:
-			_loc2_ = AS3_CAT(_loc2_, "\\f");
-			break;
-		case 4:
-			_loc2_ = AS3_CAT(_loc2_, "\\n");
-			break;
-		case 5:
-			_loc2_ = AS3_CAT(_loc2_, "\\r");
-			break;
-		case 6:
-			_loc2_ = AS3_CAT(_loc2_, "\\t");
-			break;
-		case 7:
-			if (as3_str_compare(_loc3_, " ") < 0) {
-				_loc6_ = as3_num_toString(as3_str_charCodeAt(AS3_NN(const char *, _loc3_), 0), 16);
-				_loc7_ = ((as3_strlen(AS3_NN(const char *, _loc6_)) == 2) ? "00" : "000");
-				_loc2_ = AS3_CAT(_loc2_, AS3_CAT("\\u", _loc7_, _loc6_));
-			} else {
-				_loc2_ = AS3_CAT(_loc2_, _loc3_);
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (_loc5_ < _loc4_) {
+			_loc3_ = Text_atNN(&_tx1, _loc5_);
+			_t2 = _loc3_;
+			_s1 = as3_streq(_t2, "\"") ? 0 : as3_streq(_t2, "\\") ? 1 : as3_streq(_t2, "\010") ? 2 : as3_streq(_t2, "\014") ? 3 : as3_streq(_t2, "\n") ? 4 : as3_streq(_t2, "\r") ? 5 : as3_streq(_t2, "\t") ? 6 : 7;
+			switch (_s1) {
+			case 0:
+				_loc2_ = AS3_CAT(_loc2_, "\\\"");
+				break;
+			case 1:
+				_loc2_ = AS3_CAT(_loc2_, "\\\\");
+				break;
+			case 2:
+				_loc2_ = AS3_CAT(_loc2_, "\\b");
+				break;
+			case 3:
+				_loc2_ = AS3_CAT(_loc2_, "\\f");
+				break;
+			case 4:
+				_loc2_ = AS3_CAT(_loc2_, "\\n");
+				break;
+			case 5:
+				_loc2_ = AS3_CAT(_loc2_, "\\r");
+				break;
+			case 6:
+				_loc2_ = AS3_CAT(_loc2_, "\\t");
+				break;
+			case 7:
+				if (as3_str_compare(_loc3_, " ") < 0) {
+					_loc6_ = as3_num_toString(as3_str_charCodeAt(AS3_NN(const char *, _loc3_), 0), 16);
+					_loc7_ = ((as3_strlen(AS3_NN(const char *, _loc6_)) == 2) ? "00" : "000");
+					_loc2_ = AS3_CAT(_loc2_, AS3_CAT("\\u", _loc7_, _loc6_));
+				} else {
+					_loc2_ = AS3_CAT(_loc2_, _loc3_);
+				}
+				;
 			}
-			;
+			_loc5_++;
 		}
-		_loc5_++;
 	}
 	return AS3_CAT("\"", _loc2_, "\"");
 	return NULL;

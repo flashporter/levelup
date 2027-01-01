@@ -74,10 +74,13 @@ uint32_t BaseN_baseNDecoder(BaseN *self, const char *param1)
 	AS3_SELF(self);
 	_loc2_ = 0;
 	_loc3_ = 0;
-	while ((int64_t)_loc3_ < (int64_t)(as3_strlen(AS3_NN(const char *, param1)))) {
-		_loc2_ = AS3_UINT((_loc2_ * self->_base));
-		_loc2_ = AS3_UINT(any_to_num((_t3 = _loc2_, any_add(any_num(_t3), (_t1 = self->_hashVal, _t2 = as3_str_charAt(AS3_NN(const char *, param1), (Number)(_loc3_)), Dict_get(_t1, any_str(_t2)))))));
-		_loc3_++;
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while ((int64_t)_loc3_ < (int64_t)(Text_lengthNN(&_tx1))) {
+			_loc2_ = AS3_UINT((_loc2_ * self->_base));
+			_loc2_ = AS3_UINT(any_to_num((_t3 = _loc2_, any_add(any_num(_t3), (_t1 = self->_hashVal, _t2 = Text_atNN(&_tx1, (Number)(_loc3_)), Dict_get(_t1, any_str(_t2)))))));
+			_loc3_++;
+		}
 	}
 	return _loc2_;
 	return 0;

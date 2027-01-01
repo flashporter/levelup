@@ -87,7 +87,7 @@ void NewgroundsAPIMedal_ctor(NewgroundsAPIMedal *self, uint32_t volatile param1,
 
 NewgroundsAPIMedal *NewgroundsAPIMedal_createFromObject(Any param1)
 {
-	return NewgroundsAPIMedal_new(AS3_UINT(any_to_num(dyn_get_site(&_dx1, &NewgroundsAPIMedal_class, param1, "medal_id"))), any_coerce_str(dyn_get_site(&_dx2, &NewgroundsAPIMedal_class, param1, "medal_name")), AS3_UINT(any_to_num(dyn_get_site(&_dx3, &NewgroundsAPIMedal_class, param1, "medal_value"))), AS3_UINT(any_to_num(dyn_get_site(&_dx4, &NewgroundsAPIMedal_class, param1, "medal_difficulty"))), dyn_bool_site(&_dx5, &NewgroundsAPIMedal_class, param1, "medal_unlocked"), any_coerce_str(dyn_get_site(&_dx6, &NewgroundsAPIMedal_class, param1, "medal_icon")));
+	return NewgroundsAPIMedal_new(AS3_UINT(dyn_num_site(&_dx1, &NewgroundsAPIMedal_class, param1, "medal_id")), any_coerce_str(dyn_get_site(&_dx2, &NewgroundsAPIMedal_class, param1, "medal_name")), AS3_UINT(dyn_num_site(&_dx3, &NewgroundsAPIMedal_class, param1, "medal_value")), AS3_UINT(dyn_num_site(&_dx4, &NewgroundsAPIMedal_class, param1, "medal_difficulty")), dyn_bool_site(&_dx5, &NewgroundsAPIMedal_class, param1, "medal_unlocked"), any_coerce_str(dyn_get_site(&_dx6, &NewgroundsAPIMedal_class, param1, "medal_icon")));
 	return NULL;
 }
 

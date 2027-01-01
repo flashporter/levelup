@@ -181,9 +181,12 @@ const char *JSONParser_string(JSONParser *self)
 			if (as3_strlen(AS3_NN(const char *, hex)) != 4) {
 				JSONParser_fail((JSONParser *)self);
 			}
-			for (h = 0; h < 4; h++) {
-				if (as3_str_indexOf("0123456789abcdefABCDEF", as3_str_charAt(AS3_NN(const char *, hex), h), 0) < 0) {
-					JSONParser_fail((JSONParser *)self);
+			{
+				As3Text _tx1 = {hex, -1, false, 0, 0, 0};
+				for (h = 0; h < 4; h++) {
+					if (as3_str_indexOf("0123456789abcdefABCDEF", Text_atNN(&_tx1, h), 0) < 0) {
+						JSONParser_fail((JSONParser *)self);
+					}
 				}
 			}
 			out = AS3_CAT_OWN(&out_own, out, as3_fromCharCode(AS3_INT(parseIntRadix(hex, 16))));

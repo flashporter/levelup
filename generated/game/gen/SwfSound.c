@@ -149,7 +149,7 @@ As3List *SwfSound_tags(As3Bytes *b, uint32_t at, As3List *found)
 		if (((int64_t)tag == (int64_t)14) && ((int64_t)size >= (int64_t)7)) {
 			_t2 = defined, _t3 = SwfSound_u16(b, at), _t4 = LIST_NUMS((Number)(at), (Number)(size)), dyn_index_set_in(&SwfSound_class, _t2, any_num(_t3), any_obj(_t4));
 		}
-		if ((((int64_t)tag == (int64_t)15) && ((int64_t)size >= (int64_t)3)) && !any_eq((_t5 = defined, _t6 = SwfSound_u16(b, at), dyn_index_in(&SwfSound_class, _t5, any_num(_t6))), ANY_UNDEF)) {
+		if ((((int64_t)tag == (int64_t)15) && ((int64_t)size >= (int64_t)3)) && !any_eq((_t5 = defined, _t6 = SwfSound_u16(b, at), dyn_index_n(&SwfSound_class, _t5, _t6)), ANY_UNDEF)) {
 			info = AS3_UINT(As3Bytes_get(b, (int32_t)(uint32_t)(((int64_t)at + 2))));
 			loops = 1;
 			p = (uint32_t)(((int64_t)at + 3));
@@ -157,7 +157,7 @@ As3List *SwfSound_tags(As3Bytes *b, uint32_t at, As3List *found)
 			if (((((int32_t)(info) & 4)) != 0) && (((int64_t)p + 2) <= ((int64_t)at + size))) {
 				loops = SwfSound_u16(b, p);
 			}
-			where = ((As3List *)any_to_obj((_t7 = defined, _t8 = SwfSound_u16(b, at), dyn_index_in(&SwfSound_class, _t7, any_num(_t8)))));
+			where = ((As3List *)any_to_obj((_t7 = defined, _t8 = SwfSound_u16(b, at), dyn_index_n(&SwfSound_class, _t7, _t8))));
 			id = (((((int32_t)(info) & 32)) != 0) ? (-1) : SwfSound_make(b, AS3_UINT(List_getNum(where, 0)), AS3_UINT(List_getNum(where, 1))));
 			/* 32: it stops the sound */
 			if (id >= 0) {

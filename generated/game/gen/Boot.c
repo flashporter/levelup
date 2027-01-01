@@ -344,7 +344,7 @@ void Boot___trace(Any param1, Any param2)
 	TextField *_t4;
 	const char *_t5;
 	_loc3_ = Boot_getTrace();
-	_loc4_ = (any_is_null(param2) ? "(null)" : AS3_CAT(any_to_str(dyn_get_site(&_dx29, NULL, param2, "fileName")), ":", as3_num_str(AS3_INT(any_to_num(dyn_get_site(&_dx30, NULL, param2, "lineNumber"))))));
+	_loc4_ = (any_is_null(param2) ? "(null)" : AS3_CAT(any_to_str(dyn_get_site(&_dx29, NULL, param2, "fileName")), ":", as3_num_str(AS3_INT(dyn_num_site(&_dx30, NULL, param2, "lineNumber")))));
 	_t1 = &Boot_class, AS3_STORE_WB(As3List *, Boot_lines, List_concat(AS3_NN(As3List *, Boot_lines), any_obj(as3_str_split(AS3_NN(const char *, (AS3_CAT(_loc4_, ": ", Boot___string_rec(param1, "")))), "\n", 0x7fffffff))));
 	_t2 = _loc3_, TextField_set_text(_t2, (_t3 = List_join(AS3_NN(As3List *, Boot_lines), "\n")));
 	_loc5_ = DisplayObject_get_stage((DisplayObject *)Lib_current);
@@ -403,10 +403,10 @@ const char *Boot___string_rec(Any param1, const char *param2)
 		_loc9_ = any_str("{");
 		_loc10_ = true;
 		_loc7_ = any_num(0);
-		_loc11_ = AS3_INT(any_to_num(dyn_get_site(&_dx32, NULL, _loc5_, "length")));
+		_loc11_ = AS3_INT(dyn_length_num(&_dx32, NULL, _loc5_));
 		while (any_to_num(_loc7_) < _loc11_) {
 			_loc12_ = AS3_INT((_t2 = any_to_num(_loc7_), _loc7_ = any_num(((+(any_to_num(_loc7_))) + 1)), _t2));
-			_loc13_ = dyn_index_in(NULL, _loc5_, any_num(_loc12_));
+			_loc13_ = dyn_index_n(NULL, _loc5_, _loc12_);
 			if (_loc10_) {
 				_loc10_ = false;
 			} else {
@@ -424,7 +424,7 @@ const char *Boot___string_rec(Any param1, const char *param2)
 		_loc10_ = true;
 		_loc5_ = param1;
 		_loc7_ = any_num(0);
-		_loc11_ = AS3_INT(any_to_num(dyn_get_site(&_dx33, NULL, _loc5_, "length")));
+		_loc11_ = AS3_INT(dyn_length_num(&_dx33, NULL, _loc5_));
 		while (any_to_num(_loc7_) < _loc11_) {
 			_loc12_ = AS3_INT((_t3 = any_to_num(_loc7_), _loc7_ = any_num(((+(any_to_num(_loc7_))) + 1)), _t3));
 			if (_loc10_) {
@@ -432,7 +432,7 @@ const char *Boot___string_rec(Any param1, const char *param2)
 			} else {
 				_loc9_ = any_str(AS3_CAT(any_to_str(_loc9_), ","));
 			}
-			_loc9_ = any_str(AS3_CAT(as3_any_add_str(_loc9_, Boot___string_rec(dyn_index_in(NULL, _loc5_, any_num(_loc12_)), param2))));
+			_loc9_ = any_str(AS3_CAT(as3_any_add_str(_loc9_, Boot___string_rec(dyn_index_n(NULL, _loc5_, _loc12_), param2))));
 		}
 		return AS3_CAT(any_to_str(_loc9_), "]");
 	}

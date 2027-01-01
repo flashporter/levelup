@@ -512,11 +512,11 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 		while (any_to_num(_loc9_) < _loc10_) {
 			_loc11_ = AS3_INT((_t11 = any_to_num(_loc9_), _loc9_ = any_num(((+(any_to_num(_loc9_))) + 1)), _t11));
 			_t12 = dyn_get_site(&_dx11, NULL, List_get(self->pat, _loc8_), "channel"), _t13 = _loc11_, _t14 = Channel_new(), dyn_index_set_in(NULL, _t12, any_num(_t13), any_obj(_t14));
-			dyn_set_site(&_dx13, NULL, dyn_index_in(NULL, dyn_get_site(&_dx12, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc11_)), "note", any_obj(List_new()));
+			dyn_set_site(&_dx13, NULL, dyn_index_n(NULL, dyn_get_site(&_dx12, NULL, List_get(self->pat, _loc8_), "channel"), _loc11_), "note", any_obj(List_new()));
 			_loc12_ = 0;
 			while (_loc12_ < _loc4_) {
 				_loc13_ = _loc12_++;
-				_t15 = dyn_get_site(&_dx15, NULL, dyn_index_in(NULL, dyn_get_site(&_dx14, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc11_)), "note"), _t16 = _loc13_, _t17 = Note_new(), dyn_index_set_in(NULL, _t15, any_num(_t16), any_obj(_t17));
+				_t15 = dyn_get_site(&_dx15, NULL, dyn_index_n(NULL, dyn_get_site(&_dx14, NULL, List_get(self->pat, _loc8_), "channel"), _loc11_), "note"), _t16 = _loc13_, _t17 = Note_new(), dyn_index_set_in(NULL, _t15, any_num(_t16), any_obj(_t17));
 			}
 		}
 		_loc9_ = any_num(0);
@@ -545,11 +545,11 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 						}
 					}
 				}
-				dyn_set_site(&_dx18, NULL, dyn_index_in(NULL, dyn_get_site(&_dx17, NULL, dyn_index_in(NULL, dyn_get_site(&_dx16, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "sample", ((_loc18_ == 0) ? any_obj(NULL) : List_getN(self->smp, (Number)(((int64_t)_loc18_ - 1)))));
-				dyn_set_site(&_dx21, NULL, dyn_index_in(NULL, dyn_get_site(&_dx20, NULL, dyn_index_in(NULL, dyn_get_site(&_dx19, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "period", any_num(_loc19_));
-				dyn_set_site(&_dx24, NULL, dyn_index_in(NULL, dyn_get_site(&_dx23, NULL, dyn_index_in(NULL, dyn_get_site(&_dx22, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "peridx", any_num(_loc21_));
-				dyn_set_site(&_dx27, NULL, dyn_index_in(NULL, dyn_get_site(&_dx26, NULL, dyn_index_in(NULL, dyn_get_site(&_dx25, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "command", any_num((AS3_SAR(_loc20_, 8) & 0x0F)));
-				dyn_set_site(&_dx30, NULL, dyn_index_in(NULL, dyn_get_site(&_dx29, NULL, dyn_index_in(NULL, dyn_get_site(&_dx28, NULL, List_get(self->pat, _loc8_), "channel"), any_num(_loc13_)), "note"), any_num(_loc10_)), "cmdarg", any_num((_loc20_ & 0xFF)));
+				dyn_set_site(&_dx18, NULL, dyn_index_n(NULL, dyn_get_site(&_dx17, NULL, dyn_index_n(NULL, dyn_get_site(&_dx16, NULL, List_get(self->pat, _loc8_), "channel"), _loc13_), "note"), _loc10_), "sample", ((_loc18_ == 0) ? any_obj(NULL) : List_getN(self->smp, (Number)(((int64_t)_loc18_ - 1)))));
+				dyn_set_site(&_dx21, NULL, dyn_index_n(NULL, dyn_get_site(&_dx20, NULL, dyn_index_n(NULL, dyn_get_site(&_dx19, NULL, List_get(self->pat, _loc8_), "channel"), _loc13_), "note"), _loc10_), "period", any_num(_loc19_));
+				dyn_set_site(&_dx24, NULL, dyn_index_n(NULL, dyn_get_site(&_dx23, NULL, dyn_index_n(NULL, dyn_get_site(&_dx22, NULL, List_get(self->pat, _loc8_), "channel"), _loc13_), "note"), _loc10_), "peridx", any_num(_loc21_));
+				dyn_set_site(&_dx27, NULL, dyn_index_n(NULL, dyn_get_site(&_dx26, NULL, dyn_index_n(NULL, dyn_get_site(&_dx25, NULL, List_get(self->pat, _loc8_), "channel"), _loc13_), "note"), _loc10_), "command", any_num((AS3_SAR(_loc20_, 8) & 0x0F)));
+				dyn_set_site(&_dx30, NULL, dyn_index_n(NULL, dyn_get_site(&_dx29, NULL, dyn_index_n(NULL, dyn_get_site(&_dx28, NULL, List_get(self->pat, _loc8_), "channel"), _loc13_), "note"), _loc10_), "cmdarg", any_num((_loc20_ & 0xFF)));
 			}
 		}
 	}
@@ -559,7 +559,7 @@ void ModPlayer_parseData(ModPlayer *self, As3Bytes *param1)
 		_loc9_ = any_num(0);
 		dyn_set_site(&_dx31, NULL, List_get(self->smp, _loc8_), "wave", any_obj(List_new()));
 		_loc10_ = 0;
-		_loc11_ = AS3_INT(any_to_num(dyn_get_site(&_dx32, NULL, List_get(self->smp, _loc8_), "length")));
+		_loc11_ = AS3_INT(dyn_length_num(&_dx32, NULL, List_get(self->smp, _loc8_)));
 		while (_loc10_ < _loc11_) {
 			_loc12_ = _loc10_++;
 			_loc9_ = any_num(As3Bytes_readByte(param1));
@@ -723,7 +723,7 @@ bool ModPlayer_calcSegment(ModPlayer *self)
 			_loc8_ = _loc6_++;
 			_loc3_ = AS3_ITEM_TO(ChanState *, List_get(self->states, _loc8_), List_getObj(self->states, _loc8_), &ChanState_class);
 			if (self->checkrow) {
-				_loc9_ = AS3_ANY_TO(Note *, dyn_index_in(NULL, dyn_get_site(&_dx43, NULL, List_get(AS3_NN(Pattern *, self->cpattern)->channel, _loc8_), "note"), any_num(self->crow)), &Note_class);
+				_loc9_ = AS3_ANY_TO(Note *, dyn_index_n(NULL, dyn_get_site(&_dx43, NULL, List_get(AS3_NN(Pattern *, self->cpattern)->channel, _loc8_), "note"), self->crow), &Note_class);
 				AS3_NN(ChanState *, _loc3_)->arpeggio = false;
 				AS3_NN(ChanState *, _loc3_)->delaynote = false;
 				AS3_NN(ChanState *, _loc3_)->retriggersample = false;
@@ -1226,7 +1226,7 @@ static void ModPlayer_fn4(ModPlayer_play_env *_penv, Any param1)
 	ModPlayer *self = _penv->self;
 	(void)self;
 	if (!any_is_null(AS3_NN(ModPlayer *, _penv->self_)->onProgress)) {
-		any_callv(AS3_NN(ModPlayer *, _penv->self_)->onProgress, 1, (Any[]){any_num(AS3_INT(((Number)(9 * any_to_num(dyn_get_site(&_dx3, NULL, param1, "bytesLoaded"))) / (any_to_num(dyn_get_site(&_dx4, NULL, param1, "bytesTotal"))))))});
+		any_callv(AS3_NN(ModPlayer *, _penv->self_)->onProgress, 1, (Any[]){any_num(AS3_INT(((Number)(9 * dyn_num_site(&_dx3, NULL, param1, "bytesLoaded")) / (dyn_num_site(&_dx4, NULL, param1, "bytesTotal")))))});
 	}
 }
 
