@@ -76,16 +76,27 @@ bool URLLoader_isLocal(const char *url)
 /* Flash Player reads such a file from the SWF's folder too. -> the path in the game's files (else the URL) */
 const char *URLLoader_gameFile(const char *url)
 {
+	const char *own = NULL;
 	const char *folder = NULL;
+	int32_t host = 0;
 	if ((url != NULL) && (as3_str_indexOf(AS3_NN(const char *, url), URLLoader_GAME_FOLDER, 0) == 0)) {
 		return as3_str_substr(AS3_NN(const char *, url), as3_strlen(AS3_NN(const char *, URLLoader_GAME_FOLDER)), 0x7fffffff);
 	}
 	/* the folder of the address the game was published at (LoaderInfo.gameUrl) is its own folder too */
-	folder = as3_str_substr(AS3_NN(const char *, LoaderInfo_gameUrl), 0, (Number)(((int64_t)(as3_str_lastIndexOf(AS3_NN(const char *, LoaderInfo_gameUrl), "/", 0x7fffffff)) + 1)));
-	if (((url != NULL) && (as3_strlen(AS3_NN(const char *, folder)) > 0)) && (as3_str_indexOf(AS3_NN(const char *, url), folder, 0) == 0)) {
-		return as3_str_substr(AS3_NN(const char *, url), as3_strlen(AS3_NN(const char *, folder)), 0x7fffffff);
+	own = any_coerce_str(List_get(as3_str_split(AS3_NN(const char *, LoaderInfo_gameUrl), "?", 0x7fffffff), 0));
+	folder = as3_str_substr(AS3_NN(const char *, own), 0, (Number)(((int64_t)(as3_str_lastIndexOf(AS3_NN(const char *, own), "/", 0x7fffffff)) + 1)));
+	/* "/dir/file" is from the root of the game's host */
+	host = (((as3_str_indexOf(AS3_NN(const char *, folder), "://", 0) < 0) || (as3_str_indexOf(AS3_NN(const char *, folder), "file:", 0) == 0)) ? (-1) : as3_str_indexOf(AS3_NN(const char *, folder), "/", (Number)(((int64_t)(as3_str_indexOf(AS3_NN(const char *, folder), "://", 0)) + 3))));
+	if ((((url != NULL) && (host > 0)) && as3_streq(as3_str_charAt(AS3_NN(const char *, url), 0), "/")) && !as3_streq(as3_str_charAt(AS3_NN(const char *, url), 1), "/")) {
+		url = AS3_CAT(as3_str_substr(AS3_NN(const char *, folder), 0, host), url);
 	}
-	return url;
+	if (((url != NULL) && (as3_strlen(AS3_NN(const char *, folder)) > 0)) && (as3_str_indexOf(AS3_NN(const char *, url), folder, 0) == 0)) {
+		url = as3_str_substr(AS3_NN(const char *, url), as3_strlen(AS3_NN(const char *, folder)), 0x7fffffff);
+	} else {
+		return url;
+	}
+	/* a folder's address: the server's index page, kept under that name */
+	return (as3_streq(as3_str_charAt(AS3_NN(const char *, url), (Number)(((int64_t)(as3_strlen(AS3_NN(const char *, url))) - 1))), "/") ? AS3_CAT(url, "index.html") : url);
 	return NULL;
 }
 

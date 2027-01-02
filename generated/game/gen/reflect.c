@@ -17241,6 +17241,12 @@ static Any thunk_LoaderInfo_gameHost(void *self, int argc, const Any *argv)
 	return any_str(LoaderInfo_gameHost());
 }
 
+static Any thunk_LoaderInfo_queryOf(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return LoaderInfo_queryOf((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)));
+}
+
 static Any thunk_LoaderInfo_tellLoaded(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -17280,6 +17286,7 @@ static const As3FieldInfo fields_LoaderInfo[] = {
 };
 static const As3MethodInfo methods_LoaderInfo[] = {
 	{"gameHost", (void *)LoaderInfo_gameHost, thunk_LoaderInfo_gameHost, true, 0, 0},
+	{"queryOf", (void *)LoaderInfo_queryOf, thunk_LoaderInfo_queryOf, true, 1, 'p'},
 	{"tellLoaded", (void *)LoaderInfo_tellLoaded, thunk_LoaderInfo_tellLoaded, false, 0, 0},
 	{"$new", (void *)LoaderInfo_new, thunk_LoaderInfo_new, true, 0},
 };
@@ -18300,6 +18307,8 @@ static const As3FieldInfo fields_MovieClip[] = {
 	{"CATCH_UP", 'i', 0, 0, &MovieClip_CATCH_UP, 'p', NULL},
 	{"_letGo", 'b', 0, offsetof(MovieClip, _letGo), NULL, 'p', NULL},
 	{"_deadAt", 'i', 0, offsetof(MovieClip, _deadAt), NULL, 'p', NULL},
+	{"_proofs", 'i', 0, 0, &MovieClip__proofs, 'p', NULL},
+	{"_countedAt", 'i', 0, 0, &MovieClip__countedAt, 'p', NULL},
 	{"LET_GO_WAIT", 'i', 0, 0, &MovieClip_LET_GO_WAIT, 'p', NULL},
 	{"LET_GO_ASK", 'i', 0, 0, &MovieClip_LET_GO_ASK, 'p', NULL},
 	{"ASK_AGAIN", 'i', 0, 0, &MovieClip_ASK_AGAIN, 'p', NULL},
@@ -28007,7 +28016,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&ListenerEntry_class, fields_ListenerEntry, 4, methods_ListenerEntry, 3, 0, ListenerEntry_static_init},
 	{&Loader_class, fields_Loader, 7, methods_Loader, 18, 0, Loader_static_init},
 	{&LoaderContext_class, fields_LoaderContext, 7, methods_LoaderContext, 3, 0, LoaderContext_static_init},
-	{&LoaderInfo_class, fields_LoaderInfo, 22, methods_LoaderInfo, 3, 0, LoaderInfo_static_init},
+	{&LoaderInfo_class, fields_LoaderInfo, 22, methods_LoaderInfo, 4, 0, LoaderInfo_static_init},
 	{&Log_class, fields_Log, 3, methods_Log, 1, 0, Log_static_init},
 	{&MD5_class, fields_MD5, 1, methods_MD5, 14, 0, MD5_static_init},
 	{&Matrix3D_class, fields_Matrix3D, 1, methods_Matrix3D, 39, 0, Matrix3D_static_init},
@@ -28016,7 +28025,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&Mouse_class, fields_Mouse, 4, methods_Mouse, 6, 0, Mouse_static_init},
 	{&MouseCursor_class, fields_MouseCursor, 5, methods_MouseCursor, 1, 0, MouseCursor_static_init},
 	{&MouseEvent_class, fields_MouseEvent, 20, methods_MouseEvent, 3, 0, MouseEvent_static_init},
-	{&MovieClip_class, fields_MovieClip, 51, methods_MovieClip, 47, (uint32_t)offsetof(MovieClip, _dyn), MovieClip_static_init},
+	{&MovieClip_class, fields_MovieClip, 53, methods_MovieClip, 47, (uint32_t)offsetof(MovieClip, _dyn), MovieClip_static_init},
 	{&NGLinker_class, fields_NGLinker, 1, methods_NGLinker, 4, 0, NGLinker_static_init},
 	{&NGLinker_imgData_class, NULL, 0, methods_NGLinker_imgData, 1, 0, NGLinker_imgData_static_init},
 	{&NGLogo_class, fields_NGLogo, 10, methods_NGLogo, 3, 0, NGLogo_static_init},

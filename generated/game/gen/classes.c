@@ -1524,6 +1524,8 @@ static const As3StaticInfo statics[] = {
 	{"MovieClip._moving", &MovieClip__moving, sizeof(MovieClip__moving)},
 	{"MovieClip._offStage", &MovieClip__offStage, sizeof(MovieClip__offStage)},
 	{"MovieClip.CATCH_UP", &MovieClip_CATCH_UP, sizeof(MovieClip_CATCH_UP)},
+	{"MovieClip._proofs", &MovieClip__proofs, sizeof(MovieClip__proofs)},
+	{"MovieClip._countedAt", &MovieClip__countedAt, sizeof(MovieClip__countedAt)},
 	{"MovieClip.LET_GO_WAIT", &MovieClip_LET_GO_WAIT, sizeof(MovieClip_LET_GO_WAIT)},
 	{"MovieClip.LET_GO_ASK", &MovieClip_LET_GO_ASK, sizeof(MovieClip_LET_GO_ASK)},
 	{"MovieClip.ASK_AGAIN", &MovieClip_ASK_AGAIN, sizeof(MovieClip_ASK_AGAIN)},
