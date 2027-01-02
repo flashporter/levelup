@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_menu_confirm_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_menu_confirm, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_menu_confirm, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_menu_confirm, url), 0},
-	{(uint16_t)offsetof(Library_snd_menu_confirm, id3), 1},
+	{(uint16_t)offsetof(Library_snd_menu_confirm, id3), 0},
 };
 const As3Class Library_snd_menu_confirm_class = {
 	"Library_snd_menu_confirm", &SoundAsset_class, (void *(*)(void))Library_snd_menu_confirm_new,

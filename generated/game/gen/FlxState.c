@@ -64,6 +64,7 @@ static const As3GcRef FlxState_gcRefs[] = {
 	{(uint16_t)offsetof(FlxState, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxState, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxState, _ct), 0},
+	{(uint16_t)offsetof(FlxState, nativeProjection), 1},
 	{(uint16_t)offsetof(FlxState, _hitBox), 0},
 	{(uint16_t)offsetof(FlxState, holder), 0},
 	{(uint16_t)offsetof(FlxState, focusRect), 1},
@@ -82,7 +83,7 @@ const As3Class FlxState_class = {
 	"FlxState", &Sprite_class, (void *(*)(void))FlxState_new,
 	.gvt = &FlxState_gvt,
 	.gcRefs = FlxState_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 	.qualified = "com.adamatomic.flixel::FlxState",
 };
 

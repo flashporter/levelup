@@ -138,6 +138,7 @@ static const As3GcRef Library_img_spiker_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_spiker, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_spiker, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_spiker, _ct), 0},
+	{(uint16_t)offsetof(Library_img_spiker, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_spiker, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_spiker, holder), 0},
 	{(uint16_t)offsetof(Library_img_spiker, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_spiker_class = {
 	"Library_img_spiker", &BitmapAsset_class, (void *(*)(void))Library_img_spiker_new,
 	.gvt = &Library_img_spiker_gvt,
 	.gcRefs = Library_img_spiker_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_img_spiker",
 };
 

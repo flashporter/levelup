@@ -138,6 +138,7 @@ static const As3GcRef Library_img_npc_Dead_Mom_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, _ct), 0},
+	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, holder), 0},
 	{(uint16_t)offsetof(Library_img_npc_Dead_Mom, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_npc_Dead_Mom_class = {
 	"Library_img_npc_Dead_Mom", &BitmapAsset_class, (void *(*)(void))Library_img_npc_Dead_Mom_new,
 	.gvt = &Library_img_npc_Dead_Mom_gvt,
 	.gcRefs = Library_img_npc_Dead_Mom_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_img_npc_Dead_Mom",
 };
 

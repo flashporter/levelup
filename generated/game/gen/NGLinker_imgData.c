@@ -138,6 +138,7 @@ static const As3GcRef NGLinker_imgData_gcRefs[] = {
 	{(uint16_t)offsetof(NGLinker_imgData, _filterLocBd), 0},
 	{(uint16_t)offsetof(NGLinker_imgData, _cacheBd), 0},
 	{(uint16_t)offsetof(NGLinker_imgData, _ct), 0},
+	{(uint16_t)offsetof(NGLinker_imgData, nativeProjection), 1},
 	{(uint16_t)offsetof(NGLinker_imgData, _hitBox), 0},
 	{(uint16_t)offsetof(NGLinker_imgData, holder), 0},
 	{(uint16_t)offsetof(NGLinker_imgData, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class NGLinker_imgData_class = {
 	"NGLinker_imgData", &BitmapAsset_class, (void *(*)(void))NGLinker_imgData_new,
 	.gvt = &NGLinker_imgData_gvt,
 	.gcRefs = NGLinker_imgData_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::NGLinker_imgData",
 };
 

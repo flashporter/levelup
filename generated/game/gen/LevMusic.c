@@ -71,6 +71,7 @@ static const As3GcRef LevMusic_gcRefs[] = {
 	{(uint16_t)offsetof(LevMusic, _filterLocBd), 0},
 	{(uint16_t)offsetof(LevMusic, _cacheBd), 0},
 	{(uint16_t)offsetof(LevMusic, _ct), 0},
+	{(uint16_t)offsetof(LevMusic, nativeProjection), 1},
 	{(uint16_t)offsetof(LevMusic, _hitBox), 0},
 	{(uint16_t)offsetof(LevMusic, holder), 0},
 	{(uint16_t)offsetof(LevMusic, focusRect), 1},
@@ -92,7 +93,7 @@ const As3Class LevMusic_class = {
 	"LevMusic", &Sprite_class, (void *(*)(void))LevMusic_new,
 	.gvt = &LevMusic_gvt,
 	.gcRefs = LevMusic_gcRefs,
-	.gcRefCount = 35,
+	.gcRefCount = 36,
 	.qualified = "com.titch.LevelUp.backend::LevMusic",
 };
 

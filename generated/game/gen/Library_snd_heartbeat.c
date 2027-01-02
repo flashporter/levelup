@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_heartbeat_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_heartbeat, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_heartbeat, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_heartbeat, url), 0},
-	{(uint16_t)offsetof(Library_snd_heartbeat, id3), 1},
+	{(uint16_t)offsetof(Library_snd_heartbeat, id3), 0},
 };
 const As3Class Library_snd_heartbeat_class = {
 	"Library_snd_heartbeat", &SoundAsset_class, (void *(*)(void))Library_snd_heartbeat_new,

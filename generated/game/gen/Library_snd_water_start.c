@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_water_start_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_water_start, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_water_start, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_water_start, url), 0},
-	{(uint16_t)offsetof(Library_snd_water_start, id3), 1},
+	{(uint16_t)offsetof(Library_snd_water_start, id3), 0},
 };
 const As3Class Library_snd_water_start_class = {
 	"Library_snd_water_start", &SoundAsset_class, (void *(*)(void))Library_snd_water_start_new,

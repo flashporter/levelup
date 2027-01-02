@@ -138,6 +138,7 @@ static const As3GcRef Library_effect_mote_pickup_gcRefs[] = {
 	{(uint16_t)offsetof(Library_effect_mote_pickup, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_effect_mote_pickup, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_effect_mote_pickup, _ct), 0},
+	{(uint16_t)offsetof(Library_effect_mote_pickup, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_effect_mote_pickup, _hitBox), 0},
 	{(uint16_t)offsetof(Library_effect_mote_pickup, holder), 0},
 	{(uint16_t)offsetof(Library_effect_mote_pickup, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_effect_mote_pickup_class = {
 	"Library_effect_mote_pickup", &BitmapAsset_class, (void *(*)(void))Library_effect_mote_pickup_new,
 	.gvt = &Library_effect_mote_pickup_gvt,
 	.gcRefs = Library_effect_mote_pickup_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_effect_mote_pickup",
 };
 

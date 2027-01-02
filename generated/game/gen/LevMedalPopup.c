@@ -63,6 +63,7 @@ static const As3GcRef LevMedalPopup_gcRefs[] = {
 	{(uint16_t)offsetof(LevMedalPopup, _filterLocBd), 0},
 	{(uint16_t)offsetof(LevMedalPopup, _cacheBd), 0},
 	{(uint16_t)offsetof(LevMedalPopup, _ct), 0},
+	{(uint16_t)offsetof(LevMedalPopup, nativeProjection), 1},
 	{(uint16_t)offsetof(LevMedalPopup, _hitBox), 0},
 	{(uint16_t)offsetof(LevMedalPopup, holder), 0},
 	{(uint16_t)offsetof(LevMedalPopup, focusRect), 1},
@@ -80,7 +81,7 @@ const As3Class LevMedalPopup_class = {
 	"LevMedalPopup", &Sprite_class, NULL,
 	.gvt = &LevMedalPopup_gvt,
 	.gcRefs = LevMedalPopup_gcRefs,
-	.gcRefCount = 31,
+	.gcRefCount = 32,
 	.qualified = "com.titch.LevelUp.backend::LevMedalPopup",
 };
 

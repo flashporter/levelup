@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_death_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_death, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_death, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_death, url), 0},
-	{(uint16_t)offsetof(Library_snd_death, id3), 1},
+	{(uint16_t)offsetof(Library_snd_death, id3), 0},
 };
 const As3Class Library_snd_death_class = {
 	"Library_snd_death", &SoundAsset_class, (void *(*)(void))Library_snd_death_new,

@@ -138,6 +138,7 @@ static const As3GcRef Library_char_main_gcRefs[] = {
 	{(uint16_t)offsetof(Library_char_main, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_char_main, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_char_main, _ct), 0},
+	{(uint16_t)offsetof(Library_char_main, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_char_main, _hitBox), 0},
 	{(uint16_t)offsetof(Library_char_main, holder), 0},
 	{(uint16_t)offsetof(Library_char_main, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_char_main_class = {
 	"Library_char_main", &BitmapAsset_class, (void *(*)(void))Library_char_main_new,
 	.gvt = &Library_char_main_gvt,
 	.gcRefs = Library_char_main_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_char_main",
 };
 

@@ -138,6 +138,7 @@ static const As3GcRef Preloader_bg_gcRefs[] = {
 	{(uint16_t)offsetof(Preloader_bg, _filterLocBd), 0},
 	{(uint16_t)offsetof(Preloader_bg, _cacheBd), 0},
 	{(uint16_t)offsetof(Preloader_bg, _ct), 0},
+	{(uint16_t)offsetof(Preloader_bg, nativeProjection), 1},
 	{(uint16_t)offsetof(Preloader_bg, _hitBox), 0},
 	{(uint16_t)offsetof(Preloader_bg, holder), 0},
 	{(uint16_t)offsetof(Preloader_bg, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Preloader_bg_class = {
 	"Preloader_bg", &BitmapAsset_class, (void *(*)(void))Preloader_bg_new,
 	.gvt = &Preloader_bg_gvt,
 	.gcRefs = Preloader_bg_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 Preloader_bg *Preloader_bg_new(void)

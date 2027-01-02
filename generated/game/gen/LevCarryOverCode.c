@@ -62,6 +62,7 @@ static const As3GcRef LevCarryOverCode_gcRefs[] = {
 	{(uint16_t)offsetof(LevCarryOverCode, _filterLocBd), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _cacheBd), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, _ct), 0},
+	{(uint16_t)offsetof(LevCarryOverCode, nativeProjection), 1},
 	{(uint16_t)offsetof(LevCarryOverCode, _hitBox), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, holder), 0},
 	{(uint16_t)offsetof(LevCarryOverCode, focusRect), 1},
@@ -88,7 +89,7 @@ const As3Class LevCarryOverCode_class = {
 	"LevCarryOverCode", &TextField_class, NULL,
 	.gvt = &LevCarryOverCode_gvt,
 	.gcRefs = LevCarryOverCode_gcRefs,
-	.gcRefCount = 40,
+	.gcRefCount = 41,
 	.qualified = "com.titch.LevelUp.backend::LevCarryOverCode",
 };
 

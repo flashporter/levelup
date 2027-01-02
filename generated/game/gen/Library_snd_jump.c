@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_jump_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_jump, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_jump, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_jump, url), 0},
-	{(uint16_t)offsetof(Library_snd_jump, id3), 1},
+	{(uint16_t)offsetof(Library_snd_jump, id3), 0},
 };
 const As3Class Library_snd_jump_class = {
 	"Library_snd_jump", &SoundAsset_class, (void *(*)(void))Library_snd_jump_new,

@@ -138,6 +138,7 @@ static const As3GcRef Library_img_heart_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_heart, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_heart, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_heart, _ct), 0},
+	{(uint16_t)offsetof(Library_img_heart, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_heart, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_heart, holder), 0},
 	{(uint16_t)offsetof(Library_img_heart, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_heart_class = {
 	"Library_img_heart", &BitmapAsset_class, (void *(*)(void))Library_img_heart_new,
 	.gvt = &Library_img_heart_gvt,
 	.gcRefs = Library_img_heart_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_img_heart",
 };
 

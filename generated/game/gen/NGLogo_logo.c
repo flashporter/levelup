@@ -138,6 +138,7 @@ static const As3GcRef NGLogo_logo_gcRefs[] = {
 	{(uint16_t)offsetof(NGLogo_logo, _filterLocBd), 0},
 	{(uint16_t)offsetof(NGLogo_logo, _cacheBd), 0},
 	{(uint16_t)offsetof(NGLogo_logo, _ct), 0},
+	{(uint16_t)offsetof(NGLogo_logo, nativeProjection), 1},
 	{(uint16_t)offsetof(NGLogo_logo, _hitBox), 0},
 	{(uint16_t)offsetof(NGLogo_logo, holder), 0},
 	{(uint16_t)offsetof(NGLogo_logo, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class NGLogo_logo_class = {
 	"NGLogo_logo", &BitmapAsset_class, (void *(*)(void))NGLogo_logo_new,
 	.gvt = &NGLogo_logo_gvt,
 	.gcRefs = NGLogo_logo_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::NGLogo_logo",
 };
 

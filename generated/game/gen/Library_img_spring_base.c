@@ -138,6 +138,7 @@ static const As3GcRef Library_img_spring_base_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_spring_base, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_spring_base, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_spring_base, _ct), 0},
+	{(uint16_t)offsetof(Library_img_spring_base, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_spring_base, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_spring_base, holder), 0},
 	{(uint16_t)offsetof(Library_img_spring_base, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_spring_base_class = {
 	"Library_img_spring_base", &BitmapAsset_class, (void *(*)(void))Library_img_spring_base_new,
 	.gvt = &Library_img_spring_base_gvt,
 	.gcRefs = Library_img_spring_base_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_img_spring_base",
 };
 

@@ -1,8 +1,9 @@
 as2c report
-classes written: 549
+classes written: 562
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 304
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 309
+  AVM1Movie
   AbstractShadowService
   Accessibility
   ActivityEvent
@@ -27,7 +28,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   CollatorMode
   ColorUtil
   ContentElement
-  Context3DBufferUsage
   Context3DClearMask
   Context3DFillMode
   Context3DRenderMode
@@ -74,6 +74,9 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FontWeight
   FullScreenEvent
   GameInput
+  GameInputControl
+  GameInputEvent
+  GestureEvent
   GraphicElement
   GraphicsUtil
   GroupElement
@@ -85,6 +88,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   IButton
   IChildList
   IContainer
+  IExternalizable
   IFlexModuleFactory
   IFocusManager
   IFocusManagerComponent
@@ -98,7 +102,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   IProgrammaticSkin
   IRawChildrenContainer
   IRectangularBorder
-  IResourceBundle
   IResourceManager
   IResourceModule
   ISWFBridgeGroup
@@ -155,6 +158,8 @@ classes not linked (nothing the document classes reach names them; the Flash com
   NetConnection
   NetStatusEvent
   NetStream
+  NetStreamPlayOptions
+  NetStreamPlayTransitions
   NewObjectSample
   NewgroundsAPIDefaultMedalIcon
   NewgroundsAPI_Ad_Unit_8
@@ -162,6 +167,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   NumberParseResult
   ObjectEncoding
   PixelSnapping
+  PressAndTapGestureEvent
   PrintJob
   PrintJobOptions
   PrintJobOrientation
@@ -171,7 +177,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   RectangularBorder
   RectangularDropShadow
   RenderingMode
-  ResourceBundle
   ResourceEvent
   ResourceEventDispatcher
   ResourceManager
@@ -181,6 +186,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   ScriptTimeoutError
   SecureSocket
   SecurityPanel
+  ShaderEvent
   ShaderFilter
   ShaderJob
   ShaderPrecision
@@ -198,7 +204,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   StatServiceShadow
   StatusEvent
   StringTools
-  StringUtil
   StyleEvent
   StyleEventDispatcher
   StyleManager
@@ -263,14 +268,12 @@ classes not linked (nothing the document classes reach names them; the Flash com
   _weekDayStyleStyle
   _windowStatusStyle
   _windowStylesStyle
-  en_US$core_properties
-  en_US$skins_properties
-  en_US$styles_properties
   mx_resources_LocaleID
   pkgfn_casi32
   pkgfn_clearSamples
   pkgfn_clearTimeout
   pkgfn_enterDebugger
+  pkgfn_escapeMultiByte
   pkgfn_getClassByAlias
   pkgfn_getGetterInvocationCount
   pkgfn_getInvocationCount
@@ -283,6 +286,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   pkgfn_getSetterInvocationCount
   pkgfn_getSize
   pkgfn_isGetterSetter
+  pkgfn_isXMLName
   pkgfn_lf32
   pkgfn_lf64
   pkgfn_li16
@@ -305,6 +309,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   pkgfn_sxi1
   pkgfn_sxi16
   pkgfn_sxi8
+  pkgfn_unescapeMultiByte
   pkgfn_valueAt
   pkgvar__lists
 
@@ -326,20 +331,16 @@ texts by id (port/lang): 171 of 171 named ids are in the code
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 336
-  A ALPHANUMERIC_FULL ALPHANUMERIC_HALF B C CHINESE COLLECT D DELETE E F FORTITUDE GET HEAD HEALING IDLE INTERACT JAPANESE_HIRAGANA JAPANESE_KATAKANA_FULL JAPANESE_KATAKANA_HALF JUMP KOREAN L LEARNING LEFT LOAD LOVE M NEGATIVE_INFINITY NaN NewgroundsAPI_PublisherID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName OPTIONS POSITIVE_INFINITY POST PUT R RANGE RUN SLASH SLEEP T TOP_LEFT UNKNOWN UTC V Void X Z __constructs__ a activate active ad_status ad_url add alias align alpha apply as_version b bitmapData block bold bottom bubbles bytesLoaded bytesTotal c call camera can_read can_write cancel cancelable channel charCodeAt child clamp clear click close cmdarg collected color command command_id connect connectMovie constructor content copy cperiod csmp csp cspinc current_page cut cvolume d damage deactivate dead debug deny_host description dispatchEvent display enable enabled end enterFrame error error_code error_msg event eventPhase exists extra f face fade file fileName file_conditions file_url filename files fine finish fire float folder font fontFamily fontSize fontStyle fontWeight g getAlltimeScores getScores getThisMonthsScores getThisWeeksScores getThisYearsScores getTodaysScores getYesterdaysScores get_score group_by group_id group_name group_type h height hurt i icon id id3 idle indent index indexOf init inner input insert interpolationMethod invert italic iterator join keep kerning keyDown key_conditions keys kill kongregate_api_path leading left length less letterSpacing lineNumber loadCustomLink loadMySite loadNewgrounds logCustomEvent lookup_keys lookup_ratings looplen loopstart m main marginLeft marginRight max medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals min mini_screens mouseDown mouseMove mouseUp movie_name movie_url movie_version name nativePath nearest newSaveFile note object one open overwrite owner params peridx period picture play playBytes pointer postScore preload press publisher_id push randomize rateSaveFile rating_conditions rating_id ratings remove removed render repeat request_page_count request_portal_url response right round run rvolume sample saveFile save_file_path save_groups save_id score scores screen_text scroll secure seed sendSecureCommand services session_id setPropertyIsEnumerable shoot size slash sleep slice slideperiod sort_conditions sound space speed splice split spreadMethod start stats stop string stun submit submitArray substr subtract success tag target text textAlign textDecoration textIndent thumb thumbnail toJSON toLocaleUpperCase toLowerCase toUpperCase top total_pages tracker_id tremolowave trigger type underline unload unloadAndStop unlockMedal untrigger update user user_email user_id user_name val value vibratowave visible volume votes w wait waiting walk wave width writeBytes x xtrace y z
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 333
+  A ALPHANUMERIC_FULL ALPHANUMERIC_HALF B C CHINESE COLLECT D DELETE E F FORTITUDE GET HEAD HEALING IDLE INTERACT JAPANESE_HIRAGANA JAPANESE_KATAKANA_FULL JAPANESE_KATAKANA_HALF JUMP KOREAN L LEARNING LEFT LOAD LOVE M NewgroundsAPI_PublisherID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName OPTIONS POST PUT R RANGE RUN SLASH SLEEP T TOP_LEFT UNKNOWN UTC V Void X Z __constructs__ a activate active ad_status ad_url add alias align alpha apply as_version b bitmapData block bold bottom bubbles bytesLoaded bytesTotal c call camera can_read can_write cancel cancelable channel charCodeAt child clamp clear click close cmdarg collected color command command_id connect connectMovie constructor content copy cperiod csmp csp cspinc current_page cut cvolume d damage deactivate dead debug deny_host description dispatchEvent display enable enabled end enterFrame error error_code error_msg event eventPhase exists extra f face fade file fileName file_conditions file_url filename files fine finish fire float folder font fontFamily fontSize fontStyle fontWeight g getAlltimeScores getScores getThisMonthsScores getThisWeeksScores getThisYearsScores getTodaysScores getYesterdaysScores get_score group_by group_id group_name group_type h height hurt i icon id id3 idle indent index indexOf init inner input insert interpolationMethod invert italic iterator join keep kerning keyDown key_conditions keys kill kongregate_api_path leading left length less letterSpacing lineNumber loadCustomLink loadMySite loadNewgrounds logCustomEvent lookup_keys lookup_ratings looplen loopstart m main marginLeft marginRight max medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals min mini_screens mouseDown mouseMove mouseUp movie_name movie_url movie_version name nativePath nearest newSaveFile note object one open overwrite owner params peridx period picture play playBytes pointer postScore preload press publisher_id push randomize rateSaveFile rating_conditions rating_id ratings remove removed render repeat request_page_count request_portal_url response right round run rvolume sample saveFile save_file_path save_groups save_id score scores screen_text scroll secure seed sendSecureCommand services session_id setPropertyIsEnumerable shoot size slash sleep slice slideperiod sort_conditions sound space speed splice split spreadMethod start stats stop string stun submit submitArray substr subtract success tag target text textAlign textDecoration textIndent thumb thumbnail toJSON toLocaleUpperCase toLowerCase toUpperCase top total_pages tracker_id tremolowave trigger type underline unload unloadAndStop unlockMedal untrigger update user user_email user_id user_name val value vibratowave visible volume votes w wait waiting walk wave width writeBytes x xtrace y z
 
-faults on the 3DS (faults.py): 0 will be wrong or slow, 16 to look at
+faults on the 3DS (faults.py): 0 will be wrong or slow, 13 to look at
   SPEED
      * new picture: com/adamatomic/flixel/FlxGame.as:780  BitmapData, loops 1, ifs 3: a new picture each time: memory, an upload (and 8 more there)
           ENTER_FRAME > FlxGame.onEnterFrame
   WAITING
      * load without a way out: com/adamatomic/flixel/FlxKong.as:33  Loader.load: listens to its end, not to its failure
      * looks at its own address: ModPlayer.as:111  url: a site lock? port.json "url" is NOT set
-  NOT LIKE FLASH
-     * no such property: flash/Boot.as:23  Math.NaN
-     * no such property: flash/Boot.as:24  Math.NEGATIVE_INFINITY
-     * no such property: flash/Boot.as:25  Math.POSITIVE_INFINITY
   TEXT
      * small text: com/adamatomic/flixel/FlxGame.as:641  size 8 is 4.0 pixels on the upper screen (5 places)
           ENTER_FRAME > FlxGame.onEnterFrame

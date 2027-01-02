@@ -139,6 +139,7 @@ static const As3GcRef Boot_gcRefs[] = {
 	{(uint16_t)offsetof(Boot, _filterLocBd), 0},
 	{(uint16_t)offsetof(Boot, _cacheBd), 0},
 	{(uint16_t)offsetof(Boot, _ct), 0},
+	{(uint16_t)offsetof(Boot, nativeProjection), 1},
 	{(uint16_t)offsetof(Boot, _hitBox), 0},
 	{(uint16_t)offsetof(Boot, holder), 0},
 	{(uint16_t)offsetof(Boot, focusRect), 1},
@@ -167,7 +168,7 @@ const As3Class Boot_class = {
 	"Boot", &MovieClip_class, NULL,
 	.gvt = &Boot_gvt,
 	.gcRefs = Boot_gcRefs,
-	.gcRefCount = 43,
+	.gcRefCount = 44,
 	.qualified = "flash::Boot",
 };
 
@@ -189,14 +190,11 @@ Boot *Boot_new(MovieClip *param1)
 
 void Boot_init(void)
 {
-	const void *_t1;
-	const void *_t2;
-	const void *_t3;
 	Boot_init_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
-	_t1 = as3_builtin_class("Math"), dyn_set_site(&_dx1, NULL, any_obj(_t1), "NaN", any_num(NAN));
-	_t2 = as3_builtin_class("Math"), dyn_set_site(&_dx2, NULL, any_obj(_t2), "NEGATIVE_INFINITY", any_num((-INFINITY)));
-	_t3 = as3_builtin_class("Math"), dyn_set_site(&_dx3, NULL, any_obj(_t3), "POSITIVE_INFINITY", any_num(INFINITY));
+	dyn_set_site(&_dx1, NULL, any_class(as3_builtin_class("Math")), "NaN", any_num(NAN));
+	dyn_set_site(&_dx2, NULL, any_class(as3_builtin_class("Math")), "NEGATIVE_INFINITY", any_num((-INFINITY)));
+	dyn_set_site(&_dx3, NULL, any_class(as3_builtin_class("Math")), "POSITIVE_INFINITY", any_num(INFINITY));
 	dyn_set_site(&_dx4, NULL, any_class(as3_builtin_class("Math")), "isFinite", any_fn4(_env, (void *)Boot_fn1, Boot_fn1_thunk, 1));
 	dyn_set_site(&_dx5, NULL, any_class(as3_builtin_class("Math")), "isNaN", any_fn4(_env, (void *)Boot_fn2, Boot_fn2_thunk, 1));
 	NULL;
@@ -225,7 +223,7 @@ void Boot_ctor(Boot *self, MovieClip *volatile param1)
 	dyn_callv_site(&_dx17, NULL, _loc3_, "setPropertyIsEnumerable", 2, (Any[]){any_str("remove"), any_bool(false)});
 	dyn_callv_site(&_dx18, NULL, _loc3_, "setPropertyIsEnumerable", 2, (Any[]){any_str("iterator"), any_bool(false)});
 	AS3_STORE_WB_ANY(_env->cca, dyn_get_site(&_dx20, NULL, dyn_get_site(&_dx19, NULL, any_class(as3_builtin_class("String")), "prototype"), "charCodeAt"));
-	dyn_set_site(&_dx23, NULL, dyn_get_site(&_dx22, NULL, any_class(as3_builtin_class("String")), "prototype"), "charCodeAt", any_fn4(_env, (void *)Boot_fn9, Boot_fn9_thunk, 1));
+	dyn_set_site(&_dx23, NULL, dyn_get_site(&_dx21, NULL, any_class(as3_builtin_class("String")), "prototype"), "charCodeAt", any_fn4(_env, (void *)Boot_fn9, Boot_fn9_thunk, 1));
 	Boot_lines = List_new();
 	_loc4_ = ((param1 == NULL) ? (MovieClip *)self : param1);
 	Lib_current = _loc4_;
@@ -603,7 +601,7 @@ static Any Boot_fn9(Boot_ctor_env *_penv, Any _this, Any param1)
 	Any _loc2_ = ANY_UNDEF;
 	Boot *self = _penv->self;
 	(void)self;
-	_loc2_ = dyn_callv_site(&_dx21, NULL, _penv->cca, "call", 2, (Any[]){_this, param1});
+	_loc2_ = dyn_callv_site(&_dx22, NULL, _penv->cca, "call", 2, (Any[]){_this, param1});
 	if (isnan((Number)(any_to_num(_loc2_)))) {
 		return any_obj(NULL);
 	}

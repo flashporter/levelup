@@ -138,6 +138,7 @@ static const As3GcRef Library_img_radar_sprite_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_radar_sprite, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_radar_sprite, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_radar_sprite, _ct), 0},
+	{(uint16_t)offsetof(Library_img_radar_sprite, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_radar_sprite, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_radar_sprite, holder), 0},
 	{(uint16_t)offsetof(Library_img_radar_sprite, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_radar_sprite_class = {
 	"Library_img_radar_sprite", &BitmapAsset_class, (void *(*)(void))Library_img_radar_sprite_new,
 	.gvt = &Library_img_radar_sprite_gvt,
 	.gcRefs = Library_img_radar_sprite_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_img_radar_sprite",
 };
 

@@ -138,6 +138,7 @@ static const As3GcRef Library_img_squarian_wide_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_squarian_wide, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_squarian_wide, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_squarian_wide, _ct), 0},
+	{(uint16_t)offsetof(Library_img_squarian_wide, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_squarian_wide, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_squarian_wide, holder), 0},
 	{(uint16_t)offsetof(Library_img_squarian_wide, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_squarian_wide_class = {
 	"Library_img_squarian_wide", &BitmapAsset_class, (void *(*)(void))Library_img_squarian_wide_new,
 	.gvt = &Library_img_squarian_wide_gvt,
 	.gcRefs = Library_img_squarian_wide_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_img_squarian_wide",
 };
 

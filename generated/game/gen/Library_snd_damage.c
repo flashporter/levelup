@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_damage_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_damage, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_damage, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_damage, url), 0},
-	{(uint16_t)offsetof(Library_snd_damage, id3), 1},
+	{(uint16_t)offsetof(Library_snd_damage, id3), 0},
 };
 const As3Class Library_snd_damage_class = {
 	"Library_snd_damage", &SoundAsset_class, (void *(*)(void))Library_snd_damage_new,

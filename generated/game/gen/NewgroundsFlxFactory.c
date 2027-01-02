@@ -66,6 +66,7 @@ static const As3GcRef NewgroundsFlxFactory_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _filterLocBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _cacheBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _ct), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory, nativeProjection), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, _hitBox), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, holder), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory, focusRect), 1},
@@ -113,7 +114,7 @@ const As3Class NewgroundsFlxFactory_class = {
 	"NewgroundsFlxFactory", &MovieClip_class, (void *(*)(void))NewgroundsFlxFactory_new,
 	.gvt = &NewgroundsFlxFactory_gvt,
 	.gcRefs = NewgroundsFlxFactory_gcRefs,
-	.gcRefCount = 62,
+	.gcRefCount = 63,
 	.qualified = "com.newgrounds.flx::NewgroundsFlxFactory",
 };
 

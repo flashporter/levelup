@@ -19,7 +19,7 @@ static const As3GcRef Library_mus_temple_gcRefs[] = {
 	{(uint16_t)offsetof(Library_mus_temple, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_mus_temple, _pcm), 0},
 	{(uint16_t)offsetof(Library_mus_temple, url), 0},
-	{(uint16_t)offsetof(Library_mus_temple, id3), 1},
+	{(uint16_t)offsetof(Library_mus_temple, id3), 0},
 };
 const As3Class Library_mus_temple_class = {
 	"Library_mus_temple", &SoundAsset_class, (void *(*)(void))Library_mus_temple_new,

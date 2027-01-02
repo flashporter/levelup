@@ -138,6 +138,7 @@ static const As3GcRef Library_MED_ALL_GEMS_gcRefs[] = {
 	{(uint16_t)offsetof(Library_MED_ALL_GEMS, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_GEMS, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_GEMS, _ct), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_GEMS, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_MED_ALL_GEMS, _hitBox), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_GEMS, holder), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_GEMS, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_MED_ALL_GEMS_class = {
 	"Library_MED_ALL_GEMS", &BitmapAsset_class, (void *(*)(void))Library_MED_ALL_GEMS_new,
 	.gvt = &Library_MED_ALL_GEMS_gvt,
 	.gcRefs = Library_MED_ALL_GEMS_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_MED_ALL_GEMS",
 };
 

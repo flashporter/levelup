@@ -138,6 +138,7 @@ static const As3GcRef Library_img_shot_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_shot, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_shot, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_shot, _ct), 0},
+	{(uint16_t)offsetof(Library_img_shot, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_shot, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_shot, holder), 0},
 	{(uint16_t)offsetof(Library_img_shot, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_shot_class = {
 	"Library_img_shot", &BitmapAsset_class, (void *(*)(void))Library_img_shot_new,
 	.gvt = &Library_img_shot_gvt,
 	.gcRefs = Library_img_shot_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_img_shot",
 };
 

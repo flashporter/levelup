@@ -138,6 +138,7 @@ static const As3GcRef Library_img_spark_black_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_spark_black, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_spark_black, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_spark_black, _ct), 0},
+	{(uint16_t)offsetof(Library_img_spark_black, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_spark_black, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_spark_black, holder), 0},
 	{(uint16_t)offsetof(Library_img_spark_black, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_spark_black_class = {
 	"Library_img_spark_black", &BitmapAsset_class, (void *(*)(void))Library_img_spark_black_new,
 	.gvt = &Library_img_spark_black_gvt,
 	.gcRefs = Library_img_spark_black_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_img_spark_black",
 };
 

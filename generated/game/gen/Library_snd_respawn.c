@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_respawn_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_respawn, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_respawn, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_respawn, url), 0},
-	{(uint16_t)offsetof(Library_snd_respawn, id3), 1},
+	{(uint16_t)offsetof(Library_snd_respawn, id3), 0},
 };
 const As3Class Library_snd_respawn_class = {
 	"Library_snd_respawn", &SoundAsset_class, (void *(*)(void))Library_snd_respawn_new,

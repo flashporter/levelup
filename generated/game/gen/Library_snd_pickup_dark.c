@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_pickup_dark_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_pickup_dark, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_pickup_dark, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_pickup_dark, url), 0},
-	{(uint16_t)offsetof(Library_snd_pickup_dark, id3), 1},
+	{(uint16_t)offsetof(Library_snd_pickup_dark, id3), 0},
 };
 const As3Class Library_snd_pickup_dark_class = {
 	"Library_snd_pickup_dark", &SoundAsset_class, (void *(*)(void))Library_snd_pickup_dark_new,

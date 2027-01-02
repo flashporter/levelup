@@ -138,6 +138,7 @@ static const As3GcRef Library_img_hud_health_big_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_hud_health_big, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_health_big, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_health_big, _ct), 0},
+	{(uint16_t)offsetof(Library_img_hud_health_big, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_hud_health_big, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_hud_health_big, holder), 0},
 	{(uint16_t)offsetof(Library_img_hud_health_big, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_hud_health_big_class = {
 	"Library_img_hud_health_big", &BitmapAsset_class, (void *(*)(void))Library_img_hud_health_big_new,
 	.gvt = &Library_img_hud_health_big_gvt,
 	.gcRefs = Library_img_hud_health_big_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_img_hud_health_big",
 };
 

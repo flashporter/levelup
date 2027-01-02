@@ -69,6 +69,7 @@ static const As3GcRef NewgroundsAPIAd_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsAPIAd, _filterLocBd), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _cacheBd), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _ct), 0},
+	{(uint16_t)offsetof(NewgroundsAPIAd, nativeProjection), 1},
 	{(uint16_t)offsetof(NewgroundsAPIAd, _hitBox), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, holder), 0},
 	{(uint16_t)offsetof(NewgroundsAPIAd, focusRect), 1},
@@ -89,7 +90,7 @@ const As3Class NewgroundsAPIAd_class = {
 	"NewgroundsAPIAd", &Sprite_class, NULL,
 	.gvt = &NewgroundsAPIAd_gvt,
 	.gcRefs = NewgroundsAPIAd_gcRefs,
-	.gcRefCount = 34,
+	.gcRefCount = 35,
 	.qualified = "com.newgrounds::NewgroundsAPIAd",
 };
 

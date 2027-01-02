@@ -138,6 +138,7 @@ static const As3GcRef Library_img_skill_icon_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_skill_icon, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_skill_icon, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_skill_icon, _ct), 0},
+	{(uint16_t)offsetof(Library_img_skill_icon, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_skill_icon, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_skill_icon, holder), 0},
 	{(uint16_t)offsetof(Library_img_skill_icon, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_skill_icon_class = {
 	"Library_img_skill_icon", &BitmapAsset_class, (void *(*)(void))Library_img_skill_icon_new,
 	.gvt = &Library_img_skill_icon_gvt,
 	.gcRefs = Library_img_skill_icon_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_img_skill_icon",
 };
 

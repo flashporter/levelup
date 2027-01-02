@@ -138,6 +138,7 @@ static const As3GcRef Library_img_door_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_door, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_door, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_door, _ct), 0},
+	{(uint16_t)offsetof(Library_img_door, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_door, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_door, holder), 0},
 	{(uint16_t)offsetof(Library_img_door, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_door_class = {
 	"Library_img_door", &BitmapAsset_class, (void *(*)(void))Library_img_door_new,
 	.gvt = &Library_img_door_gvt,
 	.gcRefs = Library_img_door_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_img_door",
 };
 

@@ -138,6 +138,7 @@ static const As3GcRef Library_chp_boss_gcRefs[] = {
 	{(uint16_t)offsetof(Library_chp_boss, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_chp_boss, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_chp_boss, _ct), 0},
+	{(uint16_t)offsetof(Library_chp_boss, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_chp_boss, _hitBox), 0},
 	{(uint16_t)offsetof(Library_chp_boss, holder), 0},
 	{(uint16_t)offsetof(Library_chp_boss, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_chp_boss_class = {
 	"Library_chp_boss", &BitmapAsset_class, (void *(*)(void))Library_chp_boss_new,
 	.gvt = &Library_chp_boss_gvt,
 	.gcRefs = Library_chp_boss_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_chp_boss",
 };
 

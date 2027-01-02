@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_boss_summon_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_boss_summon, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_boss_summon, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_boss_summon, url), 0},
-	{(uint16_t)offsetof(Library_snd_boss_summon, id3), 1},
+	{(uint16_t)offsetof(Library_snd_boss_summon, id3), 0},
 };
 const As3Class Library_snd_boss_summon_class = {
 	"Library_snd_boss_summon", &SoundAsset_class, (void *(*)(void))Library_snd_boss_summon_new,

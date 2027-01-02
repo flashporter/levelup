@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_karma_get_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_karma_get, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_karma_get, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_karma_get, url), 0},
-	{(uint16_t)offsetof(Library_snd_karma_get, id3), 1},
+	{(uint16_t)offsetof(Library_snd_karma_get, id3), 0},
 };
 const As3Class Library_snd_karma_get_class = {
 	"Library_snd_karma_get", &SoundAsset_class, (void *(*)(void))Library_snd_karma_get_new,

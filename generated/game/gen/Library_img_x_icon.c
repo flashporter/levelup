@@ -138,6 +138,7 @@ static const As3GcRef Library_img_x_icon_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_x_icon, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_x_icon, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_x_icon, _ct), 0},
+	{(uint16_t)offsetof(Library_img_x_icon, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_x_icon, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_x_icon, holder), 0},
 	{(uint16_t)offsetof(Library_img_x_icon, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_x_icon_class = {
 	"Library_img_x_icon", &BitmapAsset_class, (void *(*)(void))Library_img_x_icon_new,
 	.gvt = &Library_img_x_icon_gvt,
 	.gcRefs = Library_img_x_icon_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_img_x_icon",
 };
 

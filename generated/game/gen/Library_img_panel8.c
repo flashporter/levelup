@@ -138,6 +138,7 @@ static const As3GcRef Library_img_panel8_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_panel8, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_panel8, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_panel8, _ct), 0},
+	{(uint16_t)offsetof(Library_img_panel8, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_panel8, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_panel8, holder), 0},
 	{(uint16_t)offsetof(Library_img_panel8, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_panel8_class = {
 	"Library_img_panel8", &BitmapAsset_class, (void *(*)(void))Library_img_panel8_new,
 	.gvt = &Library_img_panel8_gvt,
 	.gcRefs = Library_img_panel8_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_img_panel8",
 };
 

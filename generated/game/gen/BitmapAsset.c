@@ -140,6 +140,7 @@ static const As3GcRef BitmapAsset_gcRefs[] = {
 	{(uint16_t)offsetof(BitmapAsset, _filterLocBd), 0},
 	{(uint16_t)offsetof(BitmapAsset, _cacheBd), 0},
 	{(uint16_t)offsetof(BitmapAsset, _ct), 0},
+	{(uint16_t)offsetof(BitmapAsset, nativeProjection), 1},
 	{(uint16_t)offsetof(BitmapAsset, _hitBox), 0},
 	{(uint16_t)offsetof(BitmapAsset, holder), 0},
 	{(uint16_t)offsetof(BitmapAsset, _bitmapData), 0},
@@ -149,7 +150,7 @@ const As3Class BitmapAsset_class = {
 	"BitmapAsset", &FlexBitmap_class, NULL,
 	.gvt = &BitmapAsset_gvt,
 	.gcRefs = BitmapAsset_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "mx.core::BitmapAsset",
 };
 

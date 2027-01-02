@@ -138,6 +138,7 @@ static const As3GcRef Library_MED_GAME_END_gcRefs[] = {
 	{(uint16_t)offsetof(Library_MED_GAME_END, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_MED_GAME_END, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_MED_GAME_END, _ct), 0},
+	{(uint16_t)offsetof(Library_MED_GAME_END, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_MED_GAME_END, _hitBox), 0},
 	{(uint16_t)offsetof(Library_MED_GAME_END, holder), 0},
 	{(uint16_t)offsetof(Library_MED_GAME_END, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_MED_GAME_END_class = {
 	"Library_MED_GAME_END", &BitmapAsset_class, (void *(*)(void))Library_MED_GAME_END_new,
 	.gvt = &Library_MED_GAME_END_gvt,
 	.gcRefs = Library_MED_GAME_END_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_MED_GAME_END",
 };
 

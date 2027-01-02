@@ -64,6 +64,7 @@ static const As3GcRef KongregateOffline_gcRefs[] = {
 	{(uint16_t)offsetof(KongregateOffline, _filterLocBd), 0},
 	{(uint16_t)offsetof(KongregateOffline, _cacheBd), 0},
 	{(uint16_t)offsetof(KongregateOffline, _ct), 0},
+	{(uint16_t)offsetof(KongregateOffline, nativeProjection), 1},
 	{(uint16_t)offsetof(KongregateOffline, _hitBox), 0},
 	{(uint16_t)offsetof(KongregateOffline, holder), 0},
 	{(uint16_t)offsetof(KongregateOffline, focusRect), 1},
@@ -99,7 +100,7 @@ const As3Class KongregateOffline_class = {
 	"KongregateOffline", &MovieClip_class, (void *(*)(void))KongregateOffline_new,
 	.gvt = &KongregateOffline_gvt,
 	.gcRefs = KongregateOffline_gcRefs,
-	.gcRefCount = 50,
+	.gcRefCount = 51,
 	.qualified = "flash.display::KongregateOffline",
 };
 

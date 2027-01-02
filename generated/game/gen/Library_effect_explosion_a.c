@@ -138,6 +138,7 @@ static const As3GcRef Library_effect_explosion_a_gcRefs[] = {
 	{(uint16_t)offsetof(Library_effect_explosion_a, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_effect_explosion_a, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_effect_explosion_a, _ct), 0},
+	{(uint16_t)offsetof(Library_effect_explosion_a, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_effect_explosion_a, _hitBox), 0},
 	{(uint16_t)offsetof(Library_effect_explosion_a, holder), 0},
 	{(uint16_t)offsetof(Library_effect_explosion_a, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_effect_explosion_a_class = {
 	"Library_effect_explosion_a", &BitmapAsset_class, (void *(*)(void))Library_effect_explosion_a_new,
 	.gvt = &Library_effect_explosion_a_gvt,
 	.gcRefs = Library_effect_explosion_a_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_effect_explosion_a",
 };
 

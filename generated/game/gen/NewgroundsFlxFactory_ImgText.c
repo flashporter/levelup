@@ -138,6 +138,7 @@ static const As3GcRef NewgroundsFlxFactory_ImgText_gcRefs[] = {
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, _filterLocBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, _cacheBd), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, _ct), 0},
+	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, nativeProjection), 1},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, _hitBox), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, holder), 0},
 	{(uint16_t)offsetof(NewgroundsFlxFactory_ImgText, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class NewgroundsFlxFactory_ImgText_class = {
 	"NewgroundsFlxFactory_ImgText", &BitmapAsset_class, (void *(*)(void))NewgroundsFlxFactory_ImgText_new,
 	.gvt = &NewgroundsFlxFactory_ImgText_gvt,
 	.gcRefs = NewgroundsFlxFactory_ImgText_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.newgrounds.flx::NewgroundsFlxFactory_ImgText",
 };
 

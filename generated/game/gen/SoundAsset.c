@@ -21,7 +21,7 @@ static const As3GcRef SoundAsset_gcRefs[] = {
 	{(uint16_t)offsetof(SoundAsset, _dispatchTarget), 1},
 	{(uint16_t)offsetof(SoundAsset, _pcm), 0},
 	{(uint16_t)offsetof(SoundAsset, url), 0},
-	{(uint16_t)offsetof(SoundAsset, id3), 1},
+	{(uint16_t)offsetof(SoundAsset, id3), 0},
 };
 const As3Class SoundAsset_class = {
 	"SoundAsset", &Sound_class, (void *(*)(void))SoundAsset_new,

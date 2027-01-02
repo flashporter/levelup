@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_menu_close_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_menu_close, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_menu_close, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_menu_close, url), 0},
-	{(uint16_t)offsetof(Library_snd_menu_close, id3), 1},
+	{(uint16_t)offsetof(Library_snd_menu_close, id3), 0},
 };
 const As3Class Library_snd_menu_close_class = {
 	"Library_snd_menu_close", &SoundAsset_class, (void *(*)(void))Library_snd_menu_close_new,

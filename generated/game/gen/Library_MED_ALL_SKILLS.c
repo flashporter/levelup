@@ -138,6 +138,7 @@ static const As3GcRef Library_MED_ALL_SKILLS_gcRefs[] = {
 	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, _ct), 0},
+	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, _hitBox), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, holder), 0},
 	{(uint16_t)offsetof(Library_MED_ALL_SKILLS, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_MED_ALL_SKILLS_class = {
 	"Library_MED_ALL_SKILLS", &BitmapAsset_class, (void *(*)(void))Library_MED_ALL_SKILLS_new,
 	.gvt = &Library_MED_ALL_SKILLS_gvt,
 	.gcRefs = Library_MED_ALL_SKILLS_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_MED_ALL_SKILLS",
 };
 

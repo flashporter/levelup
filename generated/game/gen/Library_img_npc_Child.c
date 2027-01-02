@@ -138,6 +138,7 @@ static const As3GcRef Library_img_npc_Child_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_npc_Child, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_Child, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_Child, _ct), 0},
+	{(uint16_t)offsetof(Library_img_npc_Child, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_npc_Child, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_npc_Child, holder), 0},
 	{(uint16_t)offsetof(Library_img_npc_Child, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_npc_Child_class = {
 	"Library_img_npc_Child", &BitmapAsset_class, (void *(*)(void))Library_img_npc_Child_new,
 	.gvt = &Library_img_npc_Child_gvt,
 	.gcRefs = Library_img_npc_Child_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_img_npc_Child",
 };
 

@@ -138,6 +138,7 @@ static const As3GcRef Library_img_npc_Mentor_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_npc_Mentor, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_Mentor, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_Mentor, _ct), 0},
+	{(uint16_t)offsetof(Library_img_npc_Mentor, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_npc_Mentor, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_npc_Mentor, holder), 0},
 	{(uint16_t)offsetof(Library_img_npc_Mentor, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_npc_Mentor_class = {
 	"Library_img_npc_Mentor", &BitmapAsset_class, (void *(*)(void))Library_img_npc_Mentor_new,
 	.gvt = &Library_img_npc_Mentor_gvt,
 	.gcRefs = Library_img_npc_Mentor_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_img_npc_Mentor",
 };
 

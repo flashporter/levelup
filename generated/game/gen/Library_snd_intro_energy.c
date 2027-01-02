@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_intro_energy_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_intro_energy, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_intro_energy, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_intro_energy, url), 0},
-	{(uint16_t)offsetof(Library_snd_intro_energy, id3), 1},
+	{(uint16_t)offsetof(Library_snd_intro_energy, id3), 0},
 };
 const As3Class Library_snd_intro_energy_class = {
 	"Library_snd_intro_energy", &SoundAsset_class, (void *(*)(void))Library_snd_intro_energy_new,

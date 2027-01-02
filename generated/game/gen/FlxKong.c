@@ -72,6 +72,7 @@ static const As3GcRef FlxKong_gcRefs[] = {
 	{(uint16_t)offsetof(FlxKong, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxKong, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxKong, _ct), 0},
+	{(uint16_t)offsetof(FlxKong, nativeProjection), 1},
 	{(uint16_t)offsetof(FlxKong, _hitBox), 0},
 	{(uint16_t)offsetof(FlxKong, holder), 0},
 	{(uint16_t)offsetof(FlxKong, focusRect), 1},
@@ -91,7 +92,7 @@ const As3Class FlxKong_class = {
 	"FlxKong", &Sprite_class, NULL,
 	.gvt = &FlxKong_gvt,
 	.gcRefs = FlxKong_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 34,
 	.qualified = "com.adamatomic.flixel::FlxKong",
 };
 

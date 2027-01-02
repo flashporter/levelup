@@ -138,6 +138,7 @@ static const As3GcRef Library_hud_codex_images_gcRefs[] = {
 	{(uint16_t)offsetof(Library_hud_codex_images, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_hud_codex_images, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_hud_codex_images, _ct), 0},
+	{(uint16_t)offsetof(Library_hud_codex_images, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_hud_codex_images, _hitBox), 0},
 	{(uint16_t)offsetof(Library_hud_codex_images, holder), 0},
 	{(uint16_t)offsetof(Library_hud_codex_images, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_hud_codex_images_class = {
 	"Library_hud_codex_images", &BitmapAsset_class, (void *(*)(void))Library_hud_codex_images_new,
 	.gvt = &Library_hud_codex_images_gvt,
 	.gcRefs = Library_hud_codex_images_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_hud_codex_images",
 };
 

@@ -82,6 +82,7 @@ static const As3GcRef LevGameState_gcRefs[] = {
 	{(uint16_t)offsetof(LevGameState, _filterLocBd), 0},
 	{(uint16_t)offsetof(LevGameState, _cacheBd), 0},
 	{(uint16_t)offsetof(LevGameState, _ct), 0},
+	{(uint16_t)offsetof(LevGameState, nativeProjection), 1},
 	{(uint16_t)offsetof(LevGameState, _hitBox), 0},
 	{(uint16_t)offsetof(LevGameState, holder), 0},
 	{(uint16_t)offsetof(LevGameState, focusRect), 1},
@@ -130,7 +131,7 @@ const As3Class LevGameState_class = {
 	"LevGameState", &FlxState_class, (void *(*)(void))LevGameState_new,
 	.gvt = &LevGameState_gvt,
 	.gcRefs = LevGameState_gcRefs,
-	.gcRefCount = 62,
+	.gcRefCount = 63,
 	.qualified = "com.titch.LevelUp::LevGameState",
 };
 

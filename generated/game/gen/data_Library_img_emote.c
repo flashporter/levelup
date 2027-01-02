@@ -138,6 +138,7 @@ static const As3GcRef data_Library_img_emote_gcRefs[] = {
 	{(uint16_t)offsetof(data_Library_img_emote, _filterLocBd), 0},
 	{(uint16_t)offsetof(data_Library_img_emote, _cacheBd), 0},
 	{(uint16_t)offsetof(data_Library_img_emote, _ct), 0},
+	{(uint16_t)offsetof(data_Library_img_emote, nativeProjection), 1},
 	{(uint16_t)offsetof(data_Library_img_emote, _hitBox), 0},
 	{(uint16_t)offsetof(data_Library_img_emote, holder), 0},
 	{(uint16_t)offsetof(data_Library_img_emote, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class data_Library_img_emote_class = {
 	"Library_img_emote", &BitmapAsset_class, (void *(*)(void))data_Library_img_emote_new,
 	.gvt = &data_Library_img_emote_gvt,
 	.gcRefs = data_Library_img_emote_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_img_emote",
 };
 

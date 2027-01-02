@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_menu_fail_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_menu_fail, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_menu_fail, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_menu_fail, url), 0},
-	{(uint16_t)offsetof(Library_snd_menu_fail, id3), 1},
+	{(uint16_t)offsetof(Library_snd_menu_fail, id3), 0},
 };
 const As3Class Library_snd_menu_fail_class = {
 	"Library_snd_menu_fail", &SoundAsset_class, (void *(*)(void))Library_snd_menu_fail_new,

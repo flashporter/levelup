@@ -64,6 +64,7 @@ static const As3GcRef NHLogo_gcRefs[] = {
 	{(uint16_t)offsetof(NHLogo, _filterLocBd), 0},
 	{(uint16_t)offsetof(NHLogo, _cacheBd), 0},
 	{(uint16_t)offsetof(NHLogo, _ct), 0},
+	{(uint16_t)offsetof(NHLogo, nativeProjection), 1},
 	{(uint16_t)offsetof(NHLogo, _hitBox), 0},
 	{(uint16_t)offsetof(NHLogo, holder), 0},
 	{(uint16_t)offsetof(NHLogo, focusRect), 1},
@@ -98,7 +99,7 @@ const As3Class NHLogo_class = {
 	"NHLogo", &MovieClip_class, (void *(*)(void))NHLogo_new,
 	.gvt = &NHLogo_gvt,
 	.gcRefs = NHLogo_gcRefs,
-	.gcRefCount = 49,
+	.gcRefCount = 50,
 	.qualified = "com.titch.LevelUp.data::NHLogo",
 };
 

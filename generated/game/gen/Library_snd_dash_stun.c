@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_dash_stun_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_dash_stun, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_dash_stun, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_dash_stun, url), 0},
-	{(uint16_t)offsetof(Library_snd_dash_stun, id3), 1},
+	{(uint16_t)offsetof(Library_snd_dash_stun, id3), 0},
 };
 const As3Class Library_snd_dash_stun_class = {
 	"Library_snd_dash_stun", &SoundAsset_class, (void *(*)(void))Library_snd_dash_stun_new,

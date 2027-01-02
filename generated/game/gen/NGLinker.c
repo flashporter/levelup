@@ -63,6 +63,7 @@ static const As3GcRef NGLinker_gcRefs[] = {
 	{(uint16_t)offsetof(NGLinker, _filterLocBd), 0},
 	{(uint16_t)offsetof(NGLinker, _cacheBd), 0},
 	{(uint16_t)offsetof(NGLinker, _ct), 0},
+	{(uint16_t)offsetof(NGLinker, nativeProjection), 1},
 	{(uint16_t)offsetof(NGLinker, _hitBox), 0},
 	{(uint16_t)offsetof(NGLinker, holder), 0},
 	{(uint16_t)offsetof(NGLinker, focusRect), 1},
@@ -81,7 +82,7 @@ const As3Class NGLinker_class = {
 	"NGLinker", &Sprite_class, (void *(*)(void))NGLinker_new,
 	.gvt = &NGLinker_gvt,
 	.gcRefs = NGLinker_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 	.qualified = "com.titch.LevelUp.data::NGLinker",
 };
 

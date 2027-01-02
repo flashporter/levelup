@@ -138,6 +138,7 @@ static const As3GcRef Library_MED_RACE_gcRefs[] = {
 	{(uint16_t)offsetof(Library_MED_RACE, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_MED_RACE, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_MED_RACE, _ct), 0},
+	{(uint16_t)offsetof(Library_MED_RACE, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_MED_RACE, _hitBox), 0},
 	{(uint16_t)offsetof(Library_MED_RACE, holder), 0},
 	{(uint16_t)offsetof(Library_MED_RACE, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_MED_RACE_class = {
 	"Library_MED_RACE", &BitmapAsset_class, (void *(*)(void))Library_MED_RACE_new,
 	.gvt = &Library_MED_RACE_gvt,
 	.gcRefs = Library_MED_RACE_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_MED_RACE",
 };
 

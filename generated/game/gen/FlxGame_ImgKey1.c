@@ -138,6 +138,7 @@ static const As3GcRef FlxGame_ImgKey1_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_ImgKey1, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKey1, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKey1, _ct), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKey1, nativeProjection), 1},
 	{(uint16_t)offsetof(FlxGame_ImgKey1, _hitBox), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKey1, holder), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKey1, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class FlxGame_ImgKey1_class = {
 	"FlxGame_ImgKey1", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgKey1_new,
 	.gvt = &FlxGame_ImgKey1_gvt,
 	.gcRefs = FlxGame_ImgKey1_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.adamatomic.flixel::FlxGame_ImgKey1",
 };
 

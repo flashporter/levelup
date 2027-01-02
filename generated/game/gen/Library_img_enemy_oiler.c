@@ -138,6 +138,7 @@ static const As3GcRef Library_img_enemy_oiler_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_enemy_oiler, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_enemy_oiler, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_enemy_oiler, _ct), 0},
+	{(uint16_t)offsetof(Library_img_enemy_oiler, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_enemy_oiler, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_enemy_oiler, holder), 0},
 	{(uint16_t)offsetof(Library_img_enemy_oiler, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_enemy_oiler_class = {
 	"Library_img_enemy_oiler", &BitmapAsset_class, (void *(*)(void))Library_img_enemy_oiler_new,
 	.gvt = &Library_img_enemy_oiler_gvt,
 	.gcRefs = Library_img_enemy_oiler_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_img_enemy_oiler",
 };
 

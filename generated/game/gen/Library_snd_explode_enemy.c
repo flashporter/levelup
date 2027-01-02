@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_explode_enemy_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_explode_enemy, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_explode_enemy, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_explode_enemy, url), 0},
-	{(uint16_t)offsetof(Library_snd_explode_enemy, id3), 1},
+	{(uint16_t)offsetof(Library_snd_explode_enemy, id3), 0},
 };
 const As3Class Library_snd_explode_enemy_class = {
 	"Library_snd_explode_enemy", &SoundAsset_class, (void *(*)(void))Library_snd_explode_enemy_new,

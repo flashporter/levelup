@@ -19,7 +19,7 @@ static const As3GcRef data_Library_snd_talk_blip_gcRefs[] = {
 	{(uint16_t)offsetof(data_Library_snd_talk_blip, _dispatchTarget), 1},
 	{(uint16_t)offsetof(data_Library_snd_talk_blip, _pcm), 0},
 	{(uint16_t)offsetof(data_Library_snd_talk_blip, url), 0},
-	{(uint16_t)offsetof(data_Library_snd_talk_blip, id3), 1},
+	{(uint16_t)offsetof(data_Library_snd_talk_blip, id3), 0},
 };
 const As3Class data_Library_snd_talk_blip_class = {
 	"Library_snd_talk_blip", &SoundAsset_class, (void *(*)(void))data_Library_snd_talk_blip_new,

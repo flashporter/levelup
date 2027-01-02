@@ -19,7 +19,7 @@ static const As3GcRef NGLogo_sound_gcRefs[] = {
 	{(uint16_t)offsetof(NGLogo_sound, _dispatchTarget), 1},
 	{(uint16_t)offsetof(NGLogo_sound, _pcm), 0},
 	{(uint16_t)offsetof(NGLogo_sound, url), 0},
-	{(uint16_t)offsetof(NGLogo_sound, id3), 1},
+	{(uint16_t)offsetof(NGLogo_sound, id3), 0},
 };
 const As3Class NGLogo_sound_class = {
 	"NGLogo_sound", &SoundAsset_class, (void *(*)(void))NGLogo_sound_new,

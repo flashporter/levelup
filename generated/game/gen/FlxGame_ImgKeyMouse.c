@@ -138,6 +138,7 @@ static const As3GcRef FlxGame_ImgKeyMouse_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _ct), 0},
+	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, nativeProjection), 1},
 	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _hitBox), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, holder), 0},
 	{(uint16_t)offsetof(FlxGame_ImgKeyMouse, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class FlxGame_ImgKeyMouse_class = {
 	"FlxGame_ImgKeyMouse", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgKeyMouse_new,
 	.gvt = &FlxGame_ImgKeyMouse_gvt,
 	.gcRefs = FlxGame_ImgKeyMouse_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.adamatomic.flixel::FlxGame_ImgKeyMouse",
 };
 

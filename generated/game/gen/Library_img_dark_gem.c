@@ -138,6 +138,7 @@ static const As3GcRef Library_img_dark_gem_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_dark_gem, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_dark_gem, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_dark_gem, _ct), 0},
+	{(uint16_t)offsetof(Library_img_dark_gem, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_dark_gem, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_dark_gem, holder), 0},
 	{(uint16_t)offsetof(Library_img_dark_gem, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_dark_gem_class = {
 	"Library_img_dark_gem", &BitmapAsset_class, (void *(*)(void))Library_img_dark_gem_new,
 	.gvt = &Library_img_dark_gem_gvt,
 	.gcRefs = Library_img_dark_gem_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_img_dark_gem",
 };
 

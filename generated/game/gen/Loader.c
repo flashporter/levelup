@@ -90,6 +90,7 @@ static const As3GcRef Loader_gcRefs[] = {
 	{(uint16_t)offsetof(Loader, _filterLocBd), 0},
 	{(uint16_t)offsetof(Loader, _cacheBd), 0},
 	{(uint16_t)offsetof(Loader, _ct), 0},
+	{(uint16_t)offsetof(Loader, nativeProjection), 1},
 	{(uint16_t)offsetof(Loader, _hitBox), 0},
 	{(uint16_t)offsetof(Loader, holder), 0},
 	{(uint16_t)offsetof(Loader, focusRect), 1},
@@ -106,7 +107,7 @@ const As3Class Loader_class = {
 	"Loader", &DisplayObjectContainer_class, (void *(*)(void))Loader_new,
 	.gvt = &Loader_gvt,
 	.gcRefs = Loader_gcRefs,
-	.gcRefCount = 30,
+	.gcRefCount = 31,
 	.qualified = "flash.display::Loader",
 };
 

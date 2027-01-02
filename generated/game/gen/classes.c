@@ -22,6 +22,7 @@ const As3Class *const As3_classTable[] = {
 	&ColorMatrixFilter_class,
 	&Context3D_class,
 	&Context3DBlendFactor_class,
+	&Context3DBufferUsage_class,
 	&Context3DCompareMode_class,
 	&Context3DMipFilter_class,
 	&Context3DProfile_class,
@@ -135,6 +136,7 @@ const As3Class *const As3_classTable[] = {
 	&HTTPStatusEvent_class,
 	&HitBox_class,
 	&HtmlRead_class,
+	&ID3Info_class,
 	&IME_class,
 	&IMEConversionMode_class,
 	&IOError_class,
@@ -449,6 +451,7 @@ const As3Class *const As3_classTable[] = {
 	&ReferenceError_class,
 	&RegExp_class,
 	&RegExpParser_class,
+	&ResourceBundle_class,
 	&Sample_class,
 	&SampleDataEvent_class,
 	&SavData_class,
@@ -483,6 +486,7 @@ const As3Class *const As3_classTable[] = {
 	&StageVideoAvailabilityEvent_class,
 	&StaticText_class,
 	&Std_class,
+	&StringUtil_class,
 	&StyleSheet_class,
 	&SwfCharacter_class,
 	&SwfChunk_class,
@@ -538,7 +542,16 @@ const As3Class *const As3_classTable[] = {
 	&data_Library_img_emote_class,
 	&data_Library_img_hud_pointer_class,
 	&data_Library_snd_talk_blip_class,
+	&en_US$core_properties_class,
+	&en_US$skins_properties_class,
+	&en_US$styles_properties_class,
 	&haxe_Timer_class,
+	&pkgfn_as3value_getTimer_class,
+	&pkgfn_as3value_isFinite_class,
+	&pkgfn_as3value_isNaN_class,
+	&pkgfn_as3value_parseFloat_class,
+	&pkgfn_as3value_parseInt_class,
+	&pkgfn_as3value_trace_class,
 	&pkgfn_clearInterval_class,
 	&pkgfn_decodeURI_class,
 	&pkgfn_decodeURIComponent_class,
@@ -562,6 +575,7 @@ const As3Class IGraphicsFill_class = {"IGraphicsFill", NULL, NULL};
 const As3Class IGraphicsPath_class = {"IGraphicsPath", NULL, NULL};
 const As3Class IGraphicsStroke_class = {"IGraphicsStroke", NULL, NULL};
 const As3Class IRepeaterClient_class = {"IRepeaterClient", NULL, NULL};
+const As3Class IResourceBundle_class = {"IResourceBundle", NULL, NULL};
 
 static bool is_IEventDispatcher(const void *o) { return as3_is_IEventDispatcher(o); }
 static bool is_IFlexAsset(const void *o) { return as3_is_IFlexAsset(o); }
@@ -571,6 +585,7 @@ static bool is_IGraphicsFill(const void *o) { return as3_is_IGraphicsFill(o); }
 static bool is_IGraphicsPath(const void *o) { return as3_is_IGraphicsPath(o); }
 static bool is_IGraphicsStroke(const void *o) { return as3_is_IGraphicsStroke(o); }
 static bool is_IRepeaterClient(const void *o) { return as3_is_IRepeaterClient(o); }
+static bool is_IResourceBundle(const void *o) { return as3_is_IResourceBundle(o); }
 static const As3InterfaceInfo interfaces[] = {
 	{&IEventDispatcher_class, is_IEventDispatcher},
 	{&IFlexAsset_class, is_IFlexAsset},
@@ -580,6 +595,7 @@ static const As3InterfaceInfo interfaces[] = {
 	{&IGraphicsPath_class, is_IGraphicsPath},
 	{&IGraphicsStroke_class, is_IGraphicsStroke},
 	{&IRepeaterClient_class, is_IRepeaterClient},
+	{&IResourceBundle_class, is_IResourceBundle},
 	{NULL, NULL},
 };
 
@@ -647,6 +663,8 @@ static const As3StaticInfo statics[] = {
 	{"Context3DBlendFactor.ONE_MINUS_DESTINATION_ALPHA", &Context3DBlendFactor_ONE_MINUS_DESTINATION_ALPHA, sizeof(Context3DBlendFactor_ONE_MINUS_DESTINATION_ALPHA)},
 	{"Context3DBlendFactor.DESTINATION_COLOR", &Context3DBlendFactor_DESTINATION_COLOR, sizeof(Context3DBlendFactor_DESTINATION_COLOR)},
 	{"Context3DBlendFactor.ONE_MINUS_DESTINATION_COLOR", &Context3DBlendFactor_ONE_MINUS_DESTINATION_COLOR, sizeof(Context3DBlendFactor_ONE_MINUS_DESTINATION_COLOR)},
+	{"Context3DBufferUsage.DYNAMIC_DRAW", &Context3DBufferUsage_DYNAMIC_DRAW, sizeof(Context3DBufferUsage_DYNAMIC_DRAW)},
+	{"Context3DBufferUsage.STATIC_DRAW", &Context3DBufferUsage_STATIC_DRAW, sizeof(Context3DBufferUsage_STATIC_DRAW)},
 	{"Context3DCompareMode.NEVER", &Context3DCompareMode_NEVER, sizeof(Context3DCompareMode_NEVER)},
 	{"Context3DCompareMode.LESS", &Context3DCompareMode_LESS, sizeof(Context3DCompareMode_LESS)},
 	{"Context3DCompareMode.EQUAL", &Context3DCompareMode_EQUAL, sizeof(Context3DCompareMode_EQUAL)},
@@ -1647,6 +1665,9 @@ static const As3StaticInfo statics[] = {
 	{"RectangleTexture.<inited>", &RectangleTexture_inited, sizeof(RectangleTexture_inited)},
 	{"RegExp.<inited>", &RegExp_inited, sizeof(RegExp_inited)},
 	{"RegExp.RETRY", &RegExp_RETRY, sizeof(RegExp_RETRY)},
+	{"ResourceBundle.backupApplicationDomain", &ResourceBundle_backupApplicationDomain, sizeof(ResourceBundle_backupApplicationDomain)},
+	{"ResourceBundle.VERSION", &ResourceBundle_VERSION, sizeof(ResourceBundle_VERSION)},
+	{"ResourceBundle.locale", &ResourceBundle_locale_static, sizeof(ResourceBundle_locale_static)},
 	{"SampleDataEvent.SAMPLE_DATA", &SampleDataEvent_SAMPLE_DATA, sizeof(SampleDataEvent_SAMPLE_DATA)},
 	{"Security.APPLICATION", &Security_APPLICATION, sizeof(Security_APPLICATION)},
 	{"Security.LOCAL_TRUSTED", &Security_LOCAL_TRUSTED, sizeof(Security_LOCAL_TRUSTED)},
@@ -1711,6 +1732,7 @@ static const As3StaticInfo statics[] = {
 	{"StageVideoAvailability.UNAVAILABLE", &StageVideoAvailability_UNAVAILABLE, sizeof(StageVideoAvailability_UNAVAILABLE)},
 	{"StageVideoAvailabilityEvent.STAGE_VIDEO_AVAILABILITY", &StageVideoAvailabilityEvent_STAGE_VIDEO_AVAILABILITY, sizeof(StageVideoAvailabilityEvent_STAGE_VIDEO_AVAILABILITY)},
 	{"StaticText.<inited>", &StaticText_inited, sizeof(StaticText_inited)},
+	{"StringUtil.VERSION", &StringUtil_VERSION, sizeof(StringUtil_VERSION)},
 	{"StyleSheet.<inited>", &StyleSheet_inited, sizeof(StyleSheet_inited)},
 	{"SwfCharacter.<inited>", &SwfCharacter_inited, sizeof(SwfCharacter_inited)},
 	{"SwfCharacter.PICTURE", &SwfCharacter_PICTURE, sizeof(SwfCharacter_PICTURE)},

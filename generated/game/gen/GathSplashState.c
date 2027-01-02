@@ -64,6 +64,7 @@ static const As3GcRef GathSplashState_gcRefs[] = {
 	{(uint16_t)offsetof(GathSplashState, _filterLocBd), 0},
 	{(uint16_t)offsetof(GathSplashState, _cacheBd), 0},
 	{(uint16_t)offsetof(GathSplashState, _ct), 0},
+	{(uint16_t)offsetof(GathSplashState, nativeProjection), 1},
 	{(uint16_t)offsetof(GathSplashState, _hitBox), 0},
 	{(uint16_t)offsetof(GathSplashState, holder), 0},
 	{(uint16_t)offsetof(GathSplashState, focusRect), 1},
@@ -86,7 +87,7 @@ const As3Class GathSplashState_class = {
 	"GathSplashState", &FlxState_class, (void *(*)(void))GathSplashState_new,
 	.gvt = &GathSplashState_gvt,
 	.gcRefs = GathSplashState_gcRefs,
-	.gcRefCount = 36,
+	.gcRefCount = 37,
 	.qualified = "com.titch.GatherUpDemo::GathSplashState",
 };
 

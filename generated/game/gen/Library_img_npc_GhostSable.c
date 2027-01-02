@@ -138,6 +138,7 @@ static const As3GcRef Library_img_npc_GhostSable_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_npc_GhostSable, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_GhostSable, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_npc_GhostSable, _ct), 0},
+	{(uint16_t)offsetof(Library_img_npc_GhostSable, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_npc_GhostSable, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_npc_GhostSable, holder), 0},
 	{(uint16_t)offsetof(Library_img_npc_GhostSable, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_npc_GhostSable_class = {
 	"Library_img_npc_GhostSable", &BitmapAsset_class, (void *(*)(void))Library_img_npc_GhostSable_new,
 	.gvt = &Library_img_npc_GhostSable_gvt,
 	.gcRefs = Library_img_npc_GhostSable_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_img_npc_GhostSable",
 };
 

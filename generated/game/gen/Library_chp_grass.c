@@ -138,6 +138,7 @@ static const As3GcRef Library_chp_grass_gcRefs[] = {
 	{(uint16_t)offsetof(Library_chp_grass, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_chp_grass, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_chp_grass, _ct), 0},
+	{(uint16_t)offsetof(Library_chp_grass, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_chp_grass, _hitBox), 0},
 	{(uint16_t)offsetof(Library_chp_grass, holder), 0},
 	{(uint16_t)offsetof(Library_chp_grass, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_chp_grass_class = {
 	"Library_chp_grass", &BitmapAsset_class, (void *(*)(void))Library_chp_grass_new,
 	.gvt = &Library_chp_grass_gvt,
 	.gcRefs = Library_chp_grass_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_chp_grass",
 };
 

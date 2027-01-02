@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_fireball_shoot_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_fireball_shoot, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_fireball_shoot, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_fireball_shoot, url), 0},
-	{(uint16_t)offsetof(Library_snd_fireball_shoot, id3), 1},
+	{(uint16_t)offsetof(Library_snd_fireball_shoot, id3), 0},
 };
 const As3Class Library_snd_fireball_shoot_class = {
 	"Library_snd_fireball_shoot", &SoundAsset_class, (void *(*)(void))Library_snd_fireball_shoot_new,

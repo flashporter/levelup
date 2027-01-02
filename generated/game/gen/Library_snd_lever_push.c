@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_lever_push_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_lever_push, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_lever_push, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_lever_push, url), 0},
-	{(uint16_t)offsetof(Library_snd_lever_push, id3), 1},
+	{(uint16_t)offsetof(Library_snd_lever_push, id3), 0},
 };
 const As3Class Library_snd_lever_push_class = {
 	"Library_snd_lever_push", &SoundAsset_class, (void *(*)(void))Library_snd_lever_push_new,

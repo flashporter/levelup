@@ -63,6 +63,7 @@ static const As3GcRef FlexBitmap_gcRefs[] = {
 	{(uint16_t)offsetof(FlexBitmap, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlexBitmap, _cacheBd), 0},
 	{(uint16_t)offsetof(FlexBitmap, _ct), 0},
+	{(uint16_t)offsetof(FlexBitmap, nativeProjection), 1},
 	{(uint16_t)offsetof(FlexBitmap, _hitBox), 0},
 	{(uint16_t)offsetof(FlexBitmap, holder), 0},
 	{(uint16_t)offsetof(FlexBitmap, _bitmapData), 0},
@@ -72,7 +73,7 @@ const As3Class FlexBitmap_class = {
 	"FlexBitmap", &Bitmap_class, NULL,
 	.gvt = &FlexBitmap_gvt,
 	.gcRefs = FlexBitmap_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "mx.core::FlexBitmap",
 };
 

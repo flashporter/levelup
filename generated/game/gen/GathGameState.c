@@ -66,6 +66,7 @@ static const As3GcRef GathGameState_gcRefs[] = {
 	{(uint16_t)offsetof(GathGameState, _filterLocBd), 0},
 	{(uint16_t)offsetof(GathGameState, _cacheBd), 0},
 	{(uint16_t)offsetof(GathGameState, _ct), 0},
+	{(uint16_t)offsetof(GathGameState, nativeProjection), 1},
 	{(uint16_t)offsetof(GathGameState, _hitBox), 0},
 	{(uint16_t)offsetof(GathGameState, holder), 0},
 	{(uint16_t)offsetof(GathGameState, focusRect), 1},
@@ -103,7 +104,7 @@ const As3Class GathGameState_class = {
 	"GathGameState", &FlxState_class, (void *(*)(void))GathGameState_new,
 	.gvt = &GathGameState_gvt,
 	.gcRefs = GathGameState_gcRefs,
-	.gcRefCount = 51,
+	.gcRefCount = 52,
 	.qualified = "com.titch.GatherUpDemo::GathGameState",
 };
 

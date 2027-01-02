@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_ending_bg_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_ending_bg, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_ending_bg, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_ending_bg, url), 0},
-	{(uint16_t)offsetof(Library_snd_ending_bg, id3), 1},
+	{(uint16_t)offsetof(Library_snd_ending_bg, id3), 0},
 };
 const As3Class Library_snd_ending_bg_class = {
 	"Library_snd_ending_bg", &SoundAsset_class, (void *(*)(void))Library_snd_ending_bg_new,

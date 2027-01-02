@@ -67,6 +67,7 @@ static const As3GcRef FlxLogoPixel_gcRefs[] = {
 	{(uint16_t)offsetof(FlxLogoPixel, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, _ct), 0},
+	{(uint16_t)offsetof(FlxLogoPixel, nativeProjection), 1},
 	{(uint16_t)offsetof(FlxLogoPixel, _hitBox), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, holder), 0},
 	{(uint16_t)offsetof(FlxLogoPixel, focusRect), 1},
@@ -85,7 +86,7 @@ const As3Class FlxLogoPixel_class = {
 	"FlxLogoPixel", &Sprite_class, NULL,
 	.gvt = &FlxLogoPixel_gvt,
 	.gcRefs = FlxLogoPixel_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 	.qualified = "com.adamatomic.flixel.data::FlxLogoPixel",
 };
 

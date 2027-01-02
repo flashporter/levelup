@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_hint_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_hint, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_hint, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_hint, url), 0},
-	{(uint16_t)offsetof(Library_snd_hint, id3), 1},
+	{(uint16_t)offsetof(Library_snd_hint, id3), 0},
 };
 const As3Class Library_snd_hint_class = {
 	"Library_snd_hint", &SoundAsset_class, (void *(*)(void))Library_snd_hint_new,

@@ -138,6 +138,7 @@ static const As3GcRef Library_chip_dark_gcRefs[] = {
 	{(uint16_t)offsetof(Library_chip_dark, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_chip_dark, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_chip_dark, _ct), 0},
+	{(uint16_t)offsetof(Library_chip_dark, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_chip_dark, _hitBox), 0},
 	{(uint16_t)offsetof(Library_chip_dark, holder), 0},
 	{(uint16_t)offsetof(Library_chip_dark, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_chip_dark_class = {
 	"Library_chip_dark", &BitmapAsset_class, (void *(*)(void))Library_chip_dark_new,
 	.gvt = &Library_chip_dark_gvt,
 	.gcRefs = Library_chip_dark_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_chip_dark",
 };
 

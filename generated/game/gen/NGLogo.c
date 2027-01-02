@@ -70,6 +70,7 @@ static const As3GcRef NGLogo_gcRefs[] = {
 	{(uint16_t)offsetof(NGLogo, _filterLocBd), 0},
 	{(uint16_t)offsetof(NGLogo, _cacheBd), 0},
 	{(uint16_t)offsetof(NGLogo, _ct), 0},
+	{(uint16_t)offsetof(NGLogo, nativeProjection), 1},
 	{(uint16_t)offsetof(NGLogo, _hitBox), 0},
 	{(uint16_t)offsetof(NGLogo, holder), 0},
 	{(uint16_t)offsetof(NGLogo, focusRect), 1},
@@ -105,7 +106,7 @@ const As3Class NGLogo_class = {
 	"NGLogo", &MovieClip_class, (void *(*)(void))NGLogo_new,
 	.gvt = &NGLogo_gvt,
 	.gcRefs = NGLogo_gcRefs,
-	.gcRefCount = 50,
+	.gcRefCount = 51,
 	.qualified = "com.titch.LevelUp.data::NGLogo",
 };
 

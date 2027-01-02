@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_dash_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_dash, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_dash, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_dash, url), 0},
-	{(uint16_t)offsetof(Library_snd_dash, id3), 1},
+	{(uint16_t)offsetof(Library_snd_dash, id3), 0},
 };
 const As3Class Library_snd_dash_class = {
 	"Library_snd_dash", &SoundAsset_class, (void *(*)(void))Library_snd_dash_new,

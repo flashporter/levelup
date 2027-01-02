@@ -19,7 +19,7 @@ static const As3GcRef FlxGame_SndFlixel_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_SndFlixel, _dispatchTarget), 1},
 	{(uint16_t)offsetof(FlxGame_SndFlixel, _pcm), 0},
 	{(uint16_t)offsetof(FlxGame_SndFlixel, url), 0},
-	{(uint16_t)offsetof(FlxGame_SndFlixel, id3), 1},
+	{(uint16_t)offsetof(FlxGame_SndFlixel, id3), 0},
 };
 const As3Class FlxGame_SndFlixel_class = {
 	"FlxGame_SndFlixel", &SoundAsset_class, (void *(*)(void))FlxGame_SndFlixel_new,

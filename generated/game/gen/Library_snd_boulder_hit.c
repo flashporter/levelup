@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_boulder_hit_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_boulder_hit, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_boulder_hit, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_boulder_hit, url), 0},
-	{(uint16_t)offsetof(Library_snd_boulder_hit, id3), 1},
+	{(uint16_t)offsetof(Library_snd_boulder_hit, id3), 0},
 };
 const As3Class Library_snd_boulder_hit_class = {
 	"Library_snd_boulder_hit", &SoundAsset_class, (void *(*)(void))Library_snd_boulder_hit_new,

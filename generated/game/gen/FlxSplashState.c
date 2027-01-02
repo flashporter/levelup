@@ -64,6 +64,7 @@ static const As3GcRef FlxSplashState_gcRefs[] = {
 	{(uint16_t)offsetof(FlxSplashState, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxSplashState, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxSplashState, _ct), 0},
+	{(uint16_t)offsetof(FlxSplashState, nativeProjection), 1},
 	{(uint16_t)offsetof(FlxSplashState, _hitBox), 0},
 	{(uint16_t)offsetof(FlxSplashState, holder), 0},
 	{(uint16_t)offsetof(FlxSplashState, focusRect), 1},
@@ -84,7 +85,7 @@ const As3Class FlxSplashState_class = {
 	"FlxSplashState", &FlxState_class, (void *(*)(void))FlxSplashState_new,
 	.gvt = &FlxSplashState_gvt,
 	.gcRefs = FlxSplashState_gcRefs,
-	.gcRefCount = 34,
+	.gcRefCount = 35,
 	.qualified = "com.titch.LevelUp::FlxSplashState",
 };
 

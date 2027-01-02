@@ -138,6 +138,7 @@ static const As3GcRef Library_img_roundite_punk_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_roundite_punk, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_roundite_punk, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_roundite_punk, _ct), 0},
+	{(uint16_t)offsetof(Library_img_roundite_punk, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_roundite_punk, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_roundite_punk, holder), 0},
 	{(uint16_t)offsetof(Library_img_roundite_punk, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_roundite_punk_class = {
 	"Library_img_roundite_punk", &BitmapAsset_class, (void *(*)(void))Library_img_roundite_punk_new,
 	.gvt = &Library_img_roundite_punk_gvt,
 	.gcRefs = Library_img_roundite_punk_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_img_roundite_punk",
 };
 

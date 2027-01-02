@@ -138,6 +138,7 @@ static const As3GcRef Library_img_hint_bubble_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_hint_bubble, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_hint_bubble, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_hint_bubble, _ct), 0},
+	{(uint16_t)offsetof(Library_img_hint_bubble, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_hint_bubble, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_hint_bubble, holder), 0},
 	{(uint16_t)offsetof(Library_img_hint_bubble, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_hint_bubble_class = {
 	"Library_img_hint_bubble", &BitmapAsset_class, (void *(*)(void))Library_img_hint_bubble_new,
 	.gvt = &Library_img_hint_bubble_gvt,
 	.gcRefs = Library_img_hint_bubble_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "com.titch.LevelUp.data::Library_img_hint_bubble",
 };
 

@@ -19,7 +19,7 @@ static const As3GcRef FlxGame_SndBeep_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_SndBeep, _dispatchTarget), 1},
 	{(uint16_t)offsetof(FlxGame_SndBeep, _pcm), 0},
 	{(uint16_t)offsetof(FlxGame_SndBeep, url), 0},
-	{(uint16_t)offsetof(FlxGame_SndBeep, id3), 1},
+	{(uint16_t)offsetof(FlxGame_SndBeep, id3), 0},
 };
 const As3Class FlxGame_SndBeep_class = {
 	"FlxGame_SndBeep", &SoundAsset_class, (void *(*)(void))FlxGame_SndBeep_new,

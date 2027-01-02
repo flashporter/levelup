@@ -138,6 +138,7 @@ static const As3GcRef Library_img_hud_karma_bar_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_hud_karma_bar, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_karma_bar, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_hud_karma_bar, _ct), 0},
+	{(uint16_t)offsetof(Library_img_hud_karma_bar, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_hud_karma_bar, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_hud_karma_bar, holder), 0},
 	{(uint16_t)offsetof(Library_img_hud_karma_bar, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_hud_karma_bar_class = {
 	"Library_img_hud_karma_bar", &BitmapAsset_class, (void *(*)(void))Library_img_hud_karma_bar_new,
 	.gvt = &Library_img_hud_karma_bar_gvt,
 	.gcRefs = Library_img_hud_karma_bar_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_img_hud_karma_bar",
 };
 

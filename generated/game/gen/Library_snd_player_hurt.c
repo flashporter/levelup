@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_player_hurt_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_player_hurt, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_player_hurt, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_player_hurt, url), 0},
-	{(uint16_t)offsetof(Library_snd_player_hurt, id3), 1},
+	{(uint16_t)offsetof(Library_snd_player_hurt, id3), 0},
 };
 const As3Class Library_snd_player_hurt_class = {
 	"Library_snd_player_hurt", &SoundAsset_class, (void *(*)(void))Library_snd_player_hurt_new,

@@ -19,7 +19,7 @@ static const As3GcRef Library_snd_amb_thunder_2_gcRefs[] = {
 	{(uint16_t)offsetof(Library_snd_amb_thunder_2, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Library_snd_amb_thunder_2, _pcm), 0},
 	{(uint16_t)offsetof(Library_snd_amb_thunder_2, url), 0},
-	{(uint16_t)offsetof(Library_snd_amb_thunder_2, id3), 1},
+	{(uint16_t)offsetof(Library_snd_amb_thunder_2, id3), 0},
 };
 const As3Class Library_snd_amb_thunder_2_class = {
 	"Library_snd_amb_thunder_2", &SoundAsset_class, (void *(*)(void))Library_snd_amb_thunder_2_new,

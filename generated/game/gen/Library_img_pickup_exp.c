@@ -138,6 +138,7 @@ static const As3GcRef Library_img_pickup_exp_gcRefs[] = {
 	{(uint16_t)offsetof(Library_img_pickup_exp, _filterLocBd), 0},
 	{(uint16_t)offsetof(Library_img_pickup_exp, _cacheBd), 0},
 	{(uint16_t)offsetof(Library_img_pickup_exp, _ct), 0},
+	{(uint16_t)offsetof(Library_img_pickup_exp, nativeProjection), 1},
 	{(uint16_t)offsetof(Library_img_pickup_exp, _hitBox), 0},
 	{(uint16_t)offsetof(Library_img_pickup_exp, holder), 0},
 	{(uint16_t)offsetof(Library_img_pickup_exp, _bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Library_img_pickup_exp_class = {
 	"Library_img_pickup_exp", &BitmapAsset_class, (void *(*)(void))Library_img_pickup_exp_new,
 	.gvt = &Library_img_pickup_exp_gvt,
 	.gcRefs = Library_img_pickup_exp_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "data::Library_img_pickup_exp",
 };
 
